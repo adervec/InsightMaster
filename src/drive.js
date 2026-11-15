@@ -42,7 +42,7 @@ function loadGis() {
     s.src = 'https://accounts.google.com/gsi/client';
     s.async = true;
     s.onload = () => resolve();
-    s.onerror = () => reject(new Error('Could not load Google sign-in.'));
+    s.onerror = () => reject(driveFail(t('Could not load Google sign-in.')));
     document.head.appendChild(s);
   });
   return _gis;
@@ -58,7 +58,7 @@ async function fetchDriveProfile(token) {
     const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + token } });
     if (r.ok) {
       const j = await r.json();
-      _driveProfile = { name: j.name || j.email || 'Google account', picture: j.picture || '', email: j.email || '' }; window.appFont?.setAccount(_driveProfile);
+      _driveProfile = { name: j.name || j.email || t('Google account'), picture: j.picture || '', email: j.email || '' }; window.appFont?.setAccount(_driveProfile);
     }
   } catch (e) { /* cosmetic only — never blocks a backup */ }
   return _driveProfile;
@@ -73,11 +73,11 @@ function requestDriveToken(clientId, prompt) {
         if (resp && resp.access_token) {
           _driveToken = { value: resp.access_token, exp: Date.now() + ((resp.expires_in || 3600) * 1000) };
           resolve(resp.access_token);
-        } else reject(new Error((resp && resp.error) || 'Sign-in failed.'));
+        } else reject(resp && resp.error ? new Error(resp.error) : driveFail(t('Sign-in failed.')));
       },
       // Fires when the flow cannot produce a response at all (popup closed or blocked, network) —
       // without it the promise would hang forever on a dismissed popup.
-      error_callback: (err) => reject(new Error((err && (err.message || err.type)) || 'Sign-in was dismissed.')),
+      error_callback: (err) => reject(err && (err.message || err.type) ? new Error(err.message || err.type) : driveFail(t('Sign-in was dismissed.'))),
     });
     // prompt '' → silent when a prior grant and an active Google session exist (boot / auto-backup);
     // 'consent' forces the account chooser and must come from a click.
@@ -89,7 +89,7 @@ function requestDriveToken(clientId, prompt) {
 async function driveConnect(opts) {
   const silent = !!(opts && opts.silent);
   const clientId = driveClientId();
-  if (!clientId) throw new Error('Drive backup isn’t enabled here.');
+  if (!clientId) throw driveFail(t('Drive backup isn’t enabled here.'));
   if (driveTokenValid()) {
     if (!_driveProfile) await fetchDriveProfile(_driveToken.value);
     return _driveToken.value;
@@ -111,7 +111,7 @@ async function driveFind(token) {
   const q = encodeURIComponent("name='" + DRIVE_FILE_NAME + "' and trashed=false");
   const r = await fetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=' + q + '&fields=files(id,name,modifiedTime)',
     { headers: { Authorization: 'Bearer ' + token } });
-  if (!r.ok) throw new Error('Drive list failed (' + r.status + ').');
+  if (!r.ok) throw driveFail(t('Drive list failed ({status}).', { status: r.status }));
   const j = await r.json();
   return (j.files && j.files[0]) || null;
 }
@@ -127,19 +127,22 @@ async function driveUpload(token, text) {
     ? 'https://www.googleapis.com/upload/drive/v3/files/' + existing.id + '?uploadType=multipart'
     : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
   const r = await fetch(url, { method: existing ? 'PATCH' : 'POST', headers: { Authorization: 'Bearer ' + token }, body: form });
-  if (!r.ok) throw new Error('Drive upload failed (' + r.status + ').');
+  if (!r.ok) throw driveFail(t('Drive upload failed ({status}).', { status: r.status }));
 }
 async function driveDownload(token) {
   const f = await driveFind(token);
   if (!f) return null;
   const r = await fetch('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media', { headers: { Authorization: 'Bearer ' + token } });
-  if (!r.ok) throw new Error('Drive download failed (' + r.status + ').');
+  if (!r.ok) throw driveFail(t('Drive download failed ({status}).', { status: r.status }));
   return await r.text();
 }
 
+// Our own messages are already translated when thrown; anything else (a raw Google error) is shown
+// only if it is short plain text, so a strange payload can never reach the page.
+function driveFail(msg) { const e = new Error(msg); e.ihOwn = true; return e; }
 function driveErr(e) {
   const m = (e && e.message) || '';
-  return /^[\x20-\x7e’]{1,90}$/.test(m) ? m : 'Drive request failed.';
+  return e && e.message && (e.ihOwn || /^[\x20-\x7e’]{1,90}$/.test(m)) ? m : t('Drive request failed.');
 }
 
 /* ---------- the two things the app actually does with Drive ---------- */
@@ -152,10 +155,10 @@ async function driveBackupNow(opts) {
     state.lastExportAt = Date.now(); // a Drive copy counts as a backup for the nudge
     state.backupNudgedAt = 0;
     saveState();
-    if (!silent) { toast('Backed up to Drive'); renderSettings(); }
+    if (!silent) { toast(t('Backed up to Drive')); renderSettings(); }
     return true;
   } catch (e) {
-    if (!silent) { toast(driveErr(e)); renderSettings(); }
+    if (!silent) { toast(driveErr(e)); renderSettings(); } // driveErr: already in the reader's language
     return false;
   }
 }
@@ -166,32 +169,28 @@ function driveSettingsHtml() {
   const last = state.sync.lastSync;
   return `
     <div class="card">
-      <h2>☁️ Cloud backup <span class="muted">— private Google Drive app folder</span></h2>
+      <h2>☁️ ${t('Cloud backup')} <span class="muted">${t('private Google Drive app folder')}</span></h2>
       ${cid ? `
         <div class="set-row">
           ${prof && prof.picture ? `<img class="drive-pic" src="${esc(prof.picture)}" alt="" referrerpolicy="no-referrer">` : ''}
-          <div class="sl">${prof ? 'Signed in as <strong>' + esc(prof.name) + '</strong>' : 'Not connected'}
-            <br><span class="d">${last ? 'Last Drive backup ' + dateLabel(todayStr(new Date(last))) + ', ' + new Date(last).toLocaleTimeString() : 'No Drive backup yet.'}</span></div>
+          <div class="sl">${prof ? t('Signed in as {name}', { name: '<strong>' + esc(prof.name) + '</strong>' }) : t('Not connected')}
+            <br><span class="d">${last ? t('Last Drive backup {day}, {time}', { day: dateLabel(todayStr(new Date(last))), time: fmtTime(new Date(last)) }) : t('No Drive backup yet.')}</span></div>
         </div>
         <div class="set-row">
-          <div class="sl">Back up when a session ends<br><span class="d">Silent — it never opens a sign-in popup by itself</span></div>
+          <div class="sl">${t('Back up when a session ends')}<br><span class="d">${t('Silent: it never opens a sign-in popup by itself')}</span></div>
           <label class="switch"><input type="checkbox" id="set-drive-auto" ${state.sync.auto ? 'checked' : ''}><span class="sl-track"></span></label>
         </div>
         <div class="btn-row">
-          <button class="btn accent" id="drive-backup">⬆ Back up now</button>
-          <button class="btn" id="drive-restore">⬇ Restore from Drive</button>
-          ${prof ? '<button class="btn" id="drive-signout">Sign out</button>' : ''}
+          <button class="btn accent" id="drive-backup">⬆ ${t('Back up now')}</button>
+          <button class="btn" id="drive-restore">⬇ ${t('Restore from Drive')}</button>
+          ${prof ? `<button class="btn" id="drive-signout">${t('Sign out')}</button>` : ''}
         </div>
       ` : `
-        <div class="muted">Drive backup isn’t enabled on this deployment. In the Google Cloud console create an
-          <strong>OAuth client ID → Web application</strong>, add this page’s origin (<code>${esc(location.origin)}</code>)
-          to its authorized JavaScript origins, enable the Drive API, then paste the client ID here — it stays on this device.</div>
-        <div class="field-label">Google OAuth client ID</div>
+        <div class="muted">${t('Drive backup isn’t enabled on this deployment. In the Google Cloud console create an {kind}, add this page’s origin ({origin}) to its authorized JavaScript origins, enable the Drive API, then paste the client ID here. It stays on this device.', { kind: '<strong>OAuth client ID → Web application</strong>', origin: '<code>' + esc(location.origin) + '</code>' })}</div>
+        <div class="field-label">${t('Google OAuth client ID')}</div>
         <input class="text-input" id="drive-cid" placeholder="xxxxx.apps.googleusercontent.com" value="${esc(state.sync.driveClientId || '')}">
       `}
-      <div class="muted" style="margin-top:8px">Only this app can see the folder it writes to, and your browser talks to
-        Drive directly — nothing passes through any server of this app. Google’s sign-in script loads only when you connect,
-        and the access token is kept in memory, never saved.</div>
+      <div class="muted" style="margin-top:8px">${t('Only this app can see the folder it writes to, and your browser talks to Drive directly. Nothing passes through any server of this app. Google’s sign-in script loads only when you connect, and the access token is kept in memory, never saved.')}</div>
     </div>`;
 }
 function bindDriveSettings() {

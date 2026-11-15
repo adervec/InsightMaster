@@ -24,6 +24,14 @@ const CONTENT_KEYS = [
 const BINDINGS = `/* Content comes from window.IH_CONTENT. Every binding has an empty default, so the app
    runs with a partial pack or with none at all — it owns no practice content of its own. */
 const IH_C = (typeof window !== 'undefined' && window.IH_CONTENT) || {};
+/* Interface text is English, translated by font.js (window.t) into the reader's language. Offline,
+   or in a downloaded copy that can't reach font.js, this fallback just fills in {placeholders}. */
+const t = (typeof window !== 'undefined' && window.t) || (() => {
+  const fill = (s, p) => String(s).replace(/\\{(\\w+)\\}/g, (m, k) => (p && Object.prototype.hasOwnProperty.call(p, k) ? String(p[k]) : m));
+  const f = (key, p) => fill(key, p);
+  f.n = (one, other, n, p) => fill(n === 1 ? one : other, Object.assign({ n: n }, p));
+  return f;
+})();
 const icons = IH_C.icons || {};
 const importanceMap = IH_C.importanceMap || {};
 const importanceDefaults = IH_C.importanceDefaults || {};

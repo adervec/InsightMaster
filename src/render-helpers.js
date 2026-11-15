@@ -11,7 +11,7 @@ function getImportance(id, mega) {
 }
 function importanceBadge(id, mega) {
   const score = getImportance(id, mega);
-  const labels = { 5: 'Essential', 4: 'Important', 3: 'Useful', 2: 'Optional', 1: 'Niche' };
+  const labels = { 5: t('Essential'), 4: t('Important'), 3: t('Useful'), 2: t('Optional'), 1: t('Niche') };
   const stars = '★'.repeat(score) + '☆'.repeat(5 - score);
   return `<span class="importance t${score}" title="${labels[score]}"><span class="importance-stars">${stars}</span></span>`;
 }
@@ -23,7 +23,7 @@ function getDifficulty(varId) {
 }
 function difficultyBadge(varId) {
   const diff = getDifficulty(varId);
-  const labels = { beg: 'Beginner', int: 'Intermediate', adv: 'Advanced', exp: 'Expert' };
+  const labels = { beg: t('Beginner'), int: t('Intermediate'), adv: t('Advanced'), exp: t('Expert') };
   return `<span class="difficulty ${diff}" title="${labels[diff]}">${labels[diff]}</span>`;
 }
 
@@ -38,7 +38,7 @@ function getEsoteric(id, mega) {
 }
 function esotericBadge(id, mega) {
   const score = getEsoteric(id, mega);
-  const labels = { 1: 'Mainstream', 2: 'Common', 3: 'Specialized', 4: 'Obscure', 5: 'Hermetic' };
+  const labels = { 1: t('Mainstream'), 2: t('Common'), 3: t('Specialized'), 4: t('Obscure'), 5: t('Hermetic') };
   const glyphs = { 1: '◯', 2: '◐', 3: '◉', 4: '❂', 5: '◈' };
   return `<span class="esoteric e${score}" title="${labels[score]}"><span class="esoteric-glyph">${glyphs[score]}</span>${labels[score]}</span>`;
 }
@@ -62,10 +62,10 @@ function renderPosition(uid, position) {
   const equipRows = rows(position.equipment, equipLabels);
   if (!bodyRows.length && !equipRows.length) return '';
   return `<div class="position-wrap" data-pid="${uid}">
-    <div class="position-toggle" tabindex="0" role="button" aria-expanded="false" onclick="togglePos('${uid}')"><span>📐 Body Position &amp; Props</span><span class="pos-chev">▶</span></div>
+    <div class="position-toggle" tabindex="0" role="button" aria-expanded="false" onclick="togglePos('${uid}')"><span>📐 ${esc(t('Body Position & Props'))}</span><span class="pos-chev">▶</span></div>
     <div class="position-table">
-      ${bodyRows.length ? `<div class="position-section-title">Body</div>${bodyRows.join('')}` : ''}
-      ${equipRows.length ? `<div class="position-section-title">Props &amp; Equipment</div>${equipRows.join('')}` : ''}
+      ${bodyRows.length ? `<div class="position-section-title">${t('Body')}</div>${bodyRows.join('')}` : ''}
+      ${equipRows.length ? `<div class="position-section-title">${esc(t('Props & Equipment'))}</div>${equipRows.join('')}` : ''}
     </div>
   </div>`;
 }

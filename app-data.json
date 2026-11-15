@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "localStorage": [
+    "insight_hunter_v1",
+    "insight_hunter_pending_v1",
+    "ih_*"
+  ],
+  "indexedDB": [],
+  "drive": [
+    "insight-hunter-backup.json"
+  ],
+  "caches": [],
+  "export": "Settings > Data > Export JSON"
+}

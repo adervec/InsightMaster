@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-11-13",
+  "version": "Build 6",
+  "items": [
+   "InsightHunter now speaks 17 languages. Pick yours in Settings under Font, language and region. Every language other than English is machine translated and not yet checked by a person.",
+   "Arabic, Persian and Urdu read right to left, with the layout mirrored to match.",
+   "Fifteen colour themes, from Light and Paper to Midnight and High contrast. Until you pick one, the app follows your device’s light or dark setting.",
+   "Dates, the calendar and the stats follow your own first day of the week and your region's number format.",
+   "The practice library itself (practice names, steps and the glossary) stays in English for now."
+  ]
+ },
+ {
+  "date": "2026-11-13",
   "items": [
    "While Google Drive sync is on, your Google picture now sits at the top of the app on every screen, so you can always see which account is syncing. Tap it to open the sync settings."
   ]

@@ -3,3 +3,4 @@ _build/
 test-results/
 playwright-report/
 RESUME CLAUDE.ps1
+locales/_todo/

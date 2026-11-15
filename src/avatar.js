@@ -112,6 +112,8 @@ function avClipFor(exId, varId) {
 }
 
 /* pose at time t seconds into a looping clip, blended between keyframes */
+// i18n-keys: Inhale | Exhale
+function avT(key) { return t(key); }
 function avPoseAt(clip, t) {
   const loop = clip.loop;
   const total = loop.reduce((s, k) => s + (k.in || 0) + (k.hold || 0), 0) || 1;
@@ -255,9 +257,9 @@ const AV = {
     this.els.shadow.setAttribute('cy', (low + 2).toFixed(1));
     this.els.shadow.setAttribute('cx', (sumX / n).toFixed(1));
     this.els.shadow.setAttribute('rx', (18 + 16 * Math.abs(Math.sin(this.yaw))).toFixed(1));
-    if (this.els.caption) {
+    if (this.els.caption) { // `t` is the clock here, so the translator is reached as avT
       this.els.caption.textContent = AV_REDUCED || clip.breath === 0 ? ''
-        : (Math.cos((t / period) * Math.PI * 2) > 0 ? 'Inhale' : 'Exhale');
+        : (Math.cos((t / period) * Math.PI * 2) > 0 ? avT('Inhale') : avT('Exhale'));
     }
   },
 

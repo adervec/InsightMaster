@@ -1,6 +1,6 @@
 /* InsightHunter service worker — offline-first app shell (same strategy as GymTracker315):
    network-first for the document, cache-first for static assets. */
-const BUILD = '5';
+const BUILD = '6';
 const CACHE = 'ih-cache-' + BUILD;
 const SHELL = ['./', './insight-hunter.html', './content-pack.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png'];
 
@@ -28,6 +28,11 @@ self.addEventListener('fetch', (e) => {
   try { url = new URL(req.url); } catch (_) { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/whatsnew.json')) return; // always fresh from the network, or what's-new never changes
+  if (url.pathname.includes('/locales/')) { // translations: fresh when online, the last copy when offline
+    e.respondWith(fetch(req).then((res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); } return res; })
+      .catch(() => caches.match(req).then((hit) => hit || new Response('{}', { headers: { 'Content-Type': 'application/json' } }))));
+    return;
+  }
 
   if (req.mode === 'navigate') {
     e.respondWith(

@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 5 · 2026-11-10';
+const APP_BUILD = 'build 6 · 2026-11-13';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -18,18 +18,31 @@ const todayStr = (d) => {
   const x = d || new Date();
   return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
 };
-const fmtMin = (m) => (m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : '') : m + 'm');
+const fmtMin = (m) => (m >= 60
+  ? (m % 60 ? t('{h}h {m}m', { h: Math.floor(m / 60), m: m % 60 }) : t('{h}h', { h: Math.floor(m / 60) }))
+  : t('{m}m', { m: m }));
 const fmtClock = (sec) => {
   sec = Math.max(0, Math.round(sec));
   const m = Math.floor(sec / 60), s = sec % 60;
   return (m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
 };
+/* Dates, times and numbers follow the reader's shared regional settings (font.js appFont.fmt):
+   language, first day of the week and clock. The plain fallbacks only run in a copy that can't
+   reach font.js. */
+function fmtDate(d, opts) { return window.appFont ? appFont.fmt.custom(d, opts) : d.toLocaleDateString(undefined, opts); }
+function fmtTime(d) { return window.appFont ? appFont.fmt.time(d) : d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+function fmtNum(n, max, min) { return window.appFont ? appFont.fmt.number(n, { max: max == null ? 1 : max, min: min || 0 }) : n.toLocaleString(undefined, { maximumFractionDigits: max == null ? 1 : max, minimumFractionDigits: min || 0 }); }
+function firstDay() { return window.appFont ? appFont.weekStart() : 1; } // 0 = Sunday … 6 = Saturday
+function weekdayNames(width) { // seven names, starting on the shared first day of the week
+  if (window.appFont) return appFont.fmt.weekdays(width);
+  const f = new Intl.DateTimeFormat(undefined, { weekday: width || 'short' });
+  return Array.from({ length: 7 }, (_, i) => f.format(new Date(2026, 0, 4 + ((1 + i) % 7))));
+}
 function dateLabel(ds) {
-  if (ds === todayStr()) return 'Today';
+  if (ds === todayStr()) return t('Today');
   const y = new Date(); y.setDate(y.getDate() - 1);
-  if (ds === todayStr(y)) return 'Yesterday';
-  const d = new Date(ds + 'T12:00:00');
-  return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  if (ds === todayStr(y)) return t('Yesterday');
+  return fmtDate(new Date(ds + 'T12:00:00'), { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
 /* ---------- content index ---------- */
@@ -45,7 +58,7 @@ const CUSTOM_PREFIX = 'custom:';
 function exFor(exId) {
   if (EX_BY_ID[exId]) return EX_BY_ID[exId];
   if (typeof exId === 'string' && exId.startsWith(CUSTOM_PREFIX)) {
-    return { id: exId, title: exId.slice(CUSTOM_PREFIX.length), tag: 'Custom', mega: 'custom', icon: 'meditation', variations: [], general: null, custom: true };
+    return { id: exId, title: exId.slice(CUSTOM_PREFIX.length), tag: t('Custom'), mega: 'custom', icon: 'meditation', variations: [], general: null, custom: true };
   }
   return null;
 }
@@ -70,12 +83,13 @@ function isDarkColor(hex) {
 function megaBadge(mega) {
   return `<span class="mega-badge" style="${megaVar(mega)}">${esc(MEGA_LABELS[mega] || mega)}</span>`;
 }
-const NO_CONTENT_HTML = `<div class="no-results">
-  <strong>No content pack loaded.</strong><br><br>
-  InsightHunter ships as an empty practice tracker — the practice library and glossary
-  live in a separate <code>content-pack.js</code> file placed next to this app.<br><br>
-  You can still time, log, and chart your own sessions, and build plans from your own steps.
+function noContentHtml() {
+  return `<div class="no-results">
+  <strong>${t('No content pack loaded.')}</strong><br><br>
+  ${t('InsightHunter ships as an empty practice tracker. The practice library and glossary live in a separate {file} file placed next to this app.', { file: '<code>content-pack.js</code>' })}<br><br>
+  ${t('You can still time, log, and chart your own sessions, and build plans from your own steps.')}
 </div>`;
+}
 function suggestedMin(ex, v) {
   const prog = (v && v.programming) || null;
   const src = prog ? (prog.Time || prog.Duration || prog.Hold || '') : '';
@@ -165,18 +179,18 @@ function bell(times, soft) {
 /* ---------- toast & dialogs ---------- */
 let _toastT = null;
 function toast(msg, undo, label) {
-  const t = $('toast');
-  t.textContent = msg;
+  const bar = $('toast');
+  bar.textContent = msg;
   if (undo) {
     const b = document.createElement('button');
     b.className = 'toast-undo';
-    b.textContent = label || 'Undo';
-    b.addEventListener('click', () => { t.classList.remove('show'); clearTimeout(_toastT); undo(); });
-    t.appendChild(b);
+    b.textContent = label || t('Undo');
+    b.addEventListener('click', () => { bar.classList.remove('show'); clearTimeout(_toastT); undo(); });
+    bar.appendChild(b);
   }
-  t.classList.add('show');
+  bar.classList.add('show');
   clearTimeout(_toastT);
-  _toastT = setTimeout(() => t.classList.remove('show'), undo ? 8000 : 2200);
+  _toastT = setTimeout(() => bar.classList.remove('show'), undo ? 8000 : 2200);
 }
 
 /* ---------- overlays: focus, Escape, and the phone's back button ----------
@@ -238,11 +252,11 @@ document.addEventListener('keydown', (e) => {
   // Escape dismisses a sheet — but never a running timer, which would drop the practice
   if (e.key === 'Escape' && ov && ov.classList.contains('overlay')) { e.preventDefault(); closeOverlay(); return; }
   // card-style controls are divs; make them behave like the buttons they claim to be
-  const t = e.target;
-  if ((e.key === 'Enter' || e.key === ' ') && t.tagName !== 'BUTTON' && t.getAttribute && t.getAttribute('role') === 'button') {
-    e.preventDefault(); t.click(); return;
+  const tg = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && tg.tagName !== 'BUTTON' && tg.getAttribute && tg.getAttribute('role') === 'button') {
+    e.preventDefault(); tg.click(); return;
   }
-  if (e.key === '/' && !ov && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) {
+  if (e.key === '/' && !ov && !/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) {
     e.preventDefault(); switchTab('library'); $('search').focus(); $('search').select();
   }
 });
@@ -250,7 +264,7 @@ document.addEventListener('keydown', (e) => {
 function choiceDialog(opts) {
   // themed replacement for native confirm/alert — returns the chosen button's value
   return new Promise((resolve) => {
-    const btns = opts.buttons || [{ label: 'OK', value: true, kind: 'primary' }];
+    const btns = opts.buttons || [{ label: t('OK'), value: true, kind: 'primary' }];
     showOverlay(`
       <div class="overlay center" id="dlg-ov">
         <div class="sheet">
@@ -301,7 +315,7 @@ function streaks() {
 function renderStreakChip() {
   const s = streaks();
   const el = $('streak-chip');
-  el.textContent = '🔥 ' + s.current + ' day' + (s.current === 1 ? '' : 's');
+  el.textContent = '🔥 ' + t.n('{n} day', '{n} days', s.current);
   el.className = s.current ? '' : 'zero';
   updateBadge();
 }
@@ -352,7 +366,7 @@ const LIB_SORTS = {
 };
 function randomPractice() {
   const pool = exercises.filter((ex) => (currentMega === 'all' || (currentMega === 'favorites' ? !!state.favorites[ex.id] : ex.mega === currentMega)));
-  if (!pool.length) { toast('Nothing to choose from in this filter'); return; }
+  if (!pool.length) { toast(t('Nothing to choose from in this filter')); return; }
   openRecipe(pool[Math.floor(Math.random() * pool.length)].id);
 }
 
@@ -362,7 +376,7 @@ function renderMegaFilter() {
   const megas = Object.keys(MEGA_LABELS).filter((m) => exercises.some((ex) => ex.mega === m));
   if (!megas.length) { el.innerHTML = ''; return; }
   const PSEUDO = { all: '#888888', favorites: '#ffd24a' }; // not categories, so the app owns their colour
-  el.innerHTML = [['all', 'All'], ['favorites', '★ Favs']].concat(megas.map((m) => [m, MEGA_LABELS[m]]))
+  el.innerHTML = [['all', t('All')], ['favorites', '★ ' + t('Favs')]].concat(megas.map((m) => [m, MEGA_LABELS[m]]))
     .map(([id, label]) => {
       const c = PSEUDO[id] || megaColor(id);
       return `<div class="mega-pill ${id === currentMega ? 'active' : ''} ${isDarkColor(c) ? 'on-dark' : ''}" style="--mc:${c}" data-mega="${id}" tabindex="0" role="button" aria-pressed="${id === currentMega}">${esc(label)}</div>`;
@@ -384,7 +398,7 @@ function renderSubFilters() {
   const filters = subFiltersByMega[currentMega] || [];
   if (filters.length === 0) { filterPills.style.display = 'none'; return; }
   filterPills.style.display = 'flex';
-  filterPills.innerHTML = filters.map((f) => `<div class="pill ${f.id === currentSub ? 'active' : ''}" data-filter="${f.id}" tabindex="0" role="button" aria-pressed="${f.id === currentSub}">${f.label}</div>`).join('');
+  filterPills.innerHTML = filters.map((f) => `<div class="pill ${esc(f.id === currentSub ? 'active' : '')}" data-filter="${esc(f.id)}" tabindex="0" role="button" aria-pressed="${esc(f.id === currentSub)}">${esc(f.label)}</div>`).join('');
   filterPills.querySelectorAll('.pill').forEach((p) => {
     p.addEventListener('click', () => { currentSub = p.dataset.filter; renderSubFilters(); renderLibrary(); });
   });
@@ -415,10 +429,10 @@ function renderLibrary() {
   });
   if (LIB_SORTS[libSort]) filtered = filtered.slice().sort(LIB_SORTS[libSort]);
   const totalVars = filtered.reduce((s, ex) => s + (ex.variations ? ex.variations.length : 0), 0);
-  $('results-count').textContent = `${filtered.length} practice${filtered.length === 1 ? '' : 's'} · ${totalVars} variation${totalVars === 1 ? '' : 's'}`;
-  $('view-toggle').textContent = libView === 'grid' ? '☰ List view' : '▦ Recipe grid';
-  if (!HAS_CONTENT) { main.innerHTML = NO_CONTENT_HTML; return; }
-  if (filtered.length === 0) { main.innerHTML = '<div class="no-results">No practices match your filters.</div>'; return; }
+  $('results-count').textContent = t.n('{n} practice', '{n} practices', filtered.length) + ' · ' + t.n('{n} variation', '{n} variations', totalVars);
+  $('view-toggle').textContent = libView === 'grid' ? '☰ ' + t('List view') : '▦ ' + t('Recipe grid');
+  if (!HAS_CONTENT) { main.innerHTML = noContentHtml(); return; }
+  if (filtered.length === 0) { main.innerHTML = `<div class="no-results">${esc(t('No practices match your filters.'))}</div>`; return; }
 
   if (libView === 'grid') {
     main.innerHTML = '<div class="recipe-grid">' + filtered.map((ex) => `
@@ -426,7 +440,7 @@ function renderLibrary() {
         <div class="rc-icon">${icons[ex.icon] || icons.standing}</div>
         <div class="rc-title">${state.favorites[ex.id] ? '<span class="fav-star">★</span> ' : ''}${ex.title}</div>
         ${ex.sanskrit ? `<div class="rc-sanskrit">${ex.sanskrit}</div>` : ''}
-        <div class="rc-meta">${ex.tag} · ~${suggestedMin(ex, (ex.variations || [])[0])}m</div>
+        <div class="rc-meta">${ex.tag} · ~${fmtMin(suggestedMin(ex, (ex.variations || [])[0]))}</div>
         <div class="rc-badges">${importanceBadge(ex.id, ex.mega)}${megaBadge(ex.mega)}</div>
       </div>`).join('') + '</div>';
     return;
@@ -452,23 +466,23 @@ function renderLibrary() {
         <div class="big-icon">${icons[ex.icon] || icons.standing}</div>
         ${ex.quickCue ? `<div class="quick-cue">💡 ${ex.quickCue}</div>` : ''}
         <div class="ex-actions">
-          <button class="btn accent small" onclick="openLogSheet('${ex.id}','timer')">⏱ Practice</button>
-          <button class="btn small" onclick="openLogSheet('${ex.id}','log')">➕ Log</button>
-          <button class="btn small" onclick="toggleFav('${ex.id}')">${state.favorites[ex.id] ? '★ Unfavorite' : '☆ Favorite'}</button>
+          <button class="btn accent small" onclick="openLogSheet('${ex.id}','timer')">⏱ ${t('Practice')}</button>
+          <button class="btn small" onclick="openLogSheet('${ex.id}','log')">➕ ${t('Log')}</button>
+          <button class="btn small" onclick="toggleFav('${ex.id}')">${state.favorites[ex.id] ? '★ ' + t('Unfavorite') : '☆ ' + t('Favorite')}</button>
         </div>
         ${ex.general ? `
-          <div class="section"><div class="section-title">General Setup</div><div class="section-content"><ul>${ex.general.setup.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>
-          <div class="section"><div class="section-title">General Practice</div><div class="section-content"><ul>${ex.general.movement.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>
-          <div class="section"><div class="section-title warn">Common Mistakes</div><div class="section-content"><ul>${ex.general.mistakes.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>
+          <div class="section"><div class="section-title">${t('General Setup')}</div><div class="section-content"><ul>${ex.general.setup.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>
+          <div class="section"><div class="section-title">${t('General Practice')}</div><div class="section-content"><ul>${ex.general.movement.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>
+          <div class="section"><div class="section-title warn">${t('Common Mistakes')}</div><div class="section-content"><ul>${ex.general.mistakes.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>
         ` : ''}
         ${ex.variations ? `
           <div class="section">
-            <div class="section-title var">Variations (${ex.variations.length}) — Tap to expand</div>
+            <div class="section-title var">${t.n('{n} variation, tap to expand', '{n} variations, tap to expand', ex.variations.length)}</div>
             <div class="variations-wrap">
               ${ex.variations.map((v) => `
                 <div class="variation" data-vid="${ex.id}-${v.id}">
                   <div class="variation-header" tabindex="0" role="button" aria-expanded="false" onclick="toggleVar('${ex.id}-${v.id}')">
-                    <div class="var-title">${v.title}${v.sanskrit ? ` <span style="font-size:11px; color:#a090c0; font-style:italic; font-weight:400;">(${v.sanskrit})</span>` : ''}</div>
+                    <div class="var-title">${v.title}${v.sanskrit ? ` <span style="font-size:11px; color:var(--dim2); font-style:italic; font-weight:400;">(${v.sanskrit})</span>` : ''}</div>
                     <div class="var-chev">▶</div>
                     <div class="var-badge-row">
                       ${difficultyBadge(v.id, ex.id)}
@@ -477,14 +491,14 @@ function renderLibrary() {
                   </div>
                   <div class="variation-body">
                     ${v.cue ? `<div class="var-cue">${v.cue}</div>` : ''}
-                    <div class="ex-actions"><button class="btn accent small" onclick="startTimerFor('${ex.id}','${v.id}')">⏱ Practice this</button></div>
+                    <div class="ex-actions"><button class="btn accent small" onclick="startTimerFor('${ex.id}','${v.id}')">⏱ ${t('Practice this')}</button></div>
                     ${renderPosition(ex.id + '-' + v.id, getPosition(v, ex.id))}
-                    ${v.setup ? `<div class="var-section"><div class="var-section-title">Setup</div><div class="var-section-content"><ul>${v.setup.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
-                    ${v.movement ? `<div class="var-section"><div class="var-section-title">Practice</div><div class="var-section-content"><ul>${v.movement.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
-                    ${v.mistakes ? `<div class="var-section"><div class="var-section-title warn">Mistakes</div><div class="var-section-content"><ul>${v.mistakes.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
-                    ${v.programming ? `<div class="var-section"><div class="var-section-title">Practice Dose</div><div class="var-section-content"><div class="programming-grid">${Object.entries(v.programming).map(([k, val]) => `<div>${k}</div><div>${val}</div>`).join('')}</div></div></div>` : ''}
-                    ${v.tip ? `<div class="var-section"><div class="var-section-title" style="color:#5fd068">Tip</div><div class="var-section-content">${v.tip}</div></div>` : ''}
-                    ${v.warning ? `<div class="var-section"><div class="var-section-title" style="color:#e25555">⚠️ Caution</div><div class="var-section-content">${v.warning}</div></div>` : ''}
+                    ${v.setup ? `<div class="var-section"><div class="var-section-title">${t('Setup')}</div><div class="var-section-content"><ul>${v.setup.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
+                    ${v.movement ? `<div class="var-section"><div class="var-section-title">${t('Practice')}</div><div class="var-section-content"><ul>${v.movement.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
+                    ${v.mistakes ? `<div class="var-section"><div class="var-section-title warn">${t('Mistakes')}</div><div class="var-section-content"><ul>${v.mistakes.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
+                    ${v.programming ? `<div class="var-section"><div class="var-section-title">${t('Practice Dose')}</div><div class="var-section-content"><div class="programming-grid">${Object.entries(v.programming).map(([k, val]) => `<div>${k}</div><div>${val}</div>`).join('')}</div></div></div>` : ''}
+                    ${v.tip ? `<div class="var-section"><div class="var-section-title" style="color:var(--good)">${t('Tip')}</div><div class="var-section-content">${v.tip}</div></div>` : ''}
+                    ${v.warning ? `<div class="var-section"><div class="var-section-title" style="color:var(--bad)">⚠️ ${t('Caution')}</div><div class="var-section-content">${v.warning}</div></div>` : ''}
                   </div>
                 </div>
               `).join('')}
@@ -533,37 +547,37 @@ function openRecipe(exId) {
         ${v ? difficultyBadge(v.id, ex.id) : importanceBadge(ex.id, ex.mega)}
         ${esotericBadge(ex.id, ex.mega)}
         ${megaBadge(ex.mega)}
-        <span class="rc-meta">~${suggestedMin(ex, v)} min</span>
+        <span class="rc-meta">~${t('{n} min', { n: suggestedMin(ex, v) })}</span>
       </div>
       ${v ? renderPosition('rc-' + ex.id + '-' + v.id, getPosition(v, ex.id)) : ''}
-      ${setup.length ? `<div class="section"><div class="section-title">🧺 Ingredients — set up</div><div class="section-content"><ul>${setup.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
-      ${method.length ? `<div class="section"><div class="section-title">👣 Method — atomic steps</div><div class="section-content"><ol>${method.map((s) => `<li>${s}</li>`).join('')}</ol></div></div>` : ''}
-      ${mistakes.length ? `<div class="section"><div class="section-title warn">⚠️ Watch out</div><div class="section-content"><ul>${mistakes.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
-      ${v && v.programming ? `<div class="section"><div class="section-title">⏲️ Dose</div><div class="section-content"><div class="programming-grid">${Object.entries(v.programming).map(([k, val]) => `<div>${k}</div><div>${val}</div>`).join('')}</div></div></div>` : ''}
-      ${v && v.tip ? `<div class="section"><div class="section-title" style="color:#5fd068">Tip</div><div class="section-content">${v.tip}</div></div>` : ''}
-      ${v && v.warning ? `<div class="section"><div class="section-title" style="color:#e25555">⚠️ Caution</div><div class="section-content">${v.warning}</div></div>` : ''}`;
+      ${setup.length ? `<div class="section"><div class="section-title">🧺 ${t('Ingredients: set up')}</div><div class="section-content"><ul>${setup.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
+      ${method.length ? `<div class="section"><div class="section-title">👣 ${t('Method: atomic steps')}</div><div class="section-content"><ol>${method.map((s) => `<li>${s}</li>`).join('')}</ol></div></div>` : ''}
+      ${mistakes.length ? `<div class="section"><div class="section-title warn">⚠️ ${t('Watch out')}</div><div class="section-content"><ul>${mistakes.map((s) => `<li>${s}</li>`).join('')}</ul></div></div>` : ''}
+      ${v && v.programming ? `<div class="section"><div class="section-title">⏲️ ${t('Dose')}</div><div class="section-content"><div class="programming-grid">${Object.entries(v.programming).map(([k, val]) => `<div>${k}</div><div>${val}</div>`).join('')}</div></div></div>` : ''}
+      ${v && v.tip ? `<div class="section"><div class="section-title" style="color:var(--good)">${t('Tip')}</div><div class="section-content">${v.tip}</div></div>` : ''}
+      ${v && v.warning ? `<div class="section"><div class="section-title" style="color:var(--bad)">⚠️ ${t('Caution')}</div><div class="section-content">${v.warning}</div></div>` : ''}`;
   };
   showOverlay(`
     <div class="overlay" id="rc-ov">
       <div class="sheet" style="${megaVar(ex.mega)}">
         <div class="sheet-head">
           <div class="rc-icon" style="width:30px;height:30px;flex-shrink:0">${icons[ex.icon] || icons.standing}</div>
-          <div class="t">${ex.title}${ex.sanskrit ? ` <span style="font-size:11px;color:#a090c0;font-style:italic;font-weight:400">${ex.sanskrit}</span>` : ''}</div>
+          <div class="t">${ex.title}${ex.sanskrit ? ` <span style="font-size:11px;color:var(--dim2);font-style:italic;font-weight:400">${ex.sanskrit}</span>` : ''}</div>
           <button class="btn small" id="rc-close">✕</button>
         </div>
         <div class="sheet-body">
           ${vars.length ? `
-            <div class="field-label">Variation</div>
+            <div class="field-label">${t('Variation')}</div>
             <select class="var-select" id="rc-var" style="margin-top:0">
-              <option value="">${esc(ex.title)} (general)</option>
+              <option value="">${esc(t('{name} (general)', { name: ex.title }))}</option>
               ${vars.map((v) => `<option value="${v.id}">${esc(v.title)}</option>`).join('')}
             </select>` : ''}
           ${exHistoryLine(exId)}
           <div id="rc-body">${body(null)}</div>
           <div class="btn-row" style="margin-top:12px">
-            <button class="btn accent" id="rc-practice" style="flex:1">⏱ Practice</button>
-            <button class="btn" id="rc-log" style="flex:1">➕ Log</button>
-            <button class="btn" id="rc-fav" style="flex:1">${state.favorites[exId] ? '★ Favorited' : '☆ Favorite'}</button>
+            <button class="btn accent" id="rc-practice" style="flex:1">⏱ ${t('Practice')}</button>
+            <button class="btn" id="rc-log" style="flex:1">➕ ${t('Log')}</button>
+            <button class="btn" id="rc-fav" style="flex:1">${state.favorites[exId] ? '★ ' + t('Favorited') : '☆ ' + t('Favorite')}</button>
           </div>
         </div>
       </div>
@@ -580,7 +594,7 @@ function openRecipe(exId) {
     else state.favorites[exId] = true;
     saveState();
     renderLibrary();
-    $('rc-fav').textContent = state.favorites[exId] ? '★ Favorited' : '☆ Favorite';
+    $('rc-fav').textContent = state.favorites[exId] ? '★ ' + t('Favorited') : '☆ ' + t('Favorite');
   });
 }
 
@@ -593,18 +607,18 @@ function startSession() {
   savePending();
 }
 function logEntry(exId, varId, min, opts) {
-  if (!active) { startSession(); toast('Session started'); }
+  if (!active) { startSession(); toast(t('Session started')); }
   active.entries.push({ id: uid(), exId: exId, varId: varId || null, min: Math.max(1, Math.round(min)) });
   active.updatedAt = Date.now();
   savePending();
-  if (!opts || !opts.quiet) { renderAll(); toast('Logged ' + displayName(exId, varId)); }
+  if (!opts || !opts.quiet) { renderAll(); toast(t('Logged {name}', { name: displayName(exId, varId) })); }
 }
 /* Log a practice you did on an earlier day — it joins (or starts) that day's session
    directly, without disturbing whatever is running now. */
 function logOn(exId, varId, min, date) {
   if (!date || date === todayStr()) { logEntry(exId, varId, min); return; }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('Pick a valid date'); return; }
-  if (date > todayStr()) { toast('You can’t log a practice in the future'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast(t('Pick a valid date')); return; }
+  if (date > todayStr()) { toast(t('You can’t log a practice in the future')); return; }
   let s = null;
   state.sessions.forEach((x) => { if (x.date === date && !x.planId) s = x; });
   if (!s) {
@@ -616,7 +630,7 @@ function logOn(exId, varId, min, date) {
   sortSessions();
   saveState();
   renderAll();
-  toast('Logged ' + fmtMin(min) + ' to ' + dateLabel(date));
+  toast(t('Logged {time} to {day}', { time: fmtMin(min), day: dateLabel(date) }));
 }
 /* minutes are editable in place — mistyping a duration used to mean delete and re-add */
 function setEntryMin(sid, eid, val) {
@@ -644,9 +658,10 @@ function exHistory(exId) {
 function exHistoryLine(exId) {
   const h = exHistory(exId);
   return `<button type="button" class="ex-hist" onclick="openExStats('${exId}')">${h.n
-    ? `📈 You’ve practiced this <strong>${h.n}×</strong> · ${fmtMin(h.min)} total · last ${dateLabel(h.last)} ›`
-    : '📈 You haven’t practiced this yet. ›'}</button>`;
+    ? '📈 ' + t.n('You’ve practiced this {n} time', 'You’ve practiced this {n} times', h.n) + ' · ' + t('{time} total', { time: fmtMin(h.min) }) + ' · ' + t('last {day}', { day: dateLabel(h.last) }) + ' ›'
+    : '📈 ' + t('You haven’t practiced this yet.') + ' ›'}</button>`;
 }
+// i18n-keys: Rough | Restless | Neutral | Settled | Great
 const FEELS = [null, { i: '😖', l: 'Rough' }, { i: '😕', l: 'Restless' }, { i: '😐', l: 'Neutral' }, { i: '🙂', l: 'Settled' }, { i: '😌', l: 'Great' }];
 function setFeel(n) {
   if (!active) return;
@@ -663,7 +678,7 @@ async function endSession() {
   active.updatedAt = Date.now();
   state.sessions.push(active);
   sortSessions();
-  logPortalActivity(total);
+  logPortalActivity(total, active.id);
   const prior = state.sessions.filter((s) => s.date < active.date);
   const last = prior.length ? prior[prior.length - 1] : null;
   active = null;
@@ -673,27 +688,26 @@ async function endSession() {
   bell(2);
   if (state.sync.auto) driveBackupNow({ silent: true }); // never blocks the summary
   const s = streaks();
-  let msg = 'Streak: ' + s.current + ' day' + (s.current === 1 ? '' : 's') + '.';
+  let msg = t.n('Streak: {n} day.', 'Streak: {n} days.', s.current);
   if (last) {
-    const lm = sessionMin(last);
-    msg += total >= lm ? '\nYou met your last session (' + fmtMin(lm) + ') — ' + (total > lm ? 'and beat it.' : 'matched.') : '\nLast session was ' + fmtMin(lm) + ' — there’s tomorrow.';
+    const lm = sessionMin(last), p = { time: fmtMin(lm) };
+    msg += '\n' + (total > lm ? t('You beat your last session ({time}).', p)
+      : total === lm ? t('You matched your last session ({time}).', p)
+        : t('Last session was {time}. There’s tomorrow.', p));
   }
-  await choiceDialog({ title: '✨ Session complete — ' + fmtMin(total), msg: msg, buttons: [{ label: 'Done', value: true, kind: 'primary' }] });
+  await choiceDialog({ title: '✨ ' + t('Session complete: {time}', { time: fmtMin(total) }), msg: msg, buttons: [{ label: t('Done'), value: true, kind: 'primary' }] });
 }
 /* The maker portal on this origin reads a shared list of [unixSeconds, slug, kind, amount] to draw its
    streak. Amount is tens of minutes, as in the sibling apps. Backdated logs are left out: their
    timestamp would put them on the wrong day. */
-function logPortalActivity(min) {
-  try {
-    const k = 'portal-activity', a = JSON.parse(localStorage.getItem(k) || '[]');
-    a.push([Math.round(Date.now() / 1000), 'InsightMaster', 'focus', Math.max(1, Math.round(min / 10))]);
-    localStorage.setItem(k, JSON.stringify(a.slice(-2000)));
-  } catch (e) { /* quota or bad JSON — the portal is optional */ }
+function logPortalActivity(min, id) {
+  // the house session ledger (font.js): one row per finished session; the id stops a re-save counting twice
+  if (window.appFont && appFont.logSession) appFont.logSession({ app: 'InsightMaster', kind: 'focus', minutes: min, id: id });
 }
 async function discardSession(silent) {
   if (!active) return;
   if (!silent) {
-    const ok = await choiceDialog({ title: 'Discard session?', msg: 'The ' + active.entries.length + ' logged practice(s) will be lost.', buttons: [{ label: 'Discard', value: true, kind: 'danger' }, { label: 'Keep', value: false }] });
+    const ok = await choiceDialog({ title: t('Discard session?'), msg: t.n('The {n} logged practice will be lost.', 'The {n} logged practices will be lost.', active.entries.length), buttons: [{ label: t('Discard'), value: true, kind: 'danger' }, { label: t('Keep'), value: false }] });
     if (!ok) return;
   }
   active = null;
@@ -708,8 +722,8 @@ function deleteEntry(entryId) {
   active.updatedAt = Date.now();
   savePending();
   renderAll();
-  toast('Removed ' + displayName(gone.exId, gone.varId), () => {
-    if (!active) { toast('Session already ended — nothing to undo into'); return; }
+  toast(t('Removed {name}', { name: displayName(gone.exId, gone.varId) }), () => {
+    if (!active) { toast(t('Session already ended, so there is nothing to undo into')); return; }
     active.entries.splice(i, 0, gone);
     active.updatedAt = Date.now();
     savePending();
@@ -738,15 +752,15 @@ function backupNudgeHtml() {
   const days = state.lastExportAt ? Math.floor((Date.now() - state.lastExportAt) / DAY_MS) : null;
   if (days !== null && days < 14) return '';
   return `<div class="card nudge">
-    <h2>💾 Back up your practice log</h2>
+    <h2>💾 ${t('Back up your practice log')}</h2>
     <div class="sub">${days === null
-      ? state.sessions.length + ' sessions logged and no backup yet.'
-      : 'Your last backup was ' + days + ' days ago.'}
-      It lives in this browser only — clearing site data would erase it.</div>
+      ? t.n('{n} session logged and no backup yet.', '{n} sessions logged and no backup yet.', state.sessions.length)
+      : t.n('Your last backup was {n} day ago.', 'Your last backup was {n} days ago.', days)}
+      ${t('It lives in this browser only. Clearing site data would erase it.')}</div>
     <div class="btn-row">
-      <button class="btn accent" id="nudge-export">⬇ Export now</button>
-      ${driveClientId() ? '<button class="btn" id="nudge-drive">☁️ To Drive</button>' : ''}
-      <button class="btn" id="nudge-later">Later</button>
+      <button class="btn accent" id="nudge-export">⬇ ${t('Export now')}</button>
+      ${driveClientId() ? `<button class="btn" id="nudge-drive">☁️ ${t('To Drive')}</button>` : ''}
+      <button class="btn" id="nudge-later">${t('Later')}</button>
     </div>
   </div>`;
 }
@@ -768,7 +782,7 @@ function renderPractice() {
   const wk = weekStart(new Date());
   const weekMin = Object.keys(days).reduce((t, ds) => t + (weekStart(new Date(ds + 'T12:00:00')) === wk ? days[ds] : 0), 0);
   const goalBar = `
-    <div class="goal-line"><span>This week</span><span class="g">${weekMin} / ${state.goal.weeklyMin} min</span></div>
+    <div class="goal-line"><span>${t('This week')}</span><span class="g">${t('{done} / {goal} min', { done: weekMin, goal: state.goal.weeklyMin })}</span></div>
     <div class="mile-bar"><div class="f" style="width:${Math.min(100, Math.round(weekMin / Math.max(1, state.goal.weeklyMin) * 100))}%"></div></div>`;
 
   if (!active) {
@@ -776,15 +790,15 @@ function renderPractice() {
     p.innerHTML = `
       ${backupNudgeHtml()}
       <div class="card">
-        <h2>🧘 Ready to practice</h2>
-        <div class="sub">${todayMin ? 'Today so far: <strong style="color:#b48aff">' + fmtMin(todayMin) + '</strong>' : (yMin ? 'Yesterday: ' + fmtMin(yMin) + ' — keep the thread going.' : 'Begin your first session.')}</div>
-        <div class="btn-row"><button class="btn accent big" id="begin-btn">Begin Practice</button></div>
+        <h2>🧘 ${t('Ready to practice')}</h2>
+        <div class="sub">${todayMin ? t('Today so far: {time}', { time: '<strong style="color:var(--accent)">' + fmtMin(todayMin) + '</strong>' }) : (yMin ? t('Yesterday: {time}. Keep the thread going.', { time: fmtMin(yMin) }) : t('Begin your first session.'))}</div>
+        <div class="btn-row"><button class="btn accent big" id="begin-btn">${t('Begin Practice')}</button></div>
         ${goalBar}
       </div>
-      ${quick.length ? `<div class="card"><h2>⚡ Quick start</h2><div class="quickstart-grid">${quick.map((id) => `<button class="btn small" onclick="openLogSheet('${esc(id)}','timer')">${state.favorites[id] ? '★ ' : ''}${esc(exFor(id).title)}</button>`).join('')}</div></div>` : ''}
+      ${quick.length ? `<div class="card"><h2>⚡ ${t('Quick start')}</h2><div class="quickstart-grid">${quick.map((id) => `<button class="btn small" onclick="openLogSheet('${esc(id)}','timer')">${state.favorites[id] ? '★ ' : ''}${esc(exFor(id).title)}</button>`).join('')}</div></div>` : ''}
       <div class="card">
-        <h2>🗺️ Or run a plan</h2>
-        <div class="quickstart-grid">${state.plans.slice(0, 4).map((pl) => `<button class="btn small" onclick="startPlan('${pl.id}')">▶ ${esc(pl.name)}</button>`).join('') || '<span class="muted">No plans yet — see the Plans tab.</span>'}</div>
+        <h2>🗺️ ${t('Or run a plan')}</h2>
+        <div class="quickstart-grid">${state.plans.slice(0, 4).map((pl) => `<button class="btn small" onclick="startPlan('${pl.id}')">▶ ${esc(pl.name)}</button>`).join('') || `<span class="muted">${t('No plans yet. See the Plans tab.')}</span>`}</div>
       </div>`;
     const bb = $('begin-btn');
     if (bb) bb.addEventListener('click', () => { startSession(); renderAll(); });
@@ -794,32 +808,32 @@ function renderPractice() {
 
   const total = sessionMin(active);
   const beat = yMin ? (total >= yMin
-    ? `<div class="beat-chip ahead">✅ ${total > yMin ? 'Beat' : 'Matched'} yesterday (${fmtMin(yMin)})</div>`
-    : `<div class="beat-chip behind">🎯 ${fmtMin(yMin - total)} to match yesterday</div>`) : '';
+    ? `<div class="beat-chip ahead">✅ ${total > yMin ? t('Beat yesterday ({time})', { time: fmtMin(yMin) }) : t('Matched yesterday ({time})', { time: fmtMin(yMin) })}</div>`
+    : `<div class="beat-chip behind">🎯 ${t('{time} to match yesterday', { time: fmtMin(yMin - total) })}</div>`) : '';
   p.innerHTML = `
     <div class="card">
-      <div class="elapsed-strip"><span class="clock" id="sess-clock"></span><span class="muted">in session · ${fmtMin(total)} logged${active.planName ? ' · ' + esc(active.planName) : ''}</span></div>
+      <div class="elapsed-strip"><span class="clock" id="sess-clock"></span><span class="muted">${t('in session · {time} logged', { time: fmtMin(total) })}${active.planName ? ' · ' + esc(active.planName) : ''}</span></div>
       ${beat}
       <div class="btn-row">
-        <button class="btn accent" id="add-practice-btn">➕ Add Practice</button>
-        <button class="btn good" id="end-btn">✔ End Session</button>
-        <button class="btn danger" id="discard-btn">✕</button>
+        <button class="btn accent" id="add-practice-btn">➕ ${t('Add Practice')}</button>
+        <button class="btn good" id="end-btn">✔ ${t('End Session')}</button>
+        <button class="btn danger" id="discard-btn" aria-label="${t('Discard session')}">✕</button>
       </div>
       ${goalBar}
     </div>
     <div class="card">
-      <h2>Logged this session</h2>
+      <h2>${t('Logged this session')}</h2>
       ${active.entries.length ? active.entries.map((e) => `
         <div class="entry-row">
           <div class="e-icon">${icons[(exFor(e.exId) || {}).icon] || icons.meditation || ''}</div>
           <div class="e-name">${esc(displayName(e.exId, e.varId))}</div>
-          <input class="e-min-edit" type="number" min="1" max="600" value="${e.min}" aria-label="Minutes — ${esc(displayName(e.exId, e.varId))}" onchange="setEntryMin('','${e.id}',this.value)">
-          <button class="entry-x" onclick="deleteEntry('${e.id}')" aria-label="Remove">✕</button>
-        </div>`).join('') : '<div class="muted">Nothing yet — add a practice or start a timer.</div>'}
-      <div class="field-label">How did it feel?</div>
+          <input class="e-min-edit" type="number" min="1" max="600" value="${e.min}" aria-label="${esc(t('Minutes: {name}', { name: displayName(e.exId, e.varId) }))}" onchange="setEntryMin('','${e.id}',this.value)">
+          <button class="entry-x" onclick="deleteEntry('${e.id}')" aria-label="${t('Remove')}">✕</button>
+        </div>`).join('') : `<div class="muted">${t('Nothing yet. Add a practice or start a timer.')}</div>`}
+      <div class="field-label">${t('How did it feel?')}</div>
       <div class="feel-row">${[1, 2, 3, 4, 5].map((n) => `
-        <button type="button" class="feel ${active.feel === n ? 'on' : ''}" aria-pressed="${active.feel === n}" onclick="setFeel(${n})">${FEELS[n].i}<span class="fl">${FEELS[n].l}</span></button>`).join('')}</div>
-      <textarea class="session-note" id="sess-note" placeholder="Session notes — what did you notice?">${esc(active.notes || '')}</textarea>
+        <button type="button" class="feel ${active.feel === n ? 'on' : ''}" aria-pressed="${active.feel === n}" onclick="setFeel(${n})">${FEELS[n].i}<span class="fl">${t(FEELS[n].l)}</span></button>`).join('')}</div>
+      <textarea class="session-note" id="sess-note" placeholder="${t('Session notes: what did you notice?')}">${esc(active.notes || '')}</textarea>
     </div>`;
   $('add-practice-btn').addEventListener('click', () => openPicker());
   $('end-btn').addEventListener('click', endSession);
@@ -847,7 +861,7 @@ function openPicker(onPick) {
         <div class="p-icon">${icons[ex.icon] || icons.standing}</div>
         <div class="p-info"><div class="p-title">${state.favorites[ex.id] ? '★ ' : ''}${ex.title}</div><div class="p-sub">${ex.tag}</div></div>
         ${esotericBadge(ex.id, ex.mega)}
-      </div>`).join('') || `<div class="no-results">${HAS_CONTENT ? 'No matches.' : 'No content pack loaded — type your own practice above.'}</div>`;
+      </div>`).join('') || `<div class="no-results">${HAS_CONTENT ? t('No matches.') : t('No content pack loaded. Type your own practice above.')}</div>`;
     document.querySelectorAll('#picker-list .picker-row').forEach((r) => {
       r.addEventListener('click', () => { closeOverlay(); onPick(r.dataset.ex); });
     });
@@ -862,14 +876,14 @@ function openPicker(onPick) {
   showOverlay(`
     <div class="overlay" id="picker-ov">
       <div class="sheet">
-        <div class="sheet-head"><div class="t">Choose a practice</div><button class="btn small" id="picker-close">✕</button></div>
+        <div class="sheet-head"><div class="t">${t('Choose a practice')}</div><button class="btn small" id="picker-close" aria-label="${t('Close')}">✕</button></div>
         <div class="sheet-body">
           <div style="display:flex;gap:6px">
-            <input class="picker-search" id="picker-q" placeholder="${HAS_CONTENT ? 'Search or type your own...' : 'Name your practice...'}" autocomplete="off" style="flex:1">
-            <button class="btn small" id="picker-custom" title="Log what you typed as your own practice">➕ Own</button>
+            <input class="picker-search" id="picker-q" placeholder="${HAS_CONTENT ? t('Search or type your own...') : t('Name your practice...')}" aria-label="${t('Search practices')}" autocomplete="off" style="flex:1">
+            <button class="btn small" id="picker-custom" title="${t('Log what you typed as your own practice')}">➕ ${t('Own')}</button>
           </div>
           ${HAS_CONTENT ? `<div class="mega-filter" id="picker-megas">
-            ${['all'].concat(Object.keys(MEGA_LABELS)).map((m) => `<div class="mega-pill ${m === 'all' ? 'active' : ''} ${m !== 'all' && isDarkColor(megaColor(m)) ? 'on-dark' : ''}" style="--mc:${m === 'all' ? '#888888' : megaColor(m)}" data-mega="${m}" tabindex="0" role="button">${esc(m === 'all' ? 'All' : MEGA_LABELS[m])}</div>`).join('')}
+            ${['all'].concat(Object.keys(MEGA_LABELS)).map((m) => `<div class="mega-pill ${m === 'all' ? 'active' : ''} ${m !== 'all' && isDarkColor(megaColor(m)) ? 'on-dark' : ''}" style="--mc:${m === 'all' ? '#888888' : megaColor(m)}" data-mega="${m}" tabindex="0" role="button">${esc(m === 'all' ? t('All') : MEGA_LABELS[m])}</div>`).join('')}
           </div>` : ''}
           <div id="picker-list"></div>
         </div>
@@ -906,33 +920,33 @@ function openLogSheet(exId, mode) {
   showOverlay(`
     <div class="overlay" id="ls-ov">
       <div class="sheet">
-        <div class="sheet-head"><div class="t">${esc(ex.title)}</div><button class="btn small" id="ls-close">✕</button></div>
+        <div class="sheet-head"><div class="t">${esc(ex.title)}</div><button class="btn small" id="ls-close" aria-label="${t('Close')}">✕</button></div>
         <div class="sheet-body">
           ${ex.quickCue ? `<div class="quick-cue" style="margin-top:0">💡 ${ex.quickCue}</div>` : ''}
           ${exHistoryLine(exId)}
           ${vars.length ? `
-            <div class="field-label">Variation</div>
+            <div class="field-label">${t('Variation')}</div>
             <select class="var-select" id="ls-var">
-              <option value="">${esc(ex.title)} (general)</option>
+              <option value="">${esc(t('{name} (general)', { name: ex.title }))}</option>
               ${vars.map((v) => `<option value="${v.id}">${esc(v.title)}</option>`).join('')}
             </select>` : ''}
-          <div class="field-label">Minutes</div>
-          <div class="preset-row">${[3, 5, 10, 15, 20, 30, 45, 60].map((n) => `<button class="btn small ls-preset" data-n="${n}">${n}</button>`).join('')}<button class="btn small ls-preset" data-n="0" title="Open sit — no set length, Done ends it">∞</button></div>
+          <div class="field-label">${t('Minutes')}</div>
+          <div class="preset-row">${[3, 5, 10, 15, 20, 30, 45, 60].map((n) => `<button class="btn small ls-preset" data-n="${n}">${n}</button>`).join('')}<button class="btn small ls-preset" data-n="0" title="${t('Open sit: no set length, Done ends it')}">∞</button></div>
           <div class="minute-stepper">
             <button class="btn" id="ls-m5">−5</button><button class="btn" id="ls-m1">−1</button>
-            <div class="val"><span id="ls-min"></span><span style="font-size:14px;color:#887a9a">m</span></div>
+            <div class="val"><span id="ls-min"></span><span style="font-size:14px;color:var(--dim)">${t('min')}</span></div>
             <button class="btn" id="ls-p1">+1</button><button class="btn" id="ls-p5">+5</button>
           </div>
-          <div class="field-label">When (for “Log it”)</div>
+          <div class="field-label">${t('When (for “Log it”)')}</div>
           <div class="preset-row">
-            <button class="btn small ls-day" data-d="0">Today</button>
-            <button class="btn small ls-day" data-d="1">Yesterday</button>
-            <input class="mini" type="date" id="ls-date" value="${todayStr()}" max="${todayStr()}" aria-label="Date practised">
+            <button class="btn small ls-day" data-d="0">${t('Today')}</button>
+            <button class="btn small ls-day" data-d="1">${t('Yesterday')}</button>
+            <input class="mini" type="date" id="ls-date" value="${todayStr()}" max="${todayStr()}" aria-label="${t('Date practised')}">
           </div>
         </div>
         <div class="sheet-foot">
-          <button class="btn primary" id="ls-log">➕ Log it</button>
-          <button class="btn accent" id="ls-timer">⏱ Start Timer</button>
+          <button class="btn primary" id="ls-log">➕ ${t('Log it')}</button>
+          <button class="btn accent" id="ls-timer">⏱ ${t('Start Timer')}</button>
         </div>
       </div>
     </div>`);
@@ -1016,7 +1030,7 @@ function runPrep() {
     if (left <= 0) return endPrep();
     const count = $('t-count'), cue = $('t-cue');
     if (count) count.textContent = String(left);
-    if (cue) { cue.style.display = ''; cue.innerHTML = '<span class="n">Settling in</span>Find your seat — the bell begins the sit.'; }
+    if (cue) { cue.style.display = ''; cue.innerHTML = `<span class="n">${esc(t('Settling in'))}</span>${esc(t('Find your seat. The bell begins the sit.'))}`; }
   };
   clearInterval(_timerT);
   _timerT = setInterval(tick, 250);
@@ -1051,7 +1065,7 @@ function paintCue() {
   const i = T.cueIdx;
   if (!list.length || i < 0) { box.style.display = 'none'; return; }
   box.style.display = '';
-  box.innerHTML = `<span class="n">Step ${i + 1} of ${list.length}</span>${list[i]}`;
+  box.innerHTML = `<span class="n">${esc(t('Step {i} of {n}', { i: i + 1, n: list.length }))}</span>${esc(list[i])}`;
   document.querySelectorAll('#t-steps li').forEach((li, k) => {
     li.classList.toggle('cur', k === i);
     li.classList.toggle('done', k < i);
@@ -1133,13 +1147,13 @@ async function resumeTimer() {
   const elapsed = open ? (s.paused ? (s.elapsedMs || 0) : Date.now() - (s.stepStart || s.savedAt)) : 0;
   const left = Math.max(0, s.paused ? (s.remainMs || 0) : s.endTs - Date.now());
   const pick = await choiceDialog({
-    title: '⏱ Timer interrupted',
-    msg: displayName(step.exId, step.varId) + (open ? ' — open sit, ' + fmtClock(elapsed / 1000) + ' so far.' : left > 1000
-      ? ' — ' + fmtClock(left / 1000) + ' still to run.'
-      : ' — its time ran out while the app was closed.'),
+    title: '⏱ ' + t('Timer interrupted'),
+    msg: open ? t('{name}: open sit, {time} so far.', { name: displayName(step.exId, step.varId), time: fmtClock(elapsed / 1000) })
+      : left > 1000 ? t('{name}: {time} still to run.', { name: displayName(step.exId, step.varId), time: fmtClock(left / 1000) })
+        : t('{name}: its time ran out while the app was closed.', { name: displayName(step.exId, step.varId) }),
     buttons: [
-      { label: open || left > 1000 ? 'Resume' : 'Finish it', value: 'go', kind: 'primary' },
-      { label: 'Discard', value: 'no' },
+      { label: open || left > 1000 ? t('Resume') : t('Finish it'), value: 'go', kind: 'primary' },
+      { label: t('Discard'), value: 'no' },
     ],
   });
   T = {
@@ -1164,7 +1178,7 @@ function finishTimer() {
     if (planId && !active.planId) { active.planId = planId; active.planName = planName; }
     logged.forEach((l) => logEntry(l.exId, l.varId, l.min, { quiet: true }));
     renderAll();
-    toast('Logged ' + logged.length + ' practice' + (logged.length === 1 ? '' : 's') + ' · ' + fmtMin(logged.reduce((t, l) => t + l.min, 0)));
+    toast(t.n('Logged {n} practice · {time}', 'Logged {n} practices · {time}', logged.length, { time: fmtMin(logged.reduce((sum, l) => sum + l.min, 0)) }));
   }
 }
 function cancelTimer() {
@@ -1191,13 +1205,13 @@ function pauseResume() {
     T.stepStart = T.open ? Date.now() - T.elapsedMs : Date.now() - (T.durMs - T.remainMs);
     T.paused = false;
     grabWakeLock();
-    $('t-pause').textContent = '⏸ Pause';
+    $('t-pause').textContent = '⏸ ' + t('Pause');
   } else {
     T.remainMs = Math.max(0, T.endTs - Date.now());
     T.elapsedMs = Date.now() - T.stepStart;
     T.paused = true;
     releaseWakeLock();
-    $('t-pause').textContent = '▶ Resume';
+    $('t-pause').textContent = '▶ ' + t('Resume');
   }
   saveTimer();
 }
@@ -1211,29 +1225,29 @@ function drawTimer() {
   const next = T.queue[T.idx + 1];
   showOverlay(`
     <div class="timer-wrap" id="timer-ov">
-      ${T.planName || T.queue.length > 1 ? `<div class="timer-step-label">${esc(T.planName || 'Plan')}${T.queue.length > 1
-        ? ` · Step ${T.idx + 1}/${T.queue.length}${next ? ' · Next: ' + esc(displayName(next.exId, next.varId)) : ' · Final step'}` : ''}</div>` : ''}
+      ${T.planName || T.queue.length > 1 ? `<div class="timer-step-label">${esc(T.planName || t('Plan'))}${T.queue.length > 1
+        ? ' · ' + t('Step {i}/{n}', { i: T.idx + 1, n: T.queue.length }) + ' · ' + (next ? esc(t('Next: {name}', { name: displayName(next.exId, next.varId) })) : t('Final step')) : ''}</div>` : ''}
       <div class="timer-name">${esc(v ? v.title : ex.title)}</div>
       ${(v && v.sanskrit) || ex.sanskrit ? `<div class="timer-sanskrit">${esc((v && v.sanskrit) || ex.sanskrit)}</div>` : ''}
-      ${state.avatar ? '<div class="avatar-box" id="av-box" title="Drag to turn"></div>' : ''}
+      ${state.avatar ? `<div class="avatar-box" id="av-box" title="${t('Drag to turn')}"></div>` : ''}
       <div class="timer-cue" id="t-cue" aria-live="polite"></div>
-      <div class="timer-ring-box${state.hideCount ? ' blind' : ''}" id="t-ringbox" title="Tap to hide or show the time">
+      <div class="timer-ring-box${state.hideCount ? ' blind' : ''}" id="t-ringbox" title="${t('Tap to hide or show the time')}">
         <svg viewBox="0 0 220 220">
-          <circle cx="110" cy="110" r="100" fill="none" stroke="#1f1830" stroke-width="10"/>
-          <circle id="t-ring" cx="110" cy="110" r="100" fill="none" stroke="#b48aff" stroke-width="10" stroke-linecap="round" stroke-dasharray="628" stroke-dashoffset="0"/>
+          <circle cx="110" cy="110" r="100" fill="none" stroke="var(--surface2)" stroke-width="10"/>
+          <circle id="t-ring" cx="110" cy="110" r="100" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="628" stroke-dashoffset="0"/>
         </svg>
-        <div class="t-time"><span id="t-count">${fmtClock(step.min * 60)}</span><span class="t-sub">${step.min ? step.min + ' min' : 'open sit'}</span></div>
+        <div class="t-time"><span id="t-count">${fmtClock(step.min * 60)}</span><span class="t-sub">${step.min ? t('{n} min', { n: step.min }) : t('open sit')}</span></div>
       </div>
       <div class="timer-controls">
-        <button class="btn" id="t-pause"${T.prepping ? ' style="display:none"' : ''}>⏸ Pause</button>
-        ${T.open ? '' : '<button class="btn" id="t-plus">+1 min</button>'}
-        <button class="btn good" id="t-done">✔ Done</button>
-        ${T.queue.length > 1 ? '<button class="btn" id="t-skip">⏭ Skip</button>' : ''}
-        <button class="btn danger" id="t-cancel">✕</button>
+        <button class="btn" id="t-pause"${T.prepping ? ' style="display:none"' : ''}>⏸ ${t('Pause')}</button>
+        ${T.open ? '' : `<button class="btn" id="t-plus">${t('+1 min')}</button>`}
+        <button class="btn good" id="t-done">✔ ${t('Done')}</button>
+        ${T.queue.length > 1 ? `<button class="btn" id="t-skip">⏭ ${t('Skip')}</button>` : ''}
+        <button class="btn danger" id="t-cancel" aria-label="${t('Stop the timer')}">✕</button>
       </div>
       ${steps.length || setup.length ? `<div class="timer-steps">
-        ${setup.length ? `<div class="setup-line">Setup: ${setup.join(' · ')}</div>` : ''}
-        ${steps.length ? `<div class="ts-title">Atomic steps</div>
+        ${setup.length ? `<div class="setup-line">${t('Setup: {steps}', { steps: setup.join(' · ') })}</div>` : ''}
+        ${steps.length ? `<div class="ts-title">${t('Atomic steps')}</div>
         <ol id="t-steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}
         ${v && v.cue ? `<div class="setup-line" style="margin-top:8px">💡 ${v.cue}</div>` : ''}
       </div>` : ''}
@@ -1267,19 +1281,19 @@ function planMin(pl) { return pl.steps.reduce((t, s) => t + s.min, 0); }
 function renderPlans() {
   const p = $('panel-plans');
   p.innerHTML = `
-    <div class="btn-row" style="margin:0 0 10px 0"><button class="btn accent" id="new-plan-btn">➕ New Plan</button></div>
+    <div class="btn-row" style="margin:0 0 10px 0"><button class="btn accent" id="new-plan-btn">➕ ${t('New Plan')}</button></div>
     ${state.plans.map((pl) => `
       <div class="plan-card">
         <div class="pt">${esc(pl.name)} <span class="muted">${fmtMin(planMin(pl))}</span></div>
         ${pl.desc ? `<div class="pd">${esc(pl.desc)}</div>` : ''}
-        <div class="plan-steps-preview">${pl.steps.map((s) => esc(displayName(s.exId, s.varId)) + ' (' + s.min + 'm)').join(' → ')}</div>
+        <div class="plan-steps-preview">${pl.steps.map((s) => esc(displayName(s.exId, s.varId)) + ' (' + fmtMin(s.min) + ')').join(' → ')}</div>
         <div class="btn-row" style="margin-top:4px">
-          <button class="btn accent small" onclick="startPlan('${pl.id}')">▶ Start</button>
-          <button class="btn small" onclick="editPlan('${pl.id}')">✎ Edit</button>
-          <button class="btn small" onclick="dupPlan('${pl.id}')">⧉ Copy</button>
-          <button class="btn danger small" onclick="delPlan('${pl.id}')">✕</button>
+          <button class="btn accent small" onclick="startPlan('${pl.id}')">▶ ${t('Start')}</button>
+          <button class="btn small" onclick="editPlan('${pl.id}')">✎ ${t('Edit')}</button>
+          <button class="btn small" onclick="dupPlan('${pl.id}')">⧉ ${t('Copy')}</button>
+          <button class="btn danger small" onclick="delPlan('${pl.id}')" aria-label="${t('Delete plan')}">✕</button>
         </div>
-      </div>`).join('') || '<div class="no-results">No plans. Create one, or re-seed from Settings.</div>'}`;
+      </div>`).join('') || `<div class="no-results">${t('No plans. Create one, or re-seed from Settings.')}</div>`}`;
   $('new-plan-btn').addEventListener('click', () => editPlan(null));
 }
 function startPlan(planId) {
@@ -1290,7 +1304,7 @@ function startPlan(planId) {
 function dupPlan(planId) {
   const pl = state.plans.find((x) => x.id === planId);
   if (!pl) return;
-  state.plans.push({ ...pl, id: uid(), name: pl.name + ' (copy)', steps: pl.steps.map((s) => ({ ...s })), seeded: false, updatedAt: Date.now() });
+  state.plans.push({ ...pl, id: uid(), name: t('{name} (copy)', { name: pl.name }), steps: pl.steps.map((s) => ({ ...s })), seeded: false, updatedAt: Date.now() });
   saveState();
   renderPlans();
 }
@@ -1300,7 +1314,7 @@ function delPlan(planId) {
   const gone = state.plans.splice(i, 1)[0];
   saveState();
   renderPlans();
-  toast('Deleted “' + gone.name + '”', () => {
+  toast(t('Deleted “{name}”', { name: gone.name }), () => {
     state.plans.splice(i, 0, gone);
     saveState();
     renderPlans();
@@ -1316,17 +1330,17 @@ function editPlan(planId, resumeDraft) {
       const vs = (exFor(s.exId) || {}).variations || [];
       return `
       <div class="plan-step-row">
-        <button class="btn small" data-up="${i}" ${i === 0 ? 'disabled style="opacity:0.3"' : ''} aria-label="Move up">↑</button>
-        <button class="btn small" data-down="${i}" ${i === draft.steps.length - 1 ? 'disabled style="opacity:0.3"' : ''} aria-label="Move down">↓</button>
+        <button class="btn small" data-up="${i}" ${i === 0 ? 'disabled style="opacity:0.3"' : ''} aria-label="${t('Move up')}">↑</button>
+        <button class="btn small" data-down="${i}" ${i === draft.steps.length - 1 ? 'disabled style="opacity:0.3"' : ''} aria-label="${t('Move down')}">↓</button>
         <div class="n">${esc(displayName(s.exId, s.varId))}</div>
-        <div class="mins"><button class="btn small" data-mless="${i}" aria-label="One minute less">−</button> ${s.min}m <button class="btn small" data-mmore="${i}" aria-label="One minute more">+</button></div>
-        <button class="entry-x" data-rm="${i}" aria-label="Remove step">✕</button>
-        ${vs.length ? `<select class="mini step-var" data-var="${i}" aria-label="Variation">
-          <option value="">${esc(exFor(s.exId).title)} (general)</option>
+        <div class="mins"><button class="btn small" data-mless="${i}" aria-label="${t('One minute less')}">−</button> ${fmtMin(s.min)} <button class="btn small" data-mmore="${i}" aria-label="${t('One minute more')}">+</button></div>
+        <button class="entry-x" data-rm="${i}" aria-label="${t('Remove step')}">✕</button>
+        ${vs.length ? `<select class="mini step-var" data-var="${i}" aria-label="${t('Variation')}">
+          <option value="">${esc(t('{name} (general)', { name: exFor(s.exId).title }))}</option>
           ${vs.map((v) => `<option value="${v.id}" ${s.varId === v.id ? 'selected' : ''}>${esc(v.title)}</option>`).join('')}
         </select>` : ''}
       </div>`;
-    }).join('') || '<div class="muted">No steps yet.</div>';
+    }).join('') || `<div class="muted">${t('No steps yet.')}</div>`;
     document.querySelectorAll('#pe-steps [data-var]').forEach((sel) => sel.addEventListener('change', () => {
       draft.steps[+sel.dataset.var].varId = sel.value || null;
       draw();
@@ -1345,17 +1359,17 @@ function editPlan(planId, resumeDraft) {
   showOverlay(`
     <div class="overlay" id="pe-ov">
       <div class="sheet">
-        <div class="sheet-head"><div class="t">${existing ? 'Edit plan' : 'New plan'}</div><button class="btn small" id="pe-close">✕</button></div>
+        <div class="sheet-head"><div class="t">${existing ? t('Edit plan') : t('New plan')}</div><button class="btn small" id="pe-close" aria-label="${t('Close')}">✕</button></div>
         <div class="sheet-body">
-          <div class="field-label">Name</div>
-          <input class="text-input" id="pe-name" value="${esc(draft.name)}" placeholder="e.g. Lunch-break Reset">
-          <div class="field-label">Description</div>
-          <input class="text-input" id="pe-desc" value="${esc(draft.desc)}" placeholder="Optional">
-          <div class="field-label">Steps</div>
+          <div class="field-label">${t('Name')}</div>
+          <input class="text-input" id="pe-name" value="${esc(draft.name)}" placeholder="${t('e.g. Lunch-break Reset')}">
+          <div class="field-label">${t('Description')}</div>
+          <input class="text-input" id="pe-desc" value="${esc(draft.desc)}" placeholder="${t('Optional')}">
+          <div class="field-label">${t('Steps')}</div>
           <div id="pe-steps"></div>
-          <div class="btn-row"><button class="btn" id="pe-add">➕ Add step</button></div>
+          <div class="btn-row"><button class="btn" id="pe-add">➕ ${t('Add step')}</button></div>
         </div>
-        <div class="sheet-foot"><button class="btn accent" id="pe-save">Save Plan</button></div>
+        <div class="sheet-foot"><button class="btn accent" id="pe-save">${t('Save Plan')}</button></div>
       </div>
     </div>`);
   draw();
@@ -1371,14 +1385,14 @@ function editPlan(planId, resumeDraft) {
   $('pe-save').addEventListener('click', async () => {
     draft.name = $('pe-name').value.trim();
     draft.desc = $('pe-desc').value.trim();
-    if (!draft.name) { toast('Give the plan a name'); return; }
-    if (!draft.steps.length) { toast('Add at least one step'); return; }
+    if (!draft.name) { toast(t('Give the plan a name')); return; }
+    if (!draft.steps.length) { toast(t('Add at least one step')); return; }
     if (existing) Object.assign(existing, { name: draft.name, desc: draft.desc, steps: draft.steps, updatedAt: Date.now() });
     else state.plans.push({ id: draft.id, name: draft.name, desc: draft.desc, steps: draft.steps, seeded: false, updatedAt: Date.now() });
     saveState();
     closeOverlay();
     renderPlans();
-    toast('Plan saved');
+    toast(t('Plan saved'));
   });
 }
 /* ==================================================================
@@ -1392,7 +1406,7 @@ function renderHistory() {
   const [yy, mm] = calMonth.split('-').map(Number);
   const first = new Date(yy, mm - 1, 1);
   const days = dayTotals();
-  const startDow = (first.getDay() + 6) % 7; // Monday first
+  const startDow = (first.getDay() - firstDay() + 7) % 7; // the reader's own first day of the week
   const dim = new Date(yy, mm, 0).getDate();
   let cells = '';
   for (let i = 0; i < startDow; i++) cells += '<div class="cal-day out"></div>';
@@ -1400,48 +1414,48 @@ function renderHistory() {
     const ds = calMonth + '-' + String(d).padStart(2, '0');
     const min = days[ds] || 0;
     const dot = min ? (min >= 30 ? 'd3' : min >= 15 ? 'd2' : 'd1') : '';
-    cells += `<div class="cal-day ${ds === todayStr() ? 'today' : ''} ${ds === calSelDay ? 'sel' : ''}" data-day="${ds}" tabindex="0" role="button" aria-label="${ds}${min ? ', ' + min + ' minutes' : ''}"><span>${d}</span><span class="dot ${dot}"></span></div>`;
+    cells += `<div class="cal-day ${ds === todayStr() ? 'today' : ''} ${ds === calSelDay ? 'sel' : ''}" data-day="${ds}" tabindex="0" role="button" aria-label="${ds}${min ? ', ' + t.n('{n} minute', '{n} minutes', min) : ''}"><span>${d}</span><span class="dot ${dot}"></span></div>`;
   }
-  const monthName = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const monthName = fmtDate(first, { month: 'long', year: 'numeric' });
   const list = state.sessions.slice().reverse().filter((s) => !calSelDay || s.date === calSelDay);
   p.innerHTML = `
     <div class="card">
       <div class="cal-head">
-        <button class="btn small" id="cal-prev">‹</button>
+        <button class="btn small" id="cal-prev" aria-label="${t('Previous month')}">‹</button>
         <div class="m">${monthName}</div>
-        <button class="btn small" id="cal-next">›</button>
+        <button class="btn small" id="cal-next" aria-label="${t('Next month')}">›</button>
       </div>
       <div class="cal-grid">
-        ${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<div class="cal-dow">${d}</div>`).join('')}
+        ${weekdayNames('narrow').map((d) => `<div class="cal-dow">${d}</div>`).join('')}
         ${cells}
       </div>
-      ${calSelDay ? `<div class="btn-row"><button class="btn small" id="cal-clear">Show all sessions</button></div>` : ''}
+      ${calSelDay ? `<div class="btn-row"><button class="btn small" id="cal-clear">${t('Show all sessions')}</button></div>` : ''}
     </div>
     ${list.map((s) => `
       <div class="sess-card" data-sid="${s.id}">
         <div class="sess-head" tabindex="0" role="button" aria-expanded="false" onclick="toggleSess('${s.id}')">
           <div class="chevron">▶</div>
-          <div class="d">${dateLabel(s.date)} ${s.feel ? `<span title="${FEELS[s.feel].l}">${FEELS[s.feel].i}</span>` : ''} ${s.planName ? `<span class="plan-chip">${esc(s.planName)}</span>` : ''}</div>
-          <div class="m">${fmtMin(sessionMin(s))} · ${s.entries.length} practice${s.entries.length === 1 ? '' : 's'}</div>
+          <div class="d">${dateLabel(s.date)} ${s.feel ? `<span title="${t(FEELS[s.feel].l)}">${FEELS[s.feel].i}</span>` : ''} ${s.planName ? `<span class="plan-chip">${esc(s.planName)}</span>` : ''}</div>
+          <div class="m">${fmtMin(sessionMin(s))} · ${t.n('{n} practice', '{n} practices', s.entries.length)}</div>
         </div>
         <div class="sess-body">
           ${s.entries.map((e) => `
             <div class="entry-row">
               <div class="e-icon">${icons[(exFor(e.exId) || {}).icon] || icons.meditation || ''}</div>
               <div class="e-name">${esc(displayName(e.exId, e.varId))}</div>
-              <input class="e-min-edit" type="number" min="1" max="600" value="${e.min}" aria-label="Minutes — ${esc(displayName(e.exId, e.varId))}" onchange="setEntryMin('${s.id}','${e.id}',this.value)">
-              <button class="entry-x" onclick="delHistEntry('${s.id}','${e.id}')" aria-label="Remove">✕</button>
+              <input class="e-min-edit" type="number" min="1" max="600" value="${e.min}" aria-label="${esc(t('Minutes: {name}', { name: displayName(e.exId, e.varId) }))}" onchange="setEntryMin('${s.id}','${e.id}',this.value)">
+              <button class="entry-x" onclick="delHistEntry('${s.id}','${e.id}')" aria-label="${t('Remove')}">✕</button>
             </div>`).join('')}
-          <div class="field-label">How did it feel?</div>
+          <div class="field-label">${t('How did it feel?')}</div>
           <div class="feel-row">${[1, 2, 3, 4, 5].map((n) => `
-            <button type="button" class="feel ${s.feel === n ? 'on' : ''}" aria-pressed="${s.feel === n}" onclick="setSessFeel('${s.id}',${n})">${FEELS[n].i}<span class="fl">${FEELS[n].l}</span></button>`).join('')}</div>
-          <textarea class="session-note" placeholder="Session notes — what did you notice?" onchange="setSessNote('${s.id}',this.value)">${esc(s.notes || '')}</textarea>
+            <button type="button" class="feel ${s.feel === n ? 'on' : ''}" aria-pressed="${s.feel === n}" onclick="setSessFeel('${s.id}',${n})">${FEELS[n].i}<span class="fl">${t(FEELS[n].l)}</span></button>`).join('')}</div>
+          <textarea class="session-note" placeholder="${t('Session notes: what did you notice?')}" onchange="setSessNote('${s.id}',this.value)">${esc(s.notes || '')}</textarea>
           <div class="btn-row">
-            <button class="btn accent small" onclick="repeatSession('${s.id}')">🔁 Practice this again</button>
-            <button class="btn danger small" onclick="delSession('${s.id}')">Delete session</button>
+            <button class="btn accent small" onclick="repeatSession('${s.id}')">🔁 ${t('Practice this again')}</button>
+            <button class="btn danger small" onclick="delSession('${s.id}')">${t('Delete session')}</button>
           </div>
         </div>
-      </div>`).join('') || '<div class="no-results">No sessions yet. Your history will appear here.</div>'}`;
+      </div>`).join('') || `<div class="no-results">${t('No sessions yet. Your history will appear here.')}</div>`}`;
   $('cal-prev').addEventListener('click', () => { calMonth = shiftMonth(calMonth, -1); renderHistory(); });
   $('cal-next').addEventListener('click', () => { calMonth = shiftMonth(calMonth, 1); renderHistory(); });
   const cc = $('cal-clear');
@@ -1477,7 +1491,7 @@ function setSessNote(sid, text) {
 function repeatSession(sid) {
   const s = state.sessions.find((x) => x.id === sid);
   if (!s || !s.entries.length) return;
-  startPlanQueue(s.entries.map((e) => ({ exId: e.exId, varId: e.varId, min: e.min })), null, 'Repeat of ' + dateLabel(s.date));
+  startPlanQueue(s.entries.map((e) => ({ exId: e.exId, varId: e.varId, min: e.min })), null, t('Repeat of {day}', { day: dateLabel(s.date) }));
 }
 /* deletions are undoable rather than confirmed: one tap to fix a mistake beats a
    dialog on every correct delete. Clear-all keeps its double confirmation. */
@@ -1487,7 +1501,7 @@ function delSession(sid) {
   const gone = state.sessions.splice(i, 1)[0];
   saveState();
   renderAll();
-  toast('Deleted ' + dateLabel(gone.date) + ' session', () => {
+  toast(t('Deleted the {day} session', { day: dateLabel(gone.date) }), () => {
     state.sessions.splice(i, 0, gone);
     saveState();
     renderAll();
@@ -1504,7 +1518,7 @@ function delHistEntry(sid, eid) {
   if (alsoDropped) state.sessions = state.sessions.filter((x) => x.id !== sid);
   saveState();
   renderAll();
-  toast('Removed ' + displayName(gone.exId, gone.varId), () => {
+  toast(t('Removed {name}', { name: displayName(gone.exId, gone.varId) }), () => {
     s.entries.splice(i, 0, gone);
     if (alsoDropped) { state.sessions.push(s); sortSessions(); }
     saveState();
@@ -1533,9 +1547,9 @@ function heatmapHtml(days) {
     const ds = todayStr(d);
     const m = days[ds] || 0;
     const lvl = m >= 45 ? 4 : m >= 25 ? 3 : m >= 10 ? 2 : m > 0 ? 1 : 0;
-    cells.push(`<div class="heat-cell${lvl ? ' h' + lvl : ''}${ds === today ? ' today' : ''}" title="${ds}${m ? ' · ' + fmtMin(m) : ' · rest'}"></div>`);
+    cells.push(`<div class="heat-cell${lvl ? ' h' + lvl : ''}${ds === today ? ' today' : ''}" title="${ds} · ${m ? fmtMin(m) : t('rest')}"></div>`);
     if (d.getDay() === 1) {
-      months.push(d.getMonth() !== lastMonth ? `<div>${d.toLocaleDateString(undefined, { month: 'short' })}</div>` : '<div></div>');
+      months.push(d.getMonth() !== lastMonth ? `<div>${fmtDate(d, { month: 'short' })}</div>` : '<div></div>');
       lastMonth = d.getMonth();
     }
   }
@@ -1543,7 +1557,7 @@ function heatmapHtml(days) {
       <div class="heat-months">${months.join('')}</div>
       <div class="heat-grid">${cells.join('')}</div>
     </div>
-    <div class="heat-legend">less ${[0, 1, 2, 3, 4].map((l) => `<span class="heat-cell${l ? ' h' + l : ''}"></span>`).join('')} more</div>`;
+    <div class="heat-legend">${t('less')} ${[0, 1, 2, 3, 4].map((l) => `<span class="heat-cell${l ? ' h' + l : ''}"></span>`).join('')} ${t('more')}</div>`;
 }
 /* everything you've done with one practice: totals, and how it has come and gone */
 function openExStats(exId) {
@@ -1561,7 +1575,7 @@ function openExStats(exId) {
   const W = 320, H = 90, bw = W / 12;
   const bars = weeks.map((w, i) => {
     const bh = (w.min / max) * (H - 12);
-    return `<rect x="${(i * bw + 3).toFixed(1)}" y="${(H - bh).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#b48aff"/>`;
+    return `<rect x="${(i * bw + 3).toFixed(1)}" y="${(H - bh).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="var(--accent)"/>`;
   }).join('');
   showOverlay(`
     <div class="overlay" id="xs-ov">
@@ -1570,18 +1584,18 @@ function openExStats(exId) {
         <div class="sheet-body">
           ${h.n ? `
             <div class="tile-grid">
-              <div class="tile"><div class="v">${h.n}</div><div class="l">times practised</div></div>
-              <div class="tile"><div class="v">${fmtMin(h.min)}</div><div class="l">total</div></div>
-              <div class="tile"><div class="v">${Math.round(h.min / h.n)}<span style="font-size:12px;color:#887a9a">m</span></div><div class="l">typical</div></div>
-              <div class="tile"><div class="v" style="font-size:15px">${dateLabel(h.last)}</div><div class="l">last practised</div></div>
+              <div class="tile"><div class="v">${h.n}</div><div class="l">${t('times practised')}</div></div>
+              <div class="tile"><div class="v">${fmtMin(h.min)}</div><div class="l">${t('total')}</div></div>
+              <div class="tile"><div class="v">${fmtMin(Math.round(h.min / h.n))}</div><div class="l">${t('typical')}</div></div>
+              <div class="tile"><div class="v" style="font-size:15px">${dateLabel(h.last)}</div><div class="l">${t('last practised')}</div></div>
             </div>
-            <h2 style="font-size:13px;margin:6px 0">Last 12 weeks</h2>
+            <h2 style="font-size:13px;margin:6px 0">${t('Last 12 weeks')}</h2>
             <div class="chart-box"><svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="max-height:100px">${bars}</svg></div>
-          ` : '<div class="no-results">You haven’t practised this yet.</div>'}
+          ` : `<div class="no-results">${t('You haven’t practised this yet.')}</div>`}
         </div>
         <div class="sheet-foot">
-          <button class="btn accent" id="xs-practice">⏱ Practice</button>
-          <button class="btn" id="xs-log">➕ Log</button>
+          <button class="btn accent" id="xs-practice">⏱ ${t('Practice')}</button>
+          <button class="btn" id="xs-log">➕ ${t('Log')}</button>
         </div>
       </div>
     </div>`);
@@ -1618,8 +1632,8 @@ function renderStats() {
   const goalY = H - (state.goal.weeklyMin / maxWk) * (H - 14);
   const bars = weeks.map((w, i) => {
     const h = (w.min / maxWk) * (H - 14);
-    return `<rect x="${(i * bw + 3).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${w.min >= state.goal.weeklyMin ? '#5fd068' : '#b48aff'}"/>` +
-      (w.min ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${(H - h - 3).toFixed(1)}" text-anchor="middle" font-size="8" fill="#887a9a">${w.min}</text>` : '');
+    return `<rect x="${(i * bw + 3).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${w.min >= state.goal.weeklyMin ? 'var(--good)' : 'var(--accent)'}"/>` +
+      (w.min ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${(H - h - 3).toFixed(1)}" text-anchor="middle" font-size="8" fill="var(--dim)">${w.min}</text>` : '');
   }).join('');
 
   // mega split
@@ -1632,10 +1646,12 @@ function renderStats() {
 
   // day-of-week
   const dow = [0, 0, 0, 0, 0, 0, 0];
-  Object.entries(days).forEach(([ds, m]) => { dow[(new Date(ds + 'T12:00:00').getDay() + 6) % 7] += m; });
+  const fd = firstDay(); // rows follow the reader's first day of the week
+  Object.entries(days).forEach(([ds, m]) => { dow[(new Date(ds + 'T12:00:00').getDay() - fd + 7) % 7] += m; });
   const dowMax = Math.max(1, ...dow);
 
   // time of day — only sessions actually run in the app (backdated ones have no real clock)
+  // i18n-keys: Night | Early | Morning | Midday | Evening | Late
   const TOD = ['Night', 'Early', 'Morning', 'Midday', 'Evening', 'Late'];
   const tod = [0, 0, 0, 0, 0, 0];
   allSessions().forEach((ss) => {
@@ -1653,73 +1669,74 @@ function renderStats() {
   // milestones
   const hours = totalMin / 60;
   const mile = (label, icon, value, ladder, fmt) => {
+    const show = fmt || ((x) => fmtNum(x, 0));
     const next = ladder.find((l) => value < l);
     const done = ladder.filter((l) => value >= l);
     const prog = next ? Math.min(1, value / next) : 1;
     return `<div class="mile-row ${!next ? 'done' : ''}">
       <div class="icon">${icon}</div>
       <div class="info">
-        <div class="n">${label}: ${done.length ? (fmt || ((x) => x))(done[done.length - 1]) + ' reached' : 'first target ' + (fmt || ((x) => x))(ladder[0])}</div>
-        <div class="p">${next ? (fmt || ((x) => x))(value) + ' of ' + (fmt || ((x) => x))(next) + ' · ' + done.length + '/' + ladder.length + ' tiers' : 'All ' + ladder.length + ' tiers complete 🏆'}</div>
+        <div class="n">${done.length ? t('{label}: {value} reached', { label: label, value: show(done[done.length - 1]) }) : t('{label}: first target {value}', { label: label, value: show(ladder[0]) })}</div>
+        <div class="p">${next ? t('{value} of {next} · {done}/{total} tiers', { value: show(value), next: show(next), done: done.length, total: ladder.length }) : t('All {n} tiers complete', { n: ladder.length }) + ' 🏆'}</div>
         <div class="mile-bar"><div class="f" style="width:${(prog * 100).toFixed(0)}%"></div></div>
       </div>
     </div>`;
   };
-  const fmtH = (h) => (Math.round(h * 10) / 10) + 'h';
+  const fmtH = (h) => t('{h}h', { h: fmtNum(h, 1) });
   const sessMins = allSessions().filter((ss) => ss.entries.length).map(sessionMin);
   const longest = sessMins.length ? fmtMin(Math.max(...sessMins)) : '–';
   const avgSess = sessMins.length ? fmtMin(Math.round(sessMins.reduce((a, b) => a + b, 0) / sessMins.length)) : '–';
 
   p.innerHTML = `
     <div class="tile-grid">
-      <div class="tile hot"><div class="v">🔥 ${s.current}</div><div class="l">day streak</div></div>
-      <div class="tile"><div class="v">${s.best}</div><div class="l">best streak</div></div>
-      <div class="tile"><div class="v">${longest}</div><div class="l">longest sit</div></div>
-      <div class="tile"><div class="v">${avgSess}</div><div class="l">avg session</div></div>
-      <div class="tile"><div class="v">${fmtH(hours)}</div><div class="l">total practice</div></div>
-      <div class="tile"><div class="v">${sessCount}</div><div class="l">sessions</div></div>
-      <div class="tile"><div class="v">${explored.size}${HAS_CONTENT ? `<span style="font-size:12px;color:#887a9a">/${exercises.length}</span>` : ''}</div><div class="l">explored</div></div>
-      <div class="tile"><div class="v">${thisWeek}<span style="font-size:12px;color:#887a9a">/${state.goal.weeklyMin}m</span></div><div class="l">this week</div></div>
-      <div class="tile"><div class="v">${avgFeel ? FEELS[Math.round(avgFeel)].i + ' ' + avgFeel.toFixed(1) : '—'}</div><div class="l">avg feel</div></div>
+      <div class="tile hot"><div class="v">🔥 ${s.current}</div><div class="l">${t('day streak')}</div></div>
+      <div class="tile"><div class="v">${s.best}</div><div class="l">${t('best streak')}</div></div>
+      <div class="tile"><div class="v">${longest}</div><div class="l">${t('longest sit')}</div></div>
+      <div class="tile"><div class="v">${avgSess}</div><div class="l">${t('avg session')}</div></div>
+      <div class="tile"><div class="v">${fmtH(hours)}</div><div class="l">${t('total practice')}</div></div>
+      <div class="tile"><div class="v">${sessCount}</div><div class="l">${t('sessions')}</div></div>
+      <div class="tile"><div class="v">${explored.size}${HAS_CONTENT ? `<span style="font-size:12px;color:var(--dim)">/${exercises.length}</span>` : ''}</div><div class="l">${t('explored')}</div></div>
+      <div class="tile"><div class="v">${thisWeek}<span style="font-size:12px;color:var(--dim)">/${fmtMin(state.goal.weeklyMin)}</span></div><div class="l">${t('this week')}</div></div>
+      <div class="tile"><div class="v">${avgFeel ? FEELS[Math.round(avgFeel)].i + ' ' + fmtNum(avgFeel, 1, 1) : '—'}</div><div class="l">${t('avg feel')}</div></div>
     </div>
     <div class="card">
-      <h2>Minutes per week <span class="muted">(goal ${state.goal.weeklyMin}m)</span></h2>
+      <h2>${t('Minutes per week')} <span class="muted">(${t('goal {time}', { time: fmtMin(state.goal.weeklyMin) })})</span></h2>
       <div class="chart-box"><svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="max-height:130px">
         ${bars}
-        <line x1="0" x2="${W}" y1="${goalY.toFixed(1)}" y2="${goalY.toFixed(1)}" stroke="#5fd068" stroke-width="1" stroke-dasharray="4,3" opacity="0.7"/>
+        <line x1="0" x2="${W}" y1="${goalY.toFixed(1)}" y2="${goalY.toFixed(1)}" stroke="var(--good)" stroke-width="1" stroke-dasharray="4,3" opacity="0.7"/>
       </svg></div>
     </div>
     <div class="card">
-      <h2>The last year</h2>
+      <h2>${t('The last year')}</h2>
       ${heatmapHtml(days)}
     </div>
     <div class="card">
-      <h2>Practice by category</h2>
+      <h2>${t('Practice by category')}</h2>
       ${Object.entries(megaMin).sort((a, b) => b[1] - a[1]).map(([m, v]) => `
-        <div class="hbar-row"><div class="hl">${MEGA_LABELS[m] || m}</div><div class="hbar-track"><div class="hbar-fill" style="width:${(v / megaMax * 100).toFixed(0)}%;background:${megaColor(m)}"></div></div><div class="hv">${fmtMin(v)}</div></div>`).join('') || '<div class="muted">Log a session to see your split.</div>'}
+        <div class="hbar-row"><div class="hl">${MEGA_LABELS[m] || m}</div><div class="hbar-track"><div class="hbar-fill" style="width:${(v / megaMax * 100).toFixed(0)}%;background:${megaColor(m)}"></div></div><div class="hv">${fmtMin(v)}</div></div>`).join('') || `<div class="muted">${t('Log a session to see your split.')}</div>`}
     </div>
     <div class="card">
-      <h2>Day of week</h2>
-      ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => `
+      <h2>${t('Day of week')}</h2>
+      ${weekdayNames('short').map((d, i) => `
         <div class="hbar-row"><div class="hl">${d}</div><div class="hbar-track"><div class="hbar-fill" style="width:${(dow[i] / dowMax * 100).toFixed(0)}%"></div></div><div class="hv">${dow[i] ? fmtMin(dow[i]) : ''}</div></div>`).join('')}
     </div>
     <div class="card">
-      <h2>Time of day</h2>
+      <h2>${t('Time of day')}</h2>
       ${tod.some((v) => v) ? TOD.map((label, i) => `
-        <div class="hbar-row"><div class="hl">${label} ${i * 4}–${i * 4 + 4}</div><div class="hbar-track"><div class="hbar-fill" style="width:${(tod[i] / todMax * 100).toFixed(0)}%"></div></div><div class="hv">${tod[i] ? fmtMin(tod[i]) : ''}</div></div>`).join('')
-        : '<div class="muted">Run a session in the app to see when you practise.</div>'}
+        <div class="hbar-row"><div class="hl">${t(label)} ${i * 4}–${i * 4 + 4}</div><div class="hbar-track"><div class="hbar-fill" style="width:${(tod[i] / todMax * 100).toFixed(0)}%"></div></div><div class="hv">${tod[i] ? fmtMin(tod[i]) : ''}</div></div>`).join('')
+        : `<div class="muted">${t('Run a session in the app to see when you practise.')}</div>`}
     </div>
     <div class="card">
-      <h2>Most practiced <span class="muted">— tap for detail</span></h2>
+      <h2>${t('Most practiced')} <span class="muted">${t('tap for detail')}</span></h2>
       ${top.map(([id, v]) => `
-        <div class="hbar-row tap" tabindex="0" role="button" onclick="openExStats('${id}')"><div class="hl">${esc(displayName(id, null))}</div><div class="hbar-track"><div class="hbar-fill" style="width:${(v / topMax * 100).toFixed(0)}%"></div></div><div class="hv">${fmtMin(v)}</div></div>`).join('') || '<div class="muted">Nothing logged yet.</div>'}
+        <div class="hbar-row tap" tabindex="0" role="button" onclick="openExStats('${id}')"><div class="hl">${esc(displayName(id, null))}</div><div class="hbar-track"><div class="hbar-fill" style="width:${(v / topMax * 100).toFixed(0)}%"></div></div><div class="hv">${fmtMin(v)}</div></div>`).join('') || `<div class="muted">${t('Nothing logged yet.')}</div>`}
     </div>
     <div class="card">
-      <h2>🏅 The Hunter’s Path</h2>
-      ${mile('Hours of practice', '⏳', hours, [1, 3, 10, 31.5, 100, 315], fmtH)}
-      ${mile('Longest streak', '🔥', s.best, [3, 7, 21, 54, 108], (x) => x + 'd')}
-      ${mile('Sessions', '🧘', sessCount, [10, 31, 108, 315])}
-      ${HAS_CONTENT ? mile('Techniques explored', '🧭', explored.size, [10, 31, 81, exercises.length]) : ''}
+      <h2>🏅 ${t('The Hunter’s Path')}</h2>
+      ${mile(t('Hours of practice'), '⏳', hours, [1, 3, 10, 31.5, 100, 315], fmtH)}
+      ${mile(t('Longest streak'), '🔥', s.best, [3, 7, 21, 54, 108], (x) => t('{n}d', { n: x }))}
+      ${mile(t('Sessions'), '🧘', sessCount, [10, 31, 108, 315])}
+      ${HAS_CONTENT ? mile(t('Techniques explored'), '🧭', explored.size, [10, 31, 81, exercises.length]) : ''}
     </div>`;
   // a year is wider than a phone: open on the recent end, which is the end you care about
   const hw = p.querySelector('.heat-wrap');
@@ -1733,116 +1750,111 @@ function renderSettings() {
   const p = $('panel-settings');
   p.innerHTML = `
     <div class="card">
-      <h2>🔔 Sound & cues</h2>
+      <h2>🔔 ${t('Sound & cues')}</h2>
       <div class="set-row">
-        <div class="sl">Bell<br><span class="d">Chime at timer start, end, and step changes</span></div>
-        <label class="switch"><input type="checkbox" id="set-bell" ${state.sound.bell ? 'checked' : ''}><span class="sl-track"></span></label>
+        <div class="sl">${t('Bell')}<br><span class="d">${t('Chime at timer start, end, and step changes')}</span></div>
+        <label class="switch"><input type="checkbox" id="set-bell" aria-label="${t('Bell')}" ${state.sound.bell ? 'checked' : ''}><span class="sl-track"></span></label>
       </div>
       <div class="set-row">
-        <div class="sl">Volume</div>
-        <input type="range" id="set-vol" min="0.05" max="1" step="0.05" value="${state.sound.volume}">
-        <button class="btn small" id="set-test">Test</button>
+        <div class="sl">${t('Volume')}</div>
+        <input type="range" id="set-vol" aria-label="${t('Volume')}" min="0.05" max="1" step="0.05" value="${state.sound.volume}">
+        <button class="btn small" id="set-test">${t('Test')}</button>
       </div>
       <div class="set-row">
-        <div class="sl">Interval bell<br><span class="d">Soft chime every N minutes during a timer</span></div>
-        <select class="mini" id="set-interval">
-          ${[0, 1, 2, 5, 10].map((n) => `<option value="${n}" ${state.sound.intervalMin === n ? 'selected' : ''}>${n === 0 ? 'Off' : 'Every ' + n + 'm'}</option>`).join('')}
+        <div class="sl">${t('Interval bell')}<br><span class="d">${t('Soft chime every N minutes during a timer')}</span></div>
+        <select class="mini" id="set-interval" aria-label="${t('Interval bell')}">
+          ${[0, 1, 2, 5, 10].map((n) => `<option value="${n}" ${state.sound.intervalMin === n ? 'selected' : ''}>${n === 0 ? t('Off') : t('Every {time}', { time: fmtMin(n) })}</option>`).join('')}
         </select>
       </div>
       <div class="set-row">
-        <div class="sl">Step cue<br><span class="d">A short tone when the timer moves to the next atomic step</span></div>
-        <label class="switch"><input type="checkbox" id="set-stepcue" ${state.sound.stepCue ? 'checked' : ''}><span class="sl-track"></span></label>
+        <div class="sl">${t('Step cue')}<br><span class="d">${t('A short tone when the timer moves to the next atomic step')}</span></div>
+        <label class="switch"><input type="checkbox" id="set-stepcue" aria-label="${t('Step cue')}" ${state.sound.stepCue ? 'checked' : ''}><span class="sl-track"></span></label>
       </div>
       <div class="set-row">
-        <div class="sl">Settling-in countdown<br><span class="d">Quiet seconds before the opening bell</span></div>
-        <select class="mini" id="set-prep">
-          ${[0, 5, 10, 15, 30, 60].map((n) => `<option value="${n}" ${state.sound.prepSec === n ? 'selected' : ''}>${n === 0 ? 'Off' : n + 's'}</option>`).join('')}
+        <div class="sl">${t('Settling-in countdown')}<br><span class="d">${t('Quiet seconds before the opening bell')}</span></div>
+        <select class="mini" id="set-prep" aria-label="${t('Settling-in countdown')}">
+          ${[0, 5, 10, 15, 30, 60].map((n) => `<option value="${n}" ${state.sound.prepSec === n ? 'selected' : ''}>${n === 0 ? t('Off') : t('{n}s', { n: n })}</option>`).join('')}
         </select>
       </div>
       <div class="set-row">
-        <div class="sl">Closing bell<br><span class="d">How many times it sounds when the sit ends</span></div>
-        <select class="mini" id="set-endbells">
+        <div class="sl">${t('Closing bell')}<br><span class="d">${t('How many times it sounds when the sit ends')}</span></div>
+        <select class="mini" id="set-endbells" aria-label="${t('Closing bell')}">
           ${[1, 2, 3].map((n) => `<option value="${n}" ${state.sound.endBells === n ? 'selected' : ''}>${n}×</option>`).join('')}
         </select>
       </div>
       <div class="set-row">
-        <div class="sl">Vibrate<br><span class="d">Buzz with each bell — works with the sound off, for a silent sit</span></div>
-        <label class="switch"><input type="checkbox" id="set-haptics" ${state.sound.haptics ? 'checked' : ''}><span class="sl-track"></span></label>
+        <div class="sl">${t('Vibrate')}<br><span class="d">${t('Buzz with each bell. Works with the sound off, for a silent sit.')}</span></div>
+        <label class="switch"><input type="checkbox" id="set-haptics" aria-label="${t('Vibrate')}" ${state.sound.haptics ? 'checked' : ''}><span class="sl-track"></span></label>
       </div>
     </div>
     <div class="card">
-      <h2>🧍 Practice avatar</h2>
+      <h2>🧍 ${t('Practice avatar')}</h2>
       <div class="set-row">
-        <div class="sl">Show a 3D figure in the timer<br><span class="d">A stick figure performs the practice while you time it. Drag it to turn.</span></div>
-        <label class="switch"><input type="checkbox" id="set-avatar" ${state.avatar ? 'checked' : ''}><span class="sl-track"></span></label>
+        <div class="sl">${t('Show a 3D figure in the timer')}<br><span class="d">${t('A stick figure performs the practice while you time it. Drag it to turn.')}</span></div>
+        <label class="switch"><input type="checkbox" id="set-avatar" aria-label="${t('Show a 3D figure in the timer')}" ${state.avatar ? 'checked' : ''}><span class="sl-track"></span></label>
       </div>
-      <div class="avatar-box preview" id="av-preview" title="Drag to turn"></div>
-      <div class="muted">${AV_REDUCED ? 'Your system asks for reduced motion, so the figure holds a still pose.' : 'Motions come from the content pack; practices without one breathe in a neutral pose.'}</div>
+      <div class="avatar-box preview" id="av-preview" title="${t('Drag to turn')}"></div>
+      <div class="muted">${AV_REDUCED ? t('Your system asks for reduced motion, so the figure holds a still pose.') : t('Motions come from the content pack. Practices without one breathe in a neutral pose.')}</div>
     </div>
     <div class="card">
-      <h2>🎯 Goal</h2>
+      <h2>🎯 ${t('Goal')}</h2>
       <div class="set-row">
-        <div class="sl">Weekly minutes target</div>
-        <input class="mini" type="number" id="set-goal" min="10" max="2000" step="10" value="${state.goal.weeklyMin}" style="width:80px">
+        <div class="sl">${t('Weekly minutes target')}</div>
+        <input class="mini" type="number" id="set-goal" aria-label="${t('Weekly minutes target')}" min="10" max="2000" step="10" value="${state.goal.weeklyMin}" style="width:80px">
       </div>
     </div>
     <div class="card">
-      <h2>⏰ Daily reminder</h2>
+      <h2>⏰ ${t('Daily reminder')}</h2>
       <div class="set-row">
-        <div class="sl">Calendar reminder<br><span class="d">Saves a repeating daily event that opens the app. No notifications to grant, no server.</span></div>
-        <input class="mini" type="time" id="set-rem-time" value="${esc(state.reminder.time || '07:00')}" aria-label="Reminder time">
-        <button class="btn small" id="set-rem-ics">📅 Add</button>
+        <div class="sl">${t('Calendar reminder')}<br><span class="d">${t('Saves a repeating daily event that opens the app. No notifications to grant, no server.')}</span></div>
+        <input class="mini" type="time" id="set-rem-time" value="${esc(state.reminder.time || '07:00')}" aria-label="${t('Reminder time')}">
+        <button class="btn small" id="set-rem-ics">📅 ${t('Add')}</button>
       </div>
       ${'setAppBadge' in navigator ? `<div class="set-row">
-        <div class="sl">Badge until today’s sit<br><span class="d">A dot on the installed app icon until something is logged today</span></div>
-        <label class="switch"><input type="checkbox" id="set-badge" ${state.reminder.badge ? 'checked' : ''}><span class="sl-track"></span></label>
+        <div class="sl">${t('Badge until today’s sit')}<br><span class="d">${t('A dot on the installed app icon until something is logged today')}</span></div>
+        <label class="switch"><input type="checkbox" id="set-badge" aria-label="${t('Badge until today’s sit')}" ${state.reminder.badge ? 'checked' : ''}><span class="sl-track"></span></label>
       </div>` : ''}
     </div>
     <div class="card">
-      <h2>🔤 Font</h2>
-      <div class="set-row">
-        <div class="sl">Reading font<br><span class="d">Atkinson Hyperlegible by default. The choice is shared by every app on this site.</span></div>
-        ${window.appFont ? `<select class="mini" id="set-font" aria-label="Reading font">${window.appFont.options.map((o) => `<option value="${o.id}" ${window.appFont.get() === o.id ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`
-          : '<span class="muted">Available on the hosted copy</span>'}
-      </div>
+      <h2>🎨 ${t('Look, language and region')}</h2>
+      <div class="muted" style="margin-bottom:8px">${t('The theme follows your device until you pick one. Font, language and region are shared by every app on this site.')}</div>
+      <app-theme-picker></app-theme-picker>
+      <app-font-picker></app-font-picker>
     </div>
     <div class="card">
-      <h2>💾 Data</h2>
+      <h2>💾 ${t('Data')}</h2>
       <div class="btn-row">
-        <button class="btn" id="set-export">⬇ Export JSON</button>
-        <button class="btn" id="set-import">⬆ Import JSON</button>
-        <button class="btn" id="set-csv">⬇ Export CSV</button>
-        <button class="btn" id="set-copy">📋 Copy summary</button>
-        ${navigator.share ? '<button class="btn" id="set-share">📤 Share summary</button>' : ''}
-        <button class="btn" id="set-reseed">🌱 Re-seed plans</button>
-        <button class="btn danger" id="set-clear">🗑 Clear all data</button>
+        <button class="btn" id="set-export">⬇ ${t('Export JSON')}</button>
+        <button class="btn" id="set-import">⬆ ${t('Import JSON')}</button>
+        <button class="btn" id="set-csv">⬇ ${t('Export CSV')}</button>
+        <button class="btn" id="set-copy">📋 ${t('Copy summary')}</button>
+        ${navigator.share ? `<button class="btn" id="set-share">📤 ${t('Share summary')}</button>` : ''}
+        <button class="btn" id="set-reseed">🌱 ${t('Re-seed plans')}</button>
+        <button class="btn danger" id="set-clear">🗑 ${t('Clear all data')}</button>
       </div>
       <input type="file" id="set-import-file" accept=".json,application/json" style="display:none">
-      <div class="muted" style="margin-top:8px">Everything lives in this browser’s localStorage. Export regularly — the JSON file is your backup.</div>
+      <div class="muted" style="margin-top:8px">${t('Everything lives in this browser’s storage. Export regularly: the JSON file is your backup.')}</div>
     </div>
     ${driveSettingsHtml()}
     <div class="card">
-      <h2>🤝 Practice coach</h2>
-      <div class="muted">Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.</div>
+      <h2>🤝 ${t('Practice coach')}</h2>
+      <div class="muted">${t('Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.')}</div>
       <div class="coach-reply" id="coach-reply" ${getCoachReply() ? '' : 'hidden'}>${esc(getCoachReply())}</div>
       <div id="coach-slot"></div>
     </div>
     <div class="card">
-      <h2>ℹ️ About</h2>
+      <h2>ℹ️ ${t('About')}</h2>
       <div class="about-block">
         <strong>🏹 InsightHunter</strong> · ${APP_BUILD}<br>
-        A single-file practice tracker for meditation, yoga, breathwork & mind-body work —
-        a sibling of <strong>GymTracker315</strong>.<br><br>
-        <strong>Content pack:</strong> ${HAS_CONTENT
-          ? `loaded — ${exercises.length} practices, ${exercises.reduce((n, ex) => n + ((ex.variations || []).length), 0)} variations, ${glossary.length} glossary terms.`
-          : 'none loaded. The app runs standalone; drop a <code>content-pack.js</code> beside it to add a practice library and glossary.'}<br><br>
-        ${HAS_CONTENT ? `<strong>Educational only.</strong> This app is a personal practice log built by a software developer —
-        not a doctor, physiotherapist, or meditation teacher. Its steps, cues, and dosages are educational and
-        may not be right for you; several traditions represented here are normally learned with an experienced
-        teacher. Move gently, never force a stretch or a breath hold, and stop on pain, dizziness, or distress.
-        Consult a qualified professional where appropriate — you use this app entirely at your own risk.<br><br>` : ''}
-        <strong>Privacy:</strong> no account, no servers, no analytics. Your data never leaves your device
-        unless you export it.
+        ${t('A single-file practice tracker for meditation, yoga, breathwork and mind-body work, and a sibling of {sibling}.', { sibling: '<strong>GymTracker315</strong>' })}<br><br>
+        <strong>${t('Content pack:')}</strong> ${HAS_CONTENT
+          ? t('loaded: {practices}, {variations}, {terms}.', {
+            practices: t.n('{n} practice', '{n} practices', exercises.length),
+            variations: t.n('{n} variation', '{n} variations', exercises.reduce((n, ex) => n + ((ex.variations || []).length), 0)),
+            terms: t.n('{n} glossary term', '{n} glossary terms', glossary.length) })
+          : t('none loaded. The app runs on its own. Put a {file} beside it to add a practice library and glossary.', { file: '<code>content-pack.js</code>' })}<br><br>
+        ${HAS_CONTENT ? `<strong>${t('Educational only.')}</strong> ${t('This app is a personal practice log built by a software developer, not a doctor, physiotherapist, or meditation teacher. Its steps, cues, and dosages are educational and may not be right for you. Several traditions represented here are normally learned with an experienced teacher. Move gently, never force a stretch or a breath hold, and stop on pain, dizziness, or distress. Consult a qualified professional where appropriate. You use this app entirely at your own risk.')}<br><br>` : ''}
+        <strong>${t('Privacy:')}</strong> ${t('no account, no servers, no analytics. Your data never leaves your device unless you export it.')}
       </div>
     </div>`;
   $('set-bell').addEventListener('change', (e) => { state.sound.bell = e.target.checked; saveState(); });
@@ -1858,12 +1870,11 @@ function renderSettings() {
   $('set-haptics').addEventListener('change', (e) => { state.sound.haptics = e.target.checked; saveState(); if (e.target.checked && navigator.vibrate) navigator.vibrate(180); });
   $('set-goal').addEventListener('change', (e) => { state.goal.weeklyMin = Math.max(10, Math.min(2000, +e.target.value || 90)); saveState(); });
   $('set-rem-time').addEventListener('change', (e) => { state.reminder.time = e.target.value; saveState(); });
-  $('set-rem-ics').addEventListener('click', () => { state.reminder.time = $('set-rem-time').value || '07:00'; saveState(); downloadBlob('insight-hunter-reminder.ics', reminderIcs(), 'text/calendar'); toast('Reminder saved — open it to add it to your calendar'); });
-  const fontSel = $('set-font');
-  if (fontSel) fontSel.addEventListener('change', (e) => window.appFont.set(e.target.value));
+  $('set-rem-ics').addEventListener('click', () => { state.reminder.time = $('set-rem-time').value || '07:00'; saveState(); downloadBlob('insight-hunter-reminder.ics', reminderIcs(), 'text/calendar'); toast(t('Reminder saved. Open it to add it to your calendar.')); });
+
   const badge = $('set-badge');
   if (badge) badge.addEventListener('change', (e) => { state.reminder.badge = e.target.checked; saveState(); updateBadge(); });
-  $('set-csv').addEventListener('click', () => { downloadBlob('insight-hunter-' + todayStr() + '.csv', csvText(), 'text/csv'); toast('CSV exported'); });
+  $('set-csv').addEventListener('click', () => { downloadBlob('insight-hunter-' + todayStr() + '.csv', csvText(), 'text/csv'); toast(t('CSV exported')); });
   const share = $('set-share');
   if (share) share.addEventListener('click', () => navigator.share({ title: 'InsightHunter', text: summaryText() }).catch(() => {}));
   $('set-export').addEventListener('click', exportJson);
@@ -1872,7 +1883,7 @@ function renderSettings() {
   bindDriveSettings();
   mountCoach($('coach-slot'));
   $('set-copy').addEventListener('click', copySummary);
-  $('set-reseed').addEventListener('click', () => { state.seededPlanIds = []; state.plans = state.plans.filter((pl) => !pl.seeded); seedPlans(); toast('Seed plans restored'); });
+  $('set-reseed').addEventListener('click', () => { state.seededPlanIds = []; state.plans = state.plans.filter((pl) => !pl.seeded); seedPlans(); toast(t('Seed plans restored')); });
   $('set-clear').addEventListener('click', clearAll);
 }
 function downloadBlob(name, text, type) {
@@ -1903,8 +1914,8 @@ function reminderIcs() {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//InsightHunter//EN', 'BEGIN:VEVENT',
     'UID:insight-hunter-daily-' + hhmm + '@insight-hunter', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
     'DTSTART:' + todayStr().replace(/-/g, '') + 'T' + hhmm, 'DURATION:PT15M', 'RRULE:FREQ=DAILY',
-    'SUMMARY:Sit — InsightHunter', 'DESCRIPTION:Your daily practice. Open the app: ' + url, 'URL:' + url,
-    'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:Time to sit', 'END:VALARM',
+    'SUMMARY:' + t('Sit: InsightHunter'), 'DESCRIPTION:' + t('Your daily practice. Open the app: {url}', { url: url }), 'URL:' + url,
+    'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t('Time to sit'), 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 function updateBadge() {
@@ -1917,24 +1928,25 @@ function exportJson() {
   state.backupNudgedAt = 0;
   saveState();
   downloadBlob('insight-hunter-backup-' + todayStr() + '.json', backupPayload());
-  toast('Backup exported');
+  toast(t('Backup exported'));
 }
 async function importJson(e) {
   const file = e.target.files[0];
   e.target.value = '';
   if (!file) return;
   let obj;
-  try { obj = JSON.parse(await file.text()); } catch (err) { toast('Not a valid JSON file'); return; }
-  await applyBackup(obj, 'Import backup');
+  try { obj = JSON.parse(await file.text()); } catch (err) { toast(t('Not a valid JSON file')); return; }
+  await applyBackup(obj, t('Import backup'));
 }
 /* one restore path for a file on disk and a file in Drive */
 async function applyBackup(obj, title) {
   const imp = obj && obj.app === 'InsightHunter' ? obj.state : (obj && Array.isArray(obj.sessions) ? obj : null);
-  if (!imp) { toast('Not an InsightHunter backup'); return false; }
+  if (!imp) { toast(t('Not an InsightHunter backup')); return false; }
   const mode = await choiceDialog({
     title: title,
-    msg: (imp.sessions || []).length + ' sessions · ' + (imp.plans || []).length + ' plans found.\n\nMerge keeps everything from both (imported wins on conflicts). Overwrite replaces all current data.',
-    buttons: [{ label: 'Merge', value: 'merge', kind: 'primary' }, { label: 'Overwrite', value: 'overwrite', kind: 'danger' }, { label: 'Cancel', value: null }],
+    msg: t('Found: {sessions} · {plans}.', { sessions: t.n('{n} session', '{n} sessions', (imp.sessions || []).length), plans: t.n('{n} plan', '{n} plans', (imp.plans || []).length) })
+      + '\n\n' + t('Merge keeps everything from both (imported wins on conflicts). Overwrite replaces all current data.'),
+    buttons: [{ label: t('Merge'), value: 'merge', kind: 'primary' }, { label: t('Overwrite'), value: 'overwrite', kind: 'danger' }, { label: t('Cancel'), value: null }],
   });
   if (!mode) return false;
   if (mode === 'overwrite') {
@@ -1961,7 +1973,7 @@ async function applyBackup(obj, title) {
   saveState();
   renderAll();
   renderLibrary();
-  toast(title + ' complete (' + mode + ')');
+  toast(mode === 'merge' ? t('{title} complete (merged)', { title: title }) : t('{title} complete (overwritten)', { title: title }));
   return true;
 }
 function summaryText() {
@@ -1971,30 +1983,32 @@ function summaryText() {
   const recent = Object.entries(days).sort((a, b) => b[0] < a[0] ? -1 : 1).slice(0, 14);
   const feels = state.sessions.map((x) => x.feel).filter((f) => f >= 1 && f <= 5);
   const lines = [
-    'InsightHunter practice summary — ' + todayStr(),
-    'Total: ' + fmtMin(totalMin) + ' across ' + state.sessions.length + ' sessions · streak ' + s.current + 'd (best ' + s.best + 'd)',
-    feels.length ? 'Average feel: ' + (feels.reduce((a, b) => a + b, 0) / feels.length).toFixed(1) + '/5 over ' + feels.length + ' rated sessions' : '',
+    t('InsightHunter practice summary: {day}', { day: todayStr() }),
+    t.n('Total: {time} across {n} session · streak {streak} (best {best})', 'Total: {time} across {n} sessions · streak {streak} (best {best})',
+      state.sessions.length, { time: fmtMin(totalMin), streak: t('{n}d', { n: s.current }), best: t('{n}d', { n: s.best }) }),
+    feels.length ? t.n('Average feel: {avg}/5 over {n} rated session', 'Average feel: {avg}/5 over {n} rated sessions', feels.length,
+      { avg: fmtNum(feels.reduce((a, b) => a + b, 0) / feels.length, 1, 1) }) : '',
     '',
-    'Last 14 practiced days:',
+    t('Last 14 practiced days:'),
     ...recent.map(([d, m]) => '  ' + d + '  ' + fmtMin(m)),
   ];
   return lines.join('\n');
 }
 function copySummary() {
   const text = summaryText();
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('Summary copied'), () => toast('Copy failed'));
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(t('Summary copied')), () => toast(t('Copy failed')));
   else {
     const ta = document.createElement('textarea');
     ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('Summary copied'); } catch (e) { toast('Copy failed'); }
+    try { document.execCommand('copy'); toast(t('Summary copied')); } catch (e) { toast(t('Copy failed')); }
     ta.remove();
   }
 }
 const appKeys = () => [STORAGE_KEY, PENDING_KEY, TAB_KEY, TIMER_KEY, LIBVIEW_KEY, LIBSORT_KEY, COACH_KEY, COWORK_STATE_KEY];
 async function clearAll() {
-  const a = await choiceDialog({ title: 'Clear all data?', msg: 'Sessions, plans, favorites and settings will be erased from this device. Your other apps on this site keep their data, and any Google Drive backup is not touched.', buttons: [{ label: 'Continue', value: true, kind: 'danger' }, { label: 'Cancel', value: false }] });
+  const a = await choiceDialog({ title: t('Clear all data?'), msg: t('Sessions, plans, favorites and settings will be erased from this device. Your other apps on this site keep their data, and any Google Drive backup is not touched.'), buttons: [{ label: t('Continue'), value: true, kind: 'danger' }, { label: t('Cancel'), value: false }] });
   if (!a) return;
-  const b = await choiceDialog({ title: 'Really erase everything?', msg: 'This cannot be undone. Export a backup first if in doubt.', buttons: [{ label: 'Erase it all', value: true, kind: 'danger' }, { label: 'Cancel', value: false }] });
+  const b = await choiceDialog({ title: t('Really erase everything?'), msg: t('This cannot be undone. Export a backup first if in doubt.'), buttons: [{ label: t('Erase it all'), value: true, kind: 'danger' }, { label: t('Cancel'), value: false }] });
   if (!b) return;
   // Only this app's own keys: every app shares this origin, so never wipe the whole store.
   appKeys().forEach((k) => localStorage.removeItem(k));
@@ -2004,7 +2018,7 @@ async function clearAll() {
   seedPlans();
   renderAll();
   renderLibrary();
-  toast('All data cleared — Drive backup untouched');
+  toast(t('All data cleared. Drive backup untouched.'));
 }
 
 /* ==================================================================
@@ -2073,9 +2087,9 @@ function setCoachReply(text) {
   if (out) { out.textContent = text; out.hidden = !text; }
 }
 const COACH_CHANNEL = {
-  label: 'Practice coach',
-  preview: (r) => [{ id: 'reply', label: 'Show this advice in Settings (replaces the current note)', detail: coachReplyText(r).slice(0, 600) }],
-  apply: (r) => { const prev = getCoachReply(); setCoachReply(coachReplyText(r)); return { summary: 'new coach note shown', undo: { prev } }; },
+  get label() { return t('Practice coach'); }, // read when the panel draws, so it is in the reader's language
+  preview: (r) => [{ id: 'reply', label: t('Show this advice in Settings (replaces the current note)'), detail: coachReplyText(r).slice(0, 600) }],
+  apply: (r) => { const prev = getCoachReply(); setCoachReply(coachReplyText(r)); return { summary: t('New coach note shown'), undo: { prev } }; },
   undo: (d) => setCoachReply((d && d.prev) || ''),
 };
 function coachBrief() {
@@ -2094,7 +2108,7 @@ function mountCoach(slot) {
     _coachHost = document.createElement('div');
     _coachHost.id = 'coach-host';
     loadCowork().then((cw) => {
-      if (!cw) { _coachHost.textContent = 'The cowork panel loads on the hosted copy, when online.'; return; }
+      if (!cw) { _coachHost.textContent = t('The cowork panel loads on the hosted copy, when online.'); return; }
       cw.mount(_coachHost, {
         app: 'insightmaster', manifest: COWORK_MANIFEST, files: coachFiles,
         apply: (_ch, r) => COACH_CHANNEL.apply(r), // v1 fallback
@@ -2113,7 +2127,7 @@ let glossSearch = '';
 let glossCat = 'all';
 function renderGlossCats() {
   const el = $('gloss-cat-filter');
-  el.innerHTML = glossaryCategories.map((c) => `<div class="gloss-cat-pill ${c.id === glossCat ? 'active' : ''}" data-cat="${c.id}" tabindex="0" role="button" aria-pressed="${c.id === glossCat}">${c.label}</div>`).join('');
+  el.innerHTML = glossaryCategories.map((c) => `<div class="gloss-cat-pill ${esc(c.id === glossCat ? 'active' : '')}" data-cat="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${esc(c.id === glossCat)}">${esc(c.label)}</div>`).join('');
   el.querySelectorAll('.gloss-cat-pill').forEach((p) => {
     p.addEventListener('click', () => { glossCat = p.dataset.cat; renderGlossCats(); renderGlossary(); });
   });
@@ -2129,8 +2143,8 @@ function renderGlossary() {
   filtered.sort((a, b) => a.term.toLowerCase().localeCompare(b.term.toLowerCase()));
   if (filtered.length === 0) {
     body.innerHTML = glossary.length
-      ? '<div class="gloss-no-results">No terms match. Try a different search or category.</div>'
-      : '<div class="gloss-no-results">No content pack loaded — the glossary lives in <code>content-pack.js</code>.</div>';
+      ? `<div class="gloss-no-results">${t('No terms match. Try a different search or category.')}</div>`
+      : `<div class="gloss-no-results">${t('No content pack loaded. The glossary lives in {file}.', { file: '<code>content-pack.js</code>' })}</div>`;
     return;
   }
   const groups = {};
@@ -2142,7 +2156,7 @@ function renderGlossary() {
   const letters = Object.keys(groups).sort((a, b) => (a === '#' ? -1 : b === '#' ? 1 : a.localeCompare(b)));
   const catLabels = {}; // glossary category vocabulary also comes from the pack
   glossaryCategories.forEach((c) => { catLabels[c.id] = c.label; });
-  body.innerHTML = `<div class="gloss-count">${filtered.length} term${filtered.length === 1 ? '' : 's'}</div>` +
+  body.innerHTML = `<div class="gloss-count">${esc(t.n('{n} term', '{n} terms', filtered.length))}</div>` +
     letters.map((L) => `
       <div class="gloss-letter-header">${L}</div>
       ${groups[L].map((g) => `
@@ -2171,6 +2185,11 @@ function closeGloss() {
 /* ==================================================================
    BOOT
    ================================================================== */
+/* font.js loads the reader's language after the first paint; redraw everything once it lands */
+document.addEventListener('app-language-ready', () => {
+  if (window.appFont && appFont.lang() === 'en') return; // English is what is already on screen
+  renderMegaFilter(); renderSubFilters(); renderLibrary(); renderGlossCats(); renderGlossary(); renderAll();
+});
 function boot() {
   $('build-stamp').textContent = APP_BUILD;
   seedPlans();
@@ -2224,7 +2243,7 @@ function boot() {
   if (location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').then((reg) => {
       // a new build installed behind the running one: offer the reload instead of waiting for the next launch
-      const offer = () => toast('Update ready', () => { if (reg.waiting) reg.waiting.postMessage('skipWaiting'); location.reload(); }, 'Reload');
+      const offer = () => toast(t('Update ready'), () => { if (reg.waiting) reg.waiting.postMessage('skipWaiting'); location.reload(); }, t('Reload'));
       if (reg.waiting && navigator.serviceWorker.controller) offer();
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;

@@ -61,8 +61,12 @@ toast, and the app asks the browser for persistent storage so years of history a
 - **Keyboard & touch** — every control is focusable and operable from the keyboard (`/` searches,
   Enter opens, Escape closes), sheets trap and restore focus, and the phone's back button closes
   the open sheet instead of leaving the app. Deletions offer **Undo** rather than a confirmation.
-- **Font** — Atkinson Hyperlegible by default, with a reader-chosen font under Settings that is
-  shared by every app on this site.
+- **Font, language and region** — Atkinson Hyperlegible by default, and the interface in English
+  plus 16 machine-translated languages (French, Spanish, Portuguese, Italian, Croatian, German,
+  Mandarin, Ukrainian, Esperanto, Swahili, Hindi, Bengali, Indonesian, Urdu, Persian, Arabic), with
+  right-to-left layout for Arabic, Persian and Urdu. Dates, the calendar and numbers follow the
+  reader's region and first day of the week. All of it is chosen once, under Settings, for every
+  app on this site. The practice library's own text stays in English.
 - **Data** — JSON export/import (merge or overwrite), CSV export, copy or share a text summary, and an
   optional [Google Drive backup](#privacy).
 
@@ -153,10 +157,25 @@ npm run icons           # regenerate the PWA icons
 `insight-hunter.html` is **generated** — edit `src/` or `content/starter.json` and rebuild; don't
 edit it directly.
 
+### Translations
+
+Interface text is written in English straight into the code, as `t('Logged {name}', { name })`,
+`t.n('{n} day', '{n} days', count)` for plurals, or `data-t` / `data-t-attr` in static HTML; the
+English is the key. font.js loads the reader's language. Whenever English text changes:
+
+```sh
+node ../CoworkSyncHub/i18n.mjs extract .   # refresh locales/en.json
+node ../CoworkSyncHub/i18n.mjs todo .      # write locales/_todo/<lang>.json with what is missing
+# translate every value in the _todo files, keeping {placeholders}
+node ../CoworkSyncHub/i18n.mjs merge .
+node ../CoworkSyncHub/i18n.mjs check .
+```
+
 ```
 insight-hunter.html       the app (generated)
 index.html                hands the site root off to the app (GitHub Pages)
 whatsnew.json             what's new, newest first; shown once after an update
+locales/                  en.json (extracted) + 16 machine translations; see "Translations" below
 content/starter.json      the practice module that ships
 content-pack.js           empty placeholder; replace to load your own library
 src/shell.html            HTML + CSS shell

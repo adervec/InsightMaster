@@ -60,6 +60,26 @@ test('on an authorized origin the built-in Drive client id is offered', async ({
   expect(googleHits, 'sign-in must wait for a click').toEqual([]);
 });
 
+test('the interface follows the shared language, and Arabic lays out right to left', async ({ page }) => {
+  const fr = await (await page.request.get(BASE + 'locales/fr.json')).json();
+  expect(fr['Library']).toBeTruthy();
+  await page.goto(APP);
+  await page.evaluate(() => { localStorage.setItem('maker-lang', 'fr'); localStorage.setItem('maker-mt-ack:fr', '1'); });
+  await page.reload();
+  await expect(page.locator('#tab-library span')).toHaveText(fr['Library']);
+  await page.click('.tab[data-tab="practice"]');
+  await expect(page.locator('#begin-btn')).toHaveText(fr['Begin Practice']);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+
+  await page.evaluate(() => { localStorage.setItem('maker-lang', 'ar'); localStorage.setItem('maker-mt-ack:ar', '1'); });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  const ar = await (await page.request.get(BASE + 'locales/ar.json')).json();
+  await expect(page.locator('#tab-settings span')).toHaveText(ar['Settings']);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false); // no sideways scroll in RTL
+  await page.evaluate(() => localStorage.removeItem('maker-lang'));
+});
+
 test('all manifest icons and the touch icon resolve', async ({ page, request }) => {
   await page.goto(APP);
   for (const file of ['icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'apple-touch-icon.png']) {

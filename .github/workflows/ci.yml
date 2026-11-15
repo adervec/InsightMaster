@@ -7,6 +7,9 @@ on:
 
 # House standard: nothing reaches the live site unless the checks passed.
 # (Repo Settings -> Pages -> Source is "GitHub Actions".)
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true

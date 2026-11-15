@@ -486,12 +486,13 @@ test('house font: Atkinson Hyperlegible by default, and the Settings choice chan
   const bodyFont = () => page.evaluate(() => getComputedStyle(document.body).fontFamily);
   await expect.poll(bodyFont).toMatch(/^"?Atkinson Hyperlegible/);
   await page.click('.tab[data-tab="settings"]');
-  await page.selectOption('#set-font', 'serif');
+  const fontSel = page.locator('app-font-picker select').filter({ has: page.locator('option[value="serif"]') });
+  await fontSel.selectOption('serif');
   await expect.poll(bodyFont).toMatch(/^Georgia/);
   await page.reload();
   await expect.poll(bodyFont).toMatch(/^Georgia/);
   await page.click('.tab[data-tab="settings"]');
-  await expect(page.locator('#set-font')).toHaveValue('serif');
+  await expect(page.locator('app-font-picker select').filter({ has: page.locator('option[value="serif"]') })).toHaveValue('serif');
 });
 
 test('erase everything removes only this app’s keys, confirms first, and says Drive is untouched', async ({ page }) => {
@@ -574,4 +575,18 @@ test('practice coach: the panel mounts in Settings, sends only the log, and a re
   await page.evaluate((d) => COACH_CHANNEL.undo(d), done.undo);
   await expect(page.locator('#coach-reply')).toBeHidden();
   expect((await page.evaluate(() => coachBrief())).markdown).toContain('Streak');
+});
+
+test('house themes: picking Light repaints the app, and the choice sticks', async ({ page }) => {
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.click('.tab[data-tab="settings"]');
+  await expect(page.locator('app-theme-picker select')).toBeVisible();
+  await page.locator('app-theme-picker select').selectOption('dark');
+  const dark = await bg();
+  await page.locator('app-theme-picker select').selectOption('light');
+  await expect.poll(bg).not.toBe(dark);
+  const lum = (c) => c.match(/\d+/g).slice(0, 3).reduce((a, b) => a + +b, 0);
+  expect(lum(await bg())).toBeGreaterThan(lum(dark)); // light really is lighter
+  await page.reload();
+  await expect.poll(bg).not.toBe(dark);
 });
