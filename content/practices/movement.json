@@ -1,0 +1,1230 @@
+{
+ "_readme": "Mindful movement: eating, tea, walking, stretching, desk yoga, hip opening, tai chi warm-up. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "mindful-eating",
+   "title": "Mindful Eating",
+   "tag": "Mindful movement • Senses",
+   "mega": "movement",
+   "icon": "cup",
+   "keywords": "mindful eating raisin exercise food taste senses slow lunch snack mbsr",
+   "quickCue": "Eat a few mouthfuls slowly, with full attention: look, smell, taste and swallow as if for the first time.",
+   "source": "Taught in MBSR (the raisin exercise is its first practice)",
+   "caution": "If food, weight or eating is a painful subject for you, skip this one or use a drink instead, and stop if it stirs up distress. Choose something you can eat safely.",
+   "needs": [
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "chair"
+   ],
+   "prompt": "What did you notice about the food that you usually miss?",
+   "general": {
+    "setup": [
+     "Choose a small portion of something simple: a piece of fruit, a few nuts, a square of chocolate",
+     "Sit at a table with no screen, book or phone in front of you",
+     "Put the food on a plate or in your palm"
+    ],
+    "movement": [
+     {
+      "t": "Look at the food as if you had never seen it before: colour, shape, light and shadow",
+      "s": 20
+     },
+     {
+      "t": "Pick it up and feel its weight, texture and temperature",
+      "s": 15
+     },
+     {
+      "t": "Bring it to your nose and notice the smell, and anything that happens in your mouth",
+      "s": 15
+     },
+     {
+      "t": "Place it in your mouth without chewing. Notice the first taste",
+      "s": 15
+     },
+     {
+      "t": "Chew slowly, a few times, and notice how the taste and texture change",
+      "s": 30
+     },
+     {
+      "t": "Notice the urge to swallow before you swallow",
+      "s": 10
+     },
+     {
+      "t": "Swallow, and follow the sensation as far as you can",
+      "s": 10
+     },
+     {
+      "t": "Pause before the next mouthful and notice any after-taste",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Turning it into a diet exercise. The point is attention, not eating less",
+     "Judging the food or yourself instead of just noticing",
+     "Trying to do a whole meal this way on day one. A few mouthfuls is plenty"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One mouthful",
+     "goal": {
+      "sessions": 3,
+      "minutes": 3
+     },
+     "check": "Did you notice the urge to swallow before you swallowed?"
+    },
+    {
+     "name": "First five mouthfuls",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you put the food down between mouthfuls?"
+    },
+    {
+     "name": "A whole snack or course",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "eat-raisin",
+     "title": "The Raisin Exercise",
+     "best": "Start Here",
+     "cue": "One raisin, five minutes. The classic first exercise of mindfulness courses.",
+     "setup": [
+      "Take one raisin (or a grape, nut or small piece of fruit)",
+      "Sit comfortably with it in your palm"
+     ],
+     "movement": [
+      "Look at the raisin closely: the ridges, the colour, where light catches it",
+      "Roll it between your fingers and notice the texture",
+      "Hold it to your ear and squeeze gently; listen",
+      "Smell it",
+      "Place it on your tongue and leave it there for a few breaths",
+      "Bite once and notice the burst of taste",
+      "Chew slowly until it is completely broken down",
+      "Swallow, and notice what is left behind"
+     ],
+     "mistakes": [
+      "Rushing to the eating part",
+      "Feeling silly and stopping. Silly is fine; keep going"
+     ],
+     "programming": {
+      "Time": "5 min"
+     },
+     "tip": "Most people are surprised how much taste there is in one raisin. That surprise is the lesson."
+    },
+    {
+     "id": "eat-first-bites",
+     "title": "First Five Bites",
+     "best": "Daily Meals",
+     "cue": "Eat the first five mouthfuls of any meal with full attention, then carry on as normal.",
+     "setup": [
+      "Sit down with your meal before picking up the phone"
+     ],
+     "movement": [
+      "Take one breath and look at the plate",
+      "Notice the smells before the first bite",
+      "Take one mouthful and put the fork down",
+      "Chew slowly, noticing taste and texture",
+      "Swallow, then pick up the fork for the next mouthful",
+      "Repeat for five mouthfuls",
+      "Carry on eating normally, or keep going if you like"
+     ],
+     "mistakes": [
+      "Holding the next forkful ready while still chewing",
+      "Making it a rule for every meal and then giving up"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "eat-mindful-drink",
+     "title": "A Mindful Drink",
+     "best": "At Work",
+     "cue": "A glass of water or a coffee, sipped slowly with attention, as a short break.",
+     "setup": [
+      "Pour a drink and sit away from your desk if you can"
+     ],
+     "movement": [
+      "Feel the warmth or coolness of the cup in your hands",
+      "Notice the smell",
+      "Take a small sip and hold it in your mouth for a moment",
+      "Swallow and feel it go down",
+      "Put the cup down between sips",
+      "Finish with one breath before going back to work"
+     ],
+     "mistakes": [
+      "Answering messages between sips"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tea-meditation",
+   "title": "Tea Meditation",
+   "tag": "Mindful movement • Senses",
+   "mega": "movement",
+   "icon": "cup",
+   "keywords": "tea meditation cup ritual slow break making tea pour sip senses calm",
+   "quickCue": "Make and drink a cup of tea slowly, letting each step, from the kettle to the last sip, be the whole of your attention.",
+   "source": "A slow-attention practice used in mindfulness courses",
+   "caution": "Take care with boiling water; never close your eyes while pouring.",
+   "needs": [
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged"
+   ],
+   "prompt": "Which part of making or drinking the tea held your attention most easily?",
+   "general": {
+    "setup": [
+     "Choose a tea you like, or hot water with lemon",
+     "Clear a small space at a table",
+     "Leave your phone in another room"
+    ],
+    "movement": [
+     {
+      "t": "Fill the kettle and listen to the water as it pours",
+      "s": 20
+     },
+     {
+      "t": "While it heats, stand still and feel your feet on the floor",
+      "s": 40
+     },
+     {
+      "t": "Pour the water slowly over the tea, watching the colour change",
+      "s": 20
+     },
+     {
+      "t": "Sit down and hold the cup in both hands. Feel the warmth",
+      "s": 30
+     },
+     {
+      "t": "Breathe in the steam and notice the smell",
+      "s": 20
+     },
+     {
+      "t": "Take a small sip and notice taste, temperature and the swallow",
+      "s": 30
+     },
+     {
+      "t": "Set the cup down between sips, and rest your hands",
+      "s": 40
+     },
+     {
+      "t": "When the cup is empty, sit for one more breath before you get up",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Planning your day while you drink",
+     "Waiting for a special feeling. A cup of tea, noticed, is the whole thing",
+     "Scalding yourself by sipping too soon"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One cup, noticed",
+     "goal": {
+      "sessions": 3,
+      "minutes": 5
+     },
+     "check": "Did you set the cup down between sips?"
+    },
+    {
+     "name": "From kettle to last sip",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Did the making count as part of the practice?"
+    },
+    {
+     "name": "A daily tea break",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "tea-one-cup",
+     "title": "One Cup",
+     "best": "Start Here",
+     "cue": "Just the drinking: sit with a ready cup and drink it slowly.",
+     "setup": [
+      "Make the tea however you like",
+      "Sit down with it"
+     ],
+     "movement": [
+      "Hold the cup and feel its warmth",
+      "Notice the colour and the steam",
+      "Smell the tea",
+      "Take a small sip and hold it a moment",
+      "Swallow and feel the warmth go down",
+      "Put the cup down and take one breath",
+      "Repeat until the cup is empty"
+     ],
+     "mistakes": [
+      "Gulping because it has gone cold. Lukewarm tea noticed is still tea noticed"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "tea-full-making",
+     "title": "Kettle to Cup",
+     "best": "Weekend",
+     "cue": "The whole process, every step done slowly and on purpose.",
+     "setup": [
+      "Have the tea, the cup and the kettle ready to hand"
+     ],
+     "movement": [
+      "Fill the kettle, listening to the water",
+      "Stand and wait while it heats, feeling your feet and breath",
+      "Notice the sound change as it nears the boil",
+      "Pour slowly, watching the steam",
+      "Wait while it steeps, without doing anything else",
+      "Carry the cup to your seat with both hands",
+      "Drink it slowly, setting the cup down between sips"
+     ],
+     "mistakes": [
+      "Filling the waiting time with a quick task"
+     ],
+     "programming": {
+      "Time": "12 min"
+     }
+    },
+    {
+     "id": "tea-shared",
+     "title": "Shared Quiet Cup",
+     "best": "With Others",
+     "cue": "Drink tea with a friend or colleague and agree to the first few minutes in silence.",
+     "setup": [
+      "Agree beforehand: the first five minutes are quiet"
+     ],
+     "movement": [
+      "Pour for each other",
+      "Hold your cups and take a breath together",
+      "Drink slowly, each at your own pace",
+      "Notice sounds, the warmth and the other person sitting there",
+      "When five minutes are up, say one thing you noticed"
+     ],
+     "mistakes": [
+      "Laughing it off. A short awkward silence soon passes"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "walking-meditation",
+   "title": "Walking Meditation",
+   "tag": "Mindful movement • Walking",
+   "mega": "movement",
+   "icon": "walk",
+   "keywords": "walking meditation mindful walk steps feet slow outdoor indoor counted pace mbsr",
+   "quickCue": "Walk a little slower than usual and rest your attention on the feeling of each step, coming back to the feet whenever you drift.",
+   "source": "Taught in MBSR and most mindfulness courses",
+   "caution": "Keep your eyes open and walk somewhere safe and level. If your balance is unsteady, walk near a wall or hold a rail, and use the natural-pace version.",
+   "needs": [
+    "calm",
+    "focus",
+    "energy"
+   ],
+   "seats": [
+    "walking",
+    "standing"
+   ],
+   "prompt": "What did you notice about walking that you usually miss?",
+   "general": {
+    "setup": [
+     "Find a clear path, indoors or out: ten to twenty steps long is enough",
+     "Wear flat shoes, or go barefoot on a safe floor",
+     "Stand at one end and let your arms hang or rest your hands lightly in front"
+    ],
+    "movement": [
+     {
+      "t": "Stand still for a few breaths and feel the weight in your feet",
+      "s": 20
+     },
+     {
+      "t": "Shift your weight onto the left foot and feel the right foot lighten",
+      "s": 15
+     },
+     {
+      "t": "Lift the right foot, move it forward and place it down",
+      "s": 20
+     },
+     {
+      "t": "Feel the weight roll onto it, then lift the left foot",
+      "s": 20
+     },
+     {
+      "t": "Keep walking at an easy, steady pace, attention on the soles of the feet",
+      "s": 120
+     },
+     {
+      "t": "When the mind wanders, notice it and come back to the next step",
+      "s": 60
+     },
+     {
+      "t": "At the end of the path, stop, stand, and turn around slowly",
+      "s": 15
+     },
+     {
+      "t": "Walk back the same way, and finish by standing still for a few breaths",
+      "s": 60
+     }
+    ],
+    "mistakes": [
+     "Looking down at your feet the whole time. Feel them; let the eyes rest ahead",
+     "Walking so slowly that you wobble",
+     "Trying to walk \"correctly\". Ordinary walking, noticed, is the practice"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you come back to your feet when you noticed you had drifted?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Could you feel each step land?"
+    },
+    {
+     "name": "Twenty minutes",
+     "goal": {
+      "sessions": 7,
+      "minutes": 20
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "walk-slow-indoor",
+     "title": "Slow Indoor Walk",
+     "best": "Start Here",
+     "cue": "A short path indoors, walked slowly: lifting, moving, placing.",
+     "setup": [
+      "Clear a path of ten steps in a hallway or room",
+      "Stand at one end, eyes open and soft on the floor a few metres ahead"
+     ],
+     "movement": [
+      "Feel both feet on the floor",
+      "Slowly lift the right heel, then the whole foot",
+      "Move the foot forward",
+      "Place it down, heel first, and feel the contact",
+      "Shift the weight onto it",
+      "Repeat with the left foot",
+      "At the end, stop, turn slowly and walk back"
+     ],
+     "mistakes": [
+      "Holding the breath to keep balance. Let it flow; slow down a little less if you wobble"
+     ],
+     "programming": {
+      "Time": "10 min"
+     },
+     "tip": "Silently noting \"lifting, moving, placing\" can help keep attention on the feet."
+    },
+    {
+     "id": "walk-natural-outdoor",
+     "title": "Natural-Pace Outdoor Walk",
+     "best": "Everyday",
+     "cue": "Your usual walking speed, outside, with attention on your feet and then on the world around you.",
+     "setup": [
+      "Choose a safe route: a park, a quiet street, the walk to the shop",
+      "Leave your headphones off"
+     ],
+     "movement": [
+      "Walk at your normal pace",
+      "For the first few minutes, feel your feet meet the ground",
+      "Then notice your arms swinging and the movement of the whole body",
+      "Widen to sounds around you",
+      "Then to what you can see: colours, light, movement",
+      "Whenever you get lost in thought, come back to the feet",
+      "Finish by standing still for a few breaths"
+     ],
+     "mistakes": [
+      "Losing track of traffic. Safety first; open attention includes the road"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    },
+    {
+     "id": "walk-counted-steps",
+     "title": "Counted Steps",
+     "best": "Busy Mind",
+     "cue": "Count steps one to ten and start again; match them to the breath if that feels easy.",
+     "setup": [
+      "Use an indoor path or a quiet route"
+     ],
+     "movement": [
+      "Begin walking at a comfortable pace",
+      "Count each step silently, one to ten",
+      "At ten, start again at one",
+      "If you lose count, start again at one without fuss",
+      "If it feels natural, notice how many steps fit into one in-breath and one out-breath",
+      "Let the count go for the last minute and just walk"
+     ],
+     "mistakes": [
+      "Changing your breathing to fit the steps. Let the breath stay natural"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-stretching",
+   "title": "Mindful Stretching",
+   "tag": "Mindful movement • Stretch",
+   "mega": "movement",
+   "icon": "standing",
+   "keywords": "mindful stretching gentle stretch standing body movement mbsr yoga easy morning",
+   "quickCue": "A few gentle standing stretches, done slowly, with attention on the sensations rather than on how far you go.",
+   "source": "Taught in MBSR as mindful movement",
+   "caution": "Move only within a comfortable range. Stretch to mild tension, never to pain, and stop if anything hurts. If you have a back, neck or shoulder injury, skip that movement or check with your doctor first.",
+   "needs": [
+    "energy",
+    "reset",
+    "calm"
+   ],
+   "seats": [
+    "standing",
+    "chair"
+   ],
+   "prompt": "Where did you feel the most, and what was it like?",
+   "general": {
+    "setup": [
+     "Stand with feet hip-width apart, knees soft",
+     "Leave enough space to reach your arms out to the sides",
+     "Wear something you can move in"
+    ],
+    "movement": [
+     {
+      "t": "Stand still and feel your feet, legs and the whole body standing",
+      "s": 30
+     },
+     {
+      "t": "Breathing in, slowly raise both arms out to the sides and up overhead",
+      "s": 30
+     },
+     {
+      "t": "Breathing out, lower them slowly back down. Repeat a few times",
+      "s": 45
+     },
+     {
+      "t": "Reach the right arm up and lean gently to the left. Feel the side of the body",
+      "s": 30
+     },
+     {
+      "t": "Come back to centre and repeat on the other side",
+      "s": 30
+     },
+     {
+      "t": "Roll your shoulders slowly backwards, then forwards",
+      "s": 30
+     },
+     {
+      "t": "Let your chin drop slightly towards your chest, then lift it back to level",
+      "s": 30
+     },
+     {
+      "t": "Stand still again and notice how the body feels now",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Pushing for a deeper stretch. Mild is enough",
+     "Holding the breath. Let it move freely",
+     "Rushing through to finish"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you stay within a comfortable range the whole time?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Did you rest and notice the body between movements?"
+    },
+    {
+     "name": "Full sequence",
+     "goal": {
+      "sessions": 7,
+      "minutes": 15
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "stretch-standing",
+     "title": "Standing Sequence",
+     "best": "Start Here",
+     "cue": "Arms up, side bends, shoulder rolls: slow, gentle, noticed.",
+     "setup": [
+      "Stand with feet hip-width apart"
+     ],
+     "movement": [
+      "Feel your feet on the floor",
+      "Raise the arms overhead on an in-breath",
+      "Lower them on an out-breath; repeat three times",
+      "Side bend to the left, then the right",
+      "Shoulder rolls, backwards then forwards",
+      "Stand still and feel the after-effects"
+     ],
+     "mistakes": [
+      "Locking the knees"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "stretch-seated",
+     "title": "Seated Stretches",
+     "best": "Limited Mobility",
+     "cue": "The same slow movements from a chair.",
+     "setup": [
+      "Sit near the front of a sturdy chair, feet flat"
+     ],
+     "movement": [
+      "Feel your seat and feet",
+      "Raise the arms overhead, or as far as is comfortable",
+      "Lower them slowly",
+      "Turn gently to look over the right shoulder, then the left",
+      "Roll the shoulders",
+      "Rest your hands on your thighs and notice the body"
+     ],
+     "mistakes": [
+      "Twisting further by pulling on the chair"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    },
+    {
+     "id": "stretch-morning",
+     "title": "Morning Wake-Up",
+     "best": "Morning",
+     "cue": "Three minutes after getting up: reach, sway and roll the shoulders.",
+     "setup": [
+      "Stand beside the bed or in the kitchen"
+     ],
+     "movement": [
+      "Reach both arms up and stretch long",
+      "Sway gently side to side",
+      "Roll the shoulders",
+      "Shake out the hands",
+      "Take three easy breaths and start your day"
+     ],
+     "mistakes": [
+      "Bouncing into stretches while still stiff"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "desk-yoga",
+   "title": "Desk Yoga",
+   "tag": "Mindful movement • Stretch",
+   "mega": "movement",
+   "icon": "seated",
+   "keywords": "desk yoga office chair stretch work neck shoulders wrists break sitting computer",
+   "quickCue": "A short set of chair stretches for the neck, shoulders, back and wrists, done slowly between tasks.",
+   "source": "Gentle chair yoga used in workplace wellness programmes",
+   "caution": "Keep every movement small and comfortable. Stop if you feel pain, tingling or dizziness. Use a stable chair without wheels, or lock the wheels.",
+   "needs": [
+    "reset",
+    "energy"
+   ],
+   "seats": [
+    "chair"
+   ],
+   "prompt": "Which part of your body needed this most today?",
+   "general": {
+    "setup": [
+     "Push your chair back a little from the desk",
+     "Sit near the front of the seat with both feet flat",
+     "Let your hands rest on your thighs"
+    ],
+    "movement": [
+     {
+      "t": "Sit tall and take three slow breaths",
+      "s": 20
+     },
+     {
+      "t": "Lower your right ear towards your right shoulder. Breathe. Repeat on the left",
+      "s": 30
+     },
+     {
+      "t": "Roll your shoulders slowly backwards five times",
+      "s": 20
+     },
+     {
+      "t": "Interlace your fingers and press your palms forward, rounding the upper back",
+      "s": 20
+     },
+     {
+      "t": "Hold the seat edge and gently arch the chest forward, shoulder blades back",
+      "s": 20
+     },
+     {
+      "t": "Turn gently to the right, one hand on the back of the chair. Breathe. Then the left",
+      "s": 40
+     },
+     {
+      "t": "Circle the wrists slowly in both directions",
+      "s": 20
+     },
+     {
+      "t": "Rest your hands, close your eyes for three breaths, and go back to work",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Cranking the neck. Let the head’s weight do the stretch",
+     "Twisting from the lower back by pulling hard on the chair",
+     "Doing it fast, between emails. Two slow minutes beat ten rushed ones"
+    ]
+   },
+   "stages": [
+    {
+     "name": "A two-minute break",
+     "goal": {
+      "sessions": 5,
+      "minutes": 2
+     },
+     "check": "Did each stretch stay comfortable?"
+    },
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     }
+    },
+    {
+     "name": "Twice a working day",
+     "goal": {
+      "sessions": 10,
+      "minutes": 5
+     },
+     "check": "Did you take a break both morning and afternoon?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "desk-neck-shoulders",
+     "title": "Neck and Shoulders",
+     "best": "Start Here",
+     "cue": "Ear to shoulder, shoulder rolls, chest open.",
+     "setup": [
+      "Sit tall at the front of the chair"
+     ],
+     "movement": [
+      "Drop the right ear towards the right shoulder for three breaths",
+      "Repeat on the left",
+      "Roll the shoulders backwards five times",
+      "Roll them forwards five times",
+      "Clasp the hands behind you, or hold the chair, and open the chest",
+      "Rest and notice"
+     ],
+     "mistakes": [
+      "Lifting the shoulder up to meet the ear"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "desk-back",
+     "title": "Seated Back Release",
+     "best": "Long Sitting",
+     "cue": "Cat and cow in the chair, a gentle twist, a forward fold.",
+     "setup": [
+      "Sit at the front of the chair, hands on knees"
+     ],
+     "movement": [
+      "Breathing in, arch the back and lift the chest",
+      "Breathing out, round the back and drop the chin",
+      "Repeat five times, slowly",
+      "Twist gently right, then left",
+      "Fold forward over the thighs if comfortable, arms hanging",
+      "Roll up slowly, head last"
+     ],
+     "mistakes": [
+      "Folding forward with a sore back. Skip it, or fold only a little"
+     ],
+     "warning": "Skip the forward fold if you have high blood pressure, glaucoma or feel light-headed.",
+     "programming": {
+      "Time": "4 min"
+     }
+    },
+    {
+     "id": "desk-hands-eyes",
+     "title": "Hands and Eyes",
+     "best": "Screen Work",
+     "cue": "Wrist circles, finger stretches and a rest for the eyes.",
+     "setup": [
+      "Take your hands off the keyboard"
+     ],
+     "movement": [
+      "Circle the wrists slowly in both directions",
+      "Spread the fingers wide, then make a soft fist; repeat",
+      "Gently press the palms together in front of the chest",
+      "Look away from the screen to something far away for twenty seconds",
+      "Close the eyes and rest them for a few breaths"
+     ],
+     "mistakes": [
+      "Pulling back on the fingers hard"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hip-opening-sequence",
+   "title": "Hip-Opening Sequence",
+   "tag": "Mindful movement • Stretch",
+   "mega": "movement",
+   "icon": "seated",
+   "keywords": "hip opening hips stretch butterfly figure four lunge forward fold cross-legged sitting prep floor",
+   "quickCue": "A gentle floor sequence (butterfly, figure-four on your back, low lunge, seated forward fold) that slowly prepares the hips for sitting cross-legged.",
+   "source": "Gentle yoga stretches used to prepare for floor sitting",
+   "caution": "The opening must come from the hips, never from the knees: never force or push the knees down. Stop at once if you feel pain in the knee, a pinch in the hip, or pain in the lower back. Skip this if you have a hip or knee injury, or after hip or knee surgery, unless a physiotherapist has said it is fine.",
+   "needs": [
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "lying",
+    "cross-legged"
+   ],
+   "prompt": "How did the left and right hips feel compared with each other?",
+   "general": {
+    "setup": [
+     "Lay out a mat or folded blanket on the floor",
+     "Have a firm cushion or folded blanket to sit on, and one for under the knee in the lunge",
+     "Wear something loose; warm up first by walking around for a minute"
+    ],
+    "movement": [
+     {
+      "t": "Sit on the cushion, soles of the feet together, knees falling out to the sides: butterfly. Let gravity do the work",
+      "s": 60
+     },
+     {
+      "t": "Lie on your back, knees bent. Cross the right ankle over the left knee: figure-four",
+      "s": 15
+     },
+     {
+      "t": "Hold behind the left thigh and draw it gently towards you until you feel the right hip. Keep the right foot flexed",
+      "s": 45
+     },
+     {
+      "t": "Release and repeat with the left ankle over the right knee",
+      "s": 60
+     },
+     {
+      "t": "Come up and step the right foot forward into a low lunge, back knee on the blanket",
+      "s": 15
+     },
+     {
+      "t": "Ease the hips forward until you feel the front of the left hip. Hands on the front thigh or blocks",
+      "s": 45
+     },
+     {
+      "t": "Switch sides",
+      "s": 60
+     },
+     {
+      "t": "Sit with legs out in front, knees soft or bent, and fold forward from the hips only as far as comfortable",
+      "s": 60
+     },
+     {
+      "t": "Lie down on your back for a few breaths and notice the hips",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Pressing the knees down in butterfly. Let them rest where they rest, with cushions under them if they float high",
+     "Feeling it in the knee and carrying on. That means the hip has reached its limit and the knee is taking the strain: back off",
+     "Bouncing or forcing. The hips open over weeks, not in one session",
+     "Holding the breath. Breathe slowly; it helps the muscles let go"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Butterfly and figure-four",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you stay free of any knee pain?"
+    },
+    {
+     "name": "Add the low lunge",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did you stay free of any knee pain?"
+    },
+    {
+     "name": "Full sequence",
+     "goal": {
+      "sessions": 10,
+      "minutes": 15
+     },
+     "check": "Did both sides feel easy and pain-free?"
+    },
+    {
+     "name": "Into the seat",
+     "goal": {
+      "sessions": 10,
+      "minutes": 20
+     },
+     "check": "After the sequence, could you sit cross-legged comfortably for five minutes?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "hips-gentle-start",
+     "title": "Gentle Start",
+     "best": "Start Here",
+     "cue": "Butterfly with support and figure-four on your back. Five minutes, no strain.",
+     "setup": [
+      "Put a cushion under each knee for the butterfly"
+     ],
+     "movement": [
+      "Sit on a cushion, soles together, knees resting on their supports",
+      "Breathe slowly for a minute",
+      "Lie on your back, knees bent",
+      "Cross the right ankle over the left knee and rest there, or draw the left thigh in a little",
+      "Switch sides",
+      "Lie flat and rest"
+     ],
+     "mistakes": [
+      "Removing the knee cushions too early"
+     ],
+     "programming": {
+      "Time": "5 min"
+     },
+     "tip": "If figure-four is too much, just rest the crossed ankle on the bent knee with the standing foot still on the floor."
+    },
+    {
+     "id": "hips-full",
+     "title": "Full Sequence",
+     "best": "Before Sitting",
+     "cue": "All four stretches, each side, then straight into your sit.",
+     "setup": [
+      "Mat, sitting cushion, and a blanket for the lunge knee"
+     ],
+     "movement": [
+      "Butterfly, one minute",
+      "Figure-four on your back, each side",
+      "Low lunge, each side",
+      "Seated forward fold, knees soft",
+      "Rest on your back for a few breaths",
+      "Come up into your meditation seat"
+     ],
+     "mistakes": [
+      "Skipping the warm-up on a cold morning"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    },
+    {
+     "id": "hips-chair",
+     "title": "Chair Version",
+     "best": "Stiff Hips",
+     "cue": "Figure-four and a gentle fold from a chair, for when the floor is too much.",
+     "setup": [
+      "Sit near the front of a sturdy chair, feet flat"
+     ],
+     "movement": [
+      "Rest the right ankle on the left knee",
+      "Sit tall, then lean forward slightly from the hips until you feel the right hip",
+      "Breathe there for a few breaths",
+      "Switch sides",
+      "Spread the feet wide and lean forward with forearms on the thighs",
+      "Sit up slowly"
+     ],
+     "mistakes": [
+      "Pressing down on the raised knee"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tai-chi-warm-up",
+   "title": "Tai Chi Warm-Up",
+   "tag": "Mindful movement • Flowing",
+   "mega": "movement",
+   "icon": "standing",
+   "keywords": "tai chi warm up flowing slow movement balance weight shifting arm circles wave hands like clouds standing",
+   "quickCue": "Slow, flowing standing movements (weight shifting, arm circles and \"wave hands like clouds\") done in time with an easy breath.",
+   "source": "Simple tai chi movements as taught in community and balance classes",
+   "caution": "Keep the knees soft and over the feet; never let them twist. Move within a comfortable range. If your balance is unsteady, stand near a wall or a chair you can touch, or do the arm movements seated.",
+   "needs": [
+    "calm",
+    "energy",
+    "focus"
+   ],
+   "seats": [
+    "standing"
+   ],
+   "prompt": "Did the movement feel smoother at the end than at the start?",
+   "general": {
+    "setup": [
+     "Stand with feet shoulder-width apart, toes forward",
+     "Bend the knees slightly; let the arms hang",
+     "Leave room to reach out to both sides"
+    ],
+    "movement": [
+     {
+      "t": "Stand still and feel the weight spread evenly across both feet",
+      "s": 30
+     },
+     {
+      "t": "Slowly shift your weight to the right foot, then back through the centre to the left",
+      "s": 60
+     },
+     {
+      "t": "Let your arms float up in front to shoulder height as you breathe in, and lower as you breathe out",
+      "s": 60
+     },
+     {
+      "t": "Make slow circles with both arms, in front of the body, one way then the other",
+      "s": 60
+     },
+     {
+      "t": "Wave hands like clouds: shift weight to one side while one hand passes in front of the face and the other in front of the belly; then swap",
+      "s": 120
+     },
+     {
+      "t": "Let the movements get smaller and come to stillness",
+      "s": 30
+     },
+     {
+      "t": "Stand quietly for a few breaths and feel the body",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Locking the knees or letting them collapse inward",
+     "Moving fast. Slower is harder and better",
+     "Lifting the shoulders as the arms rise"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Weight shifting",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did your knees stay soft and pointing over your toes?"
+    },
+    {
+     "name": "Add arm circles",
+     "goal": {
+      "sessions": 5,
+      "minutes": 8
+     }
+    },
+    {
+     "name": "Wave hands like clouds",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Could you keep the movement slow and even?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "taichi-weight-shift",
+     "title": "Weight Shifting",
+     "best": "Start Here",
+     "cue": "Side to side, slowly, feeling the weight travel through the feet.",
+     "setup": [
+      "Stand near a wall or chair if you like"
+     ],
+     "movement": [
+      "Stand with soft knees",
+      "Shift your weight slowly onto the right foot",
+      "Pause and feel the left foot lighten",
+      "Shift slowly back through the centre to the left",
+      "Continue side to side, in time with the breath",
+      "Return to centre and stand still"
+     ],
+     "mistakes": [
+      "Leaning the upper body instead of moving from the legs"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "taichi-clouds",
+     "title": "Wave Hands Like Clouds",
+     "best": "Flow",
+     "cue": "The classic flowing movement: hands pass in front of you like drifting clouds as the weight shifts.",
+     "setup": [
+      "Stand with feet a little wider than shoulders, knees soft"
+     ],
+     "movement": [
+      "Raise the right hand in front of the face, palm in; left hand in front of the belly, palm in",
+      "Shift weight to the right as the body turns gently right",
+      "Swap the hands: left rises, right lowers",
+      "Shift weight to the left as the body turns gently left",
+      "Swap again",
+      "Keep going, slow and continuous",
+      "Let the hands lower and stand still"
+     ],
+     "mistakes": [
+      "Turning the knees with the upper body. The knees stay facing forward"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "taichi-seated",
+     "title": "Seated Flow",
+     "best": "Limited Balance",
+     "cue": "Arm circles and cloud hands from a chair.",
+     "setup": [
+      "Sit at the front of a sturdy chair, feet flat"
+     ],
+     "movement": [
+      "Raise the arms in front on an in-breath, lower on an out-breath",
+      "Circle the arms slowly in front of you",
+      "Pass the hands in front of you, one high, one low, turning gently from the waist",
+      "Let the movements slow and stop",
+      "Rest your hands and feel the body"
+     ],
+     "mistakes": [
+      "Twisting further than is comfortable"
+     ],
+     "programming": {
+      "Time": "6 min"
+     }
+    }
+   ]
+  }
+ ],
+ "importanceMap": {
+  "mindful-eating": 4,
+  "walking-meditation": 5,
+  "mindful-stretching": 4,
+  "desk-yoga": 4,
+  "hip-opening-sequence": 4
+ },
+ "difficultyOverrides": {
+  "eat-raisin": "beg",
+  "eat-first-bites": "beg",
+  "eat-mindful-drink": "beg",
+  "tea-one-cup": "beg",
+  "tea-full-making": "int",
+  "tea-shared": "beg",
+  "walk-slow-indoor": "beg",
+  "walk-natural-outdoor": "beg",
+  "walk-counted-steps": "int",
+  "stretch-standing": "beg",
+  "stretch-seated": "beg",
+  "stretch-morning": "beg",
+  "desk-neck-shoulders": "beg",
+  "desk-back": "int",
+  "desk-hands-eyes": "beg",
+  "hips-gentle-start": "beg",
+  "hips-full": "int",
+  "hips-chair": "beg",
+  "taichi-weight-shift": "beg",
+  "taichi-clouds": "int",
+  "taichi-seated": "beg"
+ },
+ "ladders": {
+  "movement": [
+   "mindful-eating",
+   "tea-meditation",
+   "walking-meditation",
+   "mindful-stretching",
+   "desk-yoga",
+   "hip-opening-sequence",
+   "tai-chi-warm-up"
+  ]
+ },
+ "glossary": [
+  {
+   "term": "Mindful movement",
+   "cat": "method",
+   "def": "Moving slowly while paying attention to the sensations of moving. The aim is to notice, not to stretch further or get fitter."
+  },
+  {
+   "term": "Edge",
+   "cat": "cues",
+   "def": "The point in a stretch where you first feel clear but comfortable tension. Stay at or before it; pain means you have gone past it."
+  },
+  {
+   "term": "Weight shifting",
+   "cat": "cues",
+   "def": "Moving the body’s weight slowly from one foot to the other, keeping the knees soft. The basis of tai chi and of walking meditation."
+  },
+  {
+   "term": "Raisin exercise",
+   "cat": "method",
+   "def": "The classic first exercise of mindfulness courses: eating a single raisin very slowly, with every sense, to discover how much we usually miss."
+  }
+ ],
+ "icons": {
+  "walk": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"54\" cy=\"16\" r=\"9\"/><path d=\"M51 26l-5 30M48 36l-14 12M48 36l16 10M46 56l-12 30M46 56l14 14 2 16\"/></svg>",
+  "cup": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 42h46v16a20 20 0 0 1-20 20h-6a20 20 0 0 1-20-20z\"/><path d=\"M68 48h5a8 8 0 0 1 0 16h-7\"/><path d=\"M38 32q-5-6 0-12M52 32q-5-6 0-12\"/><path d=\"M16 86h60\"/></svg>"
+ }
+}

@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-11-28",
+  "version": "Build 8",
+  "items": [
+   "A full mindfulness library: 52 practices in eight schools, from calming breath and body scans to loving-kindness, walking meditation and sleep wind-downs.",
+   "Your Path: every practice has stages to grow through, every school is a ladder with a recommended next step, and every school has a level. You choose when to move up; nothing is locked.",
+   "Courses: eight day-by-day programmes, one day at a time, including a first week, better sleep and an eight-step calm course.",
+   "Seats: a guide to twelve ways to sit, stand and lie, with how to get in and out safely and a ladder that suggests the next seat only after pain-free sits in the one below. No forcing full lotus.",
+   "A mantra generator: pick an intention and a style, save the ones you like, and sit with one as your anchor.",
+   "A breath pacer for the breathing practices, steps that follow each practice's own timing, spoken guidance and gentle background sound.",
+   "A short check-in before and after a sit: how you feel, how the seat felt, and a reflection where the practice asks one. Stats show how much calmer you are afterwards.",
+   "Find practices by what you need right now, and by how long you have."
+  ]
+ },
+ {
+  "date": "2026-11-28",
   "version": "Build 7",
   "items": [
    "Cloud backup is now cloud sync. Turn it on in Settings and your practice log, plans, favourites and settings stay in step across your phone and your computer.",

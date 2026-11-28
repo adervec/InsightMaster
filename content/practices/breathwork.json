@@ -1,0 +1,748 @@
+{
+ "_readme": "Calming breath: paced breathing practices, gentlest first. Every one runs in cycle mode with a pacer. No hold is longer than seven seconds. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "belly-breathing",
+   "title": "Belly Breathing",
+   "tag": "Calming breath • Foundation",
+   "mega": "breathwork",
+   "icon": "lungs",
+   "keywords": "belly breathing diaphragmatic abdominal breath beginner calm stress relaxation hand on belly",
+   "quickCue": "Breathe in gently through the nose so the belly rises, and let it fall as you breathe out. The chest stays quiet.",
+   "source": "Used in stress-management courses",
+   "caution": "If you feel light-headed, stop the count and let the breath return to normal.",
+   "needs": ["calm", "sleep"],
+   "seats": ["chair", "lying", "cross-legged"],
+   "prompt": "Where did you feel the breath most clearly by the end?",
+   "general": {
+    "setup": [
+     "Sit upright with your feet flat on the floor, or lie on your back with your knees bent",
+     "Loosen anything tight around the waist",
+     "Rest one hand on your belly, just below the ribs, and the other on your chest",
+     "Let your shoulders drop away from your ears"
+    ],
+    "movement": [
+     { "t": "Breathe in slowly through the nose and let the belly rise under your hand", "s": 4 },
+     { "t": "Breathe out gently through the nose or mouth and let the belly fall", "s": 5 }
+    ],
+    "mistakes": [
+     "Pushing the belly out with the muscles instead of letting the breath fill it",
+     "Lifting the shoulders or chest on the in-breath",
+     "Breathing bigger than comfortable to make the movement obvious",
+     "Holding the belly in out of habit. Let it go soft"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 0, 5, 0],
+   "stages": [
+    { "name": "Three minutes, hands on", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did the hand on your belly move more than the hand on your chest?" },
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did the breath stay easy, never forced?" },
+    { "name": "Ten minutes, hands free", "goal": { "sessions": 7, "minutes": 10 } }
+   ],
+   "variations": [
+    {
+     "id": "belly-lying",
+     "title": "Lying Down",
+     "best": "Start Here",
+     "cue": "On your back, knees bent, one hand on the belly. Gravity helps the chest stay still.",
+     "setup": ["Lie on your back with your knees bent and feet flat", "Rest a hand on your belly and one on your chest"],
+     "movement": [
+      { "t": "Breathe in through the nose and feel the belly hand rise", "s": 4 },
+      { "t": "Breathe out and feel it sink back down", "s": 5 }
+     ],
+     "mistakes": ["Pressing down with the hand. Let it rest", "Arching the lower back to make the belly rise"],
+     "programming": { "Time": "3 min" },
+     "pacer": [4, 0, 5, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "belly-seated",
+     "title": "Seated",
+     "best": "At Your Desk",
+     "cue": "Sit tall, hands on the belly, and let it swell and soften with each breath.",
+     "setup": ["Sit near the front of the chair, feet flat", "Rest both hands on your belly"],
+     "movement": [
+      { "t": "Breathe in through the nose, letting the belly widen into your hands", "s": 4 },
+      { "t": "Breathe out slowly, letting the belly soften", "s": 5 }
+     ],
+     "mistakes": ["Slumping, which squashes the belly", "Sitting so straight that you brace"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 0, 5, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "belly-slow",
+     "title": "Slower Belly Breath",
+     "best": "Before Sleep",
+     "cue": "The same breath, a little slower, with a longer out-breath.",
+     "setup": ["Lie down in bed or on the floor", "Hands on the belly or by your sides"],
+     "movement": [
+      { "t": "Breathe in through the nose, belly rising", "s": 4 },
+      { "t": "Breathe out slowly, belly falling, all the way to the end", "s": 6 }
+     ],
+     "mistakes": ["Stretching the breath so far that you feel short of air"],
+     "programming": { "Time": "10 min" },
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "extended-exhale",
+   "title": "Extended Exhale",
+   "tag": "Calming breath • Paced",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "extended exhale long out breath 4 6 4 8 calm anxiety stress slow down relax",
+   "quickCue": "Breathe in for four, out for six. A longer out-breath than in-breath is one of the simplest ways to settle.",
+   "source": "Used in stress-management courses",
+   "caution": "If you feel short of air, shorten the out-breath until it is easy.",
+   "needs": ["calm", "sleep", "reset"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "How did you feel at the end compared with the start?",
+   "general": {
+    "setup": [
+     "Sit or lie comfortably with the shoulders loose",
+     "Breathe normally for a few breaths first",
+     "Close your eyes or let them rest on one spot"
+    ],
+    "movement": [
+     { "t": "Breathe in gently through the nose", "s": 4 },
+     { "t": "Breathe out slowly through the nose or softly pursed lips", "s": 6 }
+    ],
+    "mistakes": [
+     "Gulping a big breath in to make the out-breath last",
+     "Squeezing the last of the air out with effort",
+     "Rushing back to the next in-breath"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 0, 6, 0],
+   "stages": [
+    { "name": "Three in, five out", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did every out-breath feel easy?" },
+    { "name": "Four in, six out", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did every out-breath feel easy?" },
+    { "name": "Four in, eight out", "goal": { "sessions": 7, "minutes": 5 } }
+   ],
+   "variations": [
+    {
+     "id": "exhale-3-5",
+     "title": "Three In, Five Out",
+     "best": "Start Here",
+     "cue": "A short, easy ratio to learn the feel of the longer out-breath.",
+     "setup": ["Sit comfortably", "Breathe normally for a few breaths"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 3 },
+      { "t": "Breathe out slowly", "s": 5 }
+     ],
+     "mistakes": ["Making the in-breath big to compensate"],
+     "programming": { "Time": "3 min" },
+     "pacer": [3, 0, 5, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "exhale-4-6",
+     "title": "Four In, Six Out",
+     "best": "Everyday",
+     "cue": "The standard version. Four in, six out, for five minutes.",
+     "setup": ["Sit or lie comfortably"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 4 },
+      { "t": "Breathe out slowly through the nose or pursed lips", "s": 6 }
+     ],
+     "mistakes": ["Forcing the end of the out-breath"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "exhale-4-8",
+     "title": "Four In, Eight Out",
+     "best": "Wind Down",
+     "cue": "Twice as long out as in. Use pursed lips to slow the out-breath.",
+     "setup": ["Sit or lie comfortably", "Practise the four-six version first"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 4 },
+      { "t": "Breathe out very slowly through softly pursed lips", "s": 8 }
+     ],
+     "mistakes": ["Running out of air halfway. Go back to four-six if so"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 0, 8, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "physiological-sigh",
+   "title": "Physiological Sigh",
+   "tag": "Calming breath • Quick reset",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "physiological sigh double inhale cyclic sighing quick reset stress panic one minute",
+   "quickCue": "Two breaths in through the nose, the second a short top-up, then one long, slow breath out through the mouth. A few rounds is enough.",
+   "source": "A breathing pattern studied in stress research",
+   "caution": "Keep it to a few rounds. If you feel dizzy or tingly, stop and breathe normally.",
+   "needs": ["calm", "reset"],
+   "seats": ["chair", "standing", "lying"],
+   "general": {
+    "setup": [
+     "Sit or stand wherever you are",
+     "Let your shoulders drop",
+     "Plan on two or three rounds, or up to a minute or two"
+    ],
+    "movement": [
+     { "t": "Breathe in through the nose, a comfortable full breath", "s": 2 },
+     { "t": "Take a second short sip of air in through the nose on top", "s": 1 },
+     { "t": "Breathe out slowly through the mouth, all the way to the end", "s": 6 },
+     { "t": "Rest and breathe normally for a moment", "s": 2 }
+    ],
+    "mistakes": [
+     "Doing it for many minutes. It is a short reset, not a long session",
+     "Making the second sip as big as the first. It is a small top-up",
+     "Rushing the out-breath. It should be the longest part",
+     "Breathing fast between rounds"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [3, 0, 6, 2],
+   "stages": [
+    { "name": "Three rounds", "goal": { "sessions": 5, "minutes": 1 }, "check": "Was the out-breath longer than the two in-breaths together?" },
+    { "name": "Two minutes", "goal": { "sessions": 5, "minutes": 2 }, "check": "Did you finish feeling calmer, not dizzy?" },
+    { "name": "In a stressful moment", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did you use it during a real moment of stress?" }
+   ],
+   "variations": [
+    {
+     "id": "sigh-three",
+     "title": "Three Sighs",
+     "best": "Start Here",
+     "cue": "Just three rounds, then go back to normal breathing.",
+     "setup": ["Sit or stand", "Count three rounds"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 2 },
+      { "t": "Top up with a short second sip", "s": 1 },
+      { "t": "Long, slow breath out through the mouth", "s": 6 },
+      { "t": "Pause and breathe normally", "s": 2 }
+     ],
+     "mistakes": ["Carrying on past three because it feels good. Keep it short"],
+     "programming": { "Time": "1 min" },
+     "pacer": [3, 0, 6, 2],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "sigh-cyclic",
+     "title": "Two-Minute Sighing",
+     "best": "Wind Down",
+     "cue": "A gentle repeat of the sigh for a couple of minutes, with an easy pause each time.",
+     "setup": ["Sit comfortably", "Set two minutes"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 2 },
+      { "t": "Top up with a short second sip", "s": 1 },
+      { "t": "Breathe out slowly through the mouth", "s": 7 },
+      { "t": "Rest before the next round", "s": 2 }
+     ],
+     "mistakes": ["Breathing harder each round. Keep it soft"],
+     "programming": { "Time": "2 min" },
+     "pacer": [3, 0, 7, 2],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "box-breathing",
+   "title": "Box Breathing",
+   "tag": "Calming breath • Paced",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "box breathing square breath four count calm stress focus hold",
+   "quickCue": "In for four, hold for four, out for four, hold for four. Four equal sides, round and round.",
+   "source": "A paced breathing drill used in stress training",
+   "caution": "If holding feels uncomfortable, shorten the holds or drop them. Skip the holds if you are pregnant or have high blood pressure.",
+   "needs": ["calm", "focus"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "What changed between the first round and the last?",
+   "general": {
+    "setup": [
+     "Sit upright with both feet on the floor",
+     "Let the shoulders drop",
+     "Breathe normally for a few breaths before you start counting"
+    ],
+    "movement": [
+     { "t": "Breathe in through the nose", "s": 4 },
+     { "t": "Hold softly, with the throat relaxed", "s": 4 },
+     { "t": "Breathe out slowly through the nose or mouth", "s": 4 },
+     { "t": "Hold empty, softly", "s": 4 }
+    ],
+    "mistakes": [
+     "Gripping the throat during the hold",
+     "Forcing the breath bigger than comfortable",
+     "Letting the counts speed up as you go"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 4, 4, 4],
+   "stages": [
+    { "name": "Three-count box", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did the holds stay soft, with no gripping?" },
+    { "name": "Four-count box", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did the counts stay even all the way through?" },
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 } },
+    { "name": "Five-count box", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did the longer holds stay comfortable?" }
+   ],
+   "variations": [
+    {
+     "id": "box-3",
+     "title": "Three-Count Box",
+     "best": "Start Here",
+     "cue": "A smaller box to learn the shape.",
+     "setup": ["Sit upright", "Breathe normally for a few breaths"],
+     "movement": [
+      { "t": "Breathe in", "s": 3 },
+      { "t": "Hold softly", "s": 3 },
+      { "t": "Breathe out", "s": 3 },
+      { "t": "Hold empty", "s": 3 }
+     ],
+     "mistakes": ["Tensing the shoulders during the holds"],
+     "programming": { "Time": "3 min" },
+     "pacer": [3, 3, 3, 3],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "box-4",
+     "title": "Four-Count Box",
+     "best": "Everyday",
+     "cue": "The classic box. Even sides.",
+     "setup": ["Sit upright"],
+     "movement": [
+      { "t": "Breathe in", "s": 4 },
+      { "t": "Hold softly", "s": 4 },
+      { "t": "Breathe out", "s": 4 },
+      { "t": "Hold empty", "s": 4 }
+     ],
+     "mistakes": ["Uneven sides: a quick out-breath after a long hold"],
+     "programming": { "Time": "4 min" },
+     "pacer": [4, 4, 4, 4],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "box-5",
+     "title": "Five-Count Box",
+     "best": "Deeper Calm",
+     "cue": "A slower box, once four counts feel easy.",
+     "setup": ["Sit upright", "Only when the four-count box is comfortable"],
+     "movement": [
+      { "t": "Breathe in", "s": 5 },
+      { "t": "Hold softly", "s": 5 },
+      { "t": "Breathe out", "s": 5 },
+      { "t": "Hold empty", "s": 5 }
+     ],
+     "mistakes": ["Straining to reach five. Go back to four"],
+     "programming": { "Time": "5 min" },
+     "pacer": [5, 5, 5, 5],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "coherent-breathing",
+   "title": "Coherent Breathing",
+   "tag": "Calming breath • Paced",
+   "mega": "breathwork",
+   "icon": "lungs",
+   "keywords": "coherent breathing resonance breathing six breaths a minute 5.5 heart rate variability hrv slow breath",
+   "quickCue": "Breathe in for about five and a half seconds and out for the same, about five and a half breaths a minute. Smooth, even, no pauses.",
+   "source": "A slow-breathing method used in heart-rate-variability training",
+   "caution": "If you feel short of air, use the shorter version until the pace feels easy.",
+   "needs": ["calm", "focus"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "Did the breath feel smoother by the end?",
+   "general": {
+    "setup": [
+     "Sit upright or lie down, shoulders loose",
+     "Breathe through the nose if you can",
+     "Follow the pacer rather than counting in your head"
+    ],
+    "movement": [
+     { "t": "Breathe in smoothly through the nose", "s": 5.5 },
+     { "t": "Breathe out smoothly through the nose, turning straight into the next in-breath", "s": 5.5 }
+    ],
+    "mistakes": [
+     "Breathing too deeply. The breaths are slow, not big",
+     "Pausing at the top or bottom. Let it turn like a wave",
+     "Watching the clock instead of the pacer"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [5.5, 0, 5.5, 0],
+   "stages": [
+    { "name": "Five-second breaths", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did the pace feel easy, with no gasping?" },
+    { "name": "Five and a half, ten minutes", "goal": { "sessions": 7, "minutes": 10 }, "check": "Did the breath stay smooth, with no pauses?" },
+    { "name": "Twenty minutes", "goal": { "sessions": 7, "minutes": 20 } }
+   ],
+   "variations": [
+    {
+     "id": "coherent-5",
+     "title": "Five In, Five Out",
+     "best": "Start Here",
+     "cue": "Six breaths a minute: a slightly quicker pace to start with.",
+     "setup": ["Sit comfortably"],
+     "movement": [
+      { "t": "Breathe in smoothly", "s": 5 },
+      { "t": "Breathe out smoothly", "s": 5 }
+     ],
+     "mistakes": ["Filling the lungs all the way each time"],
+     "programming": { "Time": "5 min" },
+     "pacer": [5, 0, 5, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "coherent-55",
+     "title": "Five and a Half",
+     "best": "Everyday",
+     "cue": "The standard pace, about five and a half breaths a minute.",
+     "setup": ["Sit or lie comfortably"],
+     "movement": [
+      { "t": "Breathe in smoothly", "s": 5.5 },
+      { "t": "Breathe out smoothly", "s": 5.5 }
+     ],
+     "mistakes": ["Holding at the turns"],
+     "programming": { "Time": "10 min" },
+     "pacer": [5.5, 0, 5.5, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "coherent-long",
+     "title": "Long Session",
+     "best": "Deeper Calm",
+     "cue": "The same pace for twenty minutes, lying down if you like.",
+     "setup": ["Lie down or sit with support", "Set twenty minutes"],
+     "movement": [
+      { "t": "Breathe in smoothly", "s": 5.5 },
+      { "t": "Breathe out smoothly", "s": 5.5 }
+     ],
+     "mistakes": ["Letting the breath grow deeper as time goes on"],
+     "programming": { "Time": "20 min" },
+     "pacer": [5.5, 0, 5.5, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "four-seven-eight",
+   "title": "4-7-8 Breathing",
+   "tag": "Calming breath • Paced",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "4 7 8 four seven eight relaxing breath sleep hold whoosh fall asleep",
+   "quickCue": "In through the nose for four, hold for seven, out through the mouth for eight. Four rounds is plenty to begin with.",
+   "source": "A relaxation breath popularised in integrative medicine",
+   "caution": "The seven-second hold is the longest in this library: if it strains, use the shorter version. Skip the hold if you are pregnant or have high blood pressure. Stop if you feel light-headed.",
+   "needs": ["sleep", "calm"],
+   "seats": ["chair", "lying", "cross-legged"],
+   "general": {
+    "setup": [
+     "Sit upright or lie in bed",
+     "Rest the tip of the tongue lightly behind the top front teeth",
+     "Breathe out fully through the mouth once to begin"
+    ],
+    "movement": [
+     { "t": "Close the mouth and breathe in quietly through the nose", "s": 4 },
+     { "t": "Hold the breath softly", "s": 7 },
+     { "t": "Breathe out through the mouth with a gentle whoosh", "s": 8 }
+    ],
+    "mistakes": [
+     "Doing many rounds at first. Start with four",
+     "Gripping the throat or chest during the hold",
+     "Taking a huge breath in. A normal, quiet breath is enough"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 7, 8, 0],
+   "stages": [
+    { "name": "Half pace, four rounds", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did the hold feel easy?" },
+    { "name": "Full count, four rounds", "goal": { "sessions": 5, "minutes": 2 }, "check": "Did the hold stay soft, with no straining?" },
+    { "name": "Full count, eight rounds", "goal": { "sessions": 7, "minutes": 3 } }
+   ],
+   "variations": [
+    {
+     "id": "478-half",
+     "title": "Half Pace",
+     "best": "Start Here",
+     "cue": "The same 4-7-8 shape at half the length: in two, hold three and a half, out four.",
+     "setup": ["Sit or lie comfortably", "Tongue resting behind the top teeth"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 2 },
+      { "t": "Hold softly", "s": 3.5 },
+      { "t": "Breathe out through the mouth", "s": 4 }
+     ],
+     "mistakes": ["Rushing the out-breath"],
+     "programming": { "Time": "1 min" },
+     "pacer": [2, 3.5, 4, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "478-full",
+     "title": "Four Rounds",
+     "best": "Everyday",
+     "cue": "Four full rounds of 4-7-8, then breathe normally.",
+     "setup": ["Sit or lie comfortably"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 4 },
+      { "t": "Hold softly", "s": 7 },
+      { "t": "Breathe out through the mouth with a whoosh", "s": 8 }
+     ],
+     "mistakes": ["Carrying on past four rounds before you are used to it"],
+     "programming": { "Time": "2 min" },
+     "pacer": [4, 7, 8, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "478-bed",
+     "title": "In Bed",
+     "best": "Before Sleep",
+     "cue": "Lying down, lights off, up to eight rounds, then let the breath go.",
+     "setup": ["Lie on your back or side in bed", "Lights off"],
+     "movement": [
+      { "t": "Breathe in quietly through the nose", "s": 4 },
+      { "t": "Hold softly", "s": 7 },
+      { "t": "Breathe out slowly through the mouth", "s": 8 }
+     ],
+     "mistakes": ["Trying hard to fall asleep. Just do the rounds"],
+     "programming": { "Time": "3 min" },
+     "pacer": [4, 7, 8, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "humming-breath",
+   "title": "Humming Breath",
+   "tag": "Calming breath • Sound",
+   "mega": "breathwork",
+   "icon": "lungs",
+   "keywords": "humming breath hum bee breath bhramari vibration sound calm long exhale",
+   "quickCue": "Breathe in through the nose, then hum softly with the mouth closed all the way through a long out-breath. Feel the buzz in your face and chest.",
+   "source": "A yoga breathing practice",
+   "caution": "Hum softly; stop if you feel light-headed. Skip it with a blocked nose or an ear infection.",
+   "needs": ["calm", "reset", "sleep"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "Where in the body did you feel the hum most?",
+   "general": {
+    "setup": [
+     "Sit upright with the shoulders loose",
+     "Close the lips gently, teeth slightly apart",
+     "Find somewhere you won't mind making a quiet sound"
+    ],
+    "movement": [
+     { "t": "Breathe in quietly through the nose", "s": 4 },
+     { "t": "Breathe out while humming softly with the lips closed", "s": 8 }
+    ],
+    "mistakes": [
+     "Humming loudly or pushing the sound",
+     "Clenching the jaw. Keep the teeth slightly apart",
+     "Making the hum last so long that the next breath is a gasp"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 0, 8, 0],
+   "stages": [
+    { "name": "Two minutes", "goal": { "sessions": 5, "minutes": 2 }, "check": "Could you feel the hum in your face or chest?" },
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did the hum stay soft and even?" },
+    { "name": "Hum, then sit quietly", "goal": { "sessions": 5, "minutes": 7 } }
+   ],
+   "variations": [
+    {
+     "id": "hum-short",
+     "title": "Short Hum",
+     "best": "Start Here",
+     "cue": "An easy hum on a shorter out-breath.",
+     "setup": ["Sit upright", "Lips closed, jaw loose"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 4 },
+      { "t": "Hum softly as you breathe out", "s": 6 }
+     ],
+     "mistakes": ["Forcing the sound"],
+     "programming": { "Time": "2 min" },
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "hum-long",
+     "title": "Long Hum",
+     "best": "Everyday",
+     "cue": "A long, low hum, twice as long as the in-breath.",
+     "setup": ["Sit upright"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 4 },
+      { "t": "Hum low and soft all the way out", "s": 8 }
+     ],
+     "mistakes": ["Running out of air before the end. Shorten the hum"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 0, 8, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "hum-ears",
+     "title": "Ears Covered",
+     "best": "Deeper Calm",
+     "cue": "Rest your fingertips lightly over the ear flaps to hear the hum from the inside.",
+     "setup": ["Sit upright", "Rest a fingertip lightly on each ear flap, closing the ears without pressing"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 4 },
+      { "t": "Hum softly as you breathe out, listening inside", "s": 8 }
+     ],
+     "mistakes": ["Pressing into the ear canal", "Lifting the elbows high so the shoulders tire"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 0, 8, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "alternate-nostril-gentle",
+   "title": "Alternate Nostril Breathing",
+   "tag": "Calming breath • Paced",
+   "mega": "breathwork",
+   "icon": "lungs",
+   "keywords": "alternate nostril breathing nadi shodhana gentle no retention balance calm focus nose",
+   "quickCue": "Close one nostril with a finger, breathe in through the other, switch, and breathe out. No holds: just a slow, even switch from side to side.",
+   "source": "A yoga breathing practice",
+   "caution": "Skip it with a blocked nose or a cold. Breathe softly; if you feel short of air, breathe normally for a few breaths.",
+   "needs": ["calm", "focus", "reset"],
+   "seats": ["chair", "cross-legged"],
+   "prompt": "Did one side feel more open than the other?",
+   "general": {
+    "setup": [
+     "Sit upright, shoulders loose",
+     "Rest your left hand in your lap",
+     "Bring your right hand up to your face: the thumb will close the right nostril and the ring finger the left",
+     "Breathe out gently to begin"
+    ],
+    "movement": [
+     { "t": "Close the right nostril with your thumb and breathe in through the left", "s": 4 },
+     { "t": "Close the left nostril, open the right, and breathe out through the right", "s": 6 },
+     { "t": "Breathe in through the right", "s": 4 },
+     { "t": "Close the right, open the left, and breathe out through the left", "s": 6 }
+    ],
+    "mistakes": [
+     "Pressing hard on the nose. A light touch is enough",
+     "Holding the breath at the switch. There are no holds in this version",
+     "Letting the arm tire and the shoulder creep up. Rest the elbow on your other hand if needed",
+     "Breathing loudly or forcefully"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 0, 6, 0],
+   "stages": [
+    { "name": "Even breaths, three minutes", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did the switch stay smooth, with no holding?" },
+    { "name": "Longer out-breath, five minutes", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did the breath stay quiet and easy?" },
+    { "name": "Ten minutes", "goal": { "sessions": 7, "minutes": 10 } }
+   ],
+   "variations": [
+    {
+     "id": "nostril-even",
+     "title": "Even Breaths",
+     "best": "Start Here",
+     "cue": "Four in, four out, switching sides each out-breath.",
+     "setup": ["Sit upright, right hand at the nose"],
+     "movement": [
+      { "t": "Close the right side and breathe in through the left", "s": 4 },
+      { "t": "Switch and breathe out through the right", "s": 4 },
+      { "t": "Breathe in through the right", "s": 4 },
+      { "t": "Switch and breathe out through the left", "s": 4 }
+     ],
+     "mistakes": ["Losing track of the side. In, switch, out, then in on the same side"],
+     "programming": { "Time": "3 min" },
+     "pacer": [4, 0, 4, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "nostril-long-out",
+     "title": "Longer Out-Breath",
+     "best": "Everyday",
+     "cue": "Four in, six out on each side.",
+     "setup": ["Sit upright, right hand at the nose"],
+     "movement": [
+      { "t": "Close the right side and breathe in through the left", "s": 4 },
+      { "t": "Switch and breathe out slowly through the right", "s": 6 },
+      { "t": "Breathe in through the right", "s": 4 },
+      { "t": "Switch and breathe out slowly through the left", "s": 6 }
+     ],
+     "mistakes": ["Squeezing the out-breath to make it last"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "nostril-hands-free",
+     "title": "Hands-Free",
+     "best": "Tired Arm",
+     "cue": "No fingers: imagine the breath moving in one side and out the other.",
+     "setup": ["Sit upright, hands in the lap"],
+     "movement": [
+      { "t": "Breathe in, imagining the air entering the left nostril", "s": 4 },
+      { "t": "Breathe out, imagining it leaving through the right", "s": 6 },
+      { "t": "Breathe in, imagining the right nostril", "s": 4 },
+      { "t": "Breathe out, imagining the left", "s": 6 }
+     ],
+     "mistakes": ["Straining to feel a difference. Just follow the picture"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  }
+ ],
+ "importanceMap": {
+  "belly-breathing": 5,
+  "extended-exhale": 5,
+  "physiological-sigh": 4,
+  "box-breathing": 5,
+  "coherent-breathing": 4,
+  "four-seven-eight": 4,
+  "humming-breath": 3,
+  "alternate-nostril-gentle": 3
+ },
+ "difficultyOverrides": {
+  "belly-lying": "beg",
+  "belly-seated": "beg",
+  "belly-slow": "beg",
+  "exhale-3-5": "beg",
+  "exhale-4-6": "beg",
+  "exhale-4-8": "int",
+  "sigh-three": "beg",
+  "sigh-cyclic": "beg",
+  "box-3": "beg",
+  "box-4": "beg",
+  "box-5": "int",
+  "coherent-5": "beg",
+  "coherent-55": "int",
+  "coherent-long": "int",
+  "478-half": "beg",
+  "478-full": "int",
+  "478-bed": "int",
+  "hum-short": "beg",
+  "hum-long": "beg",
+  "hum-ears": "int",
+  "nostril-even": "beg",
+  "nostril-long-out": "int",
+  "nostril-hands-free": "int"
+ },
+ "ladders": {
+  "breathwork": [
+   "belly-breathing",
+   "extended-exhale",
+   "physiological-sigh",
+   "box-breathing",
+   "coherent-breathing",
+   "four-seven-eight",
+   "humming-breath",
+   "alternate-nostril-gentle"
+  ]
+ },
+ "glossary": [
+  { "term": "Diaphragm", "cat": "breath", "def": "The dome-shaped muscle under the lungs. When it moves down on the in-breath, the belly rises; that is belly breathing." },
+  { "term": "Pacer", "cat": "method", "def": "The breathing circle on the timer. It grows as you breathe in, holds still for a hold, and shrinks as you breathe out." },
+  { "term": "Extended exhale", "cat": "breath", "def": "An out-breath that is longer than the in-breath. One of the simplest ways to slow down and settle." },
+  { "term": "Breath hold", "cat": "breath", "def": "A pause with the breath held in or out. Keep it soft, with the throat open, and never strain. In this library no hold is longer than seven seconds." }
+ ],
+ "icons": {
+  "lungs": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 14v34\"/><path d=\"M50 40q-6 0-10-6\"/><path d=\"M50 40q6 0 10-6\"/><path d=\"M38 30q-16 6-20 32-3 18 8 20 12 2 16-8V34q0-4-4-4z\"/><path d=\"M62 30q16 6 20 32 3 18-8 20-12 2-16-8V34q0-4 4-4z\"/></svg>"
+ }
+}

@@ -57,8 +57,8 @@ test('with no pack beside it, the starter module is what you get', async ({ page
   await page.goto(deploy('/* empty placeholder */'));
   await page.click('.tab[data-tab="library"]');
   await expect(page.locator('#exercises .ex-title').first()).toContainText('Sitting Meditation');
-  await expect(page.locator('#mega-filter')).toContainText('Meditation');
-  await expect(page.locator('#results-count')).toContainText('1 practice');
+  await expect(page.locator('#mega-filter')).toContainText('Settle and sit');
+  await expect(page.locator('#results-count')).toContainText('practices');
 });
 
 test('a content pack adds to the starter: both libraries side by side', async ({ page }) => {
@@ -68,7 +68,7 @@ test('a content pack adds to the starter: both libraries side by side', async ({
   await expect(page.locator('#exercises')).toContainText('Zebra Crossing Drill');
   await expect(page.locator('#exercises')).toContainText('Sitting Meditation');
   await expect(page.locator('#mega-filter')).toContainText('Movement');
-  await expect(page.locator('#mega-filter')).toContainText('Meditation');
+  await expect(page.locator('#mega-filter')).toContainText('Settle and sit');
   await page.click('.tab[data-tab="plans"]');
   await expect(page.locator('.plan-card .pt', { hasText: 'Fixture Plan' })).toHaveCount(1);
   expect(await page.locator('.plan-card').count()).toBeGreaterThan(1);
@@ -82,8 +82,8 @@ test('a pack item with the same id replaces the starter\'s own', async ({ page }
   await page.goto(deploy(`window.IH_CONTENT = { exercises: [{ id: 'sitting-meditation', title: 'Sitting, Rewritten', tag: 'Meditation • Pack', mega: 'meditation', icon: 'meditation',
     general: { setup: ['Sit'], movement: ['Breathe'], mistakes: ['Rushing'] }, variations: [] }] };`));
   await page.click('.tab[data-tab="library"]');
-  await expect(page.locator('#exercises .exercise')).toHaveCount(1);
-  await expect(page.locator('#exercises')).toContainText('Sitting, Rewritten');
+  await expect(page.locator('#exercises .ex-title', { hasText: 'Sitting, Rewritten' })).toHaveCount(1);
+  await expect(page.locator('#exercises .ex-title', { hasText: 'Sitting Meditation' })).toHaveCount(0);
 });
 
 test('a content pack with replace: true stands alone', async ({ page }) => {
@@ -122,6 +122,7 @@ test('a timer runs a practice the app has never seen before', async ({ page }) =
   await expect(page.locator('#t-cue')).toContainText('Step 1 of 2');
   await expect(page.locator('#t-steps li').first()).toContainText('Walk slowly');
   await page.click('#t-done');
+  await page.click('#as-skip'); // the after-sit check-in
   await page.click('.tab[data-tab="practice"]');
   await expect(page.locator('.entry-row')).toContainText('Zebra Crossing Drill');
 });

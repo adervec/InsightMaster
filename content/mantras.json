@@ -1,0 +1,179 @@
+{
+  "_readme": "Secular word banks for the mantra generator. Each intention has single 'words' to repeat, breath 'pairs' ([in-breath half, out-breath half]) and short first-person 'phrases'. 'sounds' are neutral vocal sounds to hum or chant on the out-breath. No deity names, no devotional or religious mantras.",
+  "mantraBank": {
+    "intentions": [
+      {
+        "id": "calm",
+        "label": "Calm",
+        "words": ["calm", "ease", "still", "soft", "slow", "quiet", "settle", "peace", "steady", "gentle"],
+        "pairs": [
+          ["breathing in, I arrive", "breathing out, I am home"],
+          ["breathing in, I calm my body", "breathing out, I smile"],
+          ["in, slow", "out, soft"],
+          ["breathing in, I notice", "breathing out, I let it settle"],
+          ["breathing in, still water", "breathing out, clear"]
+        ],
+        "phrases": [
+          "I can let this be",
+          "There is time",
+          "I am safe right now",
+          "This moment is enough",
+          "I can go slowly",
+          "My body knows how to settle"
+        ]
+      },
+      {
+        "id": "courage",
+        "label": "Courage",
+        "words": ["brave", "steady", "strong", "ground", "rise", "face", "step", "root", "heart", "bold"],
+        "pairs": [
+          ["breathing in, I feel my feet", "breathing out, I stand"],
+          ["breathing in, I feel the fear", "breathing out, I take one step"],
+          ["in, rooted", "out, ready"],
+          ["breathing in, I gather strength", "breathing out, I go on"],
+          ["breathing in, I can be afraid", "breathing out, and still be brave"]
+        ],
+        "phrases": [
+          "I can do hard things",
+          "One step is enough",
+          "Fear can come along",
+          "I have got through hard days before",
+          "I can be scared and still act",
+          "I trust myself to try"
+        ]
+      },
+      {
+        "id": "kindness",
+        "label": "Kindness",
+        "words": ["kind", "warm", "care", "gentle", "open", "friend", "tender", "soften", "welcome", "share"],
+        "pairs": [
+          ["breathing in, I am kind to myself", "breathing out, I am kind to others"],
+          ["breathing in, warmth", "breathing out, care"],
+          ["breathing in, may I be well", "breathing out, may you be well"],
+          ["in, soften", "out, open"],
+          ["breathing in, I meet myself", "breathing out, as a friend"]
+        ],
+        "phrases": [
+          "May I be kind to myself",
+          "May you be well",
+          "Everyone wants to be happy",
+          "I can be gentle here",
+          "I am doing my best, and so are they",
+          "I can offer warmth",
+          "This is a moment for kindness"
+        ]
+      },
+      {
+        "id": "focus",
+        "label": "Focus",
+        "words": ["here", "now", "clear", "one", "this", "present", "steady", "sharp", "simple", "attend"],
+        "pairs": [
+          ["breathing in, I am here", "breathing out, I am now"],
+          ["breathing in, one thing", "breathing out, this thing"],
+          ["in, here", "out, now"],
+          ["breathing in, I come back", "breathing out, I begin again"],
+          ["breathing in, clear", "breathing out, steady"]
+        ],
+        "phrases": [
+          "Just this",
+          "One thing at a time",
+          "I can begin again",
+          "Coming back is the practice",
+          "My attention is mine to place",
+          "This breath, then the next"
+        ]
+      },
+      {
+        "id": "rest",
+        "label": "Rest",
+        "words": ["rest", "sleep", "heavy", "warm", "sink", "release", "soft", "slow", "dark", "done"],
+        "pairs": [
+          ["breathing in, I rest", "breathing out, I let go of the day"],
+          ["breathing in, heavy", "breathing out, warm"],
+          ["in, slow", "out, slower"],
+          ["breathing in, the day is done", "breathing out, I can rest"],
+          ["breathing in, I am held", "breathing out, I sink"],
+          ["breathing in, nothing to do", "breathing out, nowhere to go"]
+        ],
+        "phrases": [
+          "I have done enough today",
+          "I can rest now",
+          "Tomorrow can wait",
+          "My body is allowed to stop",
+          "Sleep will come when it comes",
+          "It is safe to let go"
+        ]
+      },
+      {
+        "id": "letting-go",
+        "label": "Letting go",
+        "words": ["release", "loosen", "open", "free", "drop", "flow", "soften", "allow", "unclench", "pass"],
+        "pairs": [
+          ["breathing in, I notice what I hold", "breathing out, I loosen my grip"],
+          ["breathing in, I allow", "breathing out, I release"],
+          ["in, notice", "out, let go"],
+          ["breathing in, this is how it is", "breathing out, I let it be"],
+          ["breathing in, thoughts come", "breathing out, thoughts pass"]
+        ],
+        "phrases": [
+          "I can put this down for now",
+          "This too will pass",
+          "I do not need to fix this right now",
+          "I let it be as it is",
+          "I can loosen my grip",
+          "Not everything is mine to carry"
+        ]
+      },
+      {
+        "id": "gratitude",
+        "label": "Gratitude",
+        "words": ["thanks", "enough", "gift", "glad", "full", "notice", "savor", "warm", "plenty", "joy"],
+        "pairs": [
+          ["breathing in, I notice what is good", "breathing out, I say thank you"],
+          ["breathing in, this breath", "breathing out, a gift"],
+          ["in, glad", "out, thanks"],
+          ["breathing in, I have enough", "breathing out, I am content"],
+          ["breathing in, I remember someone kind", "breathing out, I thank them"]
+        ],
+        "phrases": [
+          "I am grateful for this breath",
+          "There is something good here",
+          "I have enough for now",
+          "Small things count",
+          "Thank you for this day",
+          "I notice what is going well"
+        ]
+      },
+      {
+        "id": "confidence",
+        "label": "Confidence",
+        "words": ["capable", "steady", "ready", "worthy", "trust", "able", "grounded", "upright", "clear", "enough"],
+        "pairs": [
+          ["breathing in, I stand tall", "breathing out, I feel steady"],
+          ["breathing in, I am ready", "breathing out, I trust myself"],
+          ["in, able", "out, enough"],
+          ["breathing in, I know what I know", "breathing out, I can learn the rest"],
+          ["breathing in, my feet are on the ground", "breathing out, my voice is mine"]
+        ],
+        "phrases": [
+          "I am enough as I am",
+          "I can learn as I go",
+          "I have prepared and I am ready",
+          "My voice matters",
+          "I can take up space",
+          "I trust myself to handle this"
+        ]
+      }
+    ],
+    "sounds": [
+      { "text": "ah", "note": "An open, easy vowel sound on the out-breath. It relaxes the jaw and throat." },
+      { "text": "om", "note": "A sound widely used in yoga classes: an open 'o' closing into a long hum. Here it is simply a resonant sound to feel in the chest and head." },
+      { "text": "so hum", "note": "A two-part sound common in yoga studios: 'so' on the in-breath (silently) and 'hum' on the out-breath. Used here as a simple breath-pacing sound." },
+      { "text": "mmm", "note": "A plain hum with the lips closed. Feel the gentle vibration in the face and chest; it tends to lengthen the out-breath." },
+      { "text": "ooo", "note": "A rounded, low vowel. Soft and soothing, felt low in the chest." },
+      { "text": "eee", "note": "A bright, high vowel, felt in the head and face. A little more energizing." },
+      { "text": "nnn", "note": "A hum through the nose with the mouth softly closed and the tongue at the roof of the mouth. Quiet enough to use anywhere." },
+      { "text": "shhh", "note": "A long, soft hiss on the out-breath, like calming a child. It slows and empties the breath." }
+    ]
+  }
+}

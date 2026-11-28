@@ -1,0 +1,205 @@
+{
+ "_readme": "Single-session plans. See CONTENT.md.",
+ "seedPlans": [
+  {
+   "id": "seed-first-sit",
+   "name": "First Sit",
+   "desc": "Five minutes to find out what sitting is actually like.",
+   "steps": [
+    {
+     "exId": "sitting-meditation",
+     "varId": "body-settling",
+     "min": 2
+    },
+    {
+     "exId": "sitting-meditation",
+     "varId": "breath-awareness",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "seed-daily-ten",
+   "name": "Daily Ten",
+   "desc": "A ten-minute sit you can repeat every morning.",
+   "steps": [
+    {
+     "exId": "sitting-meditation",
+     "varId": "body-settling",
+     "min": 2
+    },
+    {
+     "exId": "sitting-meditation",
+     "varId": "breath-awareness",
+     "min": 8
+    }
+   ]
+  },
+  {
+   "id": "seed-hard-day",
+   "name": "Hard Day",
+   "desc": "For when the mind won't stay put — counting gives it a handrail.",
+   "steps": [
+    {
+     "exId": "sitting-meditation",
+     "varId": "counted-breath",
+     "min": 10
+    }
+   ]
+  },
+  {
+   "id": "seed-morning-settle",
+   "name": "Morning Settle",
+   "desc": "Wake the body, sit with a few breaths, and pick one word for the day.",
+   "steps": [
+    {
+     "exId": "mindful-stretching",
+     "varId": "stretch-morning",
+     "min": 3
+    },
+    {
+     "exId": "sitting-meditation",
+     "varId": "breath-awareness",
+     "min": 4
+    },
+    {
+     "exId": "intention-setting",
+     "varId": "intent-one-word",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "seed-before-sleep",
+   "name": "Before Sleep",
+   "desc": "Three good things, a slow breath, and a body scan to drift off with.",
+   "steps": [
+    {
+     "exId": "three-good-things",
+     "varId": "tgt-quick",
+     "min": 3
+    },
+    {
+     "exId": "four-seven-eight",
+     "varId": "478-bed",
+     "min": 2
+    },
+    {
+     "exId": "body-scan-sleep",
+     "varId": "bss-full",
+     "min": 10
+    }
+   ]
+  },
+  {
+   "id": "seed-panic-button",
+   "name": "Panic Button",
+   "desc": "Three minutes for a racing heart: a few long sighs, then back to your senses.",
+   "steps": [
+    {
+     "exId": "physiological-sigh",
+     "varId": "sigh-three",
+     "min": 1
+    },
+    {
+     "exId": "grounding-54321",
+     "varId": "grounding-full",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "id": "seed-lunch-break",
+   "name": "Lunch Break",
+   "desc": "Mindful bites, loose shoulders and a breathing space before the afternoon.",
+   "steps": [
+    {
+     "exId": "mindful-eating",
+     "varId": "eat-first-bites",
+     "min": 5
+    },
+    {
+     "exId": "desk-yoga",
+     "varId": "desk-neck-shoulders",
+     "min": 3
+    },
+    {
+     "exId": "three-minute-breathing-space",
+     "varId": "breathing-space-regular",
+     "min": 3
+    },
+    {
+     "exId": "one-minute-reset",
+     "varId": "reset-desk",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "id": "seed-heart-opener",
+   "name": "Heart Opener",
+   "desc": "Thank someone in your mind, then send kind wishes to yourself and a friend.",
+   "steps": [
+    {
+     "exId": "gratitude",
+     "varId": "grat-person",
+     "min": 5
+    },
+    {
+     "exId": "loving-kindness",
+     "varId": "lk-self",
+     "min": 5
+    },
+    {
+     "exId": "loving-kindness",
+     "varId": "lk-friend",
+     "min": 5
+    }
+   ]
+  },
+  {
+   "id": "seed-deep-rest",
+   "name": "Deep Rest",
+   "desc": "Twenty-five minutes lying down: soften, breathe low, and rest deeply.",
+   "steps": [
+    {
+     "exId": "jaw-hand-release",
+     "varId": "release-one-minute",
+     "min": 2
+    },
+    {
+     "exId": "belly-breathing",
+     "varId": "belly-lying",
+     "min": 3
+    },
+    {
+     "exId": "guided-rest",
+     "varId": "rest-20",
+     "min": 20
+    }
+   ]
+  },
+  {
+   "id": "seed-walk-and-sit",
+   "name": "Walk and Sit",
+   "desc": "A slow walk to settle the body, then a sit while it is still.",
+   "steps": [
+    {
+     "exId": "walking-meditation",
+     "varId": "walk-slow-indoor",
+     "min": 10
+    },
+    {
+     "exId": "sitting-meditation",
+     "varId": "body-settling",
+     "min": 2
+    },
+    {
+     "exId": "sitting-meditation",
+     "varId": "breath-awareness",
+     "min": 8
+    }
+   ]
+  }
+ ]
+}

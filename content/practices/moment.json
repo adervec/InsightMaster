@@ -1,0 +1,1067 @@
+{
+ "_readme": "In the moment: short practices of one to five minutes. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "one-minute-reset",
+   "title": "One-Minute Reset",
+   "tag": "In the moment • Quick reset",
+   "mega": "moment",
+   "icon": "clock",
+   "keywords": "one minute reset quick pause break stress desk short breath feet",
+   "quickCue": "One minute: feel your feet, take three slow breaths with long out-breaths, and notice how you are before you carry on.",
+   "source": "Used in workplace stress-management courses",
+   "needs": [
+    "reset",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "standing"
+   ],
+   "general": {
+    "setup": [
+     "Stay where you are, sitting or standing",
+     "Put down whatever is in your hands"
+    ],
+    "movement": [
+     {
+      "t": "Stop what you are doing",
+      "s": 5
+     },
+     {
+      "t": "Feel both feet on the floor",
+      "s": 10
+     },
+     {
+      "t": "Breathe in gently through the nose",
+      "s": 4
+     },
+     {
+      "t": "Breathe out slowly, a little longer than the in-breath",
+      "s": 6
+     },
+     {
+      "t": "Take two more breaths like that",
+      "s": 20
+     },
+     {
+      "t": "Ask yourself: how am I right now?",
+      "s": 10
+     },
+     {
+      "t": "Choose what to do next, and carry on",
+      "s": 5
+     }
+    ],
+    "mistakes": [
+     "Skipping it because you are \"too busy\"; that is when it helps most",
+     "Forcing big, deep breaths",
+     "Using the minute to check your phone"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Once a day",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you stop fully for the whole minute?"
+    },
+    {
+     "name": "Three times a day",
+     "goal": {
+      "sessions": 15,
+      "minutes": 1
+     }
+    },
+    {
+     "name": "At a hard moment",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you use it when you felt stressed, not just when it was easy?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "reset-desk",
+     "title": "At the Desk",
+     "best": "Start Here",
+     "cue": "Hands off the keyboard, feet on the floor, three breaths.",
+     "setup": [
+      "Take your hands off the keyboard and rest them on your thighs"
+     ],
+     "movement": [
+      "Look away from the screen",
+      "Feel your feet",
+      "Take three slow breaths",
+      "Notice how you are",
+      "Go back to work"
+     ],
+     "mistakes": [
+      "Keeping one eye on the screen"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    },
+    {
+     "id": "reset-doorway",
+     "title": "Doorway Reset",
+     "best": "Between Tasks",
+     "cue": "Each time you go through a door, take one slow breath.",
+     "setup": [
+      "Pick a doorway you pass often"
+     ],
+     "movement": [
+      "Pause at the doorway",
+      "Feel your feet",
+      "Breathe out slowly once",
+      "Walk through"
+     ],
+     "mistakes": [
+      "Stopping where you block others"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "grounding-54321",
+   "title": "5-4-3-2-1 Grounding",
+   "tag": "In the moment • Grounding",
+   "mega": "moment",
+   "icon": "eye",
+   "keywords": "grounding 54321 five senses anxiety panic present moment notice see hear touch smell taste",
+   "quickCue": "Name five things you can see, four you can feel, three you can hear, two you can smell and one you can taste.",
+   "source": "A grounding technique used in anxiety and stress care",
+   "needs": [
+    "reset",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "walking"
+   ],
+   "general": {
+    "setup": [
+     "You can do this anywhere, eyes open",
+     "Say the items silently or quietly out loud"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath",
+      "s": 10
+     },
+     {
+      "t": "Name five things you can see",
+      "s": 40
+     },
+     {
+      "t": "Name four things you can feel: your feet, the chair, your clothes, the air",
+      "s": 35
+     },
+     {
+      "t": "Name three things you can hear",
+      "s": 30
+     },
+     {
+      "t": "Name two things you can smell, or two smells you like",
+      "s": 25
+     },
+     {
+      "t": "Name one thing you can taste, or one taste you like",
+      "s": 15
+     },
+     {
+      "t": "Take one more breath and notice how you feel now",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Rushing through the list to get it over with",
+     "Worrying about finding the \"right\" thing; anything counts",
+     "Stopping if you cannot smell or taste anything; just name ones you like"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Learn the order",
+     "goal": {
+      "sessions": 3,
+      "minutes": 2
+     },
+     "check": "Did you get through all five senses?"
+    },
+    {
+     "name": "Slow and detailed",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you take time to really notice each thing?"
+    },
+    {
+     "name": "When it is needed",
+     "goal": {
+      "sessions": 3,
+      "minutes": 2
+     },
+     "check": "Did you use it during a stressful moment?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "grounding-full",
+     "title": "Five Senses",
+     "best": "Start Here",
+     "cue": "Five, four, three, two, one.",
+     "setup": [
+      "Look around the room"
+     ],
+     "movement": [
+      "Five things you see",
+      "Four you feel",
+      "Three you hear",
+      "Two you smell",
+      "One you taste"
+     ],
+     "mistakes": [
+      "Skipping senses"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "grounding-colors",
+     "title": "Find the Colors",
+     "best": "Busy Places",
+     "cue": "Find something of each color, one by one.",
+     "setup": [
+      "Keep your eyes open and look around"
+     ],
+     "movement": [
+      "Find something red",
+      "Something blue",
+      "Something green",
+      "Something yellow",
+      "Something white",
+      "Take a slow breath"
+     ],
+     "mistakes": [
+      "Hurrying through the colors"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "grounding-touch",
+     "title": "Hands and Feet",
+     "best": "Discreet",
+     "cue": "Press feet into the floor and notice textures under your hands.",
+     "setup": [
+      "Sit or stand where you are"
+     ],
+     "movement": [
+      "Press both feet gently into the floor",
+      "Feel the texture under your hands",
+      "Notice the temperature of the air",
+      "Feel the weight of your body",
+      "Breathe out slowly"
+     ],
+     "mistakes": [
+      "Pressing so hard it becomes tense"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stop-practice",
+   "title": "STOP",
+   "tag": "In the moment • Pause",
+   "mega": "moment",
+   "icon": "clock",
+   "keywords": "stop practice stop take a breath observe proceed pause acronym reaction stress mbsr",
+   "quickCue": "Stop. Take a breath. Observe what is happening in your body, thoughts and feelings. Proceed with what matters.",
+   "source": "A short pause taught in MBSR and workplace mindfulness courses",
+   "needs": [
+    "reset",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "walking"
+   ],
+   "prompt": "What did you notice in the Observe step?",
+   "general": {
+    "setup": [
+     "Use it before a reply, a decision, or when you feel yourself reacting"
+    ],
+    "movement": [
+     {
+      "t": "S: Stop what you are doing, and pause",
+      "s": 10
+     },
+     {
+      "t": "T: Take a breath, and feel it come in and go out",
+      "s": 15
+     },
+     {
+      "t": "O: Observe the body: tension, heat, heartbeat",
+      "s": 20
+     },
+     {
+      "t": "O: Observe thoughts and feelings, without arguing with them",
+      "s": 25
+     },
+     {
+      "t": "P: Proceed, choosing what to do next",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Skipping Observe and going straight back to the reaction",
+     "Treating Proceed as \"carry on as before\"; it is a choice",
+     "Holding the breath instead of taking one"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Learn the steps",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you go through all four steps?"
+    },
+    {
+     "name": "Several times a day",
+     "goal": {
+      "sessions": 10,
+      "minutes": 1
+     }
+    },
+    {
+     "name": "Before reacting",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you use STOP before answering in a tense moment?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "stop-classic",
+     "title": "Classic STOP",
+     "best": "Start Here",
+     "cue": "Stop, take a breath, observe, proceed.",
+     "setup": [
+      "Pause what you are doing"
+     ],
+     "movement": [
+      "Stop",
+      "Take one breath",
+      "Observe body and mind",
+      "Proceed"
+     ],
+     "mistakes": [
+      "Rushing the observe step"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    },
+    {
+     "id": "stop-before-reply",
+     "title": "Before You Reply",
+     "best": "Email and Messages",
+     "cue": "Run STOP before you send anything written in a hurry.",
+     "setup": [
+      "Take your hands off the keyboard or phone"
+     ],
+     "movement": [
+      "Stop before pressing send",
+      "Take one slow breath",
+      "Observe how you feel about the message",
+      "Reread it once",
+      "Proceed: send, change it, or wait"
+     ],
+     "mistakes": [
+      "Sending first and pausing after"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "butterfly-hug",
+   "title": "Butterfly Hug",
+   "tag": "In the moment • Self-soothing",
+   "mega": "moment",
+   "icon": "meditation",
+   "keywords": "butterfly hug self soothing tapping bilateral calm anxiety comfort hands chest",
+   "quickCue": "Cross your arms over your chest, hands resting near your collarbones, and tap slowly left, right, left, right while you breathe.",
+   "source": "A self-soothing technique used in trauma-informed care",
+   "caution": "Use this for everyday stress. If strong memories or feelings come up, stop, open your eyes and look around the room. For trauma, work with a qualified therapist.",
+   "needs": [
+    "calm",
+    "kind",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "general": {
+    "setup": [
+     "Sit comfortably, or lie down",
+     "Cross your arms over your chest so each hand rests just below the opposite collarbone",
+     "Close the eyes, or keep them open and soft"
+    ],
+    "movement": [
+     {
+      "t": "Take a slow breath in and out",
+      "s": 15
+     },
+     {
+      "t": "Tap with one hand, then the other, slowly, like a butterfly's wings",
+      "s": 40
+     },
+     {
+      "t": "Keep the taps light and even",
+      "s": 30
+     },
+     {
+      "t": "Breathe slowly through the nose",
+      "s": 30
+     },
+     {
+      "t": "Notice what you feel, without trying to change it",
+      "s": 40
+     },
+     {
+      "t": "Stop tapping and rest the hands on your chest",
+      "s": 15
+     },
+     {
+      "t": "Take one more breath and open the eyes",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Tapping fast or hard",
+     "Using it to dig into a painful memory",
+     "Holding the breath while tapping"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One minute",
+     "goal": {
+      "sessions": 3,
+      "minutes": 1
+     },
+     "check": "Did the tapping stay slow and gentle?"
+    },
+    {
+     "name": "Three minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you feel a little calmer afterwards?"
+    },
+    {
+     "name": "When you need it",
+     "goal": {
+      "sessions": 5,
+      "minutes": 2
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "butterfly-classic",
+     "title": "Classic Butterfly Hug",
+     "best": "Start Here",
+     "cue": "Arms crossed, slow taps, slow breaths.",
+     "setup": [
+      "Cross the arms over the chest"
+     ],
+     "movement": [
+      "Tap left",
+      "Tap right",
+      "Keep going slowly",
+      "Breathe",
+      "Rest the hands"
+     ],
+     "mistakes": [
+      "Speeding up"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "butterfly-knees",
+     "title": "Knee Taps",
+     "best": "In Public",
+     "cue": "Tap your thighs or knees, left and right, under a table.",
+     "setup": [
+      "Rest your hands on your thighs"
+     ],
+     "movement": [
+      "Tap one thigh, then the other, slowly",
+      "Keep the taps small",
+      "Breathe out slowly",
+      "Stop and rest the hands"
+     ],
+     "mistakes": [
+      "Making it so small you lose the rhythm"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "three-minute-breathing-space",
+   "title": "Three-Minute Breathing Space",
+   "tag": "In the moment • Breathing space",
+   "mega": "moment",
+   "icon": "breath",
+   "keywords": "three minute breathing space mbct awareness gathering expanding hourglass pause short",
+   "quickCue": "Three parts, about a minute each: notice what is here, gather attention on the breath, then widen it to the whole body.",
+   "source": "Taught in Mindfulness-Based Cognitive Therapy (MBCT)",
+   "needs": [
+    "reset",
+    "calm",
+    "focus"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "standing"
+   ],
+   "prompt": "What did you notice in the first minute?",
+   "general": {
+    "setup": [
+     "Sit or stand upright, with a sense of being awake",
+     "Close the eyes or lower the gaze"
+    ],
+    "movement": [
+     {
+      "t": "Awareness: ask yourself, what is here right now?",
+      "s": 15
+     },
+     {
+      "t": "Notice thoughts as thoughts, without fixing them",
+      "s": 20
+     },
+     {
+      "t": "Notice feelings and body sensations, pleasant or not",
+      "s": 25
+     },
+     {
+      "t": "Gathering: bring all your attention to the breath in the belly",
+      "s": 30
+     },
+     {
+      "t": "Follow each in-breath and out-breath, coming back when you drift",
+      "s": 30
+     },
+     {
+      "t": "Expanding: widen attention to the whole body breathing",
+      "s": 30
+     },
+     {
+      "t": "Include posture, face and any tension, as part of the whole",
+      "s": 20
+     },
+     {
+      "t": "Open the eyes and carry this wider awareness into what comes next",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Treating it as a way to make bad feelings go away",
+     "Skipping the first step",
+     "Watching the clock; roughly a minute each is fine"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Learn the three steps",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you go through awareness, gathering and expanding?"
+    },
+    {
+     "name": "Three times a day",
+     "goal": {
+      "sessions": 15,
+      "minutes": 3
+     }
+    },
+    {
+     "name": "When it is hard",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you use it at a moment of stress or low mood?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "breathing-space-regular",
+     "title": "Scheduled Breathing Space",
+     "best": "Start Here",
+     "cue": "At set times each day, like morning, noon and evening.",
+     "setup": [
+      "Choose three times in the day"
+     ],
+     "movement": [
+      "Awareness: what is here?",
+      "Gathering: the breath in the belly",
+      "Expanding: the whole body",
+      "Carry on"
+     ],
+     "mistakes": [
+      "Only doing it when things go wrong"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "breathing-space-coping",
+     "title": "Coping Breathing Space",
+     "best": "Hard Moments",
+     "cue": "Use it whenever you notice stress or a low mood rising.",
+     "setup": [
+      "Pause where you are"
+     ],
+     "movement": [
+      "Awareness: name what is here, including the difficulty",
+      "Gathering: rest on the breath",
+      "Expanding: let the whole body breathe around the difficulty",
+      "Choose a kind next step"
+     ],
+     "mistakes": [
+      "Expecting it to fix the problem"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "breathing-space-one",
+     "title": "One-Breath Space",
+     "best": "No Time",
+     "cue": "Notice, one breath, widen. Twenty seconds.",
+     "setup": [
+      "Stay as you are"
+     ],
+     "movement": [
+      "Notice what is here",
+      "Take one full breath",
+      "Widen to the body",
+      "Carry on"
+     ],
+     "mistakes": [
+      "Rushing all three into one blur"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "before-a-meeting",
+   "title": "Before a Meeting",
+   "tag": "In the moment • Preparation",
+   "mega": "moment",
+   "icon": "clock",
+   "keywords": "before meeting presentation interview call nervous prepare intention focus work",
+   "quickCue": "A few minutes before you walk in: settle the body, slow the out-breath, and choose one intention for how you want to show up.",
+   "source": "Used in workplace mindfulness courses",
+   "needs": [
+    "focus",
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "standing"
+   ],
+   "prompt": "What intention did you choose, and how did it go?",
+   "general": {
+    "setup": [
+     "Find two to five quiet minutes before the meeting or call",
+     "Close your laptop or turn the phone face down"
+    ],
+    "movement": [
+     {
+      "t": "Sit or stand still and feel your feet",
+      "s": 20
+     },
+     {
+      "t": "Drop your shoulders and unclench your jaw",
+      "s": 20
+     },
+     {
+      "t": "Breathe in gently, and breathe out a little longer, five times",
+      "s": 50
+     },
+     {
+      "t": "Notice any nerves as sensations in the body, without arguing with them",
+      "s": 30
+     },
+     {
+      "t": "Choose one intention: listen fully, speak clearly, stay curious",
+      "s": 30
+     },
+     {
+      "t": "Picture the first minute of the meeting going calmly",
+      "s": 20
+     },
+     {
+      "t": "Take one more slow breath and go in",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Rehearsing every line instead of settling",
+     "Trying to get rid of nerves completely; some energy helps",
+     "Picking too many intentions"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Before one meeting",
+     "goal": {
+      "sessions": 3,
+      "minutes": 2
+     },
+     "check": "Did you choose one clear intention?"
+    },
+    {
+     "name": "Before most meetings",
+     "goal": {
+      "sessions": 10,
+      "minutes": 2
+     }
+    },
+    {
+     "name": "Before a big one",
+     "goal": {
+      "sessions": 3,
+      "minutes": 5
+     },
+     "check": "Did you use it before a meeting that made you nervous?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "meeting-quick",
+     "title": "Two-Minute Prep",
+     "best": "Start Here",
+     "cue": "Feet, shoulders, five breaths, one intention.",
+     "setup": [
+      "Pause just before the meeting"
+     ],
+     "movement": [
+      "Feel your feet",
+      "Drop the shoulders",
+      "Five slow breaths",
+      "Pick one intention",
+      "Go in"
+     ],
+     "mistakes": [
+      "Checking messages instead"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "meeting-presentation",
+     "title": "Before Presenting",
+     "best": "Nerves",
+     "cue": "Let nerves be energy, then slow everything down a notch.",
+     "setup": [
+      "Find a quiet corner or a restroom",
+      "Stand with feet hip-width apart"
+     ],
+     "movement": [
+      "Feel your feet",
+      "Notice the nerves in the body",
+      "Say silently: \"this is energy\"",
+      "Take five slow out-breaths",
+      "Picture your first sentence spoken slowly",
+      "Walk in at an easy pace"
+     ],
+     "mistakes": [
+      "Drinking lots of coffee just before"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "meeting-after",
+     "title": "After the Meeting",
+     "best": "Wind Down",
+     "cue": "A minute to let the meeting go before the next thing.",
+     "setup": [
+      "Pause after you leave or hang up"
+     ],
+     "movement": [
+      "Take one slow breath",
+      "Notice how you feel",
+      "Note one thing to follow up",
+      "Let the rest go",
+      "Move on"
+     ],
+     "mistakes": [
+      "Replaying the meeting over and over"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-listening",
+   "title": "Mindful Listening",
+   "tag": "In the moment • Listening",
+   "mega": "moment",
+   "icon": "meditation",
+   "keywords": "mindful listening sounds conversation attention presence communication hearing",
+   "quickCue": "Give your full attention to listening: to a person without planning your reply, or to the sounds around you without naming them.",
+   "source": "Taught in mindfulness and communication courses",
+   "needs": [
+    "focus",
+    "kind",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "walking"
+   ],
+   "prompt": "What did you hear that you usually miss?",
+   "general": {
+    "setup": [
+     "Choose a conversation to listen in, or a few minutes to listen to sounds",
+     "Put your phone away"
+    ],
+    "movement": [
+     {
+      "t": "Take a breath and let the body settle",
+      "s": 20
+     },
+     {
+      "t": "Turn your attention to what you can hear",
+      "s": 30
+     },
+     {
+      "t": "Listen to the sound itself, or to the person's words and tone",
+      "s": 60
+     },
+     {
+      "t": "When you catch yourself planning a reply or judging, notice it",
+      "s": 40
+     },
+     {
+      "t": "Come back to listening",
+      "s": 40
+     },
+     {
+      "t": "If in a conversation, let the other person finish before you speak",
+      "s": 40
+     },
+     {
+      "t": "At the end, notice what you heard that you might have missed",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Nodding while secretly rehearsing your answer",
+     "Interrupting to finish the other person's sentence",
+     "Naming every sound instead of hearing it"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Three minutes of sound",
+     "goal": {
+      "sessions": 3,
+      "minutes": 3
+     },
+     "check": "Did you come back to listening when you drifted?"
+    },
+    {
+     "name": "One conversation",
+     "goal": {
+      "sessions": 3,
+      "minutes": 5
+     },
+     "check": "Did you let the other person finish before you spoke?"
+    },
+    {
+     "name": "Every day",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "listening-sounds",
+     "title": "Sounds Around You",
+     "best": "Start Here",
+     "cue": "Let sounds come to you: near, far, loud, quiet.",
+     "setup": [
+      "Sit or stand still and close your eyes if you like"
+     ],
+     "movement": [
+      "Notice the nearest sound",
+      "Notice the farthest sound",
+      "Notice quiet sounds in between",
+      "Hear the gaps between sounds",
+      "Open the eyes"
+     ],
+     "mistakes": [
+      "Straining to hear"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "listening-conversation",
+     "title": "In a Conversation",
+     "best": "With Others",
+     "cue": "Listen to understand, not to reply.",
+     "setup": [
+      "Pick one conversation today"
+     ],
+     "movement": [
+      "Look at the person, relaxed",
+      "Listen to their words and their tone",
+      "Notice when you start planning a reply",
+      "Come back to listening",
+      "Pause for a breath before you answer"
+     ],
+     "mistakes": [
+      "Making the pause so long it feels odd"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "listening-music",
+     "title": "One Piece of Music",
+     "best": "Unwind",
+     "cue": "Listen to one song as if you had never heard it before.",
+     "setup": [
+      "Choose a piece of music and use headphones if you like"
+     ],
+     "movement": [
+      "Press play and close the eyes",
+      "Follow one instrument",
+      "Then hear the whole piece at once",
+      "Notice how the music changes",
+      "Sit in the quiet after it ends"
+     ],
+     "mistakes": [
+      "Doing something else at the same time"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    }
+   ]
+  }
+ ],
+ "ladders": {
+  "moment": [
+   "one-minute-reset",
+   "grounding-54321",
+   "stop-practice",
+   "butterfly-hug",
+   "three-minute-breathing-space",
+   "before-a-meeting",
+   "mindful-listening"
+  ]
+ },
+ "glossary": [
+  {
+   "term": "Grounding",
+   "cat": "method",
+   "def": "Bringing attention to the senses and the body here and now, often to settle strong feelings."
+  },
+  {
+   "term": "Breathing space",
+   "cat": "breath",
+   "def": "A short, structured pause of about three minutes: notice what is here, gather on the breath, widen to the body."
+  },
+  {
+   "term": "MBCT",
+   "cat": "method",
+   "def": "Mindfulness-Based Cognitive Therapy: an eight-week course combining mindfulness with ideas from cognitive therapy."
+  },
+  {
+   "term": "Self-soothing",
+   "cat": "mindful",
+   "def": "Simple ways to comfort yourself when upset, such as slow breathing or gentle touch."
+  }
+ ],
+ "icons": {
+  "clock": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"52\" r=\"34\"/><path d=\"M50 32v20l13 9\"/><path d=\"M42 12h16\"/></svg>"
+ },
+ "difficultyOverrides": {
+  "reset-desk": "beg",
+  "reset-doorway": "beg",
+  "grounding-full": "beg",
+  "grounding-colors": "beg",
+  "grounding-touch": "beg",
+  "stop-classic": "beg",
+  "stop-before-reply": "int",
+  "butterfly-classic": "beg",
+  "butterfly-knees": "beg",
+  "breathing-space-regular": "beg",
+  "breathing-space-coping": "int",
+  "breathing-space-one": "beg",
+  "meeting-quick": "beg",
+  "meeting-presentation": "int",
+  "meeting-after": "beg",
+  "listening-sounds": "beg",
+  "listening-conversation": "int",
+  "listening-music": "beg"
+ }
+}

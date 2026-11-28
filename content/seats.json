@@ -1,0 +1,665 @@
+{
+  "_readme": "Meditation seats and postures, safety first. 'rung' orders the readiness ladder for sitting on the floor (chair 0 to full lotus 7); standing, lying, walking and supported-recline sit outside it at rung 0. 'requires' is what the ladder asks before it suggests a seat: that many pain-free sits of at least that many minutes in the seat below, on both sides where the seat has sides. Knees come first: in every cross-legged and lotus seat the rotation comes from the hips, never the knee, and knee pain means come out now. Every seat is a complete practice; no rung is better than another.",
+  "seats": [
+    {
+      "id": "chair",
+      "title": "Chair",
+      "rung": 0,
+      "suits": "Everyone. The best first seat, and a complete practice for life. Ideal for stiff hips or knees, back trouble, pregnancy, older bodies, the office and travel.",
+      "props": [
+        "A firm, flat chair without arms, seat 43 to 48 cm high (about knee height)",
+        "A folded blanket or 3 to 5 cm cushion on the seat if your hips sit lower than your knees",
+        "A yoga block, book or cushion under the feet if they do not rest flat on the floor",
+        "A small cushion behind the low back if you want to lean back"
+      ],
+      "enter": [
+        "Place the chair on a level floor where it will not slide",
+        "Sit toward the front half of the seat, away from the backrest",
+        "Set your feet flat on the floor, about hip width apart",
+        "Check that your knees are level with your hips or a little lower",
+        "Rock gently side to side and settle your weight evenly on both sit bones",
+        "Let your spine rise up from the pelvis, as if a string lifts the crown of your head",
+        "Rest your hands on your thighs, palms down or up, shoulders loose",
+        "Tuck the chin very slightly so the back of the neck is long",
+        "Close your eyes or let your gaze rest on the floor a meter or so ahead"
+      ],
+      "exit": [
+        "Open your eyes and take two or three ordinary breaths",
+        "Wiggle your fingers and toes and roll your shoulders a few times",
+        "Slide your hands to your knees and lean forward a little",
+        "Press through both feet and stand up slowly",
+        "Stand still for a moment before you walk, especially after a long sit"
+      ],
+      "checks": [
+        "Feet flat and grounded, about hip width apart",
+        "Hips level with or a little above the knees",
+        "Spine stacked: pelvis upright, ribs over pelvis, head over ribs",
+        "Shoulders soft, not lifted toward the ears",
+        "Chin slightly tucked, jaw loose",
+        "Weight even on both sit bones"
+      ],
+      "aches": [
+        { "issue": "Low back ache", "fix": "Lean back against the chair with a small cushion behind the low back, or add a folded blanket to the seat so the hips sit higher." },
+        { "issue": "Rounded back", "fix": "Sit nearer the front edge and raise the seat with a cushion so the pelvis tips forward a little. Lean back on the chair if you are tired; that is fine." },
+        { "issue": "Numb feet or legs", "fix": "The front edge of the seat may be pressing the backs of the thighs. Sit further forward or put something under the feet." },
+        { "issue": "Knee pain", "fix": "Move the feet a little further forward so the knees open past a right angle." },
+        { "issue": "Hip ache", "fix": "Widen the feet slightly and let the knees fall a little apart." },
+        { "issue": "Ankle pain", "fix": "Put a folded blanket under the feet so the ankles are not bent sharply." },
+        { "issue": "Neck or shoulder tension", "fix": "Rest the hands higher on the thighs or on a cushion in the lap so the arms are supported." }
+      ],
+      "prep": [
+        { "exId": "mindful-stretching" },
+        { "text": "Shoulder rolls, 30 seconds" }
+      ],
+      "avoid": [
+        "A soft sofa or deep armchair that tips the pelvis back",
+        "A wheeled office chair that can roll, unless the wheels are locked"
+      ]
+    },
+    {
+      "id": "kneeling-bench",
+      "title": "Kneeling Bench",
+      "rung": 1,
+      "suits": "Anyone who wants to sit low with an upright spine but whose hips do not like crossing. A gentle step down from the chair, and often easier on the back than cross-legged seats.",
+      "props": [
+        "A meditation bench, about 15 to 20 cm high, ideally with a slightly forward-sloping seat",
+        "A mat or folded blanket under the knees and shins",
+        "A rolled towel under the front of the ankles if the tops of the feet ache",
+        "Instead of a bench: a firm cushion or yoga blocks stood on their side between the heels"
+      ],
+      "enter": [
+        "Lay a mat or folded blanket on the floor",
+        "Kneel on it with the knees about hip width apart",
+        "Lift your hips and place the bench behind you, over your calves",
+        "Lower yourself slowly onto the bench; your shins pass under it",
+        "Check that your weight is on the bench, not on your calves or heels",
+        "Point the feet straight back, tops of the feet resting on the mat",
+        "Let the forward slope of the seat tip the pelvis so the spine rises upright",
+        "Rest your hands on your thighs and soften your shoulders"
+      ],
+      "exit": [
+        "Lean forward onto your hands",
+        "Lift your hips off the bench and move it aside",
+        "Sit to one side, then stretch both legs out in front of you",
+        "Circle the ankles and flex and point the feet ten times each",
+        "Rub the calves and shins until the feeling is fully back",
+        "Stand up only when your feet feel normal; never stand on a numb foot"
+      ],
+      "checks": [
+        "Weight on the bench, not the calves or ankles",
+        "Knees padded and about hip width apart",
+        "Feet pointing straight back, not turned in or out",
+        "Hips well above the knees",
+        "Spine stacked, shoulders soft"
+      ],
+      "aches": [
+        { "issue": "Numb feet", "fix": "Try a taller bench, a rolled towel under the ankles, or shorter sits. Wake the feet fully before standing." },
+        { "issue": "Knee pain", "fix": "Add padding under the knees or use a taller bench so the knees bend less. If the pain is sharp, go back to the chair." },
+        { "issue": "Ankle pain", "fix": "Put a rolled towel or thin cushion under the front of the ankles so the feet are not stretched flat." },
+        { "issue": "Low back ache", "fix": "A bench with a forward slope helps. If yours is flat, put a thin wedge or folded cloth under the back edge of the seat." },
+        { "issue": "Hip ache", "fix": "Move the knees slightly wider apart." },
+        { "issue": "Rounded back", "fix": "Sit further back on the bench so the pelvis tips forward and the spine can lift." }
+      ],
+      "prep": [
+        { "exId": "mindful-stretching" },
+        { "text": "Ankle circles, 10 each way" },
+        { "text": "Gentle kneeling on a padded mat, 1 minute" }
+      ],
+      "avoid": [
+        "Knee injury, meniscus problems or recent knee surgery",
+        "Knee replacement, unless your physio or surgeon says kneeling is allowed",
+        "Ankle injury or stiff, painful ankles",
+        "Varicose veins or poor circulation in the legs"
+      ],
+      "requires": { "seat": "chair", "minutes": 10, "sits": 3 }
+    },
+    {
+      "id": "seiza",
+      "title": "Seiza (Kneeling on a Cushion)",
+      "rung": 2,
+      "suits": "Kneeling without a bench, sitting on a cushion between or across the heels. Good for those comfortable on the bench who want a lower, simpler setup.",
+      "props": [
+        "A firm cushion 10 to 15 cm high, placed between the heels or across the calves",
+        "A mat or folded blanket under the knees and shins",
+        "A rolled towel under the front of the ankles",
+        "A second thin cushion to raise the seat if the knees complain"
+      ],
+      "enter": [
+        "Lay a mat or folded blanket on the floor",
+        "Kneel on it with the knees together or slightly apart",
+        "Place the cushion upright behind you, between your heels",
+        "Sit back slowly onto the cushion, not onto the heels",
+        "Check that the cushion takes your weight and the ankles are not crushed",
+        "Point the feet straight back, big toes close together or touching",
+        "Let the pelvis tip forward slightly and the spine rise",
+        "Rest your hands on your thighs and soften your shoulders"
+      ],
+      "exit": [
+        "Lean forward onto your hands",
+        "Lift your hips and slide the cushion aside",
+        "Sit to one side and stretch both legs out in front of you",
+        "Circle the ankles and flex and point the feet ten times each",
+        "Rub the calves and shins until the feeling is fully back",
+        "Stand up only when your feet feel normal; never stand on a numb foot"
+      ],
+      "checks": [
+        "Weight on the cushion, not the heels",
+        "Knees padded",
+        "Feet pointing straight back, ankles not twisted",
+        "Hips above the knees",
+        "Spine stacked, chin slightly tucked"
+      ],
+      "aches": [
+        { "issue": "Numb feet", "fix": "Raise the cushion, add a towel under the ankles, or shorten the sit. Wake the feet fully before standing." },
+        { "issue": "Knee pain", "fix": "Raise the seat with a second cushion so the knees bend less. If pain stays, go back to the bench or chair." },
+        { "issue": "Ankle pain", "fix": "Roll a towel under the front of the ankles, or go back to the bench." },
+        { "issue": "Low back ache", "fix": "Sit a little higher and let the pelvis tip forward rather than arching the low back." },
+        { "issue": "Hip ache", "fix": "Let the knees move slightly apart." },
+        { "issue": "Rounded back", "fix": "Raise the cushion; a higher seat lets the pelvis tip forward." }
+      ],
+      "prep": [
+        { "exId": "mindful-stretching" },
+        { "text": "Ankle circles, 10 each way" },
+        { "text": "Kneeling with a rolled towel under the ankles, 1 minute" }
+      ],
+      "avoid": [
+        "Knee injury, meniscus problems or recent knee surgery",
+        "Knee replacement, unless your physio or surgeon says deep kneeling is allowed",
+        "Ankle injury or stiff, painful ankles",
+        "Varicose veins or poor circulation in the legs",
+        "Late pregnancy if kneeling presses on the belly or causes swelling in the legs"
+      ],
+      "requires": { "seat": "kneeling-bench", "minutes": 15, "sits": 3 }
+    },
+    {
+      "id": "burmese",
+      "title": "Burmese",
+      "rung": 3,
+      "suits": "The gentlest cross-legged floor seat: both shins rest on the floor, one in front of the other, with no foot on top of a leg. A complete practice for life.",
+      "props": [
+        "A firm zafu or cushion 15 to 20 cm high (higher if the knees float)",
+        "A mat or folded blanket under the knees and ankles",
+        "Small cushions or folded towels to support any knee that does not touch down"
+      ],
+      "enter": [
+        "Lay a mat or folded blanket on the floor and put the cushion on it",
+        "Sit on the front third of the cushion so the pelvis tips slightly forward",
+        "Bend one knee and bring that heel close in, the shin resting on the floor",
+        "Bend the other knee and place that shin on the floor in front of the first one",
+        "Let both knees drop toward the floor; turn the thighs out from the hips, never twist the knees",
+        "Put a cushion under any knee that floats",
+        "Check that your hips are clearly higher than your knees",
+        "Let your spine rise, shoulders soft, hands resting on the thighs or in the lap",
+        "Next time, put the other leg in front"
+      ],
+      "exit": [
+        "Lean forward onto your hands",
+        "Uncross the legs slowly, one at a time, and stretch them out in front of you",
+        "Circle the ankles and flex and point the feet ten times each",
+        "Gently bend and straighten each knee a few times",
+        "Rub the calves until the feeling is fully back",
+        "Stand up only when your feet feel normal; never stand on a numb foot"
+      ],
+      "checks": [
+        "Hips clearly above the knees",
+        "Both knees down or supported",
+        "Both shins on the floor, one in front of the other",
+        "The turn comes from the hips; the knees are not twisted",
+        "Spine stacked, chin slightly tucked",
+        "Legs swapped each time you sit"
+      ],
+      "aches": [
+        { "issue": "Pain inside the knee", "fix": "Come out now. Raise the cushion and support the knees. If it returns, go back to the bench or chair and open the hips first." },
+        { "issue": "Knee pain", "fix": "The hip is not opening enough, so the knee is taking the strain. Sit higher, support the knees, and do the hip-opening sequence." },
+        { "issue": "Numb feet", "fix": "Sit higher, loosen tight clothing, swap the legs, or shorten the sit. Wake the feet fully before standing." },
+        { "issue": "Ankle pain", "fix": "Put padding under the outer ankle bones, or move the front foot slightly forward." },
+        { "issue": "Low back ache", "fix": "Sit higher and nearer the front of the cushion so the pelvis tips forward." },
+        { "issue": "Hip ache", "fix": "Support both knees with cushions so the hips are not held at the end of their range." },
+        { "issue": "Rounded back", "fix": "The cushion is too low. Add height until the knees are below the hips and the spine lifts by itself." }
+      ],
+      "prep": [
+        { "exId": "hip-opening-sequence" },
+        { "text": "Butterfly, 2 minutes" },
+        { "text": "Reclined figure four, 1 minute each side" }
+      ],
+      "avoid": [
+        "Knee injury or meniscus problems: use a bench or chair instead",
+        "Hip replacement: ask your surgeon or physio before crossing the legs",
+        "Ankle injury"
+      ],
+      "requires": { "seat": "seiza", "minutes": 15, "sits": 3 }
+    },
+    {
+      "id": "cross-legged",
+      "title": "Cross-Legged (Easy Pose)",
+      "rung": 4,
+      "suits": "Easy pose (sukhasana) on a cushion: each foot rests under the opposite knee. Familiar and comfortable once the hips allow the knees to drop below the hips.",
+      "props": [
+        "A firm cushion 15 to 20 cm high, or a stack of folded blankets",
+        "A mat or folded blanket under the knees and ankles",
+        "Yoga blocks or small cushions under the knees if they stay high"
+      ],
+      "enter": [
+        "Lay a mat or folded blanket on the floor and put the cushion on it",
+        "Sit on the front third of the cushion",
+        "Cross the shins, so each foot lies under the opposite knee or shin",
+        "Let the knees open by rolling the thighs out from the hips; never twist the knee to get a foot in place",
+        "Slide the feet forward a little until the knees feel easy",
+        "Put a block or cushion under any knee that sits higher than the hip",
+        "Check that your hips are clearly higher than your knees",
+        "Let your spine rise, shoulders soft, hands resting on the thighs or in the lap",
+        "Next time, cross with the other shin in front"
+      ],
+      "exit": [
+        "Lean forward onto your hands",
+        "Uncross the legs slowly and stretch them out in front of you",
+        "Circle the ankles and flex and point the feet ten times each",
+        "Gently bend and straighten each knee a few times",
+        "Rub the calves until the feeling is fully back",
+        "Stand up only when your feet feel normal; never stand on a numb foot"
+      ],
+      "checks": [
+        "Hips clearly above the knees",
+        "Knees supported if they do not rest low",
+        "The turn comes from the hips; the knees are not twisted",
+        "No pain anywhere in the knees",
+        "Spine stacked, chin slightly tucked",
+        "The crossing swapped each time you sit"
+      ],
+      "aches": [
+        { "issue": "Pain inside the knee", "fix": "Come out now. The rotation is coming from the knee instead of the hip. Go back to Burmese and open the hips first." },
+        { "issue": "Knee pain", "fix": "Come out, sit higher, move the feet further forward and support the knees. Pain in the knee is never something to sit through." },
+        { "issue": "Numb feet", "fix": "Sit higher, move the feet forward so they are not under the thighs, swap the crossing, or shorten the sit." },
+        { "issue": "Ankle pain", "fix": "Put padding under the outer ankles, or move the feet further apart." },
+        { "issue": "Low back ache", "fix": "Sit higher; when the knees are above the hips the pelvis rolls back and the back works too hard." },
+        { "issue": "Hip ache", "fix": "Support the knees with blocks and widen the cross." },
+        { "issue": "Rounded back", "fix": "Add height to the cushion until the spine lifts by itself." }
+      ],
+      "prep": [
+        { "exId": "hip-opening-sequence" },
+        { "text": "Butterfly, 2 minutes" },
+        { "text": "Reclined figure four, 1 minute each side" }
+      ],
+      "avoid": [
+        "Knee injury or meniscus problems: use a bench or chair instead",
+        "Hip replacement: ask your surgeon or physio before crossing the legs",
+        "Ankle injury"
+      ],
+      "requires": { "seat": "burmese", "minutes": 15, "sits": 5 }
+    },
+    {
+      "id": "quarter-lotus",
+      "title": "Quarter Lotus",
+      "rung": 5,
+      "suits": "Open hips, once easy pose is comfortable on both sides. One foot rests on the opposite calf, not the thigh.",
+      "props": [
+        "A firm cushion 10 to 15 cm high",
+        "A mat or folded blanket under the knees",
+        "A small cushion under the lower knee if it does not rest down"
+      ],
+      "enter": [
+        "Lay a mat or folded blanket on the floor and put the cushion on it",
+        "Sit on the front third of the cushion",
+        "Bend the left knee and bring the left heel in close, shin on the floor",
+        "Hold the right shin with both hands, close to the ankle and the knee",
+        "Roll the whole right thigh outward from the hip and rest the right foot on the left calf",
+        "Never pull the foot up with force, and never twist the knee to get it there",
+        "Let both knees settle down or onto support",
+        "Check for any feeling in the knees; any knee pain means come out now",
+        "Let your spine rise, shoulders soft, hands resting in the lap",
+        "Next time, put the other foot on top"
+      ],
+      "exit": [
+        "Lean forward slightly",
+        "Lift the top foot down with both hands, supporting the shin; do not yank it",
+        "Stretch both legs out in front of you",
+        "Circle the ankles and flex and point the feet ten times each",
+        "Gently bend and straighten each knee a few times",
+        "Rub the calves until the feeling is fully back",
+        "Stand up only when your feet feel normal; never stand on a numb foot"
+      ],
+      "checks": [
+        "Hips above the knees",
+        "Both knees down or supported",
+        "The top foot rests on the calf without strain",
+        "The rotation comes from the hips, never from twisting the knee",
+        "No pain anywhere in the knees",
+        "Spine stacked",
+        "The top leg swapped each time you sit"
+      ],
+      "aches": [
+        { "issue": "Pain inside the knee", "fix": "Come out now. Go back to easy pose and open the hips first. Do not try again until the hips allow it with no knee feeling at all." },
+        { "issue": "Knee pain", "fix": "Come out now. The foot is too high or the hip too closed. Lower the foot to the floor in front of the other shin (Burmese)." },
+        { "issue": "Numb feet", "fix": "Swap the top leg, sit a little higher, or shorten the sit. Wake the feet fully before standing." },
+        { "issue": "Ankle pain", "fix": "Let the top foot rest flat on the calf, not bent at the ankle; pad under the lower ankle." },
+        { "issue": "Low back ache", "fix": "Sit higher and nearer the front of the cushion." },
+        { "issue": "Hip ache", "fix": "Support the knees with cushions and keep sits shorter for now." },
+        { "issue": "Rounded back", "fix": "Add height to the cushion so the pelvis tips forward." }
+      ],
+      "prep": [
+        { "exId": "hip-opening-sequence" },
+        { "text": "Butterfly, 2 minutes" },
+        { "text": "Reclined figure four, 1 minute each side" },
+        { "text": "Seated shin cradle, 30 seconds each side" }
+      ],
+      "avoid": [
+        "Knee injury, meniscus problems or knee surgery in the last year",
+        "Hip replacement: do not use this seat unless your surgeon or physio says so",
+        "Ankle injury"
+      ],
+      "requires": { "seat": "cross-legged", "minutes": 20, "sits": 5 }
+    },
+    {
+      "id": "half-lotus",
+      "title": "Half Lotus",
+      "rung": 6,
+      "suits": "Very open hips, after quarter lotus is easy on both sides. One foot rests on the opposite thigh.",
+      "props": [
+        "A firm cushion 10 to 15 cm high",
+        "A mat or folded blanket under the knees",
+        "A small cushion under the knee of the top leg if it floats"
+      ],
+      "enter": [
+        "Lay a mat or folded blanket on the floor and put the cushion on it",
+        "Sit on the front third of the cushion",
+        "Bend the left knee and bring the left heel in close, shin on the floor",
+        "Hold the right shin with both hands, close to the ankle and the knee",
+        "Roll the whole right thigh outward from the hip, keeping the knee bent and the foot flexed",
+        "Lift the shin as one piece and rest the right foot on the left thigh, sole facing up",
+        "Never pull the foot up with force, and never twist the knee to get it there",
+        "Let both knees settle down or onto support",
+        "Check for any feeling in the knees; any knee pain, especially inside the knee, means come out now",
+        "Let your spine rise and rest your hands in the lap; next time, put the other foot on top"
+      ],
+      "exit": [
+        "Lean forward slightly",
+        "Lift the top foot down with both hands, supporting the shin; do not yank it",
+        "Stretch both legs out in front of you",
+        "Circle the ankles and flex and point the feet ten times each",
+        "Gently bend and straighten each knee a few times",
+        "Rub the calves until the feeling is fully back",
+        "Stand up only when your feet feel normal; never stand on a numb foot"
+      ],
+      "checks": [
+        "Hips above the knees",
+        "Both knees down or supported",
+        "The top foot rests easily on the thigh, ankle not sickled",
+        "The rotation comes from the hips, never from twisting the knee",
+        "No pain anywhere in the knees",
+        "Spine stacked",
+        "The top leg swapped each time you sit"
+      ],
+      "aches": [
+        { "issue": "Pain inside the knee", "fix": "Come out now. Go back to quarter lotus; open the hips first. Sharp or pinching knee pain can damage the meniscus." },
+        { "issue": "Knee pain", "fix": "Come out now. Go back to quarter lotus and keep up the hip-opening sequence." },
+        { "issue": "Numb feet", "fix": "Swap the top leg more often, sit a little higher, or shorten the sit." },
+        { "issue": "Ankle pain", "fix": "Keep the top foot flexed and the ankle straight; rest the foot nearer the hip crease, or go back to quarter lotus." },
+        { "issue": "Low back ache", "fix": "Sit higher and nearer the front of the cushion." },
+        { "issue": "Hip ache", "fix": "Support the knee of the top leg, and keep sits shorter for now." },
+        { "issue": "Rounded back", "fix": "Add height to the cushion so the pelvis tips forward." }
+      ],
+      "prep": [
+        { "exId": "hip-opening-sequence" },
+        { "text": "Butterfly, 2 minutes" },
+        { "text": "Reclined figure four, 1 minute each side" },
+        { "text": "Seated shin cradle, 1 minute each side" }
+      ],
+      "avoid": [
+        "Knee injury, meniscus problems or knee surgery in the last year",
+        "Hip replacement: do not use this seat",
+        "Ankle injury",
+        "Pregnancy, unless you already sat this way comfortably before"
+      ],
+      "requires": { "seat": "quarter-lotus", "minutes": 20, "sits": 5 }
+    },
+    {
+      "id": "full-lotus",
+      "title": "Full Lotus",
+      "rung": 7,
+      "suits": "Only for very open hips, after half lotus is easy on both sides. Many experienced meditators never sit in full lotus, and chair, bench or Burmese is a complete practice.",
+      "props": [
+        "A firm cushion 8 to 12 cm high",
+        "A mat or folded blanket under the knees"
+      ],
+      "enter": [
+        "Warm up first with the hip-opening sequence",
+        "Sit on the front third of the cushion and come into half lotus with the right foot on the left thigh",
+        "Hold the left shin with both hands, close to the ankle and the knee",
+        "Roll the whole left thigh outward from the hip, keeping the knee bent and the foot flexed",
+        "Lift the shin as one piece over the right shin and rest the left foot on the right thigh",
+        "Never pull the foot up with force, and never twist the knee to get it there",
+        "Let both knees settle on the floor",
+        "Check for any feeling in the knees; any knee pain, especially inside the knee, means come out now",
+        "Let your spine rise and rest your hands in the lap",
+        "Next time, start with the other leg"
+      ],
+      "exit": [
+        "Lean forward slightly",
+        "Lift the top foot down first with both hands, supporting the shin",
+        "Then lift the other foot down the same way",
+        "Stretch both legs out in front of you",
+        "Circle the ankles and flex and point the feet ten times each",
+        "Gently bend and straighten each knee a few times",
+        "Rub the calves until the feeling is fully back",
+        "Stand up only when your feet feel normal; never stand on a numb foot"
+      ],
+      "checks": [
+        "Both knees on the floor",
+        "Both feet rest easily on the thighs, ankles not sickled",
+        "The rotation comes from the hips, never from twisting the knee",
+        "No pain anywhere in the knees",
+        "Spine stacked",
+        "The leg on top swapped each time you sit"
+      ],
+      "aches": [
+        { "issue": "Pain inside the knee", "fix": "Come out now. Go back to half lotus or Burmese. Full lotus forced against tight hips is a common cause of torn menisci." },
+        { "issue": "Knee pain", "fix": "Come out now. There is no need to sit in full lotus; go back to a seat with no knee feeling." },
+        { "issue": "Numb feet", "fix": "Shorten the sit and swap the leg on top. Wake the feet fully before standing." },
+        { "issue": "Ankle pain", "fix": "Keep the feet flexed and the ankles straight. If the ankles still hurt, go back to half lotus." },
+        { "issue": "Low back ache", "fix": "Sit a little higher and nearer the front of the cushion." },
+        { "issue": "Hip ache", "fix": "Shorten the sit, or go back to half lotus." },
+        { "issue": "Rounded back", "fix": "Add height to the cushion." }
+      ],
+      "prep": [
+        { "exId": "hip-opening-sequence" },
+        { "text": "Butterfly, 2 minutes" },
+        { "text": "Reclined figure four, 1 minute each side" },
+        { "text": "Seated shin cradle, 1 minute each side" }
+      ],
+      "avoid": [
+        "Any knee injury, meniscus problems or knee surgery, ever",
+        "Hip replacement: do not use this seat",
+        "Ankle injury",
+        "Pregnancy",
+        "Stiff hips that need force to get there"
+      ],
+      "requires": { "seat": "half-lotus", "minutes": 30, "sits": 10 }
+    },
+    {
+      "id": "standing",
+      "title": "Standing",
+      "rung": 0,
+      "suits": "Anyone who is sleepy, restless, or has back, hip or knee trouble when seated. Good after a long day of sitting and for short practices anywhere.",
+      "props": [
+        "A level floor, bare feet or flat shoes",
+        "A wall or chair back nearby to touch for balance if needed"
+      ],
+      "enter": [
+        "Stand with the feet hip width apart, parallel",
+        "Spread your weight evenly across heels and balls of both feet",
+        "Unlock the knees so they are soft, not bent and not locked",
+        "Let the pelvis hang level, neither tucked nor tipped",
+        "Let the spine rise and the shoulders hang",
+        "Let the arms hang by your sides, or rest the hands on the belly",
+        "Tuck the chin very slightly",
+        "Lower the gaze to the floor a few meters ahead, or close the eyes if your balance is steady"
+      ],
+      "exit": [
+        "Open the eyes if they were closed",
+        "Shift your weight gently from foot to foot",
+        "Roll the shoulders and stretch the arms",
+        "Take a few steps slowly before you walk normally"
+      ],
+      "checks": [
+        "Feet hip width apart, weight even",
+        "Knees soft, not locked",
+        "Pelvis level, spine stacked",
+        "Shoulders and jaw loose"
+      ],
+      "aches": [
+        { "issue": "Lightheaded or faint", "fix": "Unlock the knees and shift the weight now and then. If you feel faint, sit down at once." },
+        { "issue": "Low back ache", "fix": "Unlock the knees a little more and let the tailbone drop." },
+        { "issue": "Knee pain", "fix": "You may be locking the knees; soften them." },
+        { "issue": "Tired feet", "fix": "Stand on a mat or rug and shift the weight slowly from heel to toe." },
+        { "issue": "Hip ache", "fix": "Bring the feet a little closer and check the weight is even." }
+      ],
+      "prep": [
+        { "exId": "mindful-stretching" }
+      ],
+      "avoid": [
+        "Balance problems or dizziness: stand near a wall, keep the eyes open, or sit",
+        "Low blood pressure or fainting spells: keep sits short and the knees soft",
+        "Varicose veins: shift the weight often, or choose a seat"
+      ]
+    },
+    {
+      "id": "lying",
+      "title": "Lying Down",
+      "rung": 0,
+      "suits": "Body scans, rest and sleep practices, pain or illness, and anyone for whom sitting is not possible. It can make you sleepy, which is fine at bedtime.",
+      "props": [
+        "A mat, rug or firm bed",
+        "A thin cushion or folded towel under the head",
+        "A rolled blanket or bolster under the knees to ease the low back",
+        "A blanket to stay warm"
+      ],
+      "enter": [
+        "Sit on the mat, then lower yourself onto one side and roll onto your back",
+        "Place a thin cushion under the head so the chin is level",
+        "Put a rolled blanket under the knees if the low back is uncomfortable",
+        "Let the feet fall apart, about hip width or a little wider",
+        "Rest the arms a little away from the body, palms up or down",
+        "Let the shoulders settle toward the floor",
+        "Cover yourself with a blanket; the body cools as it rests",
+        "Close the eyes or let them rest softly on the ceiling"
+      ],
+      "exit": [
+        "Deepen the breath for a few breaths",
+        "Wiggle the fingers and toes",
+        "Bend the knees and roll onto one side",
+        "Rest there for a few breaths",
+        "Push yourself up to sitting with your hands",
+        "Sit for a moment before you stand up slowly"
+      ],
+      "checks": [
+        "Head supported, chin level",
+        "Low back at ease, knees supported if needed",
+        "Arms and legs relaxed and a little apart",
+        "Warm enough"
+      ],
+      "aches": [
+        { "issue": "Low back ache", "fix": "Put a bolster or rolled blanket under the knees, or bend the knees with the feet flat on the floor." },
+        { "issue": "Neck ache", "fix": "Adjust the head cushion so the chin is neither tipped up nor pressed down." },
+        { "issue": "Falling asleep", "fix": "Bend one arm so the hand points up from the elbow; if you drift, it will fall and wake you. Or choose a seat." },
+        { "issue": "Shoulder ache", "fix": "Rest the hands on the belly, or put a small cushion under each forearm." },
+        { "issue": "Hip ache", "fix": "Support the knees, or let the legs lie closer together." }
+      ],
+      "prep": [
+        { "text": "Knees to chest, 30 seconds" }
+      ],
+      "avoid": [
+        "Pregnancy after about 20 weeks: lie on your left side with a pillow between the knees instead of on the back",
+        "Reflux or breathing difficulty: raise the head and chest with pillows, or use a supported recline"
+      ]
+    },
+    {
+      "id": "walking",
+      "title": "Walking",
+      "rung": 0,
+      "suits": "Restless bodies, sleepy minds, and anyone who finds stillness hard. Also a good way to break a long sitting session.",
+      "props": [
+        "A clear, level path 5 to 10 meters long, indoors or out",
+        "Flat shoes or bare feet on a safe surface"
+      ],
+      "enter": [
+        "Choose a clear, level path with nothing to trip on",
+        "Stand at one end, feet hip width apart, and feel your weight",
+        "Let the hands rest together in front, behind the back, or by your sides",
+        "Lower the gaze to the path a few meters ahead; keep the eyes open",
+        "Lift one foot slowly, move it forward, and place it down heel first",
+        "Shift the weight onto it, then lift the other foot",
+        "Walk at a slow, even pace you can keep",
+        "At the end of the path, stop, turn slowly, and pause before walking back"
+      ],
+      "exit": [
+        "Come to a stop at the end of the path",
+        "Stand still for a few breaths and feel the feet",
+        "Then walk on at your normal pace"
+      ],
+      "checks": [
+        "Eyes open and path clear",
+        "Steady, even pace",
+        "Shoulders and arms relaxed",
+        "Spine upright, gaze lowered but not dropped"
+      ],
+      "aches": [
+        { "issue": "Losing balance", "fix": "Walk a little faster, widen the stance, and keep the gaze further ahead. Walking very slowly is harder to balance." },
+        { "issue": "Tired feet or legs", "fix": "Walk on a softer surface or wear supportive shoes." },
+        { "issue": "Neck ache", "fix": "Lift the gaze a little; do not stare straight down." }
+      ],
+      "prep": [
+        { "exId": "mindful-stretching" }
+      ],
+      "avoid": [
+        "Balance problems: walk near a wall or handrail, at a normal pace",
+        "Busy or uneven ground: choose a safer path"
+      ]
+    },
+    {
+      "id": "supported-recline",
+      "title": "Supported Recline",
+      "rung": 0,
+      "suits": "Pregnancy, back pain, illness, recovery, reflux or breathing difficulty, and anyone who needs to rest while staying alert enough to practice.",
+      "props": [
+        "A recliner, or a bed or sofa with pillows stacked against the headboard or back",
+        "A bolster or two firm pillows to raise the upper body to about 30 to 45 degrees",
+        "A pillow under the knees",
+        "A blanket to stay warm"
+      ],
+      "enter": [
+        "Stack pillows or a bolster so the upper body will rest at about 30 to 45 degrees",
+        "Sit down at the low end of the support",
+        "Lean back slowly onto it, using your hands",
+        "Adjust a pillow behind the head so the chin is level",
+        "Put a pillow under the knees so they bend slightly",
+        "Rest the arms on the support or on the belly",
+        "Cover yourself with a blanket",
+        "Close the eyes or let the gaze rest softly"
+      ],
+      "exit": [
+        "Deepen the breath for a few breaths",
+        "Wiggle the fingers and toes",
+        "Press into your hands and come up to sitting slowly",
+        "Sit for a moment before you stand up slowly"
+      ],
+      "checks": [
+        "Upper body raised, head supported",
+        "Knees softly bent and supported",
+        "Arms resting, shoulders loose",
+        "Warm enough"
+      ],
+      "aches": [
+        { "issue": "Low back ache", "fix": "Raise the pillow under the knees or add a small cushion behind the low back." },
+        { "issue": "Neck ache", "fix": "Adjust the head pillow so the head neither tips back nor drops forward." },
+        { "issue": "Falling asleep", "fix": "Raise the support so you sit more upright." },
+        { "issue": "Numb arms or hands", "fix": "Move the arms off the belly and rest them on pillows at your sides." }
+      ],
+      "prep": [
+        { "text": "Three slow shoulder rolls" }
+      ],
+      "avoid": [
+        "Any position your doctor or midwife has advised against"
+      ]
+    }
+  ]
+}

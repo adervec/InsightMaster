@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 7 · 2026-11-28';
+const APP_BUILD = 'build 8 · 2026-11-28';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -53,6 +53,7 @@ function dateLabel(ds) {
 /* ---------- content index ---------- */
 const EX_BY_ID = {};
 exercises.forEach((ex) => { EX_BY_ID[ex.id] = ex; });
+normalizeSteps(); // src/guide.js: { t, s } steps become text, their seconds ride along
 function getVar(exId, varId) {
   const ex = EX_BY_ID[exId];
   if (!ex || !varId || !ex.variations) return null;
@@ -113,6 +114,13 @@ function defaultState() {
     sound: { bell: true, volume: 0.5, intervalMin: 0, stepCue: false, prepSec: 0, endBells: 2, haptics: false },
     goal: { weeklyMin: 90 },
     reminder: { time: '', badge: false }, // calendar .ics time, and the installed-icon badge
+    progress: {},       // the stage you stand on in each practice: { exId: { stage, since } } (src/progress.js)
+    courses: {},        // { courseId: { day, last } }
+    mantras: [],        // saved mantras (src/mantra.js)
+    mantra: '',         // the current anchor for a word-anchor sit
+    lastSeat: '',       // the seat you last chose (src/seats.js)
+    checkin: true,      // ask how you feel before and after, and the short after-sit questions
+    guide: { voice: false, ambient: 'off' }, // spoken steps and background sound (src/guide.js)
     avatar: false,      // opt-in 3D figure in the timer
     hideCount: false,   // tap the timer ring to sit without watching the clock
     lastExportAt: 0,    // localStorage is the only copy until you export one
@@ -135,6 +143,7 @@ function loadState() {
     s.sound = { ...defaultState().sound, ...(s.sound || {}) };
     s.goal = { ...defaultState().goal, ...(s.goal || {}) };
     s.reminder = { ...defaultState().reminder, ...(s.reminder || {}) };
+    s.guide = { ...defaultState().guide, ...(s.guide || {}) };
     const oldSync = s.sync || {};
     s.sync = { ...defaultState().sync, ...oldSync };
     if (oldSync.auto && oldSync.on === undefined) s.sync.on = true; // "back up when a session ends" becomes "keep in sync"
@@ -350,6 +359,7 @@ function switchTab(name) {
 function renderTab(name) {
   if (name === 'practice') renderPractice();
   else if (name === 'plans') renderPlans();
+  else if (name === 'path') renderPath();
   else if (name === 'history') renderHistory();
   else if (name === 'stats') renderStats();
   else if (name === 'settings') renderSettings();
@@ -433,12 +443,40 @@ function exerciseMatchesSearch(ex, q) {
   }
   return false;
 }
+/* the library has three views: practices, seats and mantras; and "I want to…" filters */
+const LIBMODE_KEY = 'ih_libmode';
+let libMode = localStorage.getItem(LIBMODE_KEY) || 'practices';
+let currentNeed = '', currentLen = 0;
+// i18n-keys: Practices | Seats | Mantras | Calm down | Sharpen focus | Sleep | Be kinder | Energise | Reset fast
+const LIB_MODES = [['practices', 'Practices'], ['seats', 'Seats'], ['mantras', 'Mantras']];
+const NEEDS = [['calm', 'Calm down'], ['focus', 'Sharpen focus'], ['sleep', 'Sleep'], ['kind', 'Be kinder'], ['energy', 'Energise'], ['reset', 'Reset fast']];
+function renderLibModes() {
+  const el = $('lib-mode');
+  if (!el) return;
+  const modes = LIB_MODES.filter(([id]) => id === 'practices' || (id === 'seats' ? SEATS.length : (MANTRA_BANK.intentions || []).length));
+  el.innerHTML = modes.length > 1 ? modes.map(([id, label]) => `<button type="button" class="seg-btn ${esc(id === libMode ? 'active' : '')}" data-m="${esc(id)}" aria-pressed="${esc(id === libMode)}">${esc(t(label))}</button>`).join('') : '';
+  el.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { libMode = b.dataset.m; localStorage.setItem(LIBMODE_KEY, libMode); renderLibModes(); renderLibrary(); }));
+  $('panel-library').classList.toggle('mode-other', libMode !== 'practices');
+  const needs = $('need-row');
+  if (needs) {
+    const have = NEEDS.filter(([id]) => exercises.some((ex) => (ex.needs || []).includes(id)));
+    needs.innerHTML = have.length ? `<span class="need-lead">${esc(t('I want to'))}</span>` + have.map(([id, label]) => `<button type="button" class="pill ${esc(id === currentNeed ? 'active' : '')}" data-need="${esc(id)}" aria-pressed="${esc(id === currentNeed)}">${esc(t(label))}</button>`).join('')
+      + `<select class="mini" id="need-len" aria-label="${esc(t('Length'))}">${[[0, t('Any length')], [3, t('Up to {n} min', { n: 3 })], [10, t('Up to {n} min', { n: 10 })], [20, t('Up to {n} min', { n: 20 })]].map(([n, l]) => `<option value="${n}" ${n === currentLen ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>` : '';
+    needs.querySelectorAll('[data-need]').forEach((b) => b.addEventListener('click', () => { currentNeed = currentNeed === b.dataset.need ? '' : b.dataset.need; renderLibModes(); renderLibrary(); }));
+    const len = $('need-len');
+    if (len) len.addEventListener('change', (e) => { currentLen = +e.target.value; renderLibrary(); });
+  }
+}
 function renderLibrary() {
   const main = $('exercises');
+  if (libMode === 'seats' && SEATS.length) { renderSeats(main); return; }
+  if (libMode === 'mantras' && (MANTRA_BANK.intentions || []).length) { renderMantras(main); return; }
   let filtered = exercises.filter((ex) => {
     const matchesMega = currentMega === 'all' || (currentMega === 'favorites' ? !!state.favorites[ex.id] : ex.mega === currentMega);
     const matchesSub = currentSub === 'all' || ex.sub === currentSub;
-    return matchesMega && matchesSub && exerciseMatchesSearch(ex, currentSearch);
+    const matchesNeed = !currentNeed || (ex.needs || []).includes(currentNeed);
+    const matchesLen = !currentLen || suggestedMin(ex, (ex.variations || [])[0]) <= currentLen;
+    return matchesMega && matchesSub && matchesNeed && matchesLen && exerciseMatchesSearch(ex, currentSearch);
   });
   if (LIB_SORTS[libSort]) filtered = filtered.slice().sort(LIB_SORTS[libSort]);
   const totalVars = filtered.reduce((s, ex) => s + (ex.variations ? ex.variations.length : 0), 0);
@@ -478,6 +516,9 @@ function renderLibrary() {
       <div class="exercise-body">
         <div class="big-icon">${icons[ex.icon] || icons.standing}</div>
         ${ex.quickCue ? `<div class="quick-cue">💡 ${ex.quickCue}</div>` : ''}
+        ${stageLineHtml(ex.id)}
+        ${ex.source ? `<div class="ex-source">${esc(ex.source)}</div>` : ''}
+        ${ex.caution ? `<div class="ex-caution">⚠️ ${esc(ex.caution)}</div>` : ''}
         <div class="ex-actions">
           <button class="btn accent small" onclick="openLogSheet('${ex.id}','timer')">⏱ ${t('Practice')}</button>
           <button class="btn small" onclick="openLogSheet('${ex.id}','log')">➕ ${t('Log')}</button>
@@ -586,6 +627,8 @@ function openRecipe(exId) {
               ${vars.map((v) => `<option value="${v.id}">${esc(v.title)}</option>`).join('')}
             </select>` : ''}
           ${exHistoryLine(exId)}
+          ${stageLineHtml(exId)}
+          ${ex.caution ? `<div class="ex-caution">⚠️ ${esc(ex.caution)}</div>` : ''}
           <div id="rc-body">${body(null)}</div>
           <div class="btn-row" style="margin-top:12px">
             <button class="btn accent" id="rc-practice" style="flex:1">⏱ ${t('Practice')}</button>
@@ -621,15 +664,18 @@ function startSession() {
 }
 function logEntry(exId, varId, min, opts) {
   if (!active) { startSession(); toast(t('Session started')); }
-  active.entries.push({ id: uid(), exId: exId, varId: varId || null, min: Math.max(1, Math.round(min)) });
+  const entry = { id: uid(), exId: exId, varId: varId || null, min: Math.max(1, Math.round(min)) };
+  if (opts && opts.seat) entry.seat = opts.seat;
+  active.entries.push(entry);
   active.updatedAt = Date.now();
   savePending();
   if (!opts || !opts.quiet) { renderAll(); toast(t('Logged {name}', { name: displayName(exId, varId) })); }
+  return entry;
 }
 /* Log a practice you did on an earlier day — it joins (or starts) that day's session
    directly, without disturbing whatever is running now. */
-function logOn(exId, varId, min, date) {
-  if (!date || date === todayStr()) { logEntry(exId, varId, min); return; }
+function logOn(exId, varId, min, date, opts) {
+  if (!date || date === todayStr()) { logEntry(exId, varId, min, opts); return; }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast(t('Pick a valid date')); return; }
   if (date > todayStr()) { toast(t('You can’t log a practice in the future')); return; }
   let s = null;
@@ -638,7 +684,7 @@ function logOn(exId, varId, min, date) {
     s = { id: uid(), date: date, startedAt: new Date(date + 'T12:00:00').getTime(), endedAt: null, entries: [], notes: '', planId: null, planName: null, updatedAt: Date.now() };
     state.sessions.push(s);
   }
-  s.entries.push({ id: uid(), exId: exId, varId: varId || null, min: Math.max(1, Math.round(min)) });
+  s.entries.push(Object.assign({ id: uid(), exId: exId, varId: varId || null, min: Math.max(1, Math.round(min)) }, opts && opts.seat ? { seat: opts.seat } : {}));
   s.updatedAt = Date.now();
   sortSessions();
   saveState();
@@ -937,6 +983,7 @@ function openLogSheet(exId, mode) {
         <div class="sheet-body">
           ${ex.quickCue ? `<div class="quick-cue" style="margin-top:0">💡 ${ex.quickCue}</div>` : ''}
           ${exHistoryLine(exId)}
+          ${stageLineHtml(exId)}
           ${vars.length ? `
             <div class="field-label">${t('Variation')}</div>
             <select class="var-select" id="ls-var">
@@ -950,6 +997,9 @@ function openLogSheet(exId, mode) {
             <div class="val"><span id="ls-min"></span><span style="font-size:14px;color:var(--dim)">${t('min')}</span></div>
             <button class="btn" id="ls-p1">+1</button><button class="btn" id="ls-p5">+5</button>
           </div>
+          ${seatPickerHtml(ex)}
+          ${state.checkin ? `<div class="field-label">${t('How do you feel right now?')}</div>
+          <div class="feel-row" id="ls-mood">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="feel" data-n="${n}">${FEELS[n].i}<span class="fl">${t(FEELS[n].l)}</span></button>`).join('')}</div>` : ''}
           <div class="field-label">${t('When (for “Log it”)')}</div>
           <div class="preset-row">
             <button class="btn small ls-day" data-d="0">${t('Today')}</button>
@@ -982,8 +1032,19 @@ function openLogSheet(exId, mode) {
     d.setDate(d.getDate() - (+b.dataset.d));
     $('ls-date').value = todayStr(d);
   }));
-  $('ls-log').addEventListener('click', () => { const day = $('ls-date').value; closeOverlay(); logOn(exId, varId, mins || suggestedMin(ex, getVar(exId, varId)), day); });
-  $('ls-timer').addEventListener('click', () => { closeOverlay(); startTimer({ exId: exId, varId: varId, min: mins }); });
+  let mood = null;
+  document.querySelectorAll('#ls-mood .feel').forEach((b) => b.addEventListener('click', () => {
+    mood = mood === +b.dataset.n ? null : +b.dataset.n;
+    document.querySelectorAll('#ls-mood .feel').forEach((x) => x.classList.toggle('on', +x.dataset.n === mood));
+  }));
+  const seatNow = () => { const s = $('ls-seat'); const v = s ? s.value : ''; if (s) { state.lastSeat = v; saveState(); } return v || null; };
+  $('ls-log').addEventListener('click', () => {
+    const day = $('ls-date').value, seat = seatNow();
+    closeOverlay();
+    logOn(exId, varId, mins || suggestedMin(ex, getVar(exId, varId)), day, { seat: seat });
+    if (mood && active && (!day || day === todayStr()) && active.moodBefore == null) { active.moodBefore = mood; savePending(); }
+  });
+  $('ls-timer').addEventListener('click', () => { const seat = seatNow(); closeOverlay(); startTimer({ exId: exId, varId: varId, min: mins, seat: seat, moodBefore: mood }); });
   if (mode === 'timer') { /* default focus on timer path — same sheet, user taps Start */ }
 }
 function startTimerFor(exId, varId) {
@@ -1005,7 +1066,11 @@ function releaseWakeLock() { try { if (_wakeLock) _wakeLock.release(); } catch (
 document.addEventListener('visibilitychange', () => { if (T && !T.paused && document.visibilityState === 'visible') grabWakeLock(); });
 
 function startTimer(opts) {
-  startPlanQueue([{ exId: opts.exId, varId: opts.varId || null, min: opts.min }], null, null);
+  const step = { exId: opts.exId, varId: opts.varId || null, min: opts.min };
+  if (opts.seat) step.seat = opts.seat;
+  if (opts.mantra) step.mantra = opts.mantra;
+  startPlanQueue([step], null, null);
+  if (T && opts.moodBefore) T.moodBefore = opts.moodBefore;
 }
 function startPlanQueue(queue, planId, planName) {
   T = { queue: queue, idx: 0, planId: planId, planName: planName, logged: [], paused: false };
@@ -1034,6 +1099,7 @@ function beginStep() {
 function runPrep() {
   T.prepping = true;
   T.steps = stepsFor(T.queue[T.idx]);
+  T.meta = stepMeta(T.queue[T.idx]);
   T.cueIdx = -1;
   drawTimer();
   grabWakeLock();
@@ -1060,8 +1126,10 @@ function endPrep() {
 // draw + tick + keep the screen on + persist; shared by a fresh step and a resumed one
 function runTimer() {
   T.steps = stepsFor(T.queue[T.idx]);
+  T.meta = stepMeta(T.queue[T.idx]);
   T.cueIdx = -1;
   drawTimer();
+  guideStart();
   grabWakeLock();
   saveTimer();
   clearInterval(_timerT);
@@ -1093,6 +1161,9 @@ function timerTick() {
     document.title = fmtClock(el / 1000) + ' · ' + APP_TITLE;
     const ivo = state.sound.intervalMin;
     if (ivo > 0) { const em = Math.floor(el / 60000); if (em > T.lastBellMin && em % ivo === 0) { T.lastBellMin = em; bell(1); } }
+    const oi = cueIndexAt(el, null);
+    if (oi >= 0 && oi !== T.cueIdx) { const adv = T.cueIdx >= 0; T.cueIdx = oi; paintCue(); guideStep(oi); if (adv && state.sound.stepCue) bell(1, true); }
+    pacerTick(el);
     return;
   }
   const left = T.endTs - Date.now();
@@ -1106,14 +1177,16 @@ function timerTick() {
   }
   const n = (T.steps || []).length;
   if (n) {
-    const i = Math.min(n - 1, Math.max(0, Math.floor(((T.durMs - left) / T.durMs) * n)));
+    const i = cueIndexAt(T.durMs - left, T.durMs); // src/guide.js: even split, weighted, or a repeating cycle
     if (i !== T.cueIdx) {
-      const advanced = i > T.cueIdx && T.cueIdx >= 0; // step 1 already got the start bell
+      const advanced = T.cueIdx >= 0; // step 1 already got the start bell
       T.cueIdx = i;
       paintCue();
+      guideStep(i);
       if (advanced && state.sound.stepCue) bell(1, true);
     }
   }
+  pacerTick(T.durMs - left);
   const iv = state.sound.intervalMin;
   if (iv > 0) {
     const elapsedMin = Math.floor((T.durMs - left) / 60000);
@@ -1127,7 +1200,7 @@ function stepDone(auto) {
   const actualMs = T.open ? (T.paused ? T.elapsedMs : Date.now() - T.stepStart)
     : T.paused ? (T.durMs - T.remainMs) : Math.min(T.durMs, Date.now() - T.stepStart);
   const actualMin = Math.max(1, Math.round(actualMs / 60000));
-  T.logged.push({ exId: step.exId, varId: step.varId, min: auto ? step.min : actualMin });
+  T.logged.push({ exId: step.exId, varId: step.varId, min: auto ? step.min : actualMin, seat: step.seat || null });
   if (T.idx < T.queue.length - 1) {
     bell(2);
     T.idx++;
@@ -1180,23 +1253,28 @@ async function resumeTimer() {
 function finishTimer() {
   clearInterval(_timerT);
   releaseWakeLock();
+  guideStop();
   document.title = APP_TITLE;
   bell(state.sound.endBells || 2);
-  const logged = T.logged, planId = T.planId, planName = T.planName;
+  const logged = T.logged, planId = T.planId, planName = T.planName, moodBefore = T.moodBefore;
   T = null;
   saveTimer();
   closeOverlay();
   if (logged.length) {
     if (!active) { startSession(); }
     if (planId && !active.planId) { active.planId = planId; active.planName = planName; }
-    logged.forEach((l) => logEntry(l.exId, l.varId, l.min, { quiet: true }));
+    if (moodBefore && active.moodBefore == null) active.moodBefore = moodBefore;
+    const entries = logged.map((l) => logEntry(l.exId, l.varId, l.min, { quiet: true, seat: l.seat }));
+    courseDayFinished(planId); // src/progress.js
     renderAll();
     toast(t.n('Logged {n} practice · {time}', 'Logged {n} practices · {time}', logged.length, { time: fmtMin(logged.reduce((sum, l) => sum + l.min, 0)) }));
+    afterSit(entries); // src/progress.js: how you feel now, stage checks, seat comfort, reflection
   }
 }
 function cancelTimer() {
   clearInterval(_timerT);
   releaseWakeLock();
+  guideStop();
   document.title = APP_TITLE;
   const logged = T ? T.logged : [];
   const planId = T && T.planId, planName = T && T.planName;
@@ -1218,12 +1296,14 @@ function pauseResume() {
     T.stepStart = T.open ? Date.now() - T.elapsedMs : Date.now() - (T.durMs - T.remainMs);
     T.paused = false;
     grabWakeLock();
+    guideResume();
     $('t-pause').textContent = '⏸ ' + t('Pause');
   } else {
     T.remainMs = Math.max(0, T.endTs - Date.now());
     T.elapsedMs = Date.now() - T.stepStart;
     T.paused = true;
     releaseWakeLock();
+    guidePause();
     $('t-pause').textContent = '▶ ' + t('Resume');
   }
   saveTimer();
@@ -1241,8 +1321,11 @@ function drawTimer() {
       ${T.planName || T.queue.length > 1 ? `<div class="timer-step-label">${esc(T.planName || t('Plan'))}${T.queue.length > 1
         ? ' · ' + t('Step {i}/{n}', { i: T.idx + 1, n: T.queue.length }) + ' · ' + (next ? esc(t('Next: {name}', { name: displayName(next.exId, next.varId) })) : t('Final step')) : ''}</div>` : ''}
       <div class="timer-name">${esc(v ? v.title : ex.title)}</div>
+      ${timerMantra(step) ? `<div class="timer-mantra">“${esc(timerMantra(step))}”</div>` : ''}
+      ${step.seat ? `<div class="timer-seat">🪑 ${esc(seatTitle(step.seat))}</div>` : ''}
       ${(v && v.sanskrit) || ex.sanskrit ? `<div class="timer-sanskrit">${esc((v && v.sanskrit) || ex.sanskrit)}</div>` : ''}
       ${state.avatar ? `<div class="avatar-box" id="av-box" title="${t('Drag to turn')}"></div>` : ''}
+      ${T.meta && T.meta.pacer ? pacerHtml() : ''}
       <div class="timer-cue" id="t-cue" aria-live="polite"></div>
       <div class="timer-ring-box${state.hideCount ? ' blind' : ''}" id="t-ringbox" title="${t('Tap to hide or show the time')}">
         <svg viewBox="0 0 220 220">
@@ -1628,6 +1711,8 @@ function renderStats() {
   const thisWeek = Object.entries(days).filter(([ds]) => weekStart(new Date(ds + 'T12:00:00')) === weekStart(new Date())).reduce((t, [, m]) => t + m, 0);
   const feels = allSessions().map((ss) => ss.feel).filter((f) => f >= 1 && f <= 5);
   const avgFeel = feels.length ? feels.reduce((a, b) => a + b, 0) / feels.length : 0;
+  const lifts = allSessions().filter((ss) => ss.feel >= 1 && ss.moodBefore >= 1).map((ss) => ss.feel - ss.moodBefore);
+  const avgLift = lifts.length ? lifts.reduce((a, b) => a + b, 0) / lifts.length : null;
 
   // last 12 weeks bars
   const weeks = [];
@@ -1711,6 +1796,7 @@ function renderStats() {
       <div class="tile"><div class="v">${explored.size}${HAS_CONTENT ? `<span style="font-size:12px;color:var(--dim)">/${exercises.length}</span>` : ''}</div><div class="l">${t('explored')}</div></div>
       <div class="tile"><div class="v">${thisWeek}<span style="font-size:12px;color:var(--dim)">/${fmtMin(state.goal.weeklyMin)}</span></div><div class="l">${t('this week')}</div></div>
       <div class="tile"><div class="v">${avgFeel ? FEELS[Math.round(avgFeel)].i + ' ' + fmtNum(avgFeel, 1, 1) : '—'}</div><div class="l">${t('avg feel')}</div></div>
+      ${avgLift != null ? `<div class="tile"><div class="v">${avgLift > 0 ? '+' : ''}${fmtNum(avgLift, 1, 1)}</div><div class="l">${t('calmer after a sit')}</div></div>` : ''}
     </div>
     <div class="card">
       <h2>${t('Minutes per week')} <span class="muted">(${t('goal {time}', { time: fmtMin(state.goal.weeklyMin) })})</span></h2>
@@ -1848,11 +1934,19 @@ function renderSettings() {
       <input type="file" id="set-import-file" accept=".json,application/json" style="display:none">
       <div class="muted" style="margin-top:8px">${t('Everything lives in this browser’s storage. Export regularly: the JSON file is your backup.')}</div>
     </div>
+    <div class="card">
+      <h2>💬 ${t('Check-ins')}</h2>
+      <div class="set-row">
+        <div class="sl">${t('Ask before and after a sit')}<br><span class="d">${t('How you feel, a stage’s yes-or-no question, how the seat felt, and any reflection')}</span></div>
+        <label class="switch"><input type="checkbox" id="set-checkin" aria-label="${t('Ask before and after a sit')}" ${state.checkin ? 'checked' : ''}><span class="sl-track"></span></label>
+      </div>
+    </div>
+    ${guideSettingsHtml()}
     ${syncSettingsHtml()}
     <div class="card">
       <h2>🤝 ${t('Practice coach')}</h2>
       <div class="muted">${t('Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.')}</div>
-      <div class="coach-reply" id="coach-reply" ${getCoachReply() ? '' : 'hidden'}>${esc(getCoachReply())}</div>
+      <div class="coach-reply" id="coach-reply" data-clamp ${getCoachReply() ? '' : 'hidden'}>${esc(getCoachReply())}</div>
       <div id="coach-slot"></div>
     </div>
     <div class="card">
@@ -1894,6 +1988,8 @@ function renderSettings() {
   $('set-import').addEventListener('click', () => $('set-import-file').click());
   $('set-import-file').addEventListener('change', importJson);
   bindSyncSettings();
+  bindGuideSettings();
+  $('set-checkin').addEventListener('change', (e) => { state.checkin = e.target.checked; saveState(); });
   mountCoach($('coach-slot'));
   $('set-copy').addEventListener('click', copySummary);
   $('set-reseed').addEventListener('click', () => { state.seededPlanIds = []; state.plans = state.plans.filter((pl) => !pl.seeded); seedPlans(); toast(t('Seed plans restored')); });
@@ -2017,7 +2113,7 @@ function copySummary() {
     ta.remove();
   }
 }
-const appKeys = () => [STORAGE_KEY, PENDING_KEY, TAB_KEY, TIMER_KEY, LIBVIEW_KEY, LIBSORT_KEY, COACH_KEY, COWORK_STATE_KEY];
+const appKeys = () => [STORAGE_KEY, PENDING_KEY, TAB_KEY, TIMER_KEY, LIBVIEW_KEY, LIBSORT_KEY, LIBMODE_KEY, COACH_KEY, COWORK_STATE_KEY];
 async function clearAll() {
   const a = await choiceDialog({ title: t('Clear all data?'), msg: t('Sessions, plans, favorites and settings will be erased from this device. Your other apps on this site keep their data, and any Google Drive backup is not touched.'), buttons: [{ label: t('Continue'), value: true, kind: 'danger' }, { label: t('Cancel'), value: false }] });
   if (!a) return;
@@ -2202,7 +2298,7 @@ function closeGloss() {
 /* font.js loads the reader's language after the first paint; redraw everything once it lands */
 document.addEventListener('app-language-ready', () => {
   if (window.appFont && appFont.lang() === 'en') return; // English is what is already on screen
-  renderMegaFilter(); renderSubFilters(); renderLibrary(); renderGlossCats(); renderGlossary(); renderAll();
+  renderLibModes(); renderMegaFilter(); renderSubFilters(); renderLibrary(); renderGlossCats(); renderGlossary(); renderAll();
 });
 function boot() {
   $('build-stamp').textContent = APP_BUILD;
@@ -2228,6 +2324,7 @@ function boot() {
   $('lib-sort').value = libSort;
   $('lib-sort').addEventListener('change', (e) => { libSort = e.target.value; localStorage.setItem(LIBSORT_KEY, libSort); renderLibrary(); });
   $('lib-random').addEventListener('click', randomPractice);
+  renderLibModes();
   renderMegaFilter();
   renderSubFilters();
   renderLibrary();
@@ -2245,7 +2342,7 @@ function boot() {
   // PWA shortcut targets. Closed whitelist — this value comes straight off the URL.
   const go = new URLSearchParams(location.search).get('go');
   if (go === 'session') { currentTab = 'practice'; if (!active) startSession(); }
-  else if (go === 'library' || go === 'plans' || go === 'history' || go === 'stats') currentTab = go;
+  else if (['library', 'path', 'plans', 'history', 'stats'].includes(go)) currentTab = go;
 
   switchTab(currentTab);
   renderStreakChip();

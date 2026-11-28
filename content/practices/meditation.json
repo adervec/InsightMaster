@@ -1,0 +1,588 @@
+{
+ "_readme": "Settle and sit. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "sitting-meditation",
+   "title": "Sitting Meditation",
+   "tag": "Meditation • Foundation",
+   "mega": "meditation",
+   "sub": "seated",
+   "icon": "meditation",
+   "keywords": "sitting meditation mindfulness breath attention focus beginner basic starter",
+   "quickCue": "Sit still, let the breath stay ordinary, and begin again every time you notice you have drifted. The returning is the practice.",
+   "general": {
+    "setup": [
+     "Pick a seat — chair, cushion or bench — that lets your hips sit a little above your knees",
+     "Choose somewhere you won't be interrupted for the length of the sit",
+     "Silence your phone; the timer will tell you when you're done",
+     "Decide the length before you start, and don't renegotiate it once you're sitting"
+    ],
+    "movement": [
+     "Sit down and let the body arrive for a few breaths before doing anything",
+     "Set the posture: upright but not stiff, hands resting, shoulders dropped",
+     "Close the eyes, or lower them to a soft point a metre or two ahead",
+     "Take three slower breaths to mark the beginning",
+     "Let the breath go back to its own rhythm — you are watching it, not steering it",
+     "Put your attention on one place where the breath is obvious: the nostrils, the chest, or the belly",
+     "Stay with one breath at a time. Not the last one, not the next one",
+     "Sooner or later you'll notice you've been thinking about something else. That noticing is the practice working",
+     "Note briefly where the mind went, without grading it, and bring attention back to the same place",
+     "Repeat that returning for the rest of the time, as many times as it takes — ten or a hundred, it makes no difference",
+     "When the bell sounds, take one deliberate breath before you move, then open your eyes slowly"
+    ],
+    "mistakes": [
+     "Trying to stop thinking — noticing thoughts is the practice, not a failure at it",
+     "Forcing the breath into a pattern. Let it be as boring as it wants",
+     "Sitting rigid. Upright, not braced — tension in the shoulders and jaw is the usual giveaway",
+     "Grading the sit good or bad afterwards. The only thing that counts is that you sat",
+     "Starting at forty-five minutes. Five or ten daily beats an hour once a fortnight",
+     "Checking how long is left. That's what the timer is for"
+    ]
+   },
+   "variations": [
+    {
+     "id": "breath-awareness",
+     "title": "Breath Awareness",
+     "best": "Start Here",
+     "cue": "One place, one breath, begin again. The whole instruction fits in a sentence.",
+     "setup": [
+      "Settle into the posture and take three slower breaths",
+      "Pick your spot — nostrils, chest or belly — and keep it for the whole sit"
+     ],
+     "movement": [
+      "Rest attention on the chosen spot",
+      "Feel the beginning, middle and end of one in-breath",
+      "Feel the small pause, then the out-breath, all the way to its end",
+      "Do that again with the next breath",
+      "When you find you've drifted, note it and come back to the same spot",
+      "Keep going until the bell"
+     ],
+     "mistakes": [
+      "Moving the spot around mid-sit, looking for a better one",
+      "Deepening the breath so it's easier to feel — that's a different practice",
+      "Adding effort each time you drift. Come back lightly"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Daily",
+      "Posture": "Seated",
+      "Eyes": "Closed or soft"
+     },
+     "tip": "If the breath is hard to feel, rest a hand on the belly for the first minute and follow the hand instead."
+    },
+    {
+     "id": "counted-breath",
+     "title": "Counted Breaths",
+     "best": "Busy Mind",
+     "cue": "Count out-breaths one to ten, then start at one again. Lost count? Start at one again.",
+     "setup": [
+      "Settle into the posture and take three slower breaths",
+      "Decide that the count goes on the out-breath"
+     ],
+     "movement": [
+      "Breathe in normally, and on the out-breath count 'one' silently",
+      "Next out-breath, 'two' — and so on up to ten",
+      "At ten, drop back to one and go again",
+      "If you notice the count has run past ten, or you can't remember the number, start again at one",
+      "Starting again is not a penalty; it's the whole exercise",
+      "Continue until the bell"
+     ],
+     "mistakes": [
+      "Counting so deliberately that the counting becomes louder than the breathing",
+      "Treating a lost count as evidence you're bad at this",
+      "Speeding the breath up to reach ten"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Daily",
+      "Posture": "Seated",
+      "Count": "1–10, repeating"
+     },
+     "tip": "A busy or sleepy mind holds a count better than it holds bare attention. Use this one on hard days."
+    },
+    {
+     "id": "body-settling",
+     "title": "Body Settling",
+     "best": "Before You Sit",
+     "cue": "Two or three minutes of feeling where the body meets the seat, to arrive before you start.",
+     "setup": [
+      "Sit down without arranging yourself yet",
+      "Let the breath do whatever it is already doing"
+     ],
+     "movement": [
+      "Feel the contact between your feet and the floor",
+      "Feel where your seat meets the chair or cushion, and how the weight sits on it",
+      "Feel the hands where they rest, and their temperature",
+      "Notice the whole shape of the body sitting there, all at once",
+      "Let anything that is obviously held — shoulders, jaw, forehead — go slack",
+      "Take one longer out-breath, and go on into the sit"
+     ],
+     "mistakes": [
+      "Turning it into a search for tension to fix",
+      "Spending the whole session here — two or three minutes is the point"
+     ],
+     "programming": {
+      "Time": "3 min",
+      "Frequency": "Before any sit",
+      "Posture": "Seated"
+     },
+     "tip": "Use this as the first step of a longer session rather than a practice on its own."
+    }
+   ],
+   "source": "Breath-anchored sitting as taught in most mindfulness courses",
+   "needs": [
+    "calm",
+    "focus"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "kneeling-bench"
+   ],
+   "prompt": "Where did your mind go most often today?",
+   "stages": [
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you come back to the breath each time you noticed you had drifted?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did you come back to the breath each time you noticed you had drifted?"
+    },
+    {
+     "name": "Twenty minutes",
+     "goal": {
+      "sessions": 10,
+      "minutes": 20
+     }
+    },
+    {
+     "name": "Open sit",
+     "goal": {
+      "sessions": 10,
+      "minutes": 20
+     },
+     "check": "Could you rest without a fixed anchor for part of the sit?"
+    }
+   ]
+  },
+  {
+   "id": "word-anchor",
+   "title": "Word Anchor",
+   "tag": "Settle and sit • Anchor",
+   "mega": "meditation",
+   "sub": "seated",
+   "icon": "meditation",
+   "keywords": "word anchor mantra repeated word phrase silent repetition focus calm relaxation response",
+   "quickCue": "Repeat one calm word or short phrase silently, in time with the breath, and come back to it whenever you drift. Pick a word, or let the app suggest one.",
+   "source": "Used in stress-management courses, after the relaxation response studies",
+   "needs": ["calm", "focus", "sleep"],
+   "seats": ["chair", "cross-legged", "kneeling-bench"],
+   "prompt": "Which word did you use, and how did it feel by the end?",
+   "general": {
+    "setup": [
+     "Choose a word or short phrase that feels calm and means nothing heavy to you, such as 'calm', 'ease', 'one' or 'let be'",
+     "Or open the word suggestions and let the app offer one",
+     "Keep the same word for the whole sit",
+     "Settle into your seat with the timer set"
+    ],
+    "movement": [
+     { "t": "Sit, close the eyes, and take three slower breaths", "s": 30 },
+     { "t": "Let the breath go back to its own rhythm", "s": 20 },
+     { "t": "Begin saying your word silently on each out-breath", "s": 60 },
+     { "t": "Let the word be quiet and unhurried, like a thought rather than a voice", "s": 90 },
+     { "t": "When you notice you have drifted, come back to the word without fuss", "s": 120 },
+     { "t": "If the word starts to fade by itself, let it go quiet and rest", "s": 120 },
+     { "t": "When a thought pulls you away again, pick the word back up", "s": 120 },
+     { "t": "Near the end, drop the word and sit quietly for a few breaths", "s": 30 },
+     { "t": "Open the eyes slowly before you move", "s": 10 }
+    ],
+    "mistakes": [
+     "Saying the word loudly in your head or pushing it onto every breath. Keep it light",
+     "Swapping words mid-sit in search of a better one",
+     "Choosing a word full of meaning or memory. Plain and calm works best",
+     "Treating the word as a way to block thoughts. It is a place to come back to"
+    ]
+   },
+   "variations": [
+    {
+     "id": "word-single",
+     "title": "Single Word",
+     "best": "Start Here",
+     "cue": "One word, said silently on each out-breath.",
+     "setup": ["Pick one short, plain word such as 'calm' or 'one'"],
+     "movement": [
+      { "t": "Take three slower breaths", "s": 30 },
+      { "t": "Say the word silently on each out-breath", "s": 180 },
+      { "t": "Come back to the word each time you drift", "s": 300 },
+      { "t": "Let the word go and sit for a few breaths", "s": 60 }
+     ],
+     "mistakes": ["Timing the word so carefully it becomes a chore"],
+     "programming": { "Time": "10 min", "Frequency": "Daily", "Posture": "Seated" },
+     "tip": "If you can't choose, let the app suggest a word and stick with it for a week."
+    },
+    {
+     "id": "word-paired",
+     "title": "Two-Part Phrase",
+     "best": "Busy Mind",
+     "cue": "Half a phrase on the in-breath, half on the out-breath.",
+     "setup": ["Choose a two-part phrase such as 'breathing in, calm / breathing out, ease', or let the app suggest a pair"],
+     "movement": [
+      { "t": "Take three slower breaths", "s": 30 },
+      { "t": "Silently say the first half as you breathe in", "s": 120 },
+      { "t": "Silently say the second half as you breathe out", "s": 120 },
+      { "t": "Keep the two halves going with the breath, gently", "s": 240 },
+      { "t": "Shorten the phrase to one word each half if it feels wordy", "s": 60 }
+     ],
+     "mistakes": ["Stretching the breath to fit the phrase. Fit the phrase to the breath"],
+     "programming": { "Time": "10 min", "Frequency": "Daily", "Posture": "Seated" }
+    },
+    {
+     "id": "word-fading",
+     "title": "Fading Word",
+     "best": "Going Deeper",
+     "cue": "Let the word grow quieter until it falls away, and pick it up only when you drift.",
+     "setup": ["Use a word you have practised with for a while"],
+     "movement": [
+      { "t": "Begin with the word clearly on each out-breath", "s": 120 },
+      { "t": "Let it grow softer, every few breaths", "s": 180 },
+      { "t": "When it falls away, rest in the quiet it leaves", "s": 300 },
+      { "t": "When a thought takes you, pick the word back up softly", "s": 300 },
+      { "t": "Rest without the word for the last minute", "s": 60 }
+     ],
+     "mistakes": ["Holding on to the word out of habit when it wants to fade"],
+     "programming": { "Time": "15 min", "Frequency": "Daily", "Posture": "Seated" }
+    }
+   ],
+   "stages": [
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did you keep the same word for the whole sit?" },
+    { "name": "Ten minutes", "goal": { "sessions": 7, "minutes": 10 }, "check": "Did you come back to the word each time you noticed you had drifted?" },
+    { "name": "Fifteen minutes", "goal": { "sessions": 10, "minutes": 15 } },
+    { "name": "Word and quiet", "goal": { "sessions": 10, "minutes": 20 }, "check": "Could you let the word fade and rest in the quiet for part of the sit?" }
+   ]
+  },
+  {
+   "id": "sound-meditation",
+   "title": "Sound Meditation",
+   "tag": "Settle and sit • Anchor",
+   "mega": "meditation",
+   "sub": "seated",
+   "icon": "ear",
+   "keywords": "sound meditation listening hearing noise anchor mindfulness awareness of sounds",
+   "quickCue": "Rest your attention on whatever you can hear, near and far, letting sounds come and go without naming or judging them.",
+   "source": "Taught in MBSR and MBCT",
+   "needs": ["calm", "focus", "reset"],
+   "seats": ["chair", "cross-legged", "kneeling-bench"],
+   "prompt": "Which sound held your attention most, and how did your reaction to it change?",
+   "general": {
+    "setup": [
+     "Any place works, even a noisy one: the sounds are the practice",
+     "Sit comfortably with the timer set",
+     "Take off headphones unless you are using them for a recording",
+     "Decide not to go looking for silence"
+    ],
+    "movement": [
+     { "t": "Sit, close the eyes, and take three slower breaths", "s": 30 },
+     { "t": "Let attention move from the breath to the ears", "s": 20 },
+     { "t": "Notice the nearest sound: your breath, the room, your clothes", "s": 60 },
+     { "t": "Let attention widen to sounds further away: the building, the street", "s": 90 },
+     { "t": "Hear each sound as sound: loud, soft, high, low, starting, stopping", "s": 120 },
+     { "t": "Notice the urge to name a sound ('car', 'bird') and let the label go", "s": 90 },
+     { "t": "Notice the quiet between sounds, too", "s": 90 },
+     { "t": "When you drift into thinking, come back to whatever you can hear now", "s": 60 },
+     { "t": "Return to the breath for a few moments before opening the eyes", "s": 20 }
+    ],
+    "mistakes": [
+     "Straining to hear. Let sounds arrive on their own",
+     "Getting annoyed at a noise and thinking about it. Hear it, and let the story go",
+     "Waiting for silence before starting",
+     "Naming everything. A label is fine, then go back to listening"
+    ]
+   },
+   "variations": [
+    {
+     "id": "sound-near-far",
+     "title": "Near and Far",
+     "best": "Start Here",
+     "cue": "Start with the closest sounds, then widen outward.",
+     "setup": ["Sit somewhere with a mix of near and distant sounds"],
+     "movement": [
+      { "t": "Listen to the sounds inside the body and closest to you", "s": 90 },
+      { "t": "Widen to the sounds of the room", "s": 90 },
+      { "t": "Widen to sounds outside the room", "s": 90 },
+      { "t": "Widen as far as you can hear", "s": 120 },
+      { "t": "Hold all of them at once, near and far", "s": 120 }
+     ],
+     "mistakes": ["Locking onto the loudest sound for the whole sit"],
+     "programming": { "Time": "10 min", "Frequency": "Daily", "Posture": "Seated" }
+    },
+    {
+     "id": "sound-noisy-place",
+     "title": "Busy Place Listening",
+     "best": "Commutes",
+     "cue": "On a bus, in a café or a waiting room: listen to the noise as sound.",
+     "setup": ["Sit or stand safely, eyes open and soft if you need them"],
+     "movement": [
+      { "t": "Notice the general wash of sound around you", "s": 60 },
+      { "t": "Pick out one sound and follow it until it ends", "s": 60 },
+      { "t": "Pick out another", "s": 60 },
+      { "t": "Return to the whole wash of sound", "s": 120 }
+     ],
+     "mistakes": ["Closing the eyes where you need to stay aware of your surroundings"],
+     "programming": { "Time": "5 min", "Frequency": "When out", "Posture": "Any" },
+     "warning": "Keep your eyes open anywhere you need to watch where you are or what is around you."
+    },
+    {
+     "id": "sound-bell",
+     "title": "Following a Bell",
+     "best": "Short Sit",
+     "cue": "Listen to a bell or chime until you can no longer hear it, then rest.",
+     "setup": ["Use the app's bell sound or any chime"],
+     "movement": [
+      { "t": "Strike the bell or start the sound", "s": 10 },
+      { "t": "Follow the sound as it fades", "s": 30 },
+      { "t": "Keep listening after you can no longer hear it", "s": 30 },
+      { "t": "Rest in what is left, then sound the bell again", "s": 60 }
+     ],
+     "mistakes": ["Rushing to strike it again"],
+     "programming": { "Time": "5 min", "Frequency": "Daily", "Posture": "Seated" }
+    }
+   ],
+   "stages": [
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did you hear sounds without getting caught in a story about them?" },
+    { "name": "Ten minutes", "goal": { "sessions": 7, "minutes": 10 } },
+    { "name": "Fifteen minutes", "goal": { "sessions": 10, "minutes": 15 }, "check": "Did you notice the quiet between sounds?" },
+    { "name": "Twenty minutes", "goal": { "sessions": 10, "minutes": 20 } }
+   ]
+  },
+  {
+   "id": "open-awareness",
+   "title": "Open Awareness",
+   "tag": "Settle and sit • Open",
+   "mega": "meditation",
+   "sub": "seated",
+   "icon": "meditation",
+   "keywords": "open awareness open monitoring wide attention whole field sounds sensations thoughts advanced",
+   "quickCue": "Start on the breath, then widen your attention to take in sounds, sensations and thoughts as they come, not holding any of them.",
+   "source": "Taught in MBSR and MBCT as open monitoring",
+   "caution": "If a wide, unanchored sit brings up strong or difficult feelings, go back to the breath or open the eyes. You can always narrow again.",
+   "needs": ["calm", "focus"],
+   "seats": ["chair", "cross-legged", "kneeling-bench"],
+   "prompt": "What kept coming up when you let attention stay open?",
+   "general": {
+    "setup": [
+     "Do this once a breath-anchored sit of twenty minutes feels familiar",
+     "Sit in your usual posture with the timer set",
+     "Plan to start on the breath and widen from there",
+     "Keep the breath available as a place to come back to"
+    ],
+    "movement": [
+     { "t": "Settle with three slower breaths and rest on the breath", "s": 120 },
+     { "t": "Widen to feel the whole body sitting", "s": 120 },
+     { "t": "Widen again to include sounds", "s": 120 },
+     { "t": "Let thoughts and feelings into the picture, too, as things that appear", "s": 120 },
+     { "t": "Notice whatever is most obvious right now, then let it go as the next thing comes", "s": 240 },
+     { "t": "If you are pulled into one thing, notice it and open out again", "s": 240 },
+     { "t": "If it feels too loose, go back to the breath for a few breaths", "s": 120 },
+     { "t": "Finish with a few breaths back on the anchor before opening the eyes", "s": 60 }
+    ],
+    "mistakes": [
+     "Starting wide before the mind has settled. Begin on the breath every time",
+     "Drifting into daydream and calling it open awareness. You should still know what is happening",
+     "Hunting for things to notice. Let them arrive",
+     "Refusing to use the breath when the mind gets busy. Narrowing is part of the practice"
+    ]
+   },
+   "variations": [
+    {
+     "id": "open-widening",
+     "title": "Step-by-Step Widening",
+     "best": "Start Here",
+     "cue": "Breath, then body, then sound, then everything.",
+     "setup": ["Sit in your usual posture"],
+     "movement": [
+      { "t": "Rest on the breath", "s": 180 },
+      { "t": "Widen to the whole body", "s": 180 },
+      { "t": "Widen to sounds", "s": 180 },
+      { "t": "Widen to thoughts and feelings", "s": 180 },
+      { "t": "Rest open to all of it", "s": 300 }
+     ],
+     "mistakes": ["Moving on before each step has settled"],
+     "programming": { "Time": "20 min", "Frequency": "Daily", "Posture": "Seated" }
+    },
+    {
+     "id": "open-noting",
+     "title": "Open Noting",
+     "best": "Busy Mind",
+     "cue": "Keep attention wide and give each thing that stands out a soft one-word note.",
+     "setup": ["Pick a few plain notes: 'hearing', 'feeling', 'thinking', 'seeing'"],
+     "movement": [
+      { "t": "Settle on the breath", "s": 120 },
+      { "t": "Widen your attention", "s": 60 },
+      { "t": "When something stands out, note it softly with one word", "s": 360 },
+      { "t": "Let it go and wait for the next thing", "s": 360 },
+      { "t": "Drop the notes and rest open for the last minutes", "s": 180 }
+     ],
+     "mistakes": ["Noting so fast it becomes a commentary", "Choosing the perfect word every time"],
+     "programming": { "Time": "20 min", "Frequency": "Daily", "Posture": "Seated" }
+    }
+   ],
+   "stages": [
+    { "name": "Twenty open minutes", "goal": { "sessions": 10, "minutes": 20 }, "check": "Could you widen from the breath and stay aware of what was happening?" },
+    { "name": "Twenty-five minutes", "goal": { "sessions": 10, "minutes": 25 }, "check": "When you were pulled into one thing, did you notice and open out again?" },
+    { "name": "Thirty minutes", "goal": { "sessions": 12, "minutes": 30 } }
+   ]
+  },
+  {
+   "id": "choiceless-awareness",
+   "title": "Choiceless Awareness",
+   "tag": "Settle and sit • Open",
+   "mega": "meditation",
+   "sub": "seated",
+   "icon": "meditation",
+   "keywords": "choiceless awareness open presence bare awareness no anchor resting advanced",
+   "quickCue": "Sit with no anchor and no task, simply aware of whatever is here, choosing nothing and pushing nothing away.",
+   "source": "Taught in MBSR as the last of its sitting practices",
+   "caution": "Best after plenty of open-awareness sits. If it feels unsettling or difficult feelings flood in, return to the breath, open the eyes, or stop for the day.",
+   "needs": ["calm"],
+   "seats": ["chair", "cross-legged", "kneeling-bench"],
+   "prompt": "What was it like to sit without choosing what to pay attention to?",
+   "general": {
+    "setup": [
+     "Do this after open awareness at twenty minutes or more feels steady",
+     "Sit in your usual posture with the timer set",
+     "Let go of any plan for where attention should go",
+     "Keep the breath in your back pocket for when you need it"
+    ],
+    "movement": [
+     { "t": "Settle with a few minutes on the breath", "s": 180 },
+     { "t": "Widen to everything, as in open awareness", "s": 120 },
+     { "t": "Now stop choosing: let attention go wherever it goes", "s": 300 },
+     { "t": "Simply know what is happening, without steering or holding it", "s": 300 },
+     { "t": "If you find you have been lost in thought, just know that, and carry on", "s": 300 },
+     { "t": "If it becomes too loose or too much, use the breath for a while", "s": 120 },
+     { "t": "Close with a few breaths on the anchor before opening the eyes", "s": 60 }
+    ],
+    "mistakes": [
+     "Mistaking it for zoning out. You stay awake to what is going on",
+     "Trying to make the mind blank or peaceful. Whatever is here is fine",
+     "Skipping the settling at the start",
+     "Doing this before open awareness is familiar"
+    ]
+   },
+   "variations": [
+    {
+     "id": "choiceless-from-breath",
+     "title": "From the Breath",
+     "best": "Start Here",
+     "cue": "Settle on the breath, then let go of all choosing.",
+     "setup": ["Sit in your usual posture"],
+     "movement": [
+      { "t": "Rest on the breath until the mind settles", "s": 300 },
+      { "t": "Widen to everything", "s": 180 },
+      { "t": "Let go of choosing and simply be aware", "s": 900 },
+      { "t": "Return to the breath for the last minute", "s": 60 }
+     ],
+     "mistakes": ["Letting go of the breath before the mind has settled"],
+     "programming": { "Time": "25 min", "Frequency": "Daily", "Posture": "Seated" }
+    },
+    {
+     "id": "choiceless-direct",
+     "title": "Direct Start",
+     "best": "Experienced",
+     "cue": "Sit down and be aware, with no anchor from the first breath.",
+     "setup": ["Use only once 'From the Breath' feels natural"],
+     "movement": [
+      { "t": "Sit down and let the body settle", "s": 60 },
+      { "t": "Be aware of whatever is here, choosing nothing", "s": 1200 },
+      { "t": "Take three deliberate breaths before opening the eyes", "s": 30 }
+     ],
+     "mistakes": ["Clinging to an idea of what this should feel like"],
+     "programming": { "Time": "30 min", "Frequency": "Daily", "Posture": "Seated" }
+    }
+   ],
+   "stages": [
+    { "name": "Twenty minutes", "goal": { "sessions": 10, "minutes": 20 }, "check": "Did you stay aware of what was happening without steering it?" },
+    { "name": "Thirty minutes", "goal": { "sessions": 12, "minutes": 30 }, "check": "When you got lost in thought, did you simply know it and carry on?" },
+    { "name": "Forty minutes", "goal": { "sessions": 12, "minutes": 40 } }
+   ]
+  }
+ ],
+ "importanceMap": {
+  "sitting-meditation": 5,
+  "word-anchor": 4,
+  "sound-meditation": 4,
+  "open-awareness": 3,
+  "choiceless-awareness": 3
+ },
+ "esotericMap": {
+  "sitting-meditation": 1,
+  "word-anchor": 1,
+  "sound-meditation": 1,
+  "open-awareness": 2,
+  "choiceless-awareness": 2
+ },
+ "difficultyOverrides": {
+  "breath-awareness": "beg",
+  "counted-breath": "beg",
+  "body-settling": "beg",
+  "word-single": "beg",
+  "word-paired": "beg",
+  "word-fading": "int",
+  "sound-near-far": "beg",
+  "sound-noisy-place": "beg",
+  "sound-bell": "beg",
+  "open-widening": "adv",
+  "open-noting": "adv",
+  "choiceless-from-breath": "adv",
+  "choiceless-direct": "adv"
+ },
+ "glossary": [
+  { "term": "Mantra", "cat": "method", "aka": "word anchor", "def": "Here, simply a plain word or short phrase you repeat silently to give attention somewhere to rest. No meaning or belief is needed; 'calm' or 'one' works." },
+  { "term": "Open monitoring", "cat": "mindful", "aka": "open awareness", "def": "Attention kept wide instead of on one anchor, noticing sounds, sensations and thoughts as they come and go, without holding on to any of them." },
+  { "term": "Choiceless awareness", "cat": "mindful", "def": "The widest form of open sitting: no anchor and no choosing what to attend to, simply knowing whatever is happening as it happens." }
+ ],
+ "icons": {
+  "ear": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 40a20 20 0 0 1 40 0c0 14-12 18-12 30a12 12 0 0 1-22 6\"/><path d=\"M44 42a8 8 0 0 1 16 0c0 6-6 8-6 14\"/><path d=\"M80 30q6 10 0 20\"/></svg>"
+ },
+ "positionDefaults": {
+  "sitting-meditation": {
+   "body": {
+    "hips": "A little higher than the knees — sit on the front edge of a cushion or chair",
+    "spine": "Upright and stacked, following its natural curves. Tall, not braced",
+    "shoulders": "Let them drop. Nothing held",
+    "hands": "Resting in the lap or on the thighs, wherever they are forgotten soonest",
+    "head": "Balanced over the shoulders, chin very slightly down",
+    "gaze": "Eyes closed, or open and soft on a spot a metre or two ahead",
+    "jaw": "Unclenched, teeth apart, tongue loose",
+    "breath": "Ordinary. You are watching it, not running it"
+   },
+   "equipment": {
+    "seat": "Chair, cushion, folded blanket or bench — whatever lets you sit upright without strain",
+    "surface": "Stable and level; feet flat on the floor if you're on a chair",
+    "clothing": "Loose enough at the waist to breathe freely",
+    "timer": "Use the app's timer so you never have to check the clock"
+   }
+  }
+ },
+ "avatarByEx": {
+  "sitting-meditation": "seated"
+ },
+ "ladders": {
+  "meditation": [
+   "sitting-meditation",
+   "word-anchor",
+   "sound-meditation",
+   "open-awareness",
+   "choiceless-awareness"
+  ]
+ }
+}

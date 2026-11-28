@@ -1,0 +1,1042 @@
+{
+ "_readme": "Heart: gratitude, self-compassion, kind wishes, forgiveness, RAIN. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "gratitude",
+   "title": "Gratitude Practice",
+   "tag": "Heart • Reflection",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "gratitude thankful three good things appreciation journal positive reflection evening",
+   "quickCue": "Bring to mind a few specific things that went well or that you are glad of, and let yourself feel each one for a moment.",
+   "source": "From positive psychology research (\"three good things\")",
+   "needs": [
+    "kind",
+    "sleep",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "prompt": "What is one thing you are grateful for today, and why?",
+   "general": {
+    "setup": [
+     "Sit or lie comfortably",
+     "Take a few easy breaths to settle"
+    ],
+    "movement": [
+     {
+      "t": "Think back over the last day",
+      "s": 20
+     },
+     {
+      "t": "Bring to mind one specific thing that went well or that you appreciated, however small",
+      "s": 30
+     },
+     {
+      "t": "Picture it clearly: where you were, who was there, what happened",
+      "s": 30
+     },
+     {
+      "t": "Notice any feeling that comes with it, in the body or the mind",
+      "s": 30
+     },
+     {
+      "t": "Ask yourself why it happened, or what made it possible",
+      "s": 30
+     },
+     {
+      "t": "Bring to mind a second thing, and do the same",
+      "s": 60
+     },
+     {
+      "t": "And a third",
+      "s": 60
+     },
+     {
+      "t": "Rest for a few breaths with all three",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Listing big, general things (\"my health\") every time. Small and specific works better",
+     "Forcing a feeling you don’t have. Noticing what is there is enough",
+     "Using it to dismiss real problems. Gratitude sits beside difficulty, it doesn’t erase it"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Three good things",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you name three specific things?"
+    },
+    {
+     "name": "A week of evenings",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     }
+    },
+    {
+     "name": "Savouring",
+     "goal": {
+      "sessions": 7,
+      "minutes": 8
+     },
+     "check": "Did you stay with each one long enough to feel it?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "grat-three-things",
+     "title": "Three Good Things",
+     "best": "Start Here",
+     "cue": "Three specific things from today, and why each happened.",
+     "setup": [
+      "Sit somewhere quiet at the end of the day"
+     ],
+     "movement": [
+      "Bring to mind one good thing from today",
+      "Picture it for a few breaths",
+      "Ask why it happened",
+      "Do the same for a second thing",
+      "And a third",
+      "Rest for a moment before moving on"
+     ],
+     "mistakes": [
+      "Repeating the same three each night"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "grat-journal",
+     "title": "Written Gratitude",
+     "best": "Journalers",
+     "cue": "Write the three things down, a line or two each.",
+     "setup": [
+      "Have a notebook or the session note ready"
+     ],
+     "movement": [
+      "Write the date",
+      "Write one good thing and a sentence on why it happened",
+      "Write a second",
+      "Write a third",
+      "Read them back slowly once"
+     ],
+     "mistakes": [
+      "Writing long essays. A line or two each is plenty"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "grat-person",
+     "title": "Someone to Thank",
+     "best": "Connection",
+     "cue": "Think of one person who helped you, and what they did.",
+     "setup": [
+      "Sit comfortably and settle"
+     ],
+     "movement": [
+      "Bring to mind someone who helped you, recently or long ago",
+      "Picture them and what they did",
+      "Notice how it made a difference to you",
+      "Silently thank them",
+      "Consider whether you might tell them, in a message or in person"
+     ],
+     "mistakes": [
+      "Feeling you must send a message. That part is optional"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "self-compassion-break",
+   "title": "Self-Compassion Break",
+   "tag": "Heart • Kindness",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "self compassion break kindness stress difficult moment suffering common humanity soothing",
+   "quickCue": "In a hard moment, say three things to yourself: this is hard; others feel this too; may I be kind to myself.",
+   "source": "From self-compassion research and courses",
+   "caution": "Kindness towards yourself can sometimes bring up sadness at first. That is common. Go gently, and if it feels overwhelming, open your eyes and come back to your feet on the floor.",
+   "needs": [
+    "kind",
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "prompt": "What words of kindness felt true for you today?",
+   "general": {
+    "setup": [
+     "Sit comfortably",
+     "Bring to mind something mildly difficult in your life right now, not the hardest thing"
+    ],
+    "movement": [
+     {
+      "t": "Let yourself feel a little of the difficulty, and notice where you feel it in the body",
+      "s": 30
+     },
+     {
+      "t": "Say to yourself: \"This is a moment of difficulty.\" Or simply: \"This is hard\"",
+      "s": 20
+     },
+     {
+      "t": "Then: \"Difficulty is part of life. Other people feel this too\"",
+      "s": 20
+     },
+     {
+      "t": "Place a hand on your chest or wherever feels soothing, and feel its warmth",
+      "s": 20
+     },
+     {
+      "t": "Then: \"May I be kind to myself.\" Or ask what you need to hear, and say that",
+      "s": 30
+     },
+     {
+      "t": "Stay with the hand and the words for a few breaths",
+      "s": 30
+     },
+     {
+      "t": "Let the difficulty and the words go, and rest",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Using it to make the feeling go away. You are being kind to the feeling, not fighting it",
+     "Choosing the hardest problem first. Start small",
+     "Saying words that feel false. Find your own that ring true"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Three phrases",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you say all three parts?"
+    },
+    {
+     "name": "Your own words",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you find words that felt true for you?"
+    },
+    {
+     "name": "In the moment",
+     "goal": {
+      "sessions": 7,
+      "minutes": 3
+     },
+     "check": "Did you use it during a real difficult moment?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "scb-three-part",
+     "title": "The Three Parts",
+     "best": "Start Here",
+     "cue": "This is hard. Others feel this too. May I be kind to myself.",
+     "setup": [
+      "Think of a small current difficulty"
+     ],
+     "movement": [
+      "Feel the difficulty in the body",
+      "Say: \"This is hard\"",
+      "Say: \"Others feel this too\"",
+      "Hand on the heart",
+      "Say: \"May I be kind to myself\"",
+      "Rest for a few breaths"
+     ],
+     "mistakes": [
+      "Rushing the words"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "scb-friend",
+     "title": "As You Would a Friend",
+     "best": "Harsh Inner Critic",
+     "cue": "Ask what you would say to a close friend in the same spot, and say it to yourself.",
+     "setup": [
+      "Think of a situation where you are being hard on yourself"
+     ],
+     "movement": [
+      "Imagine a close friend came to you with this same problem",
+      "Notice what you would say to them, and your tone",
+      "Now say those words to yourself, in that same tone",
+      "Hand on the heart if it helps",
+      "Notice any difference in how you feel"
+     ],
+     "mistakes": [
+      "Arguing with the kind words. Just let them be said"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "scb-on-the-spot",
+     "title": "On the Spot",
+     "best": "Hard Moments",
+     "cue": "Thirty seconds, eyes open, in the middle of the day.",
+     "setup": [
+      "Use this the moment you notice stress or self-criticism"
+     ],
+     "movement": [
+      "Pause and take one breath",
+      "Silently: \"This is hard\"",
+      "\"Others feel this too\"",
+      "Press a hand to the chest or arm, or just imagine it",
+      "\"May I be kind to myself\"",
+      "Carry on"
+     ],
+     "mistakes": [
+      "Waiting until you are somewhere quiet"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "loving-kindness",
+   "title": "Loving-Kindness",
+   "tag": "Heart • Kindness",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "loving kindness metta kind wishes may you be safe happy healthy at ease warmth friend neutral everyone",
+   "quickCue": "Silently offer kind wishes, \"May you be safe, happy, healthy, at ease\", first to yourself and then to others.",
+   "source": "Kind-wishes practice taught in mindfulness and compassion courses",
+   "caution": "Some people feel nothing at first, and some feel sad; both are common. Use whichever person feels easiest to start with, and stop if it becomes overwhelming.",
+   "needs": [
+    "kind",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "prompt": "Who was easiest to wish well, and who was hardest?",
+   "general": {
+    "setup": [
+     "Sit comfortably and settle with a few breaths",
+     "If it helps, rest a hand on the chest"
+    ],
+    "movement": [
+     {
+      "t": "Bring to mind yourself, sitting here",
+      "s": 20
+     },
+     {
+      "t": "Silently repeat: \"May I be safe. May I be happy. May I be healthy. May I be at ease\"",
+      "s": 60
+     },
+     {
+      "t": "Bring to mind a good friend. Picture them clearly",
+      "s": 15
+     },
+     {
+      "t": "Wish them the same: \"May you be safe, happy, healthy, at ease\"",
+      "s": 60
+     },
+     {
+      "t": "Bring to mind someone neutral: a shopkeeper or a neighbour you barely know",
+      "s": 15
+     },
+     {
+      "t": "Wish them the same",
+      "s": 60
+     },
+     {
+      "t": "Widen it to everyone: \"May all beings be safe, happy, healthy and at ease\"",
+      "s": 60
+     },
+     {
+      "t": "Rest for a few breaths",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Trying to manufacture warm feelings. The wish is the practice; feelings may or may not come",
+     "Saying the words mechanically. Slow down and mean them",
+     "Starting with someone difficult. Save that for later"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Yourself or a friend",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you repeat the phrases slowly?"
+    },
+    {
+     "name": "Friend and neutral person",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    },
+    {
+     "name": "Everyone",
+     "goal": {
+      "sessions": 7,
+      "minutes": 15
+     },
+     "check": "Could you extend the wishes beyond the people you know?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "lk-self",
+     "title": "For Yourself",
+     "best": "Self-Care",
+     "cue": "May I be safe, happy, healthy and at ease.",
+     "setup": [
+      "Hand on the chest if that feels good"
+     ],
+     "movement": [
+      "Picture yourself, or just feel yourself sitting here",
+      "\"May I be safe\"",
+      "\"May I be happy\"",
+      "\"May I be healthy\"",
+      "\"May I be at ease\"",
+      "Repeat the phrases slowly, letting them land"
+     ],
+     "mistakes": [
+      "Giving up if it feels awkward. Many people find this the hardest one; start with a friend instead"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "lk-friend",
+     "title": "For a Friend",
+     "best": "Start Here",
+     "cue": "A good friend, pictured clearly, and the four wishes.",
+     "setup": [
+      "Choose someone you like easily, without complications"
+     ],
+     "movement": [
+      "Picture your friend: their face, their smile",
+      "\"May you be safe\"",
+      "\"May you be happy\"",
+      "\"May you be healthy\"",
+      "\"May you be at ease\"",
+      "Repeat, slowly",
+      "Notice any warmth, or simply notice what is there"
+     ],
+     "mistakes": [
+      "Choosing someone you have mixed feelings about"
+     ],
+     "programming": {
+      "Time": "5 min"
+     },
+     "tip": "A child or a pet often makes the easiest start."
+    },
+    {
+     "id": "lk-neutral",
+     "title": "For a Neutral Person",
+     "best": "Widening",
+     "cue": "Someone you see but don’t know: they want to be happy too.",
+     "setup": [
+      "Choose someone you see but don’t know: a bus driver, a neighbour"
+     ],
+     "movement": [
+      "Picture them",
+      "Remember that they have their own worries and hopes",
+      "\"May you be safe\"",
+      "\"May you be happy\"",
+      "\"May you be healthy\"",
+      "\"May you be at ease\""
+     ],
+     "mistakes": [
+      "Inventing a story about them. Just picture them"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "lk-everyone",
+     "title": "For Everyone",
+     "best": "Full Practice",
+     "cue": "Yourself, a friend, a neutral person, then everyone everywhere.",
+     "setup": [
+      "Settle with a few breaths"
+     ],
+     "movement": [
+      "Wish yourself well",
+      "Wish a friend well",
+      "Wish a neutral person well",
+      "Widen to everyone in this building or street",
+      "Widen to everyone in your town, your country",
+      "Widen to all beings everywhere: \"May all beings be safe, happy, healthy and at ease\"",
+      "Rest"
+     ],
+     "mistakes": [
+      "Rushing the widening. Give each circle a few breaths"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kind-wishes-difficult",
+   "title": "Kind Wishes for a Difficult Person",
+   "tag": "Heart • Kindness",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "difficult person kind wishes loving kindness conflict resentment anger colleague family compassion",
+   "quickCue": "Offer the same kind wishes to someone you find difficult, starting with someone only mildly annoying, and coming back to yourself whenever you need to.",
+   "source": "Kind-wishes practice taught in mindfulness and compassion courses",
+   "caution": "It is fine, and wise, to start with someone only mildly difficult, not someone who has seriously hurt you. If strong anger, fear or grief comes up, stop, come back to wishing yourself well, or open your eyes and feel your feet. This practice never asks you to excuse harm or to stay in contact with anyone.",
+   "needs": [
+    "kind"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged"
+   ],
+   "prompt": "Did anything shift in how you see this person, even slightly?",
+   "general": {
+    "setup": [
+     "Do loving-kindness for yourself and a friend first, for a few minutes",
+     "Choose someone only mildly difficult: a colleague who irritates you, a rude driver"
+    ],
+    "movement": [
+     {
+      "t": "Wish yourself well for a few breaths: \"May I be safe, happy, healthy, at ease\"",
+      "s": 40
+     },
+     {
+      "t": "Bring the mildly difficult person to mind, at a comfortable distance",
+      "s": 20
+     },
+     {
+      "t": "Notice what you feel, in the body. You don’t need to change it",
+      "s": 20
+     },
+     {
+      "t": "Remember: like you, they want to be happy and don’t want to suffer",
+      "s": 20
+     },
+     {
+      "t": "Silently: \"May you be safe. May you be happy. May you be healthy. May you be at ease\"",
+      "s": 60
+     },
+     {
+      "t": "If it gets too strong, go back to wishing yourself well",
+      "s": 30
+     },
+     {
+      "t": "Let the person go and end with kind wishes for yourself",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Choosing the most difficult person in your life first",
+     "Thinking you must forgive or like them. You are only wishing them well",
+     "Pushing through when it gets overwhelming. Stopping is part of the practice"
+    ]
+   },
+   "stages": [
+    {
+     "name": "A mildly difficult person",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Could you say the wishes without strong distress?"
+    },
+    {
+     "name": "Staying a little longer",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    },
+    {
+     "name": "Someone more difficult",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did you return to yourself whenever it got too much?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "kwd-mild",
+     "title": "Mildly Difficult",
+     "best": "Start Here",
+     "cue": "Someone who merely irritates you, and the four wishes.",
+     "setup": [
+      "Pick someone low-stakes"
+     ],
+     "movement": [
+      "Wish yourself well first",
+      "Picture the person",
+      "Remember they want to be happy too",
+      "Offer the four wishes slowly",
+      "Come back to yourself",
+      "Rest"
+     ],
+     "mistakes": [
+      "Upgrading to a harder person too soon"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "kwd-sandwich",
+     "title": "Friend Sandwich",
+     "best": "Extra Support",
+     "cue": "A friend before and after the difficult person, to hold you steady.",
+     "setup": [
+      "Choose a good friend and a mildly difficult person"
+     ],
+     "movement": [
+      "Wish your friend well",
+      "Wish the difficult person well, briefly",
+      "Return to your friend",
+      "Wish the difficult person well again, a little longer",
+      "End with your friend and then yourself"
+     ],
+     "mistakes": [
+      "Skipping the return to the friend"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    },
+    {
+     "id": "kwd-just-like-me",
+     "title": "Just Like Me",
+     "best": "Softening",
+     "cue": "Reflect on what you share with them before you wish them well.",
+     "setup": [
+      "Picture the person at a comfortable distance"
+     ],
+     "movement": [
+      "\"This person has a body and a mind, just like me\"",
+      "\"This person has had pain and sadness, just like me\"",
+      "\"This person wants to be happy, just like me\"",
+      "Offer the four wishes",
+      "Come back to yourself"
+     ],
+     "mistakes": [
+      "Using it to excuse what they did. Sharing a human life is not the same as excusing harm"
+     ],
+     "programming": {
+      "Time": "6 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "forgiveness-reflection",
+   "title": "Forgiveness Reflection",
+   "tag": "Heart • Reflection",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "forgiveness reflection letting go resentment grudge self forgiveness hurt release",
+   "quickCue": "Gently reflect on a small hurt, and explore whether you are ready to loosen your hold on it, for your own sake.",
+   "source": "From forgiveness research and compassion courses",
+   "caution": "Start with a small, old hurt, from someone only mildly difficult, never your deepest wound. Forgiveness is not excusing, forgetting or reconciling. If it becomes overwhelming, stop, open your eyes and come back to the room. For serious harm or trauma, this is best done with a therapist.",
+   "needs": [
+    "kind",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged"
+   ],
+   "prompt": "What would loosening this hurt give you?",
+   "general": {
+    "setup": [
+     "Sit comfortably and settle with a few breaths",
+     "Choose a small, past hurt: a thoughtless remark, a broken promise"
+    ],
+    "movement": [
+     {
+      "t": "Bring the situation to mind, briefly, as if watching from a distance",
+      "s": 30
+     },
+     {
+      "t": "Notice what you feel now, and where in the body",
+      "s": 30
+     },
+     {
+      "t": "Acknowledge it: \"This hurt me\"",
+      "s": 20
+     },
+     {
+      "t": "Notice what carrying it costs you",
+      "s": 30
+     },
+     {
+      "t": "Consider that the other person may have been acting from their own limits or pain. You don’t need to agree",
+      "s": 30
+     },
+     {
+      "t": "If you feel ready, say silently: \"As far as I am able, I begin to let this go\"",
+      "s": 30
+     },
+     {
+      "t": "If you don’t feel ready, say: \"I am not ready yet, and that is fine\"",
+      "s": 20
+     },
+     {
+      "t": "End with kind wishes for yourself",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Forcing yourself to forgive. Willingness comes in its own time",
+     "Starting with a big betrayal",
+     "Thinking forgiveness means you must let them back into your life"
+    ]
+   },
+   "stages": [
+    {
+     "name": "A small hurt",
+     "goal": {
+      "sessions": 3,
+      "minutes": 5
+     },
+     "check": "Did you stay with a small hurt, and stop if it became too much?"
+    },
+    {
+     "name": "Forgiving yourself",
+     "goal": {
+      "sessions": 5,
+      "minutes": 8
+     }
+    },
+    {
+     "name": "A slightly bigger hurt",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Did you go at your own pace?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "forgive-small",
+     "title": "A Small Hurt",
+     "best": "Start Here",
+     "cue": "An old, minor hurt and the words \"as far as I am able\".",
+     "setup": [
+      "Choose something minor and long past"
+     ],
+     "movement": [
+      "Recall it briefly",
+      "Feel what is here now",
+      "\"This hurt me\"",
+      "Notice what holding on costs",
+      "\"As far as I am able, I begin to let this go\"",
+      "Kind wishes for yourself"
+     ],
+     "mistakes": [
+      "Choosing something still raw"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "forgive-self",
+     "title": "Forgiving Yourself",
+     "best": "Self-Criticism",
+     "cue": "A small mistake of your own, met with understanding.",
+     "setup": [
+      "Choose a small thing you regret"
+     ],
+     "movement": [
+      "Bring it to mind",
+      "Acknowledge: \"I made a mistake, and it mattered\"",
+      "Remember what you knew and felt at the time",
+      "Notice what you have learned",
+      "\"As far as I am able, I forgive myself\"",
+      "Hand on the heart, a few breaths"
+     ],
+     "mistakes": [
+      "Skipping the acknowledgement. Owning it comes first"
+     ],
+     "programming": {
+      "Time": "6 min"
+     }
+    },
+    {
+     "id": "forgive-letter",
+     "title": "Unsent Letter",
+     "best": "Journalers",
+     "cue": "Write to the person, and never send it.",
+     "setup": [
+      "Have paper or the session note ready"
+     ],
+     "movement": [
+      "Write what happened, briefly",
+      "Write how it affected you",
+      "Write what you wish had happened",
+      "Write what you are ready to let go of, if anything",
+      "Read it once, then put it away"
+     ],
+     "mistakes": [
+      "Sending it in the heat of the moment"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rain",
+   "title": "RAIN",
+   "tag": "Heart • Difficult emotions",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "rain recognise allow investigate nurture difficult emotions feelings anxiety stuck self compassion",
+   "quickCue": "Meet a difficult feeling in four steps: Recognise it, Allow it, Investigate it gently in the body, and Nurture yourself with kindness.",
+   "source": "A mindfulness technique popular in Western meditation teaching",
+   "caution": "Use RAIN with everyday difficulties, such as worry, irritation or sadness, not with trauma or overwhelming emotions. If a feeling gets too strong, open your eyes, feel your feet on the floor and stop.",
+   "needs": [
+    "kind",
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "prompt": "What did the feeling need from you?",
+   "general": {
+    "setup": [
+     "Sit comfortably and take a few settling breaths",
+     "Bring to mind a situation that stirs a mild difficult feeling"
+    ],
+    "movement": [
+     {
+      "t": "Recognise: name what is here. \"Worry.\" \"Frustration.\" \"Sadness\"",
+      "s": 30
+     },
+     {
+      "t": "Allow: let it be here for now, without pushing it away or fixing it. \"This belongs\"",
+      "s": 40
+     },
+     {
+      "t": "Investigate: with curiosity, feel where it lives in the body. Tight? Heavy? Hot?",
+      "s": 50
+     },
+     {
+      "t": "Ask it gently: \"What do you need?\"",
+      "s": 30
+     },
+     {
+      "t": "Nurture: offer yourself what is needed. A hand on the heart, a kind word, \"It’s okay\"",
+      "s": 50
+     },
+     {
+      "t": "Rest afterwards, and notice how you are now",
+      "s": 40
+     }
+    ],
+    "mistakes": [
+     "Investigating by analysing the story. Stay with body sensations",
+     "Allowing as a trick to make the feeling leave",
+     "Starting with something overwhelming"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Recognise and allow",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Could you name the feeling and let it be?"
+    },
+    {
+     "name": "All four steps",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Did you find the feeling in the body?"
+    },
+    {
+     "name": "In daily life",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     },
+     "check": "Did you use RAIN when a real feeling came up?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "rain-full",
+     "title": "Full RAIN",
+     "best": "Start Here",
+     "cue": "Recognise, Allow, Investigate, Nurture, with time for each.",
+     "setup": [
+      "Choose a mild, current difficulty"
+     ],
+     "movement": [
+      "Recognise: name the feeling",
+      "Allow: let it be here",
+      "Investigate: feel it in the body",
+      "Ask what it needs",
+      "Nurture: offer kindness",
+      "Rest in the after-effects"
+     ],
+     "mistakes": [
+      "Skipping Allow to get to the fixing"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "rain-short",
+     "title": "Quick RAIN",
+     "best": "On the Go",
+     "cue": "One breath for each letter, eyes open.",
+     "setup": [
+      "Use it the moment a feeling hits"
+     ],
+     "movement": [
+      "One breath: what is this?",
+      "One breath: let it be",
+      "One breath: where do I feel it?",
+      "One breath: a kind word to yourself",
+      "Carry on"
+     ],
+     "mistakes": [
+      "Turning it into a checklist rushed in five seconds"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "rain-written",
+     "title": "Written RAIN",
+     "best": "Journalers",
+     "cue": "Write a line for each letter.",
+     "setup": [
+      "Have paper or the session note ready"
+     ],
+     "movement": [
+      "R: write the name of the feeling",
+      "A: write \"I can let this be here for now\"",
+      "I: describe where and how it feels in the body",
+      "N: write what you would say to a friend feeling this",
+      "Read it back slowly"
+     ],
+     "mistakes": [
+      "Writing about the situation instead of the feeling"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    }
+   ]
+  }
+ ],
+ "importanceMap": {
+  "gratitude": 4,
+  "self-compassion-break": 5,
+  "loving-kindness": 5,
+  "rain": 4
+ },
+ "difficultyOverrides": {
+  "grat-three-things": "beg",
+  "grat-journal": "beg",
+  "grat-person": "beg",
+  "scb-three-part": "beg",
+  "scb-friend": "beg",
+  "scb-on-the-spot": "beg",
+  "lk-self": "beg",
+  "lk-friend": "beg",
+  "lk-neutral": "beg",
+  "lk-everyone": "int",
+  "kwd-mild": "int",
+  "kwd-sandwich": "int",
+  "kwd-just-like-me": "int",
+  "forgive-small": "int",
+  "forgive-self": "int",
+  "forgive-letter": "int",
+  "rain-full": "int",
+  "rain-short": "beg",
+  "rain-written": "int"
+ },
+ "ladders": {
+  "heart": [
+   "gratitude",
+   "self-compassion-break",
+   "loving-kindness",
+   "kind-wishes-difficult",
+   "forgiveness-reflection",
+   "rain"
+  ]
+ },
+ "glossary": [
+  {
+   "term": "Kind wishes",
+   "cat": "method",
+   "def": "Short phrases such as \"May you be safe, may you be happy\", repeated silently for yourself or others. Also called loving-kindness. The wish is the practice; warm feelings may or may not follow."
+  },
+  {
+   "term": "Self-compassion",
+   "cat": "mindful",
+   "def": "Treating yourself in a hard moment the way you would treat a good friend: noticing the difficulty, remembering others feel it too, and offering yourself kindness."
+  },
+  {
+   "term": "Common humanity",
+   "cat": "mindful",
+   "def": "The recognition that difficulty and imperfection are part of every human life, so you are not alone in what you feel."
+  },
+  {
+   "term": "RAIN",
+   "cat": "method",
+   "def": "Recognise, Allow, Investigate, Nurture: four steps for meeting a difficult feeling with attention and kindness instead of pushing it away."
+  }
+ ],
+ "icons": {
+  "heart": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 82 20 52a17 17 0 0 1 30-24 17 17 0 0 1 30 24z\"/></svg>"
+ }
+}

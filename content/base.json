@@ -1,0 +1,169 @@
+{
+ "_readme": "Shared vocabulary for the library: schools, icons, labels, ratings defaults, glossary categories. Practices live in practices/<school>.json. See CONTENT.md.",
+ "icons": {
+  "meditation": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"22\" r=\"9\"/><path d=\"M50 32v25\"/><path d=\"M50 40 29 57M50 40l21 17\"/><path d=\"M29 57 50 69l21-12\"/><path d=\"M24 69q26 11 52 0\"/></svg>",
+  "seated": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"22\" r=\"9\"/><path d=\"M50 32v25\"/><path d=\"M50 40 29 57M50 40l21 17\"/><path d=\"M29 57 50 69l21-12\"/><path d=\"M24 69q26 11 52 0\"/></svg>",
+  "breath": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 58q13-26 26 0t26 0 26 0\"/><path d=\"M10 76q13-16 26 0t26 0 26 0\"/></svg>",
+  "standing": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"18\" r=\"9\"/><path d=\"M50 28v34M50 62l-11 24M50 62l11 24M36 40h28\"/></svg>"
+ },
+ "megaLabels": {
+  "meditation": "Settle and sit",
+  "breathwork": "Calming breath",
+  "body": "Body",
+  "movement": "Mindful movement",
+  "heart": "Heart",
+  "mind": "Mind and focus",
+  "moment": "In the moment",
+  "rest": "Sleep and reflection"
+ },
+ "megaColors": {
+  "meditation": "#b48aff",
+  "breathwork": "#5ec8e0",
+  "body": "#e2944a",
+  "movement": "#5fd068",
+  "heart": "#ff80b0",
+  "mind": "#80b8ff",
+  "moment": "#ffd24a",
+  "rest": "#9a8cff"
+ },
+ "importanceDefaults": {
+  "meditation": 4,
+  "breathwork": 4,
+  "body": 4,
+  "movement": 4,
+  "heart": 4,
+  "mind": 4,
+  "moment": 4,
+  "rest": 4
+ },
+ "esotericDefaults": {
+  "meditation": 1,
+  "breathwork": 1,
+  "body": 1,
+  "movement": 1,
+  "heart": 1,
+  "mind": 1,
+  "moment": 1,
+  "rest": 1
+ },
+ "importanceMap": {},
+ "esotericMap": {},
+ "difficultyOverrides": {},
+ "subFiltersByMega": {},
+ "bodyLabels": {
+  "hips": "Hips",
+  "spine": "Spine",
+  "shoulders": "Shoulders",
+  "hands": "Hands",
+  "head": "Head/Neck",
+  "gaze": "Eyes",
+  "jaw": "Jaw",
+  "breath": "Breathing"
+ },
+ "equipLabels": {
+  "seat": "Seat",
+  "surface": "Surface",
+  "clothing": "Clothing",
+  "timer": "Timer"
+ },
+ "positionDefaults": {},
+ "avatarClips": {},
+ "avatarByEx": {},
+ "avatarDefaultsByMega": {
+  "meditation": "seated",
+  "breathwork": "seated",
+  "body": "rest",
+  "movement": "still",
+  "heart": "seated",
+  "mind": "seated",
+  "moment": "seated",
+  "rest": "rest"
+ },
+ "glossaryCategories": [
+  {
+   "id": "all",
+   "label": "All"
+  },
+  {
+   "id": "method",
+   "label": "Method"
+  },
+  {
+   "id": "breath",
+   "label": "Breath"
+  },
+  {
+   "id": "mindful",
+   "label": "Attention"
+  },
+  {
+   "id": "cues",
+   "label": "Posture"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Anchor",
+   "cat": "method",
+   "def": "The one thing you keep coming back to — usually the feeling of the breath at a chosen spot. Having a single anchor is what makes it possible to notice you've left it."
+  },
+  {
+   "term": "Attention",
+   "cat": "mindful",
+   "def": "What you are aware of right now. It moves on its own constantly; meditation is not about pinning it down but about noticing where it has gone and returning it."
+  },
+  {
+   "term": "Beginning again",
+   "cat": "method",
+   "aka": "starting over",
+   "def": "Returning attention to the anchor after it has wandered. The single most repeated action in the practice, and the one that actually trains anything."
+  },
+  {
+   "term": "Breath awareness",
+   "cat": "breath",
+   "def": "Watching the breath without changing it. The distinction matters: as soon as you are lengthening or deepening, you are doing a breathing exercise instead."
+  },
+  {
+   "term": "Contact points",
+   "cat": "cues",
+   "def": "The places where the body meets the floor, seat or itself. Easy sensations to find, which makes them a reliable way to settle before a sit."
+  },
+  {
+   "term": "Mind-wandering",
+   "cat": "mindful",
+   "aka": "drifting",
+   "def": "Attention leaving the anchor for a thought, plan or memory, usually without you noticing at the time. Expected, frequent, and not a mistake."
+  },
+  {
+   "term": "Noting",
+   "cat": "method",
+   "def": "Naming what pulled attention away — 'planning', 'sound', 'itch' — briefly and without comment, before returning. Keeps you from getting drawn into the content."
+  },
+  {
+   "term": "Posture",
+   "cat": "cues",
+   "def": "Upright and stable enough to stay awake, relaxed enough to stay still. Chair, cushion or bench are equally valid; hips slightly above the knees is the usual advice."
+  },
+  {
+   "term": "Session",
+   "cat": "method",
+   "def": "One continuous sit of a decided length. Deciding the length before you start, and not renegotiating it once you're sitting, is most of the discipline."
+  },
+  {
+   "term": "Settling",
+   "cat": "method",
+   "def": "The first minutes of a sit, where the body arrives and the obvious tension drops. Skipping it usually means spending the whole session fidgeting."
+  },
+  {
+   "term": "Soft gaze",
+   "cat": "cues",
+   "def": "Eyes open but unfocused, resting on a spot a metre or two ahead and slightly down. An alternative to closed eyes if you get drowsy."
+  },
+  {
+   "term": "Sitting still",
+   "cat": "cues",
+   "def": "Not moving for the length of the sit, including small adjustments. Stillness is a decision, not a feeling — the urge to shift usually passes if you watch it instead of obeying it."
+  }
+ ],
+ "ladders": {}
+}

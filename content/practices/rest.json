@@ -1,0 +1,661 @@
+{
+ "_readme": "Sleep and reflection: short evening and morning practices, plus wind-down techniques done in bed. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "three-good-things",
+   "title": "Three Good Things",
+   "tag": "Sleep and reflection • Reflection",
+   "mega": "rest",
+   "icon": "pen",
+   "keywords": "gratitude three good things journal evening positive psychology reflection what went well",
+   "quickCue": "At the end of the day, write down three things that went well and, for each, why it happened.",
+   "source": "From positive psychology research",
+   "needs": ["kind", "sleep", "reset"],
+   "seats": ["chair", "supported-recline", "lying"],
+   "prompt": "What were your three good things, and why did each one happen?",
+   "general": {
+    "setup": [
+     "Do this in the last hour before bed, at roughly the same time each evening",
+     "Have a notebook and pen to hand, or use the note box after the timer",
+     "Sit somewhere comfortable with a soft light on",
+     "Remind yourself the things can be small: a good cup of tea counts"
+    ],
+    "movement": [
+     { "t": "Take two slow breaths and let the day come to mind", "s": 20 },
+     { "t": "Look back over the day from morning to now, without judging it", "s": 50 },
+     { "t": "Pick the first thing that went well, however small, and write it down", "s": 40 },
+     { "t": "Write one line on why it happened, or what part you played in it", "s": 40 },
+     { "t": "Pick a second good thing, write it down, and note why it happened", "s": 60 },
+     { "t": "Pick a third good thing, write it down, and note why it happened", "s": 60 },
+     { "t": "Read the three back to yourself slowly", "s": 20 },
+     { "t": "Notice how you feel now, and close the notebook", "s": 15 }
+    ],
+    "mistakes": [
+     "Waiting for big things. Small and specific works better than grand and vague",
+     "Skipping the 'why'. Explaining the cause is the part that makes it stick",
+     "Writing the same three things every night. Look for something new each time",
+     "Turning it into a duty you feel guilty about missing. Pick it up again the next evening"
+    ]
+   },
+   "variations": [
+    {
+     "id": "tgt-written",
+     "title": "Written List",
+     "best": "Start Here",
+     "cue": "Three things, three reasons, written by hand.",
+     "setup": ["Keep a small notebook by the bed just for this", "Date the top of the page"],
+     "movement": [
+      { "t": "Look back over the day", "s": 40 },
+      { "t": "Write the first good thing and why it happened", "s": 60 },
+      { "t": "Write the second good thing and why it happened", "s": 60 },
+      { "t": "Write the third good thing and why it happened", "s": 60 },
+      { "t": "Read the list back once", "s": 20 }
+     ],
+     "mistakes": ["Writing whole essays. A line or two each is enough", "Keeping the notebook somewhere you will forget it"],
+     "programming": { "Time": "5 min", "Frequency": "Nightly", "When": "Before bed" },
+     "tip": "Most of the benefit in the studies came from doing it every night for a week. Aim for seven nights in a row first."
+    },
+    {
+     "id": "tgt-spoken",
+     "title": "Said Aloud",
+     "best": "With a Partner",
+     "cue": "Take turns telling someone your three good things.",
+     "setup": ["Agree with a partner, child or friend to swap three good things", "Sit or lie together somewhere quiet"],
+     "movement": [
+      { "t": "One of you names a good thing from today and says why it happened", "s": 30 },
+      { "t": "The other listens without commenting, then names one of theirs", "s": 30 },
+      { "t": "Keep swapping until you each have three", "s": 120 },
+      { "t": "Finish by saying which of the other person's things you liked hearing", "s": 30 }
+     ],
+     "mistakes": ["Trading problems instead of good things", "Rushing to the next one without saying why"],
+     "programming": { "Time": "5 min", "Frequency": "Nightly", "With": "A partner or family" },
+     "tip": "This works well with children at bedtime: it ends the day on something good."
+    },
+    {
+     "id": "tgt-quick",
+     "title": "In-Bed Version",
+     "best": "Tired Evenings",
+     "cue": "Lights out, then name three good things silently before sleep.",
+     "setup": ["Lie down in bed with the lights off", "Let the body settle for a few breaths"],
+     "movement": [
+      { "t": "Bring the first good thing to mind and picture it for a moment", "s": 40 },
+      { "t": "Silently name why it happened", "s": 20 },
+      { "t": "Bring the second good thing to mind and name why", "s": 60 },
+      { "t": "Bring the third good thing to mind and name why", "s": 60 },
+      { "t": "Let the three go and rest", "s": 20 }
+     ],
+     "mistakes": ["Drifting into planning tomorrow instead", "Using it to replace the written version every night"],
+     "programming": { "Time": "3 min", "Frequency": "When tired", "Posture": "Lying" },
+     "tip": "If you fall asleep halfway through, that is fine."
+    }
+   ],
+   "stages": [
+    { "name": "One week", "goal": { "sessions": 7, "minutes": 3 }, "check": "Did you write a reason for each good thing?" },
+    { "name": "Two weeks", "goal": { "sessions": 14, "minutes": 3 }, "check": "Did you find at least one good thing you had not written before?" },
+    { "name": "A habit", "goal": { "sessions": 21, "minutes": 5 } }
+   ]
+  },
+  {
+   "id": "intention-setting",
+   "title": "Morning Intention",
+   "tag": "Sleep and reflection • Reflection",
+   "mega": "rest",
+   "icon": "pen",
+   "keywords": "intention morning plan day purpose focus how I want to be start of day",
+   "quickCue": "Before the day starts, sit for a few minutes and choose how you want to meet it, in one short sentence.",
+   "source": "Used in stress-management and coaching courses",
+   "needs": ["focus", "calm"],
+   "seats": ["chair", "cross-legged", "standing"],
+   "prompt": "What is your intention for today, in one sentence?",
+   "general": {
+    "setup": [
+     "Do this soon after you wake, before you look at your phone",
+     "Sit somewhere you will not be interrupted for a few minutes",
+     "Have a pen and paper or the note box ready",
+     "Remember an intention is how you want to be, not a to-do list"
+    ],
+    "movement": [
+     { "t": "Sit and take three slow breaths to arrive", "s": 30 },
+     { "t": "Notice how you feel this morning: tired, rested, worried, keen", "s": 30 },
+     { "t": "Think through what today holds, in broad strokes", "s": 40 },
+     { "t": "Ask yourself: how do I want to be today, whatever happens?", "s": 40 },
+     { "t": "Pick one quality, such as patient, focused, kind or steady", "s": 30 },
+     { "t": "Put it in a short sentence that starts 'Today I will…'", "s": 30 },
+     { "t": "Picture one moment today where you will need it", "s": 30 },
+     { "t": "Write the sentence down and take one more breath", "s": 20 }
+    ],
+    "mistakes": [
+     "Writing a list of tasks. Tasks belong in a planner; this is about how you do them",
+     "Choosing five qualities. One you remember beats five you forget",
+     "Making it a promise you will punish yourself for breaking",
+     "Doing it after an hour of email, when the day has already decided for you"
+    ]
+   },
+   "variations": [
+    {
+     "id": "intent-one-word",
+     "title": "One Word",
+     "best": "Start Here",
+     "cue": "Choose a single word for the day and carry it with you.",
+     "setup": ["Sit comfortably with a pen to hand"],
+     "movement": [
+      { "t": "Take three slow breaths", "s": 30 },
+      { "t": "Ask how you want to be today", "s": 40 },
+      { "t": "Let a single word come, such as calm, open or brave", "s": 40 },
+      { "t": "Write it somewhere you will see it during the day", "s": 30 }
+     ],
+     "mistakes": ["Picking a word you think you should want rather than one you do"],
+     "programming": { "Time": "3 min", "Frequency": "Each morning", "When": "After waking" },
+     "tip": "Write the word on a sticky note on your screen or the back of your hand."
+    },
+    {
+     "id": "intent-check-back",
+     "title": "Intention with Midday Check",
+     "best": "Busy Days",
+     "cue": "Set the intention in the morning, then check in with it at lunch.",
+     "setup": ["Set a reminder for midday before you begin"],
+     "movement": [
+      { "t": "Take three slow breaths", "s": 30 },
+      { "t": "Look ahead at the day's main demands", "s": 40 },
+      { "t": "Choose how you want to meet them, in one sentence", "s": 50 },
+      { "t": "Write it down and set the midday reminder", "s": 30 },
+      { "t": "At midday, read it again and ask how it is going", "s": 30 }
+     ],
+     "mistakes": ["Treating the midday check as a test you passed or failed"],
+     "programming": { "Time": "5 min", "Frequency": "Each morning", "Check": "Midday" },
+     "tip": "If the morning went badly, the midday check is a chance to start the afternoon fresh."
+    }
+   ],
+   "stages": [
+    { "name": "Five mornings", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did you remember your intention at least once during the day?" },
+    { "name": "Two weeks", "goal": { "sessions": 10, "minutes": 3 }, "check": "Did you remember your intention at least once during the day?" },
+    { "name": "A morning habit", "goal": { "sessions": 20, "minutes": 5 } }
+   ]
+  },
+  {
+   "id": "evening-review",
+   "title": "Evening Review",
+   "tag": "Sleep and reflection • Reflection",
+   "mega": "rest",
+   "icon": "pen",
+   "keywords": "evening review end of day reflect look back letting go wind down journal",
+   "quickCue": "Look back over the day: what went well, what you would do differently, and what you are letting go of before sleep.",
+   "source": "Used in stress-management and sleep courses",
+   "needs": ["sleep", "reset", "calm"],
+   "seats": ["chair", "supported-recline", "lying"],
+   "prompt": "What went well, what would you do differently, and what are you letting go of?",
+   "general": {
+    "setup": [
+     "Do this in the hour before bed, away from screens",
+     "Sit somewhere comfortable with a soft light",
+     "Have a notebook or the note box ready",
+     "Keep it short: this is a look back, not a trial"
+    ],
+    "movement": [
+     { "t": "Take a few slow breaths and let the body settle", "s": 30 },
+     { "t": "Run through the day from morning to now, like a quick film", "s": 70 },
+     { "t": "Name one or two things that went well and why", "s": 50 },
+     { "t": "Name one moment you would handle differently, without blame", "s": 50 },
+     { "t": "Say what you would try next time, in a single line", "s": 30 },
+     { "t": "Name anything still on your mind that you are putting down for tonight", "s": 40 },
+     { "t": "Write a short note covering the three, if you like", "s": 50 },
+     { "t": "Take one long out-breath and close the day", "s": 20 }
+    ],
+    "mistakes": [
+     "Turning 'what I'd do differently' into a list of everything wrong with you",
+     "Re-living an argument in full. Name it, note the lesson, move on",
+     "Making it so long it keeps you up",
+     "Skipping the letting-go step; it is what clears the way for sleep"
+    ]
+   },
+   "variations": [
+    {
+     "id": "review-three-questions",
+     "title": "Three Questions",
+     "best": "Start Here",
+     "cue": "Went well, do differently, let go. One answer each.",
+     "setup": ["Write the three questions at the top of a page once, and reuse them"],
+     "movement": [
+      { "t": "Look back over the day", "s": 60 },
+      { "t": "Answer: what went well?", "s": 50 },
+      { "t": "Answer: what would I do differently?", "s": 50 },
+      { "t": "Answer: what am I letting go of tonight?", "s": 50 },
+      { "t": "Close the notebook", "s": 10 }
+     ],
+     "mistakes": ["Writing more than a few lines for any one answer"],
+     "programming": { "Time": "5 min", "Frequency": "Nightly", "When": "Before bed" }
+    },
+    {
+     "id": "review-backwards",
+     "title": "Backwards Review",
+     "best": "Busy Minds",
+     "cue": "Walk back through the day from now to waking, noticing without judging.",
+     "setup": ["Sit or lie comfortably with the lights low"],
+     "movement": [
+      { "t": "Start with this moment, and the hour before it", "s": 40 },
+      { "t": "Step back through the evening", "s": 50 },
+      { "t": "Step back through the afternoon", "s": 50 },
+      { "t": "Step back through the morning to the moment you woke", "s": 50 },
+      { "t": "Notice which moment stood out most, and let it go", "s": 30 }
+     ],
+     "mistakes": ["Stopping to analyse each scene. Keep moving backwards"],
+     "programming": { "Time": "5 min", "Frequency": "Nightly", "Posture": "Seated or lying" },
+     "tip": "Going backwards keeps the mind from slipping into its usual story of the day."
+    },
+    {
+     "id": "review-weekly",
+     "title": "Weekly Review",
+     "best": "Weekends",
+     "cue": "Once a week, the same three questions over the whole week.",
+     "setup": ["Pick a quiet time at the end of your week", "Have the week's notes to hand if you keep them"],
+     "movement": [
+      { "t": "Look back over each day of the week in turn", "s": 120 },
+      { "t": "Write what went well this week", "s": 90 },
+      { "t": "Write what you would do differently", "s": 90 },
+      { "t": "Write what you are letting go of", "s": 60 },
+      { "t": "Write one thing to carry into next week", "s": 60 }
+     ],
+     "mistakes": ["Turning it into planning next week in detail"],
+     "programming": { "Time": "10 min", "Frequency": "Weekly" }
+    }
+   ],
+   "stages": [
+    { "name": "One week", "goal": { "sessions": 7, "minutes": 3 }, "check": "Did you name something you are letting go of?" },
+    { "name": "Two weeks", "goal": { "sessions": 14, "minutes": 5 }, "check": "Did you look at what you'd do differently without blaming yourself?" },
+    { "name": "A habit", "goal": { "sessions": 21, "minutes": 5 } }
+   ]
+  },
+  {
+   "id": "body-scan-sleep",
+   "title": "Body Scan for Sleep",
+   "tag": "Sleep and reflection • Wind-down",
+   "mega": "rest",
+   "icon": "moon",
+   "keywords": "body scan sleep bed insomnia relax wind down lying night drift off",
+   "quickCue": "Lying in bed, move your attention slowly from the feet to the head, letting each part grow heavy. Falling asleep is fine.",
+   "source": "Adapted from the MBSR body scan for use at bedtime",
+   "caution": "If attention to a part of the body brings up pain or distress, move on to the next part or rest on the breath instead.",
+   "needs": ["sleep", "calm"],
+   "seats": ["lying", "supported-recline"],
+   "general": {
+    "setup": [
+     "Do this in bed, lights out, ready to sleep",
+     "Lie on your back or on whatever side you usually sleep",
+     "Pull the covers up so you are warm",
+     "Set the timer with a soft end sound, or none at all"
+    ],
+    "movement": [
+     { "t": "Let the whole body sink into the mattress and take three slow out-breaths", "s": 40 },
+     { "t": "Bring gentle attention to the feet and let them grow heavy", "s": 50 },
+     { "t": "Move slowly up through the calves and knees, letting them soften", "s": 50 },
+     { "t": "Feel the thighs and hips, and let the bed take their weight", "s": 50 },
+     { "t": "Rest on the belly rising and falling for a few breaths", "s": 60 },
+     { "t": "Feel the back and shoulders and let them spread against the bed", "s": 50 },
+     { "t": "Let the arms and hands go loose and heavy", "s": 50 },
+     { "t": "Soften the neck, jaw, eyes and forehead", "s": 60 },
+     { "t": "Feel the whole body at once, heavy and warm", "s": 60 },
+     { "t": "Let go of the scan and simply rest; there is nothing more to do", "s": 90 }
+    ],
+    "mistakes": [
+     "Trying to stay awake to finish. Drifting off is the point here",
+     "Scanning briskly as you might in a daytime scan. Slower is better",
+     "Checking whether it is working. That keeps you awake",
+     "Getting cross when a thought pulls you away. Go back to where you were, softly"
+    ]
+   },
+   "variations": [
+    {
+     "id": "bss-full",
+     "title": "Full Slow Scan",
+     "best": "Start Here",
+     "cue": "Feet to head, slowly, each part heavier than the last.",
+     "setup": ["Lie in your usual sleeping position, lights out"],
+     "movement": [
+      { "t": "Three slow out-breaths", "s": 40 },
+      { "t": "Feet and ankles, heavy", "s": 60 },
+      { "t": "Legs and hips, heavy", "s": 90 },
+      { "t": "Belly and chest, rising and falling", "s": 90 },
+      { "t": "Back, shoulders, arms and hands, heavy", "s": 90 },
+      { "t": "Neck, face and scalp, soft", "s": 90 },
+      { "t": "The whole body, resting", "s": 120 }
+     ],
+     "mistakes": ["Moving on too fast", "Tensing to feel a part more clearly"],
+     "programming": { "Time": "10 min", "Frequency": "Nightly", "Posture": "Lying in bed" },
+     "tip": "If you wake in the night, start again at the feet."
+    },
+    {
+     "id": "bss-short",
+     "title": "Five-Minute Settle",
+     "best": "Tired Nights",
+     "cue": "Five big areas, one minute each.",
+     "setup": ["Lie down and let the day go"],
+     "movement": [
+      { "t": "Legs and feet, heavy", "s": 60 },
+      { "t": "Hips and belly, soft", "s": 60 },
+      { "t": "Back and shoulders, spread", "s": 60 },
+      { "t": "Arms and hands, loose", "s": 60 },
+      { "t": "Face and head, smooth", "s": 60 }
+     ],
+     "mistakes": ["Hurrying through it like a checklist"],
+     "programming": { "Time": "5 min", "Frequency": "Nightly", "Posture": "Lying in bed" }
+    },
+    {
+     "id": "bss-tense-release",
+     "title": "Tense and Release",
+     "best": "Restless Bodies",
+     "cue": "Gently tense each area for a few seconds, then let it go completely.",
+     "setup": ["Lie on your back if you can", "Keep every squeeze gentle, about a third of your strength"],
+     "movement": [
+      { "t": "Curl the toes gently for five seconds, then let go", "s": 30 },
+      { "t": "Tighten the legs gently for five seconds, then let go", "s": 30 },
+      { "t": "Make soft fists for five seconds, then let go", "s": 30 },
+      { "t": "Lift the shoulders a little toward the ears, then let them drop", "s": 30 },
+      { "t": "Scrunch the face gently, then let it go smooth", "s": 30 },
+      { "t": "Lie still and feel the whole body loose and heavy", "s": 120 }
+     ],
+     "mistakes": ["Squeezing hard. This should never hurt", "Holding the breath while you tense"],
+     "programming": { "Time": "5 min", "Frequency": "When restless", "Posture": "Lying" },
+     "warning": "Skip any area that is injured or cramps easily, and stop if anything hurts."
+    }
+   ],
+   "stages": [
+    { "name": "Five-minute settle", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did you let each part go heavy without forcing it?" },
+    { "name": "Ten-minute scan", "goal": { "sessions": 7, "minutes": 10 }, "check": "Did you move slowly enough to feel each part?" },
+    { "name": "A bedtime habit", "goal": { "sessions": 14, "minutes": 10 } }
+   ]
+  },
+  {
+   "id": "cognitive-shuffle",
+   "title": "Cognitive Shuffle",
+   "tag": "Sleep and reflection • Wind-down",
+   "mega": "rest",
+   "icon": "moon",
+   "keywords": "cognitive shuffle serial diverse imagining sleep insomnia racing thoughts word letters pictures",
+   "quickCue": "Pick a word. For each letter, picture one unrelated thing after another that starts with it, until you drift off.",
+   "source": "A sleep-onset technique from cognitive science research (serial diverse imagining)",
+   "needs": ["sleep", "reset"],
+   "seats": ["lying", "supported-recline"],
+   "general": {
+    "setup": [
+     "Do this in bed, lights out, in your usual sleeping position",
+     "Choose a word of five or six letters with no strong feelings attached, such as 'bakery' or 'planet'",
+     "Let go of any idea of doing it well"
+    ],
+    "movement": [
+     { "t": "Take a few slow breaths and settle", "s": 30 },
+     { "t": "Bring your word to mind and take its first letter", "s": 15 },
+     { "t": "Think of a word that starts with that letter, and picture it for a few seconds", "s": 30 },
+     { "t": "Think of another, unrelated word with the same letter, and picture that", "s": 30 },
+     { "t": "Keep going with that letter, one picture after another, for as long as they come", "s": 120 },
+     { "t": "When the letter runs dry, move to the next letter of your word", "s": 120 },
+     { "t": "Carry on through the letters at an easy pace", "s": 180 },
+     { "t": "If you finish the word, start a new word or begin again", "s": 60 }
+    ],
+    "mistakes": [
+     "Picking related words that build a story. Keep them random: bread, bicycle, balloon",
+     "Choosing a word that stirs up worries, like a work project's name",
+     "Hurrying from picture to picture. Linger a few seconds on each",
+     "Getting frustrated when nothing comes. Just move to the next letter"
+    ]
+   },
+   "variations": [
+    {
+     "id": "shuffle-letters",
+     "title": "Letter by Letter",
+     "best": "Start Here",
+     "cue": "One letter at a time, one picture at a time.",
+     "setup": ["Pick a calm word of five or six letters"],
+     "movement": [
+      { "t": "Take the first letter", "s": 10 },
+      { "t": "Name and picture a word starting with it", "s": 30 },
+      { "t": "Name and picture another, unrelated one", "s": 30 },
+      { "t": "Keep going until the letter runs dry", "s": 120 },
+      { "t": "Move to the next letter and repeat", "s": 240 }
+     ],
+     "mistakes": ["Stopping to judge whether a word is good enough"],
+     "programming": { "Time": "10 min", "Frequency": "When sleep won't come", "Posture": "Lying in bed" },
+     "tip": "Most people never reach the end of the word."
+    },
+    {
+     "id": "shuffle-categories",
+     "title": "Random Categories",
+     "best": "When Words Dry Up",
+     "cue": "Pick a broad category and picture random members of it.",
+     "setup": ["Choose a dull, broad category, such as fruit, tools or animals"],
+     "movement": [
+      { "t": "Picture one thing in the category for a few seconds", "s": 30 },
+      { "t": "Jump to another, unconnected thing in the same category", "s": 30 },
+      { "t": "Keep jumping, in no order", "s": 180 },
+      { "t": "When the category tires, swap to a new one", "s": 120 }
+     ],
+     "mistakes": ["Listing alphabetically or in order. Random is the point"],
+     "programming": { "Time": "10 min", "Frequency": "When sleep won't come", "Posture": "Lying" }
+    }
+   ],
+   "stages": [
+    { "name": "First tries", "goal": { "sessions": 3, "minutes": 5 }, "check": "Did you keep the pictures unrelated to each other?" },
+    { "name": "A week of nights", "goal": { "sessions": 7, "minutes": 5 }, "check": "Did you linger a few seconds on each picture?" },
+    { "name": "Your go-to", "goal": { "sessions": 14, "minutes": 10 } }
+   ]
+  },
+  {
+   "id": "worry-postponement",
+   "title": "Worry Time",
+   "tag": "Sleep and reflection • Reflection",
+   "mega": "rest",
+   "icon": "pen",
+   "keywords": "worry postponement worry time scheduled anxiety rumination cbt write down later",
+   "quickCue": "When a worry shows up, jot it down and save it for a set 15-minute worry time later in the day. Then go back to what you were doing.",
+   "source": "A technique from cognitive behavioural therapy (CBT)",
+   "caution": "If worry is constant, overwhelming or stops you sleeping most nights, talk to a doctor or therapist as well.",
+   "needs": ["calm", "sleep", "reset"],
+   "seats": ["chair", "cross-legged"],
+   "prompt": "Which worries were still there at worry time, and what is one small step on any of them?",
+   "general": {
+    "setup": [
+     "Pick a fixed 15-minute slot each day, in the late afternoon or early evening, not just before bed",
+     "Keep a small notebook or a note on your phone for postponed worries",
+     "During the day, when a worry comes, write a few words and tell yourself 'later'",
+     "At worry time, sit somewhere you can think, with the list in front of you"
+    ],
+    "movement": [
+     { "t": "Sit down and take three slow breaths", "s": 30 },
+     { "t": "Read through the list of worries you saved today", "s": 60 },
+     { "t": "Cross out any that no longer matter", "s": 60 },
+     { "t": "For each one left, ask: is there anything I can do about this?", "s": 120 },
+     { "t": "If yes, write one small next step and when you will do it", "s": 150 },
+     { "t": "If no, write 'cannot act on this now' and let it rest on the page", "s": 120 },
+     { "t": "When the time is up, stop, even mid-worry", "s": 20 },
+     { "t": "Close the notebook and do something absorbing", "s": 20 }
+    ],
+    "mistakes": [
+     "Having worry time right before bed. Leave a few hours between it and sleep",
+     "Running past the time limit. The limit is part of the technique",
+     "Trying to stop worries from coming during the day. Just postpone them",
+     "Spending worry time on how bad things could get instead of what you can do"
+    ]
+   },
+   "variations": [
+    {
+     "id": "worry-scheduled",
+     "title": "Scheduled Worry Time",
+     "best": "Start Here",
+     "cue": "Postpone during the day, deal with them at a set time.",
+     "setup": ["Set a daily reminder for your worry time"],
+     "movement": [
+      { "t": "Read the day's list", "s": 60 },
+      { "t": "Cross out what no longer matters", "s": 60 },
+      { "t": "Write a next step for anything you can act on", "s": 360 },
+      { "t": "Mark the rest 'cannot act on this now'", "s": 300 },
+      { "t": "Stop when the time is up", "s": 20 }
+     ],
+     "mistakes": ["Skipping worry time on a calm day. Sit anyway, even briefly"],
+     "programming": { "Time": "15 min", "Frequency": "Daily", "When": "Late afternoon or early evening" },
+     "tip": "Many people find that by worry time, half the list has stopped mattering."
+    },
+    {
+     "id": "worry-bedside",
+     "title": "Bedside Park",
+     "best": "Night Worries",
+     "cue": "Worry in bed? Write it down to park it until tomorrow's worry time.",
+     "setup": ["Keep a pen and paper by the bed, with a dim light"],
+     "movement": [
+      { "t": "Notice the worry and name it in a few words", "s": 20 },
+      { "t": "Write it on the paper", "s": 30 },
+      { "t": "Tell yourself it is parked until tomorrow's worry time", "s": 20 },
+      { "t": "Lie back and rest on the breath", "s": 60 }
+     ],
+     "mistakes": ["Solving it there and then. Writing it down is all you do at night"],
+     "programming": { "Time": "2 min", "Frequency": "When needed", "Posture": "Sitting up in bed" }
+    }
+   ],
+   "stages": [
+    { "name": "First week", "goal": { "sessions": 5, "minutes": 10 }, "check": "Did you postpone at least one worry to worry time?" },
+    { "name": "Two weeks", "goal": { "sessions": 10, "minutes": 15 }, "check": "Did you stop when the time was up?" },
+    { "name": "A steady habit", "goal": { "sessions": 20, "minutes": 15 } }
+   ]
+  },
+  {
+   "id": "values-check-in",
+   "title": "Values Check-In",
+   "tag": "Sleep and reflection • Reflection",
+   "mega": "rest",
+   "icon": "pen",
+   "keywords": "values check in act acceptance commitment what matters direction meaning weekly reflection",
+   "quickCue": "Name what matters most to you, then ask how today's actions lined up with it and choose one small step toward it.",
+   "source": "From Acceptance and Commitment Therapy (ACT)",
+   "needs": ["focus", "reset", "kind"],
+   "seats": ["chair", "cross-legged"],
+   "prompt": "Which value did you live by today, and what is one small step toward it tomorrow?",
+   "general": {
+    "setup": [
+     "Set aside ten quiet minutes, in the evening or at the end of a week",
+     "Have a notebook or the note box ready",
+     "If you have not named your values before, think of a few areas: work, relationships, health, learning, community",
+     "A value is a direction, like 'being a caring friend', not a goal you tick off"
+    ],
+    "movement": [
+     { "t": "Sit and take a few slow breaths", "s": 30 },
+     { "t": "Bring to mind two or three things that matter most to you", "s": 60 },
+     { "t": "Put each one into a few words, such as 'being honest' or 'staying curious'", "s": 60 },
+     { "t": "Look back over today or this week", "s": 60 },
+     { "t": "Notice one moment where you acted in line with a value", "s": 60 },
+     { "t": "Notice one moment where you drifted from it, without blame", "s": 60 },
+     { "t": "Choose one small, concrete step toward a value for tomorrow", "s": 60 },
+     { "t": "Write it down and take one more breath", "s": 30 }
+    ],
+    "mistakes": [
+     "Listing values you think you should have rather than ones you feel",
+     "Confusing values with goals. 'Run a marathon' is a goal; 'looking after my health' is a value",
+     "Using the drift to criticise yourself. It is information, not a verdict",
+     "Choosing a step too big to take tomorrow"
+    ]
+   },
+   "variations": [
+    {
+     "id": "values-daily",
+     "title": "Daily Check",
+     "best": "Start Here",
+     "cue": "One value, one moment, one step.",
+     "setup": ["Pick one value to focus on this week"],
+     "movement": [
+      { "t": "Name the value", "s": 30 },
+      { "t": "Recall a moment today when you lived it", "s": 60 },
+      { "t": "Recall a moment you could have lived it more", "s": 60 },
+      { "t": "Choose one small step for tomorrow", "s": 60 },
+      { "t": "Write the step down", "s": 30 }
+     ],
+     "mistakes": ["Changing the value every day"],
+     "programming": { "Time": "5 min", "Frequency": "Daily", "When": "Evening" }
+    },
+    {
+     "id": "values-compass",
+     "title": "Weekly Compass",
+     "best": "Weekends",
+     "cue": "Rate each life area on how closely you lived your values this week.",
+     "setup": ["Write down four life areas: work, relationships, health, personal growth", "Write one value beside each"],
+     "movement": [
+      { "t": "For each area, rate from 1 to 10 how closely you lived its value this week", "s": 120 },
+      { "t": "Pick the area with the biggest gap", "s": 30 },
+      { "t": "Ask what got in the way, without blame", "s": 90 },
+      { "t": "Choose one small step in that area for next week", "s": 90 },
+      { "t": "Write it in your diary or planner", "s": 30 }
+     ],
+     "mistakes": ["Trying to fix every area at once", "Treating a low score as failure"],
+     "programming": { "Time": "10 min", "Frequency": "Weekly" },
+     "tip": "Keep your ratings week to week and you will see your direction over time."
+    }
+   ],
+   "stages": [
+    { "name": "Name your values", "goal": { "sessions": 3, "minutes": 5 }, "check": "Did you put at least two values into your own words?" },
+    { "name": "Two weeks", "goal": { "sessions": 10, "minutes": 5 }, "check": "Did you take the step you chose last time?" },
+    { "name": "Living by them", "goal": { "sessions": 20, "minutes": 10 } }
+   ]
+  }
+ ],
+ "importanceMap": {
+  "three-good-things": 4,
+  "intention-setting": 3,
+  "evening-review": 4,
+  "body-scan-sleep": 5,
+  "cognitive-shuffle": 4,
+  "worry-postponement": 4,
+  "values-check-in": 3
+ },
+ "esotericMap": {
+  "three-good-things": 1,
+  "intention-setting": 1,
+  "evening-review": 1,
+  "body-scan-sleep": 1,
+  "cognitive-shuffle": 1,
+  "worry-postponement": 1,
+  "values-check-in": 1
+ },
+ "difficultyOverrides": {
+  "tgt-written": "beg",
+  "tgt-spoken": "beg",
+  "tgt-quick": "beg",
+  "intent-one-word": "beg",
+  "intent-check-back": "int",
+  "review-three-questions": "beg",
+  "review-backwards": "int",
+  "review-weekly": "int",
+  "bss-full": "beg",
+  "bss-short": "beg",
+  "bss-tense-release": "beg",
+  "shuffle-letters": "beg",
+  "shuffle-categories": "beg",
+  "worry-scheduled": "int",
+  "worry-bedside": "beg",
+  "values-daily": "int",
+  "values-compass": "adv"
+ },
+ "avatarByEx": {
+  "three-good-things": "seated",
+  "intention-setting": "seated",
+  "evening-review": "seated",
+  "worry-postponement": "seated",
+  "values-check-in": "seated"
+ },
+ "glossary": [
+  { "term": "Wind-down", "cat": "method", "def": "The last half hour or so before sleep, used on purpose to slow down: lights low, screens away, and something calm to do. Practices in this school are made for it." },
+  { "term": "Sleep onset", "cat": "method", "def": "The few minutes in which you pass from awake to asleep. Techniques like the cognitive shuffle aim to make that passage easier, not to force it." },
+  { "term": "Rumination", "cat": "mindful", "def": "Going over the same worry or regret again and again without getting anywhere. Worry time and the evening review give it a place and a limit." },
+  { "term": "Values", "cat": "mindful", "def": "The directions you want your life to go in, such as being kind, curious or reliable. Unlike goals, you never finish them; you just act in line with them, or drift from them." }
+ ],
+ "icons": {
+  "moon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M62 16a34 34 0 1 0 22 52A28 28 0 0 1 62 16z\"/><path d=\"M76 22v10M71 27h10\"/></svg>",
+  "pen": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M66 18l16 16-40 40H26V58z\"/><path d=\"M58 26l16 16\"/><path d=\"M20 86h60\"/></svg>"
+ },
+ "ladders": {
+  "rest": [
+   "three-good-things",
+   "intention-setting",
+   "evening-review",
+   "body-scan-sleep",
+   "cognitive-shuffle",
+   "worry-postponement",
+   "values-check-in"
+  ]
+ }
+}

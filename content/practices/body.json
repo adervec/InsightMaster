@@ -1,0 +1,556 @@
+{
+ "_readme": "Body: releasing tension and resting attention in the body, gentlest first. Guided sequences use scale mode; step seconds are relative lengths. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "jaw-hand-release",
+   "title": "Jaw and Hand Release",
+   "tag": "Body • Quick release",
+   "mega": "body",
+   "icon": "body",
+   "keywords": "jaw hand release unclench tension shoulders desk quick reset relax stress clench fists",
+   "quickCue": "Notice the jaw and hands, the two places tension hides, and let them go: teeth apart, tongue loose, fingers soft.",
+   "source": "Used in stress-management courses",
+   "caution": "Move gently. Skip any stretch that hurts, and go easy with a painful jaw joint.",
+   "needs": ["calm", "reset"],
+   "seats": ["chair", "standing", "lying"],
+   "general": {
+    "setup": [
+     "Sit or stand wherever you are",
+     "Rest your hands on your thighs or let them hang",
+     "Take one ordinary breath to start"
+    ],
+    "movement": [
+     { "t": "Notice your jaw. Are the teeth touching?", "s": 10 },
+     { "t": "Let the teeth part a little and the tongue rest on the floor of the mouth", "s": 15 },
+     { "t": "Let the cheeks and the space between the eyebrows soften", "s": 15 },
+     { "t": "Notice your hands. Are they gripping or curled?", "s": 10 },
+     { "t": "Make loose fists for a moment, then spread the fingers wide", "s": 10 },
+     { "t": "Let the hands go soft and heavy, palms open", "s": 15 },
+     { "t": "Drop the shoulders away from the ears", "s": 10 },
+     { "t": "Take one long out-breath and carry on with your day", "s": 10 }
+    ],
+    "mistakes": [
+     "Forcing the jaw open. A small gap between the teeth is enough",
+     "Squeezing the fists hard. A light squeeze is enough to feel the release",
+     "Doing it once a day. It works best as a habit through the day"
+    ]
+   },
+   "stages": [
+    { "name": "Once a day", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did you notice tension in the jaw or hands before letting it go?" },
+    { "name": "Three times a day", "goal": { "sessions": 15, "minutes": 1 } },
+    { "name": "When you notice clenching", "goal": { "sessions": 7, "minutes": 1 }, "check": "Did you catch yourself clenching and release it on the spot?" }
+   ],
+   "variations": [
+    {
+     "id": "release-one-minute",
+     "title": "One-Minute Release",
+     "best": "Start Here",
+     "cue": "Jaw, hands, shoulders, one breath. Done.",
+     "setup": ["Wherever you are"],
+     "movement": [
+      { "t": "Let the teeth part and the tongue go loose", "s": 15 },
+      { "t": "Open the hands and let the fingers soften", "s": 15 },
+      { "t": "Drop the shoulders", "s": 15 },
+      { "t": "One long out-breath", "s": 15 }
+     ],
+     "mistakes": ["Rushing through it while still busy"],
+     "programming": { "Time": "1 min" }
+    },
+    {
+     "id": "release-desk",
+     "title": "Desk Reset",
+     "best": "At Your Desk",
+     "cue": "A little longer, with gentle jaw and hand movements.",
+     "setup": ["Sit back from the screen", "Feet flat on the floor"],
+     "movement": [
+      { "t": "Open the mouth slowly and close it gently, three times", "s": 20 },
+      { "t": "Rest the teeth apart, tongue loose", "s": 15 },
+      { "t": "Rub the hinge of the jaw in small circles with your fingertips", "s": 20 },
+      { "t": "Squeeze the hands into loose fists, then spread the fingers wide, three times", "s": 20 },
+      { "t": "Rest the hands, palms up, on your thighs", "s": 20 },
+      { "t": "Lift the shoulders a little, then let them drop", "s": 15 },
+      { "t": "Breathe out slowly and go back to work", "s": 10 }
+     ],
+     "mistakes": ["Pressing hard on a sore jaw"],
+     "programming": { "Time": "2 min" }
+    },
+    {
+     "id": "release-bedtime",
+     "title": "In Bed",
+     "best": "Before Sleep",
+     "cue": "Lying down, let the jaw, face and hands go slack one by one.",
+     "setup": ["Lie on your back or side"],
+     "movement": [
+      { "t": "Let the jaw hang a little loose", "s": 20 },
+      { "t": "Let the tongue and throat soften", "s": 20 },
+      { "t": "Let the eyes rest heavy in their sockets", "s": 20 },
+      { "t": "Let the forehead go smooth", "s": 20 },
+      { "t": "Let the fingers uncurl", "s": 20 },
+      { "t": "Feel the hands grow heavy", "s": 20 },
+      { "t": "Let the breath go on by itself", "s": 30 }
+     ],
+     "mistakes": ["Checking whether it is working. Just let each part go"],
+     "programming": { "Time": "3 min" }
+    }
+   ]
+  },
+  {
+   "id": "progressive-muscle-relaxation",
+   "title": "Progressive Muscle Relaxation",
+   "tag": "Body • Tense and release",
+   "mega": "body",
+   "icon": "body",
+   "keywords": "progressive muscle relaxation pmr jacobson tense release muscles relax sleep stress anxiety",
+   "quickCue": "Tense one muscle group gently for about five seconds, then let it go and feel the difference for fifteen. Work from the feet to the face.",
+   "source": "A relaxation method used in stress-management and sleep courses",
+   "caution": "Tense gently, never hard. Skip any area that is injured or painful, and stop if a muscle cramps. With high blood pressure or heart problems, tense very lightly or just relax each area.",
+   "needs": ["calm", "sleep"],
+   "seats": ["lying", "chair", "supported-recline"],
+   "prompt": "Which part of the body was holding the most tension?",
+   "general": {
+    "setup": [
+     "Lie on your back or sit in a supportive chair",
+     "Loosen tight clothing and take off your shoes",
+     "Let your arms rest by your sides or on your thighs",
+     "Take a few slow breaths before you begin"
+    ],
+    "movement": [
+     { "t": "Curl the toes and tense the feet gently, then let them go", "s": 20 },
+     { "t": "Tense the calves by pointing the toes up toward you, then release", "s": 20 },
+     { "t": "Squeeze the thighs, then release", "s": 20 },
+     { "t": "Squeeze the buttocks, then release", "s": 20 },
+     { "t": "Pull the belly in gently, then let it soften", "s": 20 },
+     { "t": "Make fists and tense the arms, then let them go", "s": 20 },
+     { "t": "Lift the shoulders toward the ears, then let them drop", "s": 20 },
+     { "t": "Scrunch the face, then let it go smooth", "s": 20 },
+     { "t": "Rest and feel the whole body loose and heavy", "s": 40 }
+    ],
+    "mistakes": [
+     "Tensing as hard as you can. Half effort is plenty",
+     "Holding the breath while you tense. Keep breathing",
+     "Rushing the release. The letting go is the important part",
+     "Tensing nearby muscles too. Keep each group on its own"
+    ]
+   },
+   "stages": [
+    { "name": "Short sequence", "goal": { "sessions": 5, "minutes": 5 }, "check": "Could you feel the difference between tense and relaxed?" },
+    { "name": "Full sequence", "goal": { "sessions": 7, "minutes": 15 }, "check": "Did you keep breathing while you tensed?" },
+    { "name": "Release only", "goal": { "sessions": 5, "minutes": 10 }, "check": "Could you relax each area without tensing it first?" }
+   ],
+   "variations": [
+    {
+     "id": "pmr-short",
+     "title": "Four Groups",
+     "best": "Start Here",
+     "cue": "Legs, arms, shoulders, face. Five minutes.",
+     "setup": ["Sit or lie comfortably"],
+     "movement": [
+      { "t": "Tense both legs gently for five seconds", "s": 5 },
+      { "t": "Let them go and feel them relax", "s": 15 },
+      { "t": "Make fists and tense the arms", "s": 5 },
+      { "t": "Let them go", "s": 15 },
+      { "t": "Lift the shoulders to the ears", "s": 5 },
+      { "t": "Let them drop", "s": 15 },
+      { "t": "Scrunch the face", "s": 5 },
+      { "t": "Let it go smooth", "s": 15 },
+      { "t": "Rest and feel the whole body", "s": 30 }
+     ],
+     "mistakes": ["Squeezing hard enough to shake"],
+     "programming": { "Time": "5 min" }
+    },
+    {
+     "id": "pmr-full",
+     "title": "Full Body",
+     "best": "Everyday",
+     "cue": "Every muscle group, feet to face, about fifteen minutes.",
+     "setup": ["Lie down", "Take off your shoes"],
+     "movement": [
+      { "t": "Tense and release the feet", "s": 20 },
+      { "t": "Tense and release the calves", "s": 20 },
+      { "t": "Tense and release the thighs", "s": 20 },
+      { "t": "Tense and release the buttocks", "s": 20 },
+      { "t": "Tense and release the belly", "s": 20 },
+      { "t": "Tense and release the hands and arms", "s": 20 },
+      { "t": "Tense and release the shoulders", "s": 20 },
+      { "t": "Tense and release the face", "s": 20 },
+      { "t": "Rest and let the whole body sink", "s": 60 }
+     ],
+     "mistakes": ["Skipping the rest at the end"],
+     "programming": { "Time": "15 min" }
+    },
+    {
+     "id": "pmr-release-only",
+     "title": "Release Only",
+     "best": "Deeper Calm",
+     "cue": "No tensing: go through the same groups and simply let each one go.",
+     "setup": ["Lie down", "Practise the full sequence first"],
+     "movement": [
+      { "t": "Bring attention to the feet and let them relax", "s": 20 },
+      { "t": "Let the legs relax", "s": 20 },
+      { "t": "Let the hips and belly relax", "s": 20 },
+      { "t": "Let the hands and arms relax", "s": 20 },
+      { "t": "Let the shoulders and neck relax", "s": 20 },
+      { "t": "Let the face relax", "s": 20 },
+      { "t": "Rest in the whole relaxed body", "s": 60 }
+     ],
+     "mistakes": ["Tensing to check that it worked"],
+     "programming": { "Time": "10 min" },
+     "tip": "Once this works, you can relax a single area on the spot, during the day, without lying down."
+    }
+   ]
+  },
+  {
+   "id": "body-scan",
+   "title": "Body Scan",
+   "tag": "Body • Guided",
+   "mega": "body",
+   "icon": "lying",
+   "keywords": "body scan mbsr mindfulness sensation attention feet head relax sleep lying down",
+   "quickCue": "Move your attention slowly through the body, from the toes to the top of the head, noticing whatever is there. Nothing to change, nothing to fix.",
+   "source": "Taught in MBSR",
+   "caution": "If attention to a part of the body brings up pain or distress, move on, open your eyes, or stop. That is always allowed.",
+   "needs": ["calm", "sleep", "focus"],
+   "seats": ["lying", "chair", "supported-recline"],
+   "prompt": "Which part of the body was easiest to feel, and which was hardest?",
+   "general": {
+    "setup": [
+     "Lie on your back with your arms by your sides, or sit in a supportive chair",
+     "Put a pillow under your knees if your lower back aches",
+     "Cover yourself with a blanket; the body cools as it rests",
+     "Close your eyes or let them rest on the ceiling"
+    ],
+    "movement": [
+     { "t": "Feel the whole body lying here, and the places where it touches the floor", "s": 30 },
+     { "t": "Bring attention to the toes and feet. Notice warmth, pressure, tingling, or nothing at all", "s": 60 },
+     { "t": "Move up through the ankles, calves and knees", "s": 60 },
+     { "t": "Notice the thighs, hips and seat", "s": 60 },
+     { "t": "Notice the belly and lower back, rising and falling with the breath", "s": 60 },
+     { "t": "Notice the chest and upper back", "s": 60 },
+     { "t": "Move down the arms to the hands and fingers", "s": 60 },
+     { "t": "Notice the shoulders, neck and throat", "s": 45 },
+     { "t": "Notice the face, the scalp and the top of the head", "s": 45 },
+     { "t": "Feel the whole body at once, breathing", "s": 60 }
+    ],
+    "mistakes": [
+     "Trying to relax each part. Noticing is enough; relaxing may follow",
+     "Thinking that feeling nothing is a failure. 'No sensation' is something you noticed",
+     "Hurrying when the mind wanders. Come back to the part you were on",
+     "Expecting to stay awake every time. Falling asleep happens; aim to stay awake if you can"
+    ]
+   },
+   "stages": [
+    { "name": "Three-minute scan", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did you move through the whole body, toes to head?" },
+    { "name": "Ten-minute scan", "goal": { "sessions": 7, "minutes": 10 }, "check": "Did you come back each time you noticed the mind had wandered?" },
+    { "name": "Twenty-minute scan", "goal": { "sessions": 7, "minutes": 20 }, "check": "Did you stay awake for most of the scan?" }
+   ],
+   "variations": [
+    {
+     "id": "scan-3",
+     "title": "Three-Minute Scan",
+     "best": "Start Here",
+     "cue": "A quick sweep: feet, legs, middle, arms, head, whole body.",
+     "setup": ["Sit or lie down", "Close your eyes"],
+     "movement": [
+      { "t": "Feel the feet", "s": 25 },
+      { "t": "Feel the legs", "s": 25 },
+      { "t": "Feel the belly, back and chest", "s": 35 },
+      { "t": "Feel the arms and hands", "s": 30 },
+      { "t": "Feel the shoulders, neck and face", "s": 30 },
+      { "t": "Feel the whole body breathing", "s": 35 }
+     ],
+     "mistakes": ["Rushing so fast that you feel nothing"],
+     "programming": { "Time": "3 min" }
+    },
+    {
+     "id": "scan-10",
+     "title": "Ten-Minute Scan",
+     "best": "Everyday",
+     "cue": "A steady scan, a minute or so for each region.",
+     "setup": ["Lie down or sit back", "Blanket within reach"],
+     "movement": [
+      { "t": "Feel the body resting and the points of contact", "s": 30 },
+      { "t": "Feet and toes", "s": 60 },
+      { "t": "Lower legs and knees", "s": 60 },
+      { "t": "Thighs and hips", "s": 60 },
+      { "t": "Belly and lower back", "s": 60 },
+      { "t": "Chest and upper back", "s": 60 },
+      { "t": "Arms and hands", "s": 60 },
+      { "t": "Shoulders, neck and throat", "s": 60 },
+      { "t": "Face and head", "s": 60 },
+      { "t": "The whole body, breathing", "s": 30 }
+     ],
+     "mistakes": ["Skipping a region you can't feel. Stay with it anyway"],
+     "programming": { "Time": "10 min" }
+    },
+    {
+     "id": "scan-20",
+     "title": "Twenty-Minute Scan",
+     "best": "Deeper Practice",
+     "cue": "The slow scan taught in MBSR, region by region and side by side.",
+     "setup": ["Lie on your back on a mat or bed", "Pillow under the knees, blanket over you"],
+     "movement": [
+      { "t": "Feel the body resting and the breath moving", "s": 60 },
+      { "t": "Left toes, foot and ankle", "s": 70 },
+      { "t": "Left lower leg, knee and thigh", "s": 70 },
+      { "t": "Right toes, foot and ankle", "s": 70 },
+      { "t": "Right lower leg, knee and thigh", "s": 70 },
+      { "t": "Hips, seat and pelvis", "s": 70 },
+      { "t": "Belly and lower back", "s": 90 },
+      { "t": "Chest, ribs and upper back", "s": 90 },
+      { "t": "Both arms, from the shoulders to the fingertips", "s": 120 },
+      { "t": "Neck, throat, face and head", "s": 120 },
+      { "t": "The whole body, breathing, all at once", "s": 170 }
+     ],
+     "mistakes": ["Treating it as a race to the head", "Moving on before you have really arrived in a region"],
+     "programming": { "Time": "20 min" }
+    }
+   ]
+  },
+  {
+   "id": "guided-rest",
+   "title": "Guided Deep Rest",
+   "tag": "Body • Guided",
+   "mega": "body",
+   "icon": "lying",
+   "keywords": "non sleep deep rest nsdr guided relaxation yoga nidra rest recharge afternoon nap alternative lying down",
+   "quickCue": "Lie still and follow a set sequence: settle, a simple resolve, a tour of the body, the breath, then rest. You stay awake but deeply at ease.",
+   "source": "A guided relaxation adapted from yoga, also called non-sleep deep rest",
+   "caution": "If you have experienced trauma and lying still with eyes closed feels unsafe, keep your eyes open, sit up, or stop at any time.",
+   "needs": ["calm", "sleep", "energy", "reset"],
+   "seats": ["lying", "supported-recline"],
+   "prompt": "How rested do you feel compared with before?",
+   "general": {
+    "setup": [
+     "Lie on your back on a mat or bed, arms a little away from the body, palms up",
+     "Put a pillow under your knees and your head if that is more comfortable",
+     "Cover yourself with a blanket",
+     "Decide you will stay still and awake, and that drifting off is fine if it happens"
+    ],
+    "movement": [
+     { "t": "Settle in. Feel the weight of the body sinking into the floor", "s": 60 },
+     { "t": "Make a simple resolve in a few words, such as 'I am rested and ready', and say it silently once", "s": 30 },
+     { "t": "Move attention quickly around the body: right hand, arm, side, leg, foot", "s": 90 },
+     { "t": "Now the left hand, arm, side, leg, foot", "s": 90 },
+     { "t": "Back, front, head, then the whole body at once", "s": 90 },
+     { "t": "Feel the breath. Count back slowly from twenty-seven, one number per out-breath", "s": 150 },
+     { "t": "Notice the feeling of heaviness, then of lightness, in the body", "s": 90 },
+     { "t": "Rest without doing anything at all", "s": 180 },
+     { "t": "Say your resolve silently once more", "s": 30 },
+     { "t": "Wiggle fingers and toes, roll to one side and sit up slowly", "s": 90 }
+    ],
+    "mistakes": [
+     "Treating the resolve as a wish that makes things happen. It is a short reminder of what you want",
+     "Fidgeting. Find a position you can stay in before you start",
+     "Worrying about losing count. Start again from the top",
+     "Jumping up at the end. Roll to the side and take your time"
+    ]
+   },
+   "stages": [
+    { "name": "Ten-minute rest", "goal": { "sessions": 5, "minutes": 10 }, "check": "Did you stay still for the whole time?" },
+    { "name": "Twenty-minute rest", "goal": { "sessions": 7, "minutes": 20 }, "check": "Did you follow the sequence to the end?" },
+    { "name": "Thirty-minute rest", "goal": { "sessions": 7, "minutes": 30 } }
+   ],
+   "variations": [
+    {
+     "id": "rest-10",
+     "title": "Ten-Minute Rest",
+     "best": "Start Here",
+     "cue": "Settle, tour the body, breathe, rest. A short version for a break in the day.",
+     "setup": ["Lie down, blanket over you"],
+     "movement": [
+      { "t": "Settle and feel the body heavy", "s": 60 },
+      { "t": "Make your resolve silently", "s": 20 },
+      { "t": "Tour the right side of the body", "s": 60 },
+      { "t": "Tour the left side", "s": 60 },
+      { "t": "Feel the whole body at once", "s": 40 },
+      { "t": "Count ten out-breaths backwards", "s": 90 },
+      { "t": "Rest, doing nothing", "s": 120 },
+      { "t": "Say your resolve again and slowly get up", "s": 50 }
+     ],
+     "mistakes": ["Checking the time"],
+     "programming": { "Time": "10 min" }
+    },
+    {
+     "id": "rest-20",
+     "title": "Twenty-Minute Rest",
+     "best": "Afternoon Reset",
+     "cue": "The full sequence, about the length of a short nap.",
+     "setup": ["Lie down somewhere quiet", "Pillow under the knees, blanket over you"],
+     "movement": [
+      { "t": "Settle and feel the body heavy", "s": 60 },
+      { "t": "Make your resolve silently", "s": 30 },
+      { "t": "Tour the right side of the body", "s": 90 },
+      { "t": "Tour the left side", "s": 90 },
+      { "t": "Back, front, head, whole body", "s": 90 },
+      { "t": "Count back from twenty-seven on the out-breaths", "s": 150 },
+      { "t": "Feel heaviness, then lightness", "s": 90 },
+      { "t": "Rest, doing nothing", "s": 180 },
+      { "t": "Say your resolve again", "s": 30 },
+      { "t": "Roll to one side and sit up slowly", "s": 90 }
+     ],
+     "mistakes": ["Planning your afternoon during the rest part"],
+     "programming": { "Time": "20 min" }
+    },
+    {
+     "id": "rest-bedtime",
+     "title": "At Bedtime",
+     "best": "Before Sleep",
+     "cue": "The same sequence in bed, with no need to get up at the end.",
+     "setup": ["Lie in bed, lights off"],
+     "movement": [
+      { "t": "Settle and feel the body heavy", "s": 60 },
+      { "t": "Make your resolve silently", "s": 30 },
+      { "t": "Tour the right side of the body", "s": 90 },
+      { "t": "Tour the left side", "s": 90 },
+      { "t": "Feel the whole body at once", "s": 60 },
+      { "t": "Count back from twenty-seven on the out-breaths", "s": 150 },
+      { "t": "Rest and let sleep come if it wants to", "s": 240 }
+     ],
+     "mistakes": ["Trying to fall asleep. Just follow the steps"],
+     "programming": { "Time": "15 min" }
+    }
+   ]
+  },
+  {
+   "id": "legs-up-the-wall",
+   "title": "Legs Up the Wall",
+   "tag": "Body • Restful pose",
+   "mega": "body",
+   "icon": "lying",
+   "keywords": "legs up the wall restorative pose viparita karani relax tired legs rest wind down",
+   "quickCue": "Lie on your back with your legs resting up a wall, arms open, and breathe. A restful pose for tired legs and a busy head.",
+   "source": "A restorative yoga pose",
+   "caution": "Skip it with glaucoma or other eye pressure problems, in late pregnancy, or after recent surgery, and ask your doctor if you have heart or blood pressure problems. Stop on any pain or tingling in the legs. Come down slowly and sit for a moment before you stand.",
+   "needs": ["calm", "sleep", "reset"],
+   "seats": ["lying"],
+   "prompt": "How did your legs and back feel when you came down?",
+   "general": {
+    "setup": [
+     "Clear a space at a wall and lay down a mat or blanket",
+     "Have a folded blanket or cushion ready for under the hips, if you like",
+     "Sit sideways with one hip touching the wall"
+    ],
+    "movement": [
+     { "t": "Lower yourself onto one side, then roll onto your back, swinging your legs up the wall", "s": 30 },
+     { "t": "Shuffle your seat as close to the wall as is comfortable. A gap is fine", "s": 20 },
+     { "t": "Let the legs rest against the wall, knees soft, not locked", "s": 20 },
+     { "t": "Rest your arms out to the sides, palms up", "s": 20 },
+     { "t": "Close your eyes and let the breath slow down by itself", "s": 120 },
+     { "t": "Feel the backs of the legs and the weight of the hips on the floor", "s": 120 },
+     { "t": "Just rest", "s": 180 },
+     { "t": "Bend the knees, press the feet into the wall, and roll onto one side", "s": 30 },
+     { "t": "Stay on your side for a few breaths, then push up slowly to sit", "s": 30 }
+    ],
+    "mistakes": [
+     "Forcing the seat right up to the wall when the backs of the legs are tight. Move away a little",
+     "Locking the knees",
+     "Staying up when the feet tingle or go numb. Bend the knees or come down",
+     "Standing up straight away. Sit for a moment first"
+    ]
+   },
+   "stages": [
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did you come down slowly, without dizziness?" },
+    { "name": "Ten minutes", "goal": { "sessions": 5, "minutes": 10 }, "check": "Were the legs comfortable all the way through?" },
+    { "name": "Fifteen minutes", "goal": { "sessions": 7, "minutes": 15 } }
+   ],
+   "variations": [
+    {
+     "id": "wall-basic",
+     "title": "On the Floor",
+     "best": "Start Here",
+     "cue": "Legs up the wall, seat on the floor, a gap from the wall if you need it.",
+     "setup": ["Mat or blanket at the wall"],
+     "movement": [
+      { "t": "Roll onto your back and swing the legs up the wall", "s": 30 },
+      { "t": "Settle the seat at a comfortable distance from the wall", "s": 20 },
+      { "t": "Arms out, palms up", "s": 20 },
+      { "t": "Rest and breathe", "s": 180 },
+      { "t": "Bend the knees and roll onto one side", "s": 30 },
+      { "t": "Sit up slowly", "s": 20 }
+     ],
+     "mistakes": ["Pushing the legs straight against tight hamstrings"],
+     "programming": { "Time": "5 min" }
+    },
+    {
+     "id": "wall-supported",
+     "title": "Hips Supported",
+     "best": "Deeper Rest",
+     "cue": "A folded blanket under the hips for a gentle lift.",
+     "setup": ["Fold a blanket into a firm pad a few centimetres thick and place it close to the wall"],
+     "movement": [
+      { "t": "Sit sideways on the blanket, one hip at the wall", "s": 20 },
+      { "t": "Roll back and swing the legs up so the hips rest on the blanket", "s": 30 },
+      { "t": "Check that the lower back feels comfortable. Remove the blanket if not", "s": 20 },
+      { "t": "Arms out, palms up, eyes closed", "s": 20 },
+      { "t": "Rest and breathe", "s": 420 },
+      { "t": "Bend the knees, slide off the blanket and roll onto one side", "s": 40 },
+      { "t": "Sit up slowly", "s": 30 }
+     ],
+     "mistakes": ["A support so high that the lower back arches or pinches"],
+     "programming": { "Time": "10 min" }
+    },
+    {
+     "id": "wall-chair",
+     "title": "Calves on a Chair",
+     "best": "Tight Legs",
+     "cue": "No wall: rest your calves on a chair seat, knees bent.",
+     "setup": ["Lie on your back in front of a chair or sofa"],
+     "movement": [
+      { "t": "Lift your legs and rest the calves on the seat, knees bent", "s": 30 },
+      { "t": "Shuffle so the knees are roughly over the hips", "s": 20 },
+      { "t": "Arms out, palms up", "s": 20 },
+      { "t": "Rest and breathe", "s": 240 },
+      { "t": "Lift the legs down, roll onto one side", "s": 30 },
+      { "t": "Sit up slowly", "s": 20 }
+     ],
+     "mistakes": ["A chair so far away that the legs hang off"],
+     "programming": { "Time": "5 min" },
+     "tip": "This version is easier on tight hamstrings and lower backs."
+    }
+   ]
+  }
+ ],
+ "importanceMap": {
+  "jaw-hand-release": 4,
+  "progressive-muscle-relaxation": 5,
+  "body-scan": 5,
+  "guided-rest": 4,
+  "legs-up-the-wall": 3
+ },
+ "difficultyOverrides": {
+  "release-one-minute": "beg",
+  "release-desk": "beg",
+  "release-bedtime": "beg",
+  "pmr-short": "beg",
+  "pmr-full": "beg",
+  "pmr-release-only": "int",
+  "scan-3": "beg",
+  "scan-10": "beg",
+  "scan-20": "int",
+  "rest-10": "beg",
+  "rest-20": "int",
+  "rest-bedtime": "beg",
+  "wall-basic": "beg",
+  "wall-supported": "int",
+  "wall-chair": "beg"
+ },
+ "ladders": {
+  "body": [
+   "jaw-hand-release",
+   "progressive-muscle-relaxation",
+   "body-scan",
+   "guided-rest",
+   "legs-up-the-wall"
+  ]
+ },
+ "glossary": [
+  { "term": "Body scan", "cat": "mindful", "def": "Moving attention slowly through the body, part by part, noticing what is there without trying to change it." },
+  { "term": "Tense and release", "cat": "method", "def": "Tightening a muscle group gently for a few seconds, then letting go, so you can feel the difference between held and relaxed." },
+  { "term": "Non-sleep deep rest", "cat": "method", "def": "A guided relaxation done lying down, awake, that leaves you rested. Also known by its yoga name." },
+  { "term": "Resolve", "cat": "method", "def": "A short sentence of what you want, such as 'I am rested and ready', said silently at the start and end of guided rest. A reminder, not a spell." }
+ ],
+ "icons": {
+  "body": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"16\" r=\"8\"/><path d=\"M50 25v32\"/><path d=\"M50 33 30 50M50 33l20 17\"/><path d=\"M50 57 38 86M50 57l12 29\"/><path d=\"M24 50q-6 0-6-6M76 50q6 0 6-6\"/></svg>",
+  "lying": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"20\" cy=\"56\" r=\"8\"/><path d=\"M29 60h52\"/><path d=\"M44 60l10 8 10-8\"/><path d=\"M81 60v-8\"/><path d=\"M10 72h80\"/></svg>"
+ }
+}

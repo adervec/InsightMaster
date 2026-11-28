@@ -1,0 +1,1038 @@
+{
+ "_readme": "Day-by-day courses: one day unlocks per calendar day. Each day is { title, note, steps: [{ exId, varId, min }] }. See CONTENT.md, \"Plans and courses\".",
+ "courses": [
+  {
+   "id": "first-week",
+   "name": "First Week",
+   "desc": "Seven short days, each one a taste of a different way to practise.",
+   "days": [
+    {
+     "title": "Arrive",
+     "note": "Nothing to get right today. Let the body settle, then simply notice a few breaths.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 2
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Breathe low",
+     "note": "A slow breath into the belly is the quickest way most people find to calm down. Let the out-breath be a little longer.",
+     "steps": [
+      {
+       "exId": "belly-breathing",
+       "varId": "belly-seated",
+       "min": 5
+      },
+      {
+       "exId": "extended-exhale",
+       "varId": "exhale-3-5",
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Feel the body",
+     "note": "Move attention slowly from the feet to the head. If you feel nothing in a place, that counts as noticing too.",
+     "steps": [
+      {
+       "exId": "body-scan",
+       "varId": "scan-10",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Small pauses",
+     "note": "Practice does not need a cushion. Three minutes can turn a busy day around.",
+     "steps": [
+      {
+       "exId": "three-minute-breathing-space",
+       "varId": "breathing-space-regular",
+       "min": 3
+      },
+      {
+       "exId": "grounding-54321",
+       "varId": "grounding-full",
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Move gently",
+     "note": "Today the attention rides on movement. Go slowly enough to feel each stretch and each step.",
+     "steps": [
+      {
+       "exId": "mindful-stretching",
+       "varId": "stretch-morning",
+       "min": 3
+      },
+      {
+       "exId": "walking-meditation",
+       "varId": "walk-slow-indoor",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Warm the heart",
+     "note": "Start with what went well, then offer yourself a few kind words. Feeling awkward is normal.",
+     "steps": [
+      {
+       "exId": "gratitude",
+       "varId": "grat-three-things",
+       "min": 5
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-self",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "A short sit",
+     "note": "Let thoughts float by like leaves, then sit with the breath on your own. You have tried a whole week of ways in.",
+     "steps": [
+      {
+       "exId": "leaves-on-a-stream",
+       "varId": "leaves-classic",
+       "min": 4
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stress-less-8",
+   "name": "Eight-Week Calm, in daily steps",
+   "desc": "The arc of an eight-week mindfulness-based stress course, one step a day.",
+   "days": [
+    {
+     "title": "The body scan",
+     "note": "The first week of a stress course starts here: lying down and feeling the body part by part. Drifting off is fine; come back when you notice.",
+     "steps": [
+      {
+       "exId": "body-scan",
+       "varId": "scan-20",
+       "min": 20
+      }
+     ]
+    },
+    {
+     "title": "Sitting with the breath",
+     "note": "Rest attention on the breath. Each time it wanders and you bring it back is the practice itself, not a failure of it.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 3
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 14
+      }
+     ]
+    },
+    {
+     "title": "Mindful movement",
+     "note": "Stretch and walk with full attention. Respect your limits; noticing a limit is mindfulness too.",
+     "steps": [
+      {
+       "exId": "mindful-stretching",
+       "varId": "stretch-standing",
+       "min": 10
+      },
+      {
+       "exId": "walking-meditation",
+       "varId": "walk-slow-indoor",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Noticing stress",
+     "note": "Stress shows up first in the body. Sit, then practise the pause you can use the moment you feel it rising.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 2
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 12
+      },
+      {
+       "exId": "three-minute-breathing-space",
+       "varId": "breathing-space-coping",
+       "min": 3
+      },
+      {
+       "exId": "stop-practice",
+       "varId": "stop-classic",
+       "min": 1
+      }
+     ]
+    },
+    {
+     "title": "Meeting difficult feelings",
+     "note": "Recognise, allow, investigate, nurture. Choose something mild to work with today, not the hardest thing.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 3
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 7
+      },
+      {
+       "exId": "rain",
+       "varId": "rain-full",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Loving-kindness",
+     "note": "Kindness can be practised like any skill. Begin with yourself, widen to a friend, a stranger, then everyone.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 2
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-self",
+       "min": 5
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-friend",
+       "min": 5
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-neutral",
+       "min": 5
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-everyone",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "A longer sit",
+     "note": "Today the sit is longer and the attention widens from the breath to whatever arises. Patience is part of it.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 3
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 10
+      },
+      {
+       "exId": "open-awareness",
+       "varId": "open-widening",
+       "min": 12
+      }
+     ]
+    },
+    {
+     "title": "Keeping it going",
+     "note": "The course ends where your own practice begins. Notice what helped most and choose what you will keep doing.",
+     "steps": [
+      {
+       "exId": "body-scan",
+       "varId": "scan-10",
+       "min": 10
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 8
+      },
+      {
+       "exId": "values-check-in",
+       "varId": "values-daily",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "better-sleep",
+   "name": "Better Sleep",
+   "desc": "A week of evening wind-downs that teach the body and mind to let go of the day.",
+   "days": [
+    {
+     "title": "Slow the breath",
+     "note": "A slower out-breath tells the body it is safe to rest. Do this in bed or just before.",
+     "steps": [
+      {
+       "exId": "belly-breathing",
+       "varId": "belly-lying",
+       "min": 3
+      },
+      {
+       "exId": "extended-exhale",
+       "varId": "exhale-4-6",
+       "min": 5
+      },
+      {
+       "exId": "body-scan-sleep",
+       "varId": "bss-short",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Park the worries",
+     "note": "Write down what is on your mind so it does not have to keep reminding you. It will still be there in the morning.",
+     "steps": [
+      {
+       "exId": "worry-postponement",
+       "varId": "worry-bedside",
+       "min": 2
+      },
+      {
+       "exId": "four-seven-eight",
+       "varId": "478-bed",
+       "min": 3
+      },
+      {
+       "exId": "body-scan-sleep",
+       "varId": "bss-full",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Close the day",
+     "note": "Look back gently over the day, then let it go with a long breath and a slow scan.",
+     "steps": [
+      {
+       "exId": "evening-review",
+       "varId": "review-three-questions",
+       "min": 5
+      },
+      {
+       "exId": "extended-exhale",
+       "varId": "exhale-4-8",
+       "min": 5
+      },
+      {
+       "exId": "body-scan-sleep",
+       "varId": "bss-full",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Shuffle into sleep",
+     "note": "Random, harmless pictures give a busy mind nothing to grip. If you fall asleep partway, that is the point.",
+     "steps": [
+      {
+       "exId": "four-seven-eight",
+       "varId": "478-bed",
+       "min": 3
+      },
+      {
+       "exId": "cognitive-shuffle",
+       "varId": "shuffle-letters",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Worry time",
+     "note": "Give worries their own appointment in the early evening, so bedtime is not when they get your attention.",
+     "steps": [
+      {
+       "exId": "worry-postponement",
+       "varId": "worry-scheduled",
+       "min": 15
+      },
+      {
+       "exId": "body-scan-sleep",
+       "varId": "bss-short",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Tense and let go",
+     "note": "Tightening a muscle first makes the release easier to feel. Then rest like a still lake.",
+     "steps": [
+      {
+       "exId": "jaw-hand-release",
+       "varId": "release-bedtime",
+       "min": 3
+      },
+      {
+       "exId": "body-scan-sleep",
+       "varId": "bss-tense-release",
+       "min": 5
+      },
+      {
+       "exId": "lake-meditation",
+       "varId": "lake-bedtime",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Deep rest",
+     "note": "End the week with a long guided rest. Keep whichever nights worked best as your routine.",
+     "steps": [
+      {
+       "exId": "three-good-things",
+       "varId": "tgt-quick",
+       "min": 3
+      },
+      {
+       "exId": "four-seven-eight",
+       "varId": "478-bed",
+       "min": 3
+      },
+      {
+       "exId": "guided-rest",
+       "varId": "rest-bedtime",
+       "min": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workday-reset",
+   "name": "Workday Reset",
+   "desc": "Five short resets you can do at a desk without anyone noticing.",
+   "days": [
+    {
+     "title": "One minute and the shoulders",
+     "note": "Stop, breathe once, then loosen the neck and shoulders that have been holding up the screen.",
+     "steps": [
+      {
+       "exId": "one-minute-reset",
+       "varId": "reset-desk",
+       "min": 1
+      },
+      {
+       "exId": "desk-yoga",
+       "varId": "desk-neck-shoulders",
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Between meetings",
+     "note": "A pause before you walk in and before you reply changes how the next hour goes.",
+     "steps": [
+      {
+       "exId": "before-a-meeting",
+       "varId": "meeting-quick",
+       "min": 2
+      },
+      {
+       "exId": "stop-practice",
+       "varId": "stop-before-reply",
+       "min": 1
+      },
+      {
+       "exId": "one-minute-reset",
+       "varId": "reset-doorway",
+       "min": 1
+      }
+     ]
+    },
+    {
+     "title": "A breathing space",
+     "note": "Three minutes: what is here, the breath, then the whole body. Then rest the eyes and hands.",
+     "steps": [
+      {
+       "exId": "three-minute-breathing-space",
+       "varId": "breathing-space-regular",
+       "min": 3
+      },
+      {
+       "exId": "desk-yoga",
+       "varId": "desk-hands-eyes",
+       "min": 2
+      }
+     ]
+    },
+    {
+     "title": "Back and senses",
+     "note": "Release the back from sitting, then come into the room by finding the colours around you.",
+     "steps": [
+      {
+       "exId": "desk-yoga",
+       "varId": "desk-back",
+       "min": 4
+      },
+      {
+       "exId": "grounding-54321",
+       "varId": "grounding-colors",
+       "min": 2
+      }
+     ]
+    },
+    {
+     "title": "A mindful drink",
+     "note": "Your next coffee or glass of water can be a practice. Then just listen for a few minutes.",
+     "steps": [
+      {
+       "exId": "mindful-eating",
+       "varId": "eat-mindful-drink",
+       "min": 3
+      },
+      {
+       "exId": "mindful-listening",
+       "varId": "listening-sounds",
+       "min": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kindness-week",
+   "name": "Kindness Week",
+   "desc": "From gratitude to kind wishes for everyone, ending with forgiveness.",
+   "days": [
+    {
+     "title": "What went well",
+     "note": "Gratitude is the easiest door into kindness. Look for small things, and for someone to thank.",
+     "steps": [
+      {
+       "exId": "gratitude",
+       "varId": "grat-three-things",
+       "min": 5
+      },
+      {
+       "exId": "gratitude",
+       "varId": "grat-person",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Kindness for yourself",
+     "note": "Speak to yourself the way you would speak to a friend who is struggling.",
+     "steps": [
+      {
+       "exId": "self-compassion-break",
+       "varId": "scb-three-part",
+       "min": 3
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-self",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "A good friend",
+     "note": "Picture someone who makes you smile and wish them well. Let the warmth spill back to you.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 2
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-friend",
+       "min": 5
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-self",
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Someone neutral",
+     "note": "The shop assistant, a neighbour you barely know: they want to be happy just as you do.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 2
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-friend",
+       "min": 3
+      },
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-neutral",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Someone difficult",
+     "note": "Choose a mildly difficult person, held between two friends. You are not excusing anything, only loosening your own grip.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 2
+      },
+      {
+       "exId": "kind-wishes-difficult",
+       "varId": "kwd-sandwich",
+       "min": 8
+      }
+     ]
+    },
+    {
+     "title": "Everyone",
+     "note": "Widen the circle step by step until it includes everyone, yourself among them.",
+     "steps": [
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-everyone",
+       "min": 15
+      }
+     ]
+    },
+    {
+     "title": "Forgiveness",
+     "note": "Start with a small hurt, then with yourself. Forgiveness is a direction, not a single moment.",
+     "steps": [
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-friend",
+       "min": 3
+      },
+      {
+       "exId": "forgiveness-reflection",
+       "varId": "forgive-small",
+       "min": 5
+      },
+      {
+       "exId": "forgiveness-reflection",
+       "varId": "forgive-self",
+       "min": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "focus-week",
+   "name": "Focus Week",
+   "desc": "A week that trains attention to stay, from one task to a long sit.",
+   "days": [
+    {
+     "title": "One thing",
+     "note": "Do one chore and only that chore, then sit with the breath. Focus starts with doing one thing at a time.",
+     "steps": [
+      {
+       "exId": "single-tasking",
+       "varId": "single-tasking-chore",
+       "min": 5
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "A point to rest on",
+     "note": "Rest the eyes on one point, then count breaths. Losing count is normal; start again at one.",
+     "steps": [
+      {
+       "exId": "point-gaze",
+       "varId": "point-gaze-dot",
+       "min": 3
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "counted-breath",
+       "min": 7
+      }
+     ]
+    },
+    {
+     "title": "Steady flame",
+     "note": "A candle gives the eyes something alive to rest on. Then count a little longer.",
+     "steps": [
+      {
+       "exId": "point-gaze",
+       "varId": "point-gaze-candle",
+       "min": 5
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "counted-breath",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Name it",
+     "note": "A soft label, such as thinking or hearing, helps you notice where the mind went, and come back.",
+     "steps": [
+      {
+       "exId": "noting",
+       "varId": "noting-three",
+       "min": 5
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Kinds of thought",
+     "note": "Planning, remembering, judging: knowing the type of thought makes it easier to set down.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 2
+      },
+      {
+       "exId": "noting",
+       "varId": "noting-thoughts",
+       "min": 10
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 8
+      }
+     ]
+    },
+    {
+     "title": "A focused work block",
+     "note": "Take the practice into real work: one task, one window, twenty minutes.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 3
+      },
+      {
+       "exId": "point-gaze",
+       "varId": "point-gaze-window",
+       "min": 2
+      },
+      {
+       "exId": "single-tasking",
+       "varId": "single-tasking-work",
+       "min": 20
+      }
+     ]
+    },
+    {
+     "title": "The long sit",
+     "note": "Your longest sit this week. Count, then follow, then let noting open out to whatever comes.",
+     "steps": [
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 3
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "counted-breath",
+       "min": 7
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 10
+      },
+      {
+       "exId": "open-awareness",
+       "varId": "open-noting",
+       "min": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lunch-seminar",
+   "name": "Lunch-Hour Mindfulness",
+   "desc": "Five fifteen-minute sessions, the mix a lunchtime mindfulness seminar teaches.",
+   "days": [
+    {
+     "title": "Eating and breathing",
+     "note": "The classic first lesson: eat one small thing very slowly, then sit with the breath.",
+     "steps": [
+      {
+       "exId": "mindful-eating",
+       "varId": "eat-raisin",
+       "min": 5
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "body-settling",
+       "min": 2
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": "breath-awareness",
+       "min": 8
+      }
+     ]
+    },
+    {
+     "title": "The body at work",
+     "note": "Scan the body you have been sitting in all morning, then take a breathing space back to your desk.",
+     "steps": [
+      {
+       "exId": "body-scan",
+       "varId": "scan-10",
+       "min": 10
+      },
+      {
+       "exId": "three-minute-breathing-space",
+       "varId": "breathing-space-regular",
+       "min": 3
+      },
+      {
+       "exId": "one-minute-reset",
+       "varId": "reset-desk",
+       "min": 2
+      }
+     ]
+    },
+    {
+     "title": "Walking and listening",
+     "note": "Walk slowly, then just listen. Finish by feeling your hands and feet before going back.",
+     "steps": [
+      {
+       "exId": "walking-meditation",
+       "varId": "walk-slow-indoor",
+       "min": 10
+      },
+      {
+       "exId": "mindful-listening",
+       "varId": "listening-sounds",
+       "min": 3
+      },
+      {
+       "exId": "grounding-54321",
+       "varId": "grounding-touch",
+       "min": 2
+      }
+     ]
+    },
+    {
+     "title": "Stress in the moment",
+     "note": "Stretch out the tension, then practise the pauses you can use the next time a day turns hard.",
+     "steps": [
+      {
+       "exId": "mindful-stretching",
+       "varId": "stretch-seated",
+       "min": 8
+      },
+      {
+       "exId": "stop-practice",
+       "varId": "stop-classic",
+       "min": 2
+      },
+      {
+       "exId": "three-minute-breathing-space",
+       "varId": "breathing-space-coping",
+       "min": 3
+      },
+      {
+       "exId": "self-compassion-break",
+       "varId": "scb-on-the-spot",
+       "min": 2
+      }
+     ]
+    },
+    {
+     "title": "Taking it with you",
+     "note": "Kindness, a few mindful bites and one word for the afternoon. This is a practice you can keep.",
+     "steps": [
+      {
+       "exId": "loving-kindness",
+       "varId": "lk-self",
+       "min": 5
+      },
+      {
+       "exId": "mindful-eating",
+       "varId": "eat-first-bites",
+       "min": 5
+      },
+      {
+       "exId": "three-minute-breathing-space",
+       "varId": "breathing-space-regular",
+       "min": 3
+      },
+      {
+       "exId": "intention-setting",
+       "varId": "intent-one-word",
+       "min": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "breath-basics",
+   "name": "Breath Basics",
+   "desc": "Six days up the calming-breath ladder, one technique at a time.",
+   "days": [
+    {
+     "title": "Belly breathing",
+     "note": "Lie down first, so the belly can rise without effort, then try it sitting up.",
+     "steps": [
+      {
+       "exId": "belly-breathing",
+       "varId": "belly-lying",
+       "min": 3
+      },
+      {
+       "exId": "belly-breathing",
+       "varId": "belly-seated",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "A longer out-breath",
+     "note": "Breathing out for longer than you breathe in is the simplest calming lever you have.",
+     "steps": [
+      {
+       "exId": "belly-breathing",
+       "varId": "belly-seated",
+       "min": 2
+      },
+      {
+       "exId": "extended-exhale",
+       "varId": "exhale-3-5",
+       "min": 3
+      },
+      {
+       "exId": "extended-exhale",
+       "varId": "exhale-4-6",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Sighs and boxes",
+     "note": "A double in-breath and a long sigh, then an even four-sided breath. Stop and breathe normally if you feel light-headed.",
+     "steps": [
+      {
+       "exId": "physiological-sigh",
+       "varId": "sigh-three",
+       "min": 1
+      },
+      {
+       "exId": "physiological-sigh",
+       "varId": "sigh-cyclic",
+       "min": 2
+      },
+      {
+       "exId": "extended-exhale",
+       "varId": "exhale-4-6",
+       "min": 3
+      },
+      {
+       "exId": "box-breathing",
+       "varId": "box-3",
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Even and steady",
+     "note": "Make the box a little larger, then settle into a slow, even rhythm of about six breaths a minute.",
+     "steps": [
+      {
+       "exId": "box-breathing",
+       "varId": "box-4",
+       "min": 4
+      },
+      {
+       "exId": "coherent-breathing",
+       "varId": "coherent-5",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Slow rhythm and 4-7-8",
+     "note": "Stay longer with the slow rhythm, then add a held breath. Never strain on the hold.",
+     "steps": [
+      {
+       "exId": "coherent-breathing",
+       "varId": "coherent-55",
+       "min": 10
+      },
+      {
+       "exId": "four-seven-eight",
+       "varId": "478-full",
+       "min": 2
+      }
+     ]
+    },
+    {
+     "title": "Hum and alternate",
+     "note": "Humming lengthens the out-breath on its own; alternate nostrils bring balance. Finish with your easy rhythm.",
+     "steps": [
+      {
+       "exId": "humming-breath",
+       "varId": "hum-short",
+       "min": 2
+      },
+      {
+       "exId": "alternate-nostril-gentle",
+       "varId": "nostril-even",
+       "min": 3
+      },
+      {
+       "exId": "coherent-breathing",
+       "varId": "coherent-5",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

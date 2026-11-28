@@ -4,11 +4,23 @@ A single-file practice tracker for **meditation and mind-body work**. Run a guid
 walks you through a technique one step at a time, follow plans, keep a streak, and see where the
 practice has actually gone — all offline, all in your browser, no account.
 
-It ships with **one practice**: plain sitting meditation, in three variations. That is deliberate —
-the app is a shell, and the content is data you can replace. See [Content](#content).
+It ships with a **mainstream mindfulness library**: the practices you'd meet at a workplace
+wellness day, a lunch-hour seminar or in a beginner's book. That's 52 practices in eight schools
+(Settle and sit, Calming breath, Body, Mindful movement, Heart, Mind and focus, In the moment,
+Sleep and reflection), 146 variations, 8 day-by-day courses, a compendium of 12 meditation seats
+with a safe readiness ladder, and a mantra generator. All of it is secular, safe and taught
+without belief or lineage. The content is data: the app knows none of it in advance, and a
+content pack can add to it. See [Content](#content) and [CONTENT.md](CONTENT.md).
 
-The whole thing is one file, [`insight-hunter.html`](insight-hunter.html) (~180 KB, inline
-HTML/CSS/JS, no build step to use it; the one thing it loads is the house font module from the same site).
+**Progression has three layers.** Each practice has stages with goals you meet by sitting (and a
+yes-or-no check where quality matters). Each school is a ladder of practices, so the Path tab
+recommends what to try next. And every school has a level, as does the whole practice; every sit
+also counts toward Focus on the maker's hub. Moving up is always your choice, and nothing is ever
+locked.
+
+The whole thing is one file, [`insight-hunter.html`](insight-hunter.html) (about 500 KB, inline
+HTML/CSS/JS and the library, no build step to use it; it loads the house font module, and the
+cowork panel on demand, from the same site).
 
 ## Run it
 
@@ -77,7 +89,7 @@ module gives it, including the category names and colours. There are two ways to
 
 | | |
 |---|---|
-| **`content/starter.json`** | The module that ships. Edit it and run `npm run build` to bake your own library into the file. |
+| **`content/`** | The library that ships: `base.json` (schools, icons, glossary categories), one file per school in `practices/`, plus `seats.json`, `mantras.json`, `plans.json` and `courses.json`. Edit them and run `npm run build` to bake your own library into the file. The format is in [CONTENT.md](CONTENT.md). |
 | **`content-pack.js`** | A file sitting next to the built app that sets `window.IH_CONTENT`. If present it **adds to** the starter: its practices, glossary terms and plans join the library (one with the same `id` replaces the starter's), and its categories, colours and ratings merge in. Set `replace: true` in the pack to use it on its own. This is how you extend a deployed copy without rebuilding. An empty placeholder ships. |
 
 Both use the same shape. The minimum that renders is a practice with steps:
@@ -151,14 +163,15 @@ is written to storage.
 npm install                      # one-time (Playwright)
 npx playwright install chromium  # one-time (test browser)
 
-npm run build           # write insight-hunter.html from src/ + content/starter.json
+npm run build           # write insight-hunter.html from src/ + content/ (validates the library first)
+node tools/build.mjs --dry   # validate the library without writing anything
 npm run check           # build, then zero-dependency static checks
 npm test                # the above, then Playwright drives the real file in headless
                         # Chromium (desktop + emulated Pixel)
 npm run icons           # regenerate the PWA icons
 ```
 
-`insight-hunter.html` is **generated** — edit `src/` or `content/starter.json` and rebuild; don't
+`insight-hunter.html` is **generated** — edit `src/` or `content/` and rebuild; don't
 edit it directly.
 
 ### Translations
@@ -180,7 +193,12 @@ insight-hunter.html       the app (generated)
 index.html                hands the site root off to the app (GitHub Pages)
 whatsnew.json             what's new, newest first; shown once after an update
 locales/                  en.json (extracted) + 16 machine translations; see "Translations" below
-content/starter.json      the practice module that ships
+content/                  the library that ships: base.json, practices/<school>.json, seats, mantras, plans, courses
+CONTENT.md                the content format, field by field, and what belongs in the public library
+src/guide.js              timed steps, the breath pacer, spoken guidance, generated background sound
+src/progress.js           stages, school ladders, levels, courses, the Path tab, the after-sit check-in
+src/seats.js              the seats compendium and its readiness ladder
+src/mantra.js             the mantra generator
 content-pack.js           empty placeholder; replace to load your own library
 src/shell.html            HTML + CSS shell
 src/app.js                app logic

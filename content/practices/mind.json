@@ -1,0 +1,1162 @@
+{
+ "_readme": "Mind and focus. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "single-tasking",
+   "title": "Single-Tasking",
+   "tag": "Mind and focus • Daily life",
+   "mega": "mind",
+   "icon": "meditation",
+   "keywords": "single tasking one thing at a time focus attention multitasking work mindful activity everyday",
+   "quickCue": "Pick one ordinary task and do only that, start to finish. When the mind reaches for something else, notice it and come back to the task.",
+   "source": "Used in workplace mindfulness and stress-management courses",
+   "needs": [
+    "focus",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "standing"
+   ],
+   "prompt": "What pulled at your attention most while you worked on one thing?",
+   "general": {
+    "setup": [
+     "Choose one task you can finish in the time: a cup of tea, the dishes, one email",
+     "Put your phone face down and out of reach",
+     "Close any screen or tab you do not need",
+     "Decide the length before you start"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath and name the task to yourself",
+      "s": 20
+     },
+     {
+      "t": "Begin the task, and feel your hands doing it",
+      "s": 60
+     },
+     {
+      "t": "Notice the details: sounds, textures, temperature, the next small step",
+      "s": 120
+     },
+     {
+      "t": "When you feel the pull to check, switch or plan, notice the pull",
+      "s": 60
+     },
+     {
+      "t": "Name it silently, \"wanting to switch\", and return to the task",
+      "s": 60
+     },
+     {
+      "t": "Keep going one step at a time until the task or the timer ends",
+      "s": 240
+     },
+     {
+      "t": "Pause for one breath and notice how it feels to have finished one thing",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Choosing a task too big to finish",
+     "Treating the pull to switch as a failure; noticing it is the practice",
+     "Slowing down so much that it becomes a performance",
+     "Leaving notifications on \"just in case\""
+    ]
+   },
+   "stages": [
+    {
+     "name": "One small task",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you stay with the one task until it was done?"
+    },
+    {
+     "name": "Ten minutes of one thing",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Did you return to the task each time you noticed a pull?"
+    },
+    {
+     "name": "A work block",
+     "goal": {
+      "sessions": 7,
+      "minutes": 20
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "single-tasking-chore",
+     "title": "One Chore",
+     "best": "Start Here",
+     "cue": "One household task, all of your attention.",
+     "setup": [
+      "Pick washing up, folding laundry or making tea"
+     ],
+     "movement": [
+      "Feel the first touch of the task",
+      "Notice each step as you do it",
+      "When the mind drifts, come back to your hands",
+      "Finish and pause for one breath"
+     ],
+     "mistakes": [
+      "Listening to a podcast at the same time"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "single-tasking-work",
+     "title": "One Work Block",
+     "best": "At Work",
+     "cue": "One document, one window, one block of time.",
+     "setup": [
+      "Close every window except the one you need",
+      "Write down the single outcome for the block"
+     ],
+     "movement": [
+      "Read the outcome you wrote",
+      "Start the work",
+      "When you feel the urge to check mail, note it on paper and return",
+      "Keep the note for later rather than acting on it",
+      "At the bell, stop and look at what you did"
+     ],
+     "mistakes": [
+      "Answering \"just one\" message",
+      "Setting a block longer than you can hold"
+     ],
+     "programming": {
+      "Time": "20 min"
+     }
+    },
+    {
+     "id": "single-tasking-meal",
+     "title": "One Meal",
+     "best": "Lunch Break",
+     "cue": "Eat without a screen, and taste the food.",
+     "setup": [
+      "Sit at a table with nothing else in front of you"
+     ],
+     "movement": [
+      "Look at the food for a moment",
+      "Take a bite and put the fork down",
+      "Taste and chew fully before the next bite",
+      "Notice when you start to feel satisfied"
+     ],
+     "mistakes": [
+      "Reading while eating",
+      "Turning it into a diet exercise"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "point-gaze",
+   "title": "Soft Gaze on a Point",
+   "tag": "Mind and focus • Concentration",
+   "mega": "mind",
+   "icon": "eye",
+   "keywords": "gaze candle flame point focus concentration visual eyes open steady attention trataka",
+   "quickCue": "Rest your eyes softly on one point, such as a dot or a candle flame. Blink when you need to. When attention wanders, bring it back to the point.",
+   "source": "An eyes-open concentration practice found in many meditation courses",
+   "caution": "Do not stare or strain the eyes. Blink normally, and close the eyes whenever they feel tired, dry or watery. Keep a candle on a stable surface away from anything that can burn, and never leave it alone. If you have epilepsy or a sensitivity to flicker, use a still dot rather than a flame.",
+   "needs": [
+    "focus",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "kneeling-bench"
+   ],
+   "general": {
+    "setup": [
+     "Choose a point: a dot on paper, a small object, or a candle flame",
+     "Place it about an arm's length away, at or just below eye level",
+     "Sit upright and comfortable",
+     "If you use a candle, set it on a stable, heat-safe surface"
+    ],
+    "movement": [
+     {
+      "t": "Take three easy breaths and let the face soften",
+      "s": 30
+     },
+     {
+      "t": "Let your eyes rest on the point, softly, as if looking at a friend",
+      "s": 90
+     },
+     {
+      "t": "Blink whenever you need to; there is no prize for not blinking",
+      "s": 60
+     },
+     {
+      "t": "When the mind wanders, notice where it went and come back to the point",
+      "s": 120
+     },
+     {
+      "t": "If the eyes tire, close them and rest for a few breaths",
+      "s": 60
+     },
+     {
+      "t": "Open again and rest the gaze on the point",
+      "s": 120
+     },
+     {
+      "t": "At the end, close the eyes and sit for a few breaths before moving",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Staring hard or trying not to blink",
+     "Leaning forward toward the point",
+     "Holding the breath while concentrating",
+     "Judging every wobble of attention"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Three minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did your eyes stay relaxed the whole time?"
+    },
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you come back to the point each time you noticed drifting?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "point-gaze-dot",
+     "title": "A Dot or Object",
+     "best": "Start Here",
+     "cue": "A still, simple point, eyes soft.",
+     "setup": [
+      "Draw a small dot on paper, or pick a small object"
+     ],
+     "movement": [
+      "Rest the eyes on the dot",
+      "Blink naturally",
+      "Return each time you drift",
+      "Close the eyes to rest when you need to"
+     ],
+     "mistakes": [
+      "Choosing a busy pattern"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "point-gaze-candle",
+     "title": "Candle Flame",
+     "best": "Evening",
+     "cue": "Watch the flame gently; close the eyes and rest when you like.",
+     "setup": [
+      "Light a candle on a stable surface an arm's length away",
+      "Dim the room a little"
+     ],
+     "movement": [
+      "Rest the eyes on the flame, soft and relaxed",
+      "Blink whenever you need to",
+      "After a minute or two, close the eyes and rest",
+      "Open and look again",
+      "Blow the candle out when you finish"
+     ],
+     "mistakes": [
+      "Staring until the eyes water",
+      "Sitting too close"
+     ],
+     "warning": "Never leave a lit candle alone. Use a dot instead if flicker bothers you.",
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "point-gaze-window",
+     "title": "A Point Outside",
+     "best": "At a Desk",
+     "cue": "Rest the eyes on something far away to give them a break from the screen.",
+     "setup": [
+      "Find a point outside a window, as far off as you can see"
+     ],
+     "movement": [
+      "Let the eyes rest on the far point",
+      "Notice the eyes relax as they look into the distance",
+      "Return when attention drifts",
+      "Come back to the screen slowly"
+     ],
+     "mistakes": [
+      "Doing it in glare or direct sun"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "safe-place",
+   "title": "Safe Place Imagery",
+   "tag": "Mind and focus • Imagery",
+   "mega": "mind",
+   "icon": "meditation",
+   "keywords": "safe place calm place visualization imagery guided relax stress anxiety peaceful",
+   "quickCue": "Imagine a place where you feel calm and safe, real or made up, and fill in what you would see, hear and feel there.",
+   "source": "A guided imagery exercise used in stress-management and therapy settings",
+   "caution": "If a place brings up difficult memories, open your eyes and choose another, or imagine a made-up place instead.",
+   "needs": [
+    "calm",
+    "sleep"
+   ],
+   "seats": [
+    "chair",
+    "lying",
+    "supported-recline"
+   ],
+   "prompt": "What detail of your place felt most calming?",
+   "general": {
+    "setup": [
+     "Sit or lie down comfortably",
+     "Close the eyes or lower the gaze",
+     "Choose a place in advance: a beach, a garden, a room, or one you invent"
+    ],
+    "movement": [
+     {
+      "t": "Take a few slow breaths and let the body settle",
+      "s": 40
+     },
+     {
+      "t": "Bring your place to mind; it does not need to be clear",
+      "s": 40
+     },
+     {
+      "t": "Notice what you can see there: colors, light, shapes",
+      "s": 60
+     },
+     {
+      "t": "Notice what you can hear",
+      "s": 50
+     },
+     {
+      "t": "Notice what you can feel: warmth, air, the ground under you",
+      "s": 50
+     },
+     {
+      "t": "Notice any smell in the air",
+      "s": 30
+     },
+     {
+      "t": "Let yourself rest there and feel how calm the place is",
+      "s": 90
+     },
+     {
+      "t": "If you like, choose a word that reminds you of the place",
+      "s": 20
+     },
+     {
+      "t": "Let the place fade, feel the seat under you, and open the eyes",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Trying to make the picture sharp; a vague sense of it is enough",
+     "Picking a place tied to someone you have lost or argued with",
+     "Rushing out of it at the end"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Find a place",
+     "goal": {
+      "sessions": 3,
+      "minutes": 5
+     },
+     "check": "Did you find a place that felt calm?"
+    },
+    {
+     "name": "Fill in the senses",
+     "goal": {
+      "sessions": 5,
+      "minutes": 8
+     },
+     "check": "Could you notice at least three senses in your place?"
+    },
+    {
+     "name": "Quick return",
+     "goal": {
+      "sessions": 5,
+      "minutes": 2
+     },
+     "check": "Could you call up the place quickly with your word?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "safe-place-full",
+     "title": "Full Visit",
+     "best": "Start Here",
+     "cue": "Go through each sense, one at a time.",
+     "setup": [
+      "Allow eight to ten minutes"
+     ],
+     "movement": [
+      "Arrive in the place",
+      "Look around slowly",
+      "Listen",
+      "Feel",
+      "Rest there",
+      "Come back slowly"
+     ],
+     "mistakes": [
+      "Skipping the rest at the end"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    },
+    {
+     "id": "safe-place-word",
+     "title": "Cue Word",
+     "best": "On the Go",
+     "cue": "Your word brings the place back in a few breaths.",
+     "setup": [
+      "Do the full visit a few times first and choose a word"
+     ],
+     "movement": [
+      "Take one slow breath",
+      "Say your word silently",
+      "Let the place appear for a few breaths",
+      "Feel the calm",
+      "Open the eyes and carry on"
+     ],
+     "mistakes": [
+      "Trying this before the place feels familiar"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "safe-place-sleep",
+     "title": "Drifting Off",
+     "best": "Bedtime",
+     "cue": "Visit the place in bed and let it fade into sleep.",
+     "setup": [
+      "Lie down in bed with the lights off"
+     ],
+     "movement": [
+      "Breathe slowly a few times",
+      "Arrive in the place",
+      "Wander through it without hurry",
+      "Let it blur as you get sleepy"
+     ],
+     "mistakes": [
+      "Planning the place in too much detail"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mountain-meditation",
+   "title": "Mountain Meditation",
+   "tag": "Mind and focus • Imagery",
+   "mega": "mind",
+   "icon": "meditation",
+   "keywords": "mountain meditation guided imagery stable steady grounded weather seasons mbsr",
+   "quickCue": "Picture a mountain and let your sitting body take on its steadiness. Weather and seasons pass over it, as thoughts and moods pass through you.",
+   "source": "A classic guided imagery practice from mindfulness courses",
+   "needs": [
+    "calm",
+    "focus"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "kneeling-bench"
+   ],
+   "prompt": "What weather passed over your mountain today?",
+   "general": {
+    "setup": [
+     "Sit upright with a stable base",
+     "Rest the hands on the thighs or in the lap",
+     "Close the eyes or lower the gaze"
+    ],
+    "movement": [
+     {
+      "t": "Feel the weight of the body resting on the seat",
+      "s": 40
+     },
+     {
+      "t": "Picture a mountain you know or one you imagine",
+      "s": 60
+     },
+     {
+      "t": "Notice its broad base, its slopes, its peak",
+      "s": 60
+     },
+     {
+      "t": "Let your body take on the mountain's shape: base settled, back upright, head like the peak",
+      "s": 60
+     },
+     {
+      "t": "Imagine the day passing over it: sun, cloud, rain, night",
+      "s": 90
+     },
+     {
+      "t": "Imagine the seasons changing: snow, spring, summer heat, autumn",
+      "s": 90
+     },
+     {
+      "t": "Notice the mountain stays itself through all of it",
+      "s": 60
+     },
+     {
+      "t": "Let thoughts and moods pass like weather while you sit steady",
+      "s": 120
+     },
+     {
+      "t": "Let the image go and rest for a few breaths before opening the eyes",
+      "s": 40
+     }
+    ],
+    "mistakes": [
+     "Holding the posture rigid like stone; steady is not stiff",
+     "Trying to stop the weather; it is meant to pass",
+     "Worrying about how clear the picture is"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 3,
+      "minutes": 10
+     },
+     "check": "Could you feel the body as steady and settled?"
+    },
+    {
+     "name": "Weather passing",
+     "goal": {
+      "sessions": 5,
+      "minutes": 15
+     },
+     "check": "Did you let at least one thought or mood pass like weather?"
+    },
+    {
+     "name": "Twenty minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 20
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "mountain-full",
+     "title": "Full Mountain",
+     "best": "Start Here",
+     "cue": "From the base to the peak, through a day and a year.",
+     "setup": [
+      "Allow at least ten minutes"
+     ],
+     "movement": [
+      "Arrive in the seat",
+      "Picture the mountain",
+      "Become the mountain",
+      "Let days and seasons pass",
+      "Rest"
+     ],
+     "mistakes": [
+      "Rushing the seasons"
+     ],
+     "programming": {
+      "Time": "12 min"
+     }
+    },
+    {
+     "id": "mountain-short",
+     "title": "Brief Mountain",
+     "best": "Hard Day",
+     "cue": "A few minutes of sitting like a mountain when things feel stormy.",
+     "setup": [
+      "Sit wherever you are, feet on the floor"
+     ],
+     "movement": [
+      "Feel the base",
+      "Lengthen the back",
+      "Picture a storm passing over the peak",
+      "Feel the mountain still there",
+      "Open the eyes"
+     ],
+     "mistakes": [
+      "Using it to push feelings away"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lake-meditation",
+   "title": "Lake Meditation",
+   "tag": "Mind and focus • Imagery",
+   "mega": "mind",
+   "icon": "breath",
+   "keywords": "lake meditation guided imagery water surface depth still calm ripples lying down mbsr",
+   "quickCue": "Picture a lake. The surface ripples with wind and weather; the depths below stay still. Rest as the whole lake.",
+   "source": "A classic guided imagery practice from mindfulness courses",
+   "needs": [
+    "calm",
+    "sleep"
+   ],
+   "seats": [
+    "lying",
+    "supported-recline",
+    "chair"
+   ],
+   "prompt": "What stirred your surface, and could you feel the stillness below it?",
+   "general": {
+    "setup": [
+     "Lie down on your back, or sit comfortably",
+     "Let the arms rest at your sides or in the lap",
+     "Close the eyes"
+    ],
+    "movement": [
+     {
+      "t": "Let the body sink into the floor or seat",
+      "s": 40
+     },
+     {
+      "t": "Picture a lake, held in the earth",
+      "s": 60
+     },
+     {
+      "t": "Notice its surface: light, reflections, small ripples",
+      "s": 60
+     },
+     {
+      "t": "Notice the depths below, cool and still",
+      "s": 60
+     },
+     {
+      "t": "Let your body become the lake, held by the ground",
+      "s": 60
+     },
+     {
+      "t": "Imagine wind and rain stirring the surface",
+      "s": 80
+     },
+     {
+      "t": "Notice the depths stay calm while the surface moves",
+      "s": 80
+     },
+     {
+      "t": "Let your thoughts and feelings be the ripples, and rest in the depth",
+      "s": 120
+     },
+     {
+      "t": "Let the image go, wiggle fingers and toes, and open the eyes",
+      "s": 40
+     }
+    ],
+    "mistakes": [
+     "Trying to make the surface perfectly flat",
+     "Falling asleep when you meant to stay awake (sit up next time)",
+     "Getting lost in details of the scenery"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 3,
+      "minutes": 10
+     },
+     "check": "Could you sense both the surface and the depths?"
+    },
+    {
+     "name": "Ripples and depth",
+     "goal": {
+      "sessions": 5,
+      "minutes": 15
+     },
+     "check": "Did you let a feeling ripple without being pulled under?"
+    },
+    {
+     "name": "Twenty minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 20
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "lake-lying",
+     "title": "Lying Down",
+     "best": "Start Here",
+     "cue": "The body held like water in the earth.",
+     "setup": [
+      "Lie on a mat or bed with a pillow under the head"
+     ],
+     "movement": [
+      "Sink into the ground",
+      "Picture the lake",
+      "Feel surface and depth",
+      "Rest in the depth",
+      "Come back slowly"
+     ],
+     "mistakes": [
+      "Lying somewhere too cold to relax"
+     ],
+     "programming": {
+      "Time": "12 min"
+     }
+    },
+    {
+     "id": "lake-bedtime",
+     "title": "Before Sleep",
+     "best": "Bedtime",
+     "cue": "Let the lake go still and let yourself drift.",
+     "setup": [
+      "Lie in bed with the lights off"
+     ],
+     "movement": [
+      "Breathe out slowly a few times",
+      "Picture the lake at dusk",
+      "Let the wind drop and the surface settle",
+      "Rest in the quiet water"
+     ],
+     "mistakes": [
+      "Forcing yourself to sleep"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "lake-seated",
+     "title": "Seated Lake",
+     "best": "Daytime",
+     "cue": "Sit upright so you stay alert while picturing the lake.",
+     "setup": [
+      "Sit in a chair with feet flat"
+     ],
+     "movement": [
+      "Feel the seat",
+      "Picture the lake",
+      "Notice the ripples",
+      "Rest in the stillness",
+      "Open the eyes"
+     ],
+     "mistakes": [
+      "Slumping until you doze"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "noting",
+   "title": "Gentle Noting",
+   "tag": "Mind and focus • Noting",
+   "mega": "mind",
+   "icon": "meditation",
+   "keywords": "noting mental labelling labeling thinking hearing feeling attention awareness open monitoring",
+   "quickCue": "Sit quietly and when something takes your attention, give it a soft one-word label: \"thinking\", \"hearing\", \"feeling\". Then let it go.",
+   "source": "A labeling technique taught in many mindfulness courses",
+   "needs": [
+    "focus",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "kneeling-bench"
+   ],
+   "prompt": "Which label came up most often?",
+   "general": {
+    "setup": [
+     "Sit upright and comfortable",
+     "Close the eyes or lower the gaze",
+     "Choose a few simple labels: thinking, hearing, feeling, seeing"
+    ],
+    "movement": [
+     {
+      "t": "Settle with a few breaths",
+      "s": 40
+     },
+     {
+      "t": "Rest attention on the breath as a home base",
+      "s": 60
+     },
+     {
+      "t": "When something pulls attention, notice what kind of thing it is",
+      "s": 60
+     },
+     {
+      "t": "Say a soft label silently: \"thinking\", \"hearing\" or \"feeling\"",
+      "s": 60
+     },
+     {
+      "t": "Let the label go and come back to the breath",
+      "s": 60
+     },
+     {
+      "t": "Keep labeling lightly, about once every few seconds at most",
+      "s": 180
+     },
+     {
+      "t": "If labeling gets busy, drop it and rest with the breath for a while",
+      "s": 60
+     },
+     {
+      "t": "At the end, let go of labels and sit for a few breaths",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Labeling too hard or too fast, like a commentary",
+     "Hunting for the \"right\" word; any simple word will do",
+     "Labeling with a judging tone, such as \"bad thinking\"",
+     "Analyzing what the thought was about"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Three labels",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you keep the labels soft and short?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Did you let each thing go after labeling it?"
+    },
+    {
+     "name": "Open noting",
+     "goal": {
+      "sessions": 7,
+      "minutes": 15
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "noting-three",
+     "title": "Three Labels",
+     "best": "Start Here",
+     "cue": "Thinking, hearing, feeling. That is all.",
+     "setup": [
+      "Use only three labels"
+     ],
+     "movement": [
+      "Rest on the breath",
+      "Notice a pull",
+      "Label it: thinking, hearing or feeling",
+      "Return to the breath"
+     ],
+     "mistakes": [
+      "Inventing more categories mid-sit"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "noting-thoughts",
+     "title": "Kinds of Thought",
+     "best": "Busy Mind",
+     "cue": "Label thoughts by kind: planning, remembering, worrying, judging.",
+     "setup": [
+      "Pick four thought labels before you start"
+     ],
+     "movement": [
+      "Rest on the breath",
+      "When a thought arrives, notice its kind",
+      "Label it: planning, remembering, worrying or judging",
+      "Let it go and return",
+      "Notice which kind comes most often"
+     ],
+     "mistakes": [
+      "Following the thought to see where it goes"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "noting-walking",
+     "title": "Noting While Walking",
+     "best": "Outdoors",
+     "cue": "Walk slowly and label what you notice: seeing, hearing, stepping.",
+     "setup": [
+      "Find a quiet path or room you can walk in"
+     ],
+     "movement": [
+      "Walk at an easy pace",
+      "Feel each step",
+      "Label what draws attention: seeing, hearing, stepping",
+      "Return to the feet"
+     ],
+     "mistakes": [
+      "Walking somewhere with traffic to watch"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "leaves-on-a-stream",
+   "title": "Leaves on a Stream",
+   "tag": "Mind and focus • Defusion",
+   "mega": "mind",
+   "icon": "breath",
+   "keywords": "leaves on a stream defusion act acceptance commitment thoughts letting go imagery worry",
+   "quickCue": "Picture a stream with leaves floating by. Place each thought on a leaf and watch it drift away, without pushing it or holding on.",
+   "source": "From Acceptance and Commitment Therapy",
+   "caution": "If a painful thought keeps returning or feels overwhelming, open your eyes and take a break. Speak to a professional if thoughts like that are frequent.",
+   "needs": [
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "prompt": "Which thought was hardest to put on a leaf?",
+   "general": {
+    "setup": [
+     "Sit comfortably and close the eyes or lower the gaze",
+     "Remind yourself the aim is to watch thoughts, not to get rid of them"
+    ],
+    "movement": [
+     {
+      "t": "Take a few breaths and settle",
+      "s": 30
+     },
+     {
+      "t": "Picture a gentle stream with leaves floating along it",
+      "s": 50
+     },
+     {
+      "t": "When a thought appears, in words or pictures, place it on a leaf",
+      "s": 60
+     },
+     {
+      "t": "Watch the leaf float downstream at its own pace",
+      "s": 60
+     },
+     {
+      "t": "If there are no thoughts, watch the stream until one comes",
+      "s": 50
+     },
+     {
+      "t": "If you notice you got carried off by a thought, note it and come back to the bank",
+      "s": 90
+     },
+     {
+      "t": "Put that thought, and the feeling about it, on a leaf too",
+      "s": 90
+     },
+     {
+      "t": "At the end, let the stream fade and notice the room around you",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Pushing leaves to make thoughts go faster",
+     "Only placing \"bad\" thoughts on leaves; pleasant ones go too",
+     "Treating getting carried away as failure; noticing it is the skill",
+     "Arguing with the thought before placing it"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 3,
+      "minutes": 5
+     },
+     "check": "Did you place at least a few thoughts on leaves?"
+    },
+    {
+     "name": "Catching the hook",
+     "goal": {
+      "sessions": 5,
+      "minutes": 8
+     },
+     "check": "Did you notice at least once when a thought carried you off?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "leaves-classic",
+     "title": "Classic Stream",
+     "best": "Start Here",
+     "cue": "Every thought goes on a leaf, at the stream's own pace.",
+     "setup": [
+      "Allow five to ten minutes"
+     ],
+     "movement": [
+      "Picture the stream",
+      "Place each thought on a leaf",
+      "Watch it go",
+      "Come back when you get hooked"
+     ],
+     "mistakes": [
+      "Speeding up the stream"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "leaves-clouds",
+     "title": "Clouds in the Sky",
+     "best": "If Water Feels Hard",
+     "cue": "Put thoughts on clouds and let the wind carry them.",
+     "setup": [
+      "Lie down or lean back if you like"
+     ],
+     "movement": [
+      "Picture a wide sky",
+      "Place each thought on a cloud",
+      "Watch it drift across",
+      "Come back when a cloud pulls you along"
+     ],
+     "mistakes": [
+      "Trying to clear the sky completely"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "leaves-words",
+     "title": "Naming the Thought",
+     "best": "Worry",
+     "cue": "Add \"I am having the thought that...\" before placing it.",
+     "setup": [
+      "Think of a worry you can work with that is not overwhelming"
+     ],
+     "movement": [
+      "Notice the worry as words",
+      "Silently say: \"I am having the thought that...\"",
+      "Place those words on a leaf",
+      "Watch it float away",
+      "Repeat as it comes back"
+     ],
+     "mistakes": [
+      "Choosing your hardest worry first"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    }
+   ]
+  }
+ ],
+ "ladders": {
+  "mind": [
+   "single-tasking",
+   "point-gaze",
+   "safe-place",
+   "mountain-meditation",
+   "lake-meditation",
+   "noting",
+   "leaves-on-a-stream"
+  ]
+ },
+ "glossary": [
+  {
+   "term": "Guided imagery",
+   "cat": "method",
+   "def": "Picturing a scene with all the senses to settle the body and mind. The picture does not need to be clear."
+  },
+  {
+   "term": "Noting",
+   "cat": "mindful",
+   "def": "Giving a soft one-word label to what you notice, such as \"thinking\" or \"hearing\", then letting it go."
+  },
+  {
+   "term": "Defusion",
+   "cat": "mindful",
+   "def": "Seeing a thought as a thought, words passing through the mind, rather than as a fact or an order."
+  },
+  {
+   "term": "Soft gaze",
+   "cat": "cues",
+   "def": "Eyes open and relaxed, resting on a point without staring, blinking whenever you need to."
+  }
+ ],
+ "icons": {
+  "eye": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 50q40-36 80 0q-40 36-80 0z\"/><circle cx=\"50\" cy=\"50\" r=\"11\"/></svg>"
+ },
+ "difficultyOverrides": {
+  "single-tasking-chore": "beg",
+  "single-tasking-work": "int",
+  "single-tasking-meal": "beg",
+  "point-gaze-dot": "beg",
+  "point-gaze-candle": "int",
+  "point-gaze-window": "beg",
+  "safe-place-full": "beg",
+  "safe-place-word": "int",
+  "safe-place-sleep": "beg",
+  "mountain-full": "int",
+  "mountain-short": "beg",
+  "lake-lying": "beg",
+  "lake-bedtime": "beg",
+  "lake-seated": "int",
+  "noting-three": "beg",
+  "noting-thoughts": "int",
+  "noting-walking": "beg",
+  "leaves-classic": "beg",
+  "leaves-clouds": "beg",
+  "leaves-words": "int"
+ }
+}

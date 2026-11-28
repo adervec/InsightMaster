@@ -1,4 +1,4 @@
-// tools/build.mjs — assemble insight-hunter.html from src/ + content/starter.json.
+// tools/build.mjs — assemble insight-hunter.html from src/ + the content/ folder (see CONTENT.md).
 //
 // The output is one self-contained file: the app, plus the starter module inlined. It also
 // looks for a content-pack.js sitting next to it, which ADDS TO the starter (or replaces it, when
@@ -7,7 +7,7 @@
 // deployed copy never 404s looking for one.
 //
 // Run: node tools/build.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
@@ -70,32 +70,98 @@ const exercises = IH_C.exercises || [];
 const subFiltersByMega = IH_C.subFiltersByMega || {};
 const glossary = IH_C.glossary || [];
 const glossaryCategories = IH_C.glossaryCategories || [{ id: 'all', label: 'All' }];
+const LADDERS = IH_C.ladders || {};          // school -> practice ids, first rung first
+const SEATS = IH_C.seats || [];              // the seats and postures compendium
+const MANTRA_BANK = IH_C.mantraBank || { intentions: [], sounds: [] };
+const COURSES = IH_C.courses || [];          // day-by-day programmes
 const HAS_CONTENT = exercises.length > 0;
 `;
 
-/* ---------- load and check the starter module ---------- */
-const starter = JSON.parse(read('content', 'starter.json'));
-for (const key of Object.keys(starter)) {
-  if (key.startsWith('_')) delete starter[key]; // notes to humans don't ship
-}
-const missing = CONTENT_KEYS.filter((k) => starter[k] === undefined);
-if (missing.length) throw new Error('content/starter.json is missing: ' + missing.join(', '));
-if (!starter.exercises.length) throw new Error('content/starter.json has no practices');
-for (const ex of starter.exercises) {
-  const hasSteps = (ex.general && ex.general.movement) || (ex.variations || []).some((v) => v.movement);
-  if (!hasSteps) throw new Error(`practice "${ex.id}" has no atomic steps`);
-  if (!starter.megaLabels[ex.mega]) throw new Error(`practice "${ex.id}" is in unlabelled category "${ex.mega}"`);
-}
-const exIds = new Set(starter.exercises.map((e) => e.id));
-for (const plan of starter.seedPlans) {
-  for (const step of plan.steps) {
-    if (!exIds.has(step.exId)) throw new Error(`plan "${plan.id}" points at unknown practice "${step.exId}"`);
+/* ---------- load, merge and check the content folder ---------- */
+// The same rule a content pack follows: lists join (a later item with the same id replaces an
+// earlier one), lookup tables merge. Order: base, practices/*, then seats, mantras, plans, courses.
+function mergeInto(base, add) {
+  const keyOf = (x) => x && (x.id != null ? 'id:' + x.id : x.term != null ? 'term:' + String(x.term).toLowerCase() : null);
+  for (const [k, b] of Object.entries(add)) {
+    if (k.startsWith('_')) continue; // notes to humans don't ship
+    const a = base[k];
+    if (Array.isArray(a) && Array.isArray(b)) {
+      const seen = new Map();
+      a.concat(b).forEach((x, i) => { const key = keyOf(x) || 'i:' + i; if (seen.has(key)) seen.delete(key); seen.set(key, x); });
+      base[k] = [...seen.values()];
+    } else if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) base[k] = mergeInto({ ...a }, b);
+    else base[k] = b;
   }
+  return base;
 }
+const readJson = (...p) => { try { return JSON.parse(read(...p)); } catch (e) { throw new Error(`content/${p.slice(1).join('/')}: ${e.message}`); } };
+const contentFiles = ['base.json']
+  .concat(readdirSync(join(root, 'content', 'practices')).filter((f) => f.endsWith('.json')).sort().map((f) => 'practices/' + f))
+  .concat(['seats.json', 'mantras.json', 'plans.json', 'courses.json'].filter((f) => existsSync(join(root, 'content', f))));
+const starter = contentFiles.reduce((acc, f) => mergeInto(acc, readJson('content', ...f.split('/'))), {});
+const missing = CONTENT_KEYS.filter((k) => starter[k] === undefined);
+if (missing.length) throw new Error('content/ is missing: ' + missing.join(', '));
+if (!starter.exercises.length) throw new Error('content/ has no practices');
+
+const problems = [];
+const bad = (m) => problems.push(m);
+const exIds = new Set(starter.exercises.map((e) => e.id));
+const seatIds = new Set((starter.seats || []).map((s) => s.id));
+const NEEDS = ['calm', 'focus', 'sleep', 'kind', 'energy', 'reset'];
+const stepOk = (s) => typeof s === 'string' ? s.length > 0 : s && typeof s.t === 'string' && s.t && (s.s == null || (Number.isFinite(s.s) && s.s > 0));
+const pacerOk = (p) => Array.isArray(p) && p.length === 4 && p.every((n) => Number.isFinite(n) && n >= 0 && n <= 20) && p[0] > 0 && p[2] > 0;
+const ids = new Set();
+for (const ex of starter.exercises) {
+  const where = `practice "${ex.id}"`;
+  if (ids.has(ex.id)) bad(`${where} is defined twice`); ids.add(ex.id);
+  if (!/^[a-z0-9-]+$/.test(ex.id)) bad(`${where}: ids are kebab-case`);
+  const hasSteps = (ex.general && ex.general.movement) || (ex.variations || []).some((v) => v.movement);
+  if (!hasSteps) bad(`${where} has no atomic steps`);
+  if (!starter.megaLabels[ex.mega]) bad(`${where} is in unlabelled school "${ex.mega}"`);
+  if (!starter.icons[ex.icon]) bad(`${where} uses missing icon "${ex.icon}"`);
+  for (const list of [ex.general && ex.general.movement, ...(ex.variations || []).map((v) => v.movement)]) {
+    if (list && !list.every(stepOk)) bad(`${where}: a step must be text or { t, s } with s in seconds`);
+  }
+  if (ex.pacer && !pacerOk(ex.pacer)) bad(`${where}: pacer is [in, hold, out, hold] seconds`);
+  (ex.variations || []).forEach((v) => { if (v.pacer && !pacerOk(v.pacer)) bad(`${where}/${v.id}: pacer is [in, hold, out, hold] seconds`); });
+  for (const m of [ex.stepMode, ...(ex.variations || []).map((v) => v.stepMode)]) if (m && m !== 'cycle' && m !== 'scale') bad(`${where}: stepMode is "cycle" or "scale"`);
+  (ex.needs || []).forEach((n) => { if (!NEEDS.includes(n)) bad(`${where}: unknown need "${n}" (use ${NEEDS.join(', ')})`); });
+  (ex.seats || []).forEach((s) => { if (seatIds.size && !seatIds.has(s)) bad(`${where}: unknown seat "${s}"`); });
+  (ex.stages || []).forEach((st, i) => {
+    if (!st || !st.name || !st.goal || !(st.goal.sessions >= 1) || !(st.goal.minutes >= 1)) bad(`${where}: stage ${i + 1} needs a name and a goal { sessions, minutes }`);
+  });
+}
+for (const [school, list] of Object.entries(starter.ladders || {})) {
+  if (!starter.megaLabels[school]) bad(`ladder for unknown school "${school}"`);
+  list.forEach((id) => { if (!exIds.has(id)) bad(`ladder "${school}" names unknown practice "${id}"`); });
+}
+for (const s of starter.seats || []) {
+  if (!s.id || !s.title || !Array.isArray(s.enter) || !s.enter.length || !Array.isArray(s.exit) || !s.exit.length) bad(`seat "${s.id}" needs a title, enter and exit steps`);
+  if (s.requires && !seatIds.has(s.requires.seat)) bad(`seat "${s.id}" requires unknown seat "${s.requires.seat}"`);
+  (s.prep || []).forEach((p) => { if (p.exId && !exIds.has(p.exId)) bad(`seat "${s.id}" preps with unknown practice "${p.exId}"`); });
+}
+const checkSteps = (where, steps) => steps.forEach((step) => {
+  if (!exIds.has(step.exId)) bad(`${where} points at unknown practice "${step.exId}"`);
+  else if (step.varId && !(starter.exercises.find((e) => e.id === step.exId).variations || []).some((v) => v.id === step.varId)) bad(`${where} points at unknown variation "${step.exId}/${step.varId}"`);
+  if (!(step.min >= 1)) bad(`${where} has a step without minutes`);
+});
+for (const plan of starter.seedPlans) checkSteps(`plan "${plan.id}"`, plan.steps);
+for (const c of starter.courses || []) (c.days || []).forEach((d, i) => checkSteps(`course "${c.id}" day ${i + 1}`, d.steps || []));
+for (const it of (starter.mantraBank && starter.mantraBank.intentions) || []) {
+  if (!it.id || !it.label || !(it.words || []).length) bad(`mantra intention "${it.id}" needs an id, a label and words`);
+}
+if (problems.length) throw new Error('content problems:\n  ' + problems.join('\n  '));
+
+// The library's "guide order": schools in their declared order, and each school's practices up its ladder.
+const schoolRank = Object.keys(starter.megaLabels);
+const rungRank = (ex) => { const l = (starter.ladders || {})[ex.mega] || []; const i = l.indexOf(ex.id); return i < 0 ? 1e6 : i; };
+starter.exercises = starter.exercises.map((ex, i) => [ex, i])
+  .sort((x, y) => (schoolRank.indexOf(x[0].mega) - schoolRank.indexOf(y[0].mega)) || (rungRank(x[0]) - rungRank(y[0])) || (x[1] - y[1]))
+  .map((p) => p[0]);
 
 /* ---------- assemble ---------- */
 const shell = read('src', 'shell.html');
-const app = ['avatar.js', 'sync.js', 'app.js'].map((f) => read('src', f)).join('\n');
+const app = ['avatar.js', 'sync.js', 'guide.js', 'seats.js', 'mantra.js', 'progress.js', 'app.js'].map((f) => read('src', f)).join('\n');
 const content = `<script>window.IH_STARTER = window.IH_CONTENT = ${JSON.stringify(starter)};</script>
 <script src="content-pack.js" onerror="window.IH_PACK_MISSING=1"></script>`;
 
@@ -104,8 +170,9 @@ const html = shell
   .replace('<!--DATA-->', () => BINDINGS + '\n' + read('src', 'render-helpers.js'))
   .replace('<!--APP-->', () => app);
 
+if (process.argv.includes('--dry')) { console.log('content ok (dry run, nothing written)'); process.exit(0); } // validate only
 writeFileSync(join(root, 'insight-hunter.html'), html);
 console.log(`wrote insight-hunter.html (${(html.length / 1024).toFixed(0)} KB) — `
   + `${starter.exercises.length} practice(s), `
   + `${starter.exercises.reduce((n, e) => n + (e.variations || []).length, 0)} variations, `
-  + `${starter.glossary.length} glossary terms`);
+  + `${starter.glossary.length} glossary terms, ${(starter.seats || []).length} seats, ${(starter.courses || []).length} courses`);

@@ -76,12 +76,13 @@ test('timer runs and logs on Done', async ({ page }) => {
   await expect(page.locator('.timer-wrap')).toBeVisible();
   await expect(page.locator('#t-count')).toBeVisible();
   await page.click('#t-done');
+  await page.click('#as-skip'); // the after-sit check-in
   await page.click('.tab[data-tab="practice"]');
   await expect(page.locator('.entry-row')).toHaveCount(1);
 });
 
 test('no horizontal overflow on any tab (phone + desktop)', async ({ page }) => {
-  for (const tab of ['practice', 'library', 'plans', 'history', 'stats', 'settings']) {
+  for (const tab of ['practice', 'library', 'path', 'plans', 'history', 'stats', 'settings']) {
     await page.click(`.tab[data-tab="${tab}"]`);
     const over = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -340,7 +341,7 @@ test('plan steps reorder both ways', async ({ page }) => {
 test('cloud sync: nothing reaches Google until you turn it on, and it is off by default', async ({ page }) => {
   const googleHits = [];
   page.on('request', (r) => { if (/google|gstatic/.test(new URL(r.url()).hostname || '')) googleHits.push(r.url()); });
-  for (const tab of ['practice', 'library', 'plans', 'history', 'stats', 'settings']) {
+  for (const tab of ['practice', 'library', 'path', 'plans', 'history', 'stats', 'settings']) {
     await page.click(`.tab[data-tab="${tab}"]`);
   }
   await expect(page.locator('.card', { hasText: 'Cloud sync' })).toBeVisible();
@@ -472,6 +473,7 @@ test('an open-ended sit counts up, survives a reload, and logs the time actually
   await page.click('#dlg-ov .btn.primary');
   await expect(page.locator('#t-count')).toContainText('7:0');
   await page.click('#t-done');
+  await page.click('#as-skip');
   await page.click('.tab[data-tab="practice"]');
   await expect(page.locator('.e-min-edit')).toHaveValue('7');
 });
@@ -630,4 +632,179 @@ test('house themes: picking Light repaints the app, and the choice sticks', asyn
   expect(lum(await bg())).toBeGreaterThan(lum(dark)); // light really is lighter
   await page.reload();
   await expect.poll(bg).not.toBe(dark);
+});
+
+/* ---------- guided timer: timed steps, the breath pacer, voice and background sound ---------- */
+const startPractice = async (page, query) => {
+  await page.click('.tab[data-tab="library"]');
+  await page.fill('#search', query);
+  await page.locator('.exercise-header').first().click();
+  await page.locator('.exercise.open > .exercise-body > .ex-actions .btn.accent').first().click();
+  await page.click('#ls-timer');
+  await expect(page.locator('.timer-wrap')).toBeVisible();
+};
+
+test('a cycle practice repeats its steps at their exact seconds, and the pacer follows the breath', async ({ page }) => {
+  await startPractice(page, 'box breathing');
+  await expect(page.locator('#t-pacer')).toBeVisible();
+  const jump = (sec) => page.evaluate((s) => { T.endTs = Date.now() + T.durMs - s * 1000; }, sec);
+  await jump(9); // 0-4 in, 4-8 hold, 8-12 out
+  await expect(page.locator('#t-cue')).toContainText('Step 3 of 4');
+  await expect(page.locator('#t-pacer-word')).toHaveText('Breathe out');
+  await expect(page.locator('#t-pacer-dot')).not.toHaveClass(/big/);
+  await jump(17); // the second round starts over
+  await expect(page.locator('#t-cue')).toContainText('Step 1 of 4');
+  await expect(page.locator('#t-pacer-word')).toHaveText('Breathe in');
+  await expect(page.locator('#t-pacer-dot')).toHaveClass(/big/);
+  await page.click('#t-cancel');
+});
+
+test('scaled steps share the sit in proportion to their seconds', async ({ page }) => {
+  const at = await page.evaluate(() => {
+    const keep = T;
+    T = { steps: ['a', 'b', 'c'], meta: { weights: [10, 20, null], mode: 'scale' } }; // the unweighted step gets the average, 15
+    const r = [0.2, 0.5, 0.9].map((f) => cueIndexAt(f * 60000, 60000));
+    T = keep;
+    return r;
+  });
+  expect(at).toEqual([0, 1, 2]);
+});
+
+test('guidance settings persist, and background sound plays only while the timer runs', async ({ page }) => {
+  await page.click('.tab[data-tab="settings"]');
+  await page.selectOption('#set-ambient', 'rain');
+  await page.reload();
+  await page.click('.tab[data-tab="settings"]');
+  await expect(page.locator('#set-ambient')).toHaveValue('rain');
+  await startPractice(page, 'sitting');
+  expect(await page.evaluate(() => !!_amb)).toBe(true);
+  await page.click('#t-pause');
+  expect(await page.evaluate(() => !!_amb)).toBe(false);
+  await page.click('#t-pause');
+  expect(await page.evaluate(() => !!_amb)).toBe(true);
+  await page.click('#t-cancel');
+  expect(await page.evaluate(() => !!_amb)).toBe(false);
+});
+
+/* ---------- the library's new views, progression, check-ins, mantras and courses ---------- */
+// put made-up sits straight into the log (test data, standard 26), then redraw
+const seed = (page, sessions) => page.evaluate((ss) => {
+  ss.forEach((s, i) => state.sessions.push({ id: 'seed' + i + '-' + Date.now() + '-' + state.sessions.length, date: s.date, startedAt: 0, endedAt: 1, notes: '',
+    entries: s.entries.map((e, j) => ({ id: 'se' + i + '-' + j + '-' + state.sessions.length, varId: null, ...e })) }));
+  sortSessions(); saveState(); renderAll(); renderLibrary();
+}, sessions);
+
+test('"I want to…" filters the library by need and by length', async ({ page }) => {
+  await page.click('.tab[data-tab="library"]');
+  const all = await page.locator('#exercises .exercise').count();
+  await page.click('#need-row [data-need="sleep"]');
+  const sleep = await page.locator('#exercises .exercise').count();
+  expect(sleep).toBeGreaterThan(0);
+  expect(sleep).toBeLessThan(all);
+  const needs = await page.evaluate(() => [...document.querySelectorAll('#exercises .exercise')].map((el) => EX_BY_ID[el.dataset.id].needs));
+  expect(needs.every((n) => n.includes('sleep'))).toBe(true);
+  await page.selectOption('#need-len', '3');
+  const short = await page.evaluate(() => [...document.querySelectorAll('#exercises .exercise')].map((el) => suggestedMin(EX_BY_ID[el.dataset.id], (EX_BY_ID[el.dataset.id].variations || [])[0])));
+  expect(short.every((m) => m <= 3)).toBe(true);
+});
+
+test('seats: the compendium opens, and the ladder suggests a seat only after pain-free sits below it', async ({ page }) => {
+  await page.click('.tab[data-tab="library"]');
+  await page.click('#lib-mode [data-m="seats"]');
+  await expect(page.locator('.seat-card')).toHaveCount(12);
+  await page.locator('.seat-card', { hasText: 'Full Lotus' }).click();
+  await expect(page.locator('#seat-ov')).toContainText('Getting in');
+  await expect(page.locator('#seat-ov')).toContainText('🔒');
+  await page.click('#seat-close');
+  const ready = () => page.evaluate(() => seatStatus(SEAT_BY_ID['kneeling-bench']).ready);
+  expect(await ready()).toBe(false);
+  const sit = (comfort) => ({ date: '2026-03-01', entries: [{ exId: 'sitting-meditation', min: 10, seat: 'chair', comfort: comfort }] });
+  await seed(page, [sit('ok'), sit('ok'), sit('ache')]);
+  expect(await ready()).toBe(false); // only "comfortable" counts as pain-free
+  await seed(page, [sit('ok')]);
+  expect(await ready()).toBe(true);
+  await seed(page, [sit('pain')]);
+  expect(await ready()).toBe(false); // a recent painful sit holds it back
+});
+
+test('stages: qualifying sits fill the goal, a "no" to the check does not count, and moving up is your choice', async ({ page }) => {
+  const st = () => page.evaluate(() => { const s = stageStatus('box-breathing'); return [s.idx, s.done, s.ready]; });
+  await seed(page, [1, 2, 3, 4].map((d) => ({ date: '2026-04-0' + d, entries: [{ exId: 'box-breathing', min: 3, check: true }] })));
+  await seed(page, [{ date: '2026-04-05', entries: [{ exId: 'box-breathing', min: 3, check: false }] }]);
+  expect(await st()).toEqual([0, 4, false]);
+  await seed(page, [{ date: '2026-04-06', entries: [{ exId: 'box-breathing', min: 4, check: true }] }]);
+  expect(await st()).toEqual([0, 5, true]);
+  await page.evaluate(() => openRecipe('box-breathing'));
+  await page.locator('#rc-ov .stage-line button').click();
+  expect(await st()).toEqual([1, 0, false]); // the new stage counts from today
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('insight_hunter_v1')).progress['box-breathing']);
+  expect(stored.stage).toBe(1);
+});
+
+test('after the sit: feel, the seat and the reflection are asked once, and saved', async ({ page }) => {
+  await page.click('.tab[data-tab="library"]');
+  await page.fill('#search', 'sitting meditation');
+  await page.locator('.exercise[data-id="sitting-meditation"] .exercise-header').click();
+  await page.locator('.exercise[data-id="sitting-meditation"] > .exercise-body > .ex-actions .btn.accent').first().click();
+  await page.selectOption('#ls-seat', 'chair');
+  await page.locator('#ls-mood .feel').nth(1).click();
+  await page.click('#ls-timer');
+  await page.click('#t-done');
+  const sheet = page.locator('#as-ov');
+  await expect(sheet).toContainText('How do you feel now?');
+  await expect(sheet).toContainText('How did Chair feel?');
+  await expect(sheet).toContainText('Where did your mind go');
+  await sheet.locator('.as-feel').nth(4).click();
+  await sheet.locator('.as-seat[data-v="ok"]').click();
+  await sheet.locator('.as-prompt').fill('Mostly to lunch.');
+  await page.click('#as-done');
+  const s = await page.evaluate(() => ({ feel: active.feel, before: active.moodBefore, notes: active.notes, e: active.entries[0] }));
+  expect([s.feel, s.before]).toEqual([5, 2]);
+  expect(s.e.seat).toBe('chair');
+  expect(s.e.comfort).toBe('ok');
+  expect(s.notes).toContain('Mostly to lunch.');
+});
+
+test('mantras: pick an intention and a style, save one, and sit with it', async ({ page }) => {
+  await page.click('.tab[data-tab="library"]');
+  await page.click('#lib-mode [data-m="mantras"]');
+  await expect(page.locator('.mantra-day')).not.toBeEmpty();
+  await page.click('#m-intent [data-v="courage"]');
+  await page.click('#m-style [data-v="pairs"]');
+  await expect(page.locator('#m-now')).toContainText(' / ');
+  await page.fill('#m-own', 'Here, now');
+  await page.click('#m-save');
+  await expect(page.locator('.card', { hasText: 'Saved' })).toContainText('Here, now');
+  await page.click('#m-use');
+  await expect(page.locator('.timer-mantra')).toContainText('Here, now');
+  await page.click('#t-cancel');
+});
+
+test('courses: one day a calendar day, and the Path tab shows levels and ladders', async ({ page }) => {
+  await page.click('.tab[data-tab="path"]');
+  await expect(page.locator('.path-hero')).toContainText('Overall level');
+  await expect(page.locator('.school-card').first()).toContainText('Level 1');
+  await page.locator('.course-row').first().locator('.btn.accent').click();
+  await expect(page.locator('.timer-step-label')).toContainText('day 1');
+  await page.evaluate(() => { while (T && T.idx < T.queue.length - 1) skipStep(); stepDone(false); });
+  if (await page.locator('#as-skip').count()) await page.click('#as-skip');
+  expect(await page.evaluate(() => courseState(COURSES[0].id).day)).toBe(1);
+  await page.click('.tab[data-tab="path"]');
+  await expect(page.locator('.course-row').first()).toContainText('unlocks tomorrow');
+  await seed(page, [{ date: '2026-05-01', entries: [{ exId: 'box-breathing', min: 300 }] }]);
+  await page.click('.tab[data-tab="path"]');
+  await expect(page.locator('.school-card', { hasText: 'Calming breath' })).not.toContainText('Level 1');
+});
+
+test('no sideways scroll in the new views and sheets (phone + desktop)', async ({ page }) => {
+  const wide = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  await page.click('.tab[data-tab="library"]');
+  for (const m of ['seats', 'mantras', 'practices']) { await page.click(`#lib-mode [data-m="${m}"]`); expect(await wide(), m).toBe(false); }
+  await page.click('#lib-mode [data-m="seats"]');
+  await page.locator('.seat-card').filter({ has: page.locator('.seat-title', { hasText: /^Half Lotus$/ }) }).click();
+  expect(await wide(), 'seat sheet').toBe(false);
+  await page.click('#seat-close');
+  await page.click('#lib-mode [data-m="practices"]');
+  await page.click('.tab[data-tab="path"]');
+  expect(await wide(), 'path').toBe(false);
 });
