@@ -1006,17 +1006,616 @@
      }
     }
    ]
+  },
+  {
+   "id": "five-senses-pause",
+   "title": "Five Senses Pause",
+   "tag": "In the moment • Grounding",
+   "mega": "moment",
+   "icon": "eye",
+   "keywords": "five senses pause quick grounding see hear touch smell taste notice present moment short",
+   "quickCue": "Notice one thing for each sense: something you see, hear, feel, smell and taste. A quicker cousin of 5-4-3-2-1.",
+   "source": "A short grounding exercise used in mindfulness and stress-management courses",
+   "needs": [
+    "reset",
+    "calm",
+    "focus"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "walking"
+   ],
+   "general": {
+    "setup": [
+     "Stay where you are; this works with the eyes open",
+     "Let the shoulders drop and take one easy breath"
+    ],
+    "movement": [
+     {
+      "t": "Notice one thing you can see, and look at it closely",
+      "s": 15
+     },
+     {
+      "t": "Notice one thing you can hear, near or far",
+      "s": 15
+     },
+     {
+      "t": "Notice one thing you can feel: your feet, the chair, the air",
+      "s": 15
+     },
+     {
+      "t": "Notice one thing you can smell, even if it is faint",
+      "s": 15
+     },
+     {
+      "t": "Notice one thing you can taste, or simply the inside of your mouth",
+      "s": 15
+     },
+     {
+      "t": "Take one slow breath and carry on",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Listing things quickly without really noticing them",
+     "Worrying when there is no smell or taste; noticing \"nothing\" counts",
+     "Closing the eyes while walking"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One round",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you find something for every sense?"
+    },
+    {
+     "name": "Three a day",
+     "goal": {
+      "sessions": 10,
+      "minutes": 1
+     }
+    },
+    {
+     "name": "Slow round",
+     "goal": {
+      "sessions": 5,
+      "minutes": 2
+     },
+     "check": "Did you stay with each sense for a few breaths?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "senses-quick",
+     "title": "Quick Round",
+     "best": "Start Here",
+     "cue": "One of each, about a minute.",
+     "setup": [
+      "Stay where you are"
+     ],
+     "movement": [
+      "See one thing",
+      "Hear one thing",
+      "Feel one thing",
+      "Smell one thing",
+      "Taste one thing"
+     ],
+     "mistakes": [
+      "Rushing through the list"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    },
+    {
+     "id": "senses-slow",
+     "title": "Slow Round",
+     "best": "Going Deeper",
+     "cue": "A few breaths with each sense.",
+     "setup": [
+      "Sit somewhere you can rest for two minutes"
+     ],
+     "movement": [
+      "Rest your eyes on one thing for three breaths",
+      "Listen to one sound for three breaths",
+      "Feel one contact point for three breaths",
+      "Notice any smell for three breaths",
+      "Notice the taste in your mouth for three breaths"
+     ],
+     "mistakes": [
+      "Thinking about the things instead of sensing them"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "senses-outdoors",
+     "title": "Outdoors",
+     "best": "On a Walk",
+     "cue": "Five senses while walking, eyes open.",
+     "setup": [
+      "Walk at an easy pace somewhere safe",
+      "Keep your eyes open and watch where you are going"
+     ],
+     "movement": [
+      "See one thing in the distance",
+      "Hear one outdoor sound",
+      "Feel the air on your skin",
+      "Notice one smell",
+      "Notice your breath and the taste of the air"
+     ],
+     "mistakes": [
+      "Stopping in the way of other people"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hand-on-heart",
+   "title": "Hand on Heart",
+   "tag": "In the moment • Self-soothing",
+   "mega": "moment",
+   "icon": "meditation",
+   "keywords": "hand on heart chest cheek self soothing touch comfort kindness three breaths calm",
+   "quickCue": "Rest a hand on your chest, or on your cheek, feel its warmth and take three slow breaths. A simple, kind gesture to settle yourself.",
+   "source": "A self-soothing gesture taught in self-compassion courses",
+   "needs": [
+    "calm",
+    "kind",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "lying"
+   ],
+   "prompt": "What did the touch feel like, and did anything soften?",
+   "general": {
+    "setup": [
+     "Sit, stand or lie down",
+     "Close the eyes if you like, or lower your gaze"
+    ],
+    "movement": [
+     {
+      "t": "Rest one hand gently on the middle of your chest",
+      "s": 10
+     },
+     {
+      "t": "Feel the warmth and light pressure of the hand",
+      "s": 15
+     },
+     {
+      "t": "Take a slow breath in and a long, easy breath out",
+      "s": 10
+     },
+     {
+      "t": "Feel the chest rise and fall under your hand",
+      "s": 10
+     },
+     {
+      "t": "Take a second slow breath",
+      "s": 10
+     },
+     {
+      "t": "Take a third slow breath, letting the shoulders soften",
+      "s": 10
+     },
+     {
+      "t": "If you like, say something kind to yourself: \"this is hard, and I am here\"",
+      "s": 15
+     },
+     {
+      "t": "Rest a moment, then let the hand go",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Pressing hard instead of resting the hand",
+     "Expecting a big change; a small softening is enough",
+     "Forcing kind words that feel false; the touch alone is fine"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Three breaths",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you take three slow breaths with your hand resting?"
+    },
+    {
+     "name": "With kind words",
+     "goal": {
+      "sessions": 5,
+      "minutes": 2
+     },
+     "check": "Did you offer yourself a kind phrase?"
+    },
+    {
+     "name": "When it is hard",
+     "goal": {
+      "sessions": 5,
+      "minutes": 2
+     },
+     "check": "Did you use it in a difficult moment?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "hand-heart-chest",
+     "title": "Hand on Chest",
+     "best": "Start Here",
+     "cue": "One hand, three breaths.",
+     "setup": [
+      "Sit or stand comfortably"
+     ],
+     "movement": [
+      "Rest one hand on the chest",
+      "Feel its warmth",
+      "Breathe slowly three times",
+      "Let the hand go"
+     ],
+     "mistakes": [
+      "Holding the breath"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    },
+    {
+     "id": "hand-heart-cheek",
+     "title": "Hand on Cheek",
+     "best": "Discreet",
+     "cue": "Rest your cheek in your palm.",
+     "setup": [
+      "Use this at a desk where a hand on the chest feels too visible"
+     ],
+     "movement": [
+      "Rest your cheek gently in one palm",
+      "Feel the warmth of the hand",
+      "Breathe slowly three times",
+      "Lift the head and carry on"
+     ],
+     "mistakes": [
+      "Leaning the full weight of the head on the hand"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    },
+    {
+     "id": "hand-heart-both",
+     "title": "Both Hands",
+     "best": "Going Deeper",
+     "cue": "One hand on the chest, one on the belly.",
+     "setup": [
+      "Sit back or lie down"
+     ],
+     "movement": [
+      "Rest one hand on the chest and one on the belly",
+      "Feel both hands rise and fall",
+      "Breathe slowly for a few breaths",
+      "Offer yourself a kind phrase",
+      "Rest in the warmth",
+      "Let the hands go slowly"
+     ],
+     "mistakes": [
+      "Trying to breathe into one hand only"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-hand-washing",
+   "title": "Mindful Hand-Washing",
+   "tag": "In the moment • Daily life",
+   "mega": "moment",
+   "icon": "clock",
+   "keywords": "mindful hand washing hands water soap sink reset daily routine senses pause bathroom kitchen",
+   "quickCue": "Next time you wash your hands, give it your full attention: the temperature of the water, the slip of the soap, the movement of the fingers, the towel.",
+   "source": "An everyday mindfulness exercise used in workplace and stress-management courses",
+   "needs": [
+    "reset",
+    "calm"
+   ],
+   "seats": [
+    "standing"
+   ],
+   "general": {
+    "setup": [
+     "Use any ordinary hand-wash as your cue",
+     "Stand at the sink with both feet on the floor"
+    ],
+    "movement": [
+     {
+      "t": "Turn on the tap and feel the temperature of the water",
+      "s": 5
+     },
+     {
+      "t": "Notice the sound of the water",
+      "s": 4
+     },
+     {
+      "t": "Feel the soap: its smell and how it slides",
+      "s": 5
+     },
+     {
+      "t": "Rub the palms, backs of the hands and between the fingers, slowly",
+      "s": 10
+     },
+     {
+      "t": "Notice the sensations in each part of the hands",
+      "s": 8
+     },
+     {
+      "t": "Rinse, feeling the water carry the soap away",
+      "s": 5
+     },
+     {
+      "t": "Dry the hands and feel the texture of the towel",
+      "s": 5
+     },
+     {
+      "t": "Take one breath before you walk away",
+      "s": 4
+     }
+    ],
+    "mistakes": [
+     "Planning the next task while you wash",
+     "Making it so slow it holds up others at the sink",
+     "Only doing it once; the point is to use a daily cue"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Once a day",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you notice the water, the soap and the towel?"
+    },
+    {
+     "name": "Every wash for a day",
+     "goal": {
+      "sessions": 10,
+      "minutes": 1
+     }
+    },
+    {
+     "name": "Washing up",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you stay with the sensations through the whole task?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "hand-washing-classic",
+     "title": "One Hand-Wash",
+     "best": "Start Here",
+     "cue": "Water, soap, towel, breath.",
+     "setup": [
+      "Stand at the sink"
+     ],
+     "movement": [
+      "Feel the water",
+      "Feel and smell the soap",
+      "Rub the hands slowly",
+      "Rinse and dry",
+      "Take one breath"
+     ],
+     "mistakes": [
+      "Checking the phone at the sink"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    },
+    {
+     "id": "hand-washing-dishes",
+     "title": "Washing Up",
+     "best": "Daily Life",
+     "cue": "The whole sink of dishes, one at a time.",
+     "setup": [
+      "Fill the sink with warm water",
+      "Turn off the radio or podcast"
+     ],
+     "movement": [
+      "Feel the warmth of the water",
+      "Wash one dish with full attention",
+      "Notice its weight and shape",
+      "Rinse it and set it down",
+      "Move to the next dish",
+      "When the mind wanders, return to the hands"
+     ],
+     "mistakes": [
+      "Rushing to get it over with"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "waiting-moment",
+   "title": "Waiting Moment",
+   "tag": "In the moment • Daily life",
+   "mega": "moment",
+   "icon": "clock",
+   "keywords": "waiting queue line kettle loading screen traffic lights pause breathing patience daily cue boredom",
+   "quickCue": "Turn the small waits of the day, a queue, a kettle boiling, a loading screen, into a breathing pause: feel your feet, breathe slowly, notice what is around you.",
+   "source": "An everyday mindfulness exercise used in workplace and stress-management courses",
+   "caution": "Never close your eyes while driving, cycling or crossing the road. In traffic, keep your attention on the road: this practice is for safe waits only, with the eyes open.",
+   "needs": [
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "standing",
+    "chair"
+   ],
+   "general": {
+    "setup": [
+     "Use any wait as your cue: a queue, the kettle, a lift, a loading screen",
+     "Keep your eyes open and stay aware of where you are"
+    ],
+    "movement": [
+     {
+      "t": "Notice that you are waiting, and the urge to fill the gap",
+      "s": 10
+     },
+     {
+      "t": "Feel your feet on the ground",
+      "s": 10
+     },
+     {
+      "t": "Take a slow breath in and a longer breath out",
+      "s": 10
+     },
+     {
+      "t": "Let the shoulders and jaw soften",
+      "s": 10
+     },
+     {
+      "t": "Notice one thing you can see and one thing you can hear",
+      "s": 15
+     },
+     {
+      "t": "Keep breathing slowly until the wait is over",
+      "s": 20
+     },
+     {
+      "t": "When the wait ends, carry on with one more easy breath",
+      "s": 5
+     }
+    ],
+    "mistakes": [
+     "Reaching for the phone the moment you have to wait",
+     "Closing the eyes in a public place or near traffic",
+     "Getting annoyed when the wait ends early; any pause counts"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One wait a day",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you wait without reaching for your phone?"
+    },
+    {
+     "name": "Three waits a day",
+     "goal": {
+      "sessions": 10,
+      "minutes": 1
+     }
+    },
+    {
+     "name": "A long wait",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you stay with your breath and senses through a longer wait?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "waiting-kettle",
+     "title": "The Kettle",
+     "best": "Start Here",
+     "cue": "Breathe until it boils.",
+     "setup": [
+      "Switch on the kettle and stand nearby"
+     ],
+     "movement": [
+      "Feel your feet",
+      "Breathe slowly",
+      "Listen to the kettle",
+      "Notice the steam and the click"
+     ],
+     "mistakes": [
+      "Wandering off to do something else"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "waiting-queue",
+     "title": "In a Queue",
+     "best": "Out and About",
+     "cue": "Eyes open, feet down, breathe.",
+     "setup": [
+      "Stand in the queue with your eyes open"
+     ],
+     "movement": [
+      "Feel your weight in both feet",
+      "Breathe out a little longer than you breathe in",
+      "Notice the sounds around you",
+      "Notice any impatience and let it be",
+      "Move forward when the queue moves"
+     ],
+     "mistakes": [
+      "Losing track of the queue"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "waiting-screen",
+     "title": "Loading Screen",
+     "best": "At Work",
+     "cue": "One breath while it loads.",
+     "setup": [
+      "Use a loading screen, an upload or a slow app as the cue"
+     ],
+     "movement": [
+      "Take your hands off the keyboard or phone",
+      "Feel your back against the chair",
+      "Breathe slowly until it loads"
+     ],
+     "mistakes": [
+      "Opening another tab instead"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
   }
  ],
  "ladders": {
   "moment": [
    "one-minute-reset",
+   "five-senses-pause",
    "grounding-54321",
    "stop-practice",
+   "mindful-hand-washing",
    "butterfly-hug",
+   "hand-on-heart",
    "three-minute-breathing-space",
    "before-a-meeting",
-   "mindful-listening"
+   "mindful-listening",
+   "waiting-moment"
   ]
  },
  "glossary": [
@@ -1039,6 +1638,16 @@
    "term": "Self-soothing",
    "cat": "mindful",
    "def": "Simple ways to comfort yourself when upset, such as slow breathing or gentle touch."
+  },
+  {
+   "term": "Everyday cue",
+   "cat": "method",
+   "def": "An ordinary moment, such as washing your hands or waiting for the kettle, used as a reminder to pause and be present."
+  },
+  {
+   "term": "Five senses",
+   "cat": "mindful",
+   "def": "Sight, hearing, touch, smell and taste: quick ways back to the present moment."
   }
  ],
  "icons": {
@@ -1062,6 +1671,17 @@
   "meeting-after": "beg",
   "listening-sounds": "beg",
   "listening-conversation": "int",
-  "listening-music": "beg"
+  "listening-music": "beg",
+  "senses-quick": "beg",
+  "senses-slow": "beg",
+  "senses-outdoors": "beg",
+  "hand-heart-chest": "beg",
+  "hand-heart-cheek": "beg",
+  "hand-heart-both": "int",
+  "hand-washing-classic": "beg",
+  "hand-washing-dishes": "beg",
+  "waiting-kettle": "beg",
+  "waiting-queue": "beg",
+  "waiting-screen": "beg"
  }
 }

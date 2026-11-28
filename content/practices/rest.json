@@ -591,6 +591,1230 @@
     { "name": "Two weeks", "goal": { "sessions": 10, "minutes": 5 }, "check": "Did you take the step you chose last time?" },
     { "name": "Living by them", "goal": { "sessions": 20, "minutes": 10 } }
    ]
+  },
+  {
+   "id": "screen-free-wind-down",
+   "title": "Screen-Free Wind-Down",
+   "tag": "Sleep and reflection • Wind-down",
+   "mega": "rest",
+   "icon": "moon",
+   "keywords": "screen free wind down evening routine phone off bedtime sleep hygiene no screens lights low",
+   "quickCue": "For the last 20 to 30 minutes before bed, put screens away, lower the lights and do a few calm, unhurried things in the same order each night.",
+   "source": "Used in sleep and stress-management courses",
+   "needs": [
+    "sleep",
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "supported-recline",
+    "lying"
+   ],
+   "prompt": "What did you do instead of a screen, and how did getting into bed feel?",
+   "general": {
+    "setup": [
+     "Pick a time each evening when the wind-down starts, 20 to 30 minutes before you want to be asleep",
+     "Set a quiet reminder on your phone for that time",
+     "Choose a spot to charge the phone outside the bedroom, or across the room",
+     "Have something calm ready that needs no screen: a paper book, a notebook, a puzzle"
+    ],
+    "movement": [
+     {
+      "t": "When the reminder goes, finish what you are doing on screen and say goodnight to it",
+      "s": 60
+     },
+     {
+      "t": "Put the phone on charge in its spot and turn off the television and laptop",
+      "s": 60
+     },
+     {
+      "t": "Dim the lights in the rooms you are using",
+      "s": 60
+     },
+     {
+      "t": "Do one small job that makes tomorrow easier, such as laying out clothes",
+      "s": 180
+     },
+     {
+      "t": "Wash, brush your teeth and change for bed, slowly",
+      "s": 300
+     },
+     {
+      "t": "Spend the rest of the time on your calm activity: reading, writing, gentle stretching",
+      "s": 600
+     },
+     {
+      "t": "Get into bed, turn off the last light and take three slow out-breaths",
+      "s": 60
+     }
+    ],
+    "mistakes": [
+     "Taking the phone to bed 'just for the alarm'. Use a simple alarm clock if you can",
+     "Swapping the phone for a tablet or e-reader with a bright screen",
+     "Filling the time with chores that wake you up, like paying bills",
+     "Giving up after one late night. Pick it up again the next evening"
+    ]
+   },
+   "variations": [
+    {
+     "id": "sfw-twenty",
+     "title": "Twenty-Minute Routine",
+     "best": "Start Here",
+     "cue": "Screens off, lights low, three calm steps, then bed.",
+     "setup": [
+      "Set a reminder 20 minutes before your bedtime"
+     ],
+     "movement": [
+      {
+       "t": "Put every screen away",
+       "s": 60
+      },
+      {
+       "t": "Dim the lights",
+       "s": 60
+      },
+      {
+       "t": "Get ready for bed slowly",
+       "s": 360
+      },
+      {
+       "t": "Read or write something on paper",
+       "s": 600
+      },
+      {
+       "t": "Lights out and three slow out-breaths",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Checking the phone 'one last time' on the way to bed"
+     ],
+     "programming": {
+      "Time": "20 min",
+      "Frequency": "Nightly",
+      "When": "Before bed"
+     },
+     "tip": "Keep the steps in the same order every night; the order itself becomes a signal that sleep is coming."
+    },
+    {
+     "id": "sfw-thirty",
+     "title": "Half-Hour Wind-Down",
+     "best": "Busy Minds",
+     "cue": "A longer routine with a few minutes of writing and stretching.",
+     "setup": [
+      "Set a reminder 30 minutes before your bedtime",
+      "Keep a notebook by the bed"
+     ],
+     "movement": [
+      {
+       "t": "Put every screen away and dim the lights",
+       "s": 120
+      },
+      {
+       "t": "Lay out what you need for tomorrow",
+       "s": 180
+      },
+      {
+       "t": "Get ready for bed slowly",
+       "s": 360
+      },
+      {
+       "t": "Write down anything still on your mind",
+       "s": 240
+      },
+      {
+       "t": "Do a few minutes of gentle stretching, stopping if anything hurts",
+       "s": 300
+      },
+      {
+       "t": "Read on paper until you feel sleepy",
+       "s": 540
+      },
+      {
+       "t": "Lights out and three slow out-breaths",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Stretching hard enough to wake yourself up. Keep it slow and easy"
+     ],
+     "programming": {
+      "Time": "30 min",
+      "Frequency": "Nightly",
+      "When": "Before bed"
+     }
+    },
+    {
+     "id": "sfw-family",
+     "title": "Household Screens-Off",
+     "best": "With a Household",
+     "cue": "Everyone in the home puts screens away at the same time.",
+     "setup": [
+      "Agree a screens-off time with the people you live with",
+      "Choose one shared charging spot outside the bedrooms"
+     ],
+     "movement": [
+      {
+       "t": "At the agreed time, everyone puts their device on the shared charger",
+       "s": 60
+      },
+      {
+       "t": "Dim the lights around the home",
+       "s": 60
+      },
+      {
+       "t": "Do something quiet together or apart: talk, read, tidy up",
+       "s": 600
+      },
+      {
+       "t": "Get ready for bed",
+       "s": 300
+      },
+      {
+       "t": "Lights out",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Making it a rule nobody agreed to. Decide it together"
+     ],
+     "programming": {
+      "Time": "20 min",
+      "Frequency": "Nightly",
+      "With": "A household"
+     }
+    }
+   ],
+   "stages": [
+    {
+     "name": "Three nights",
+     "goal": {
+      "sessions": 3,
+      "minutes": 20
+     },
+     "check": "Did the screens stay away until you were asleep?"
+    },
+    {
+     "name": "A week of evenings",
+     "goal": {
+      "sessions": 7,
+      "minutes": 20
+     },
+     "check": "Did you start the wind-down when the reminder went?"
+    },
+    {
+     "name": "Half an hour",
+     "goal": {
+      "sessions": 14,
+      "minutes": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "morning-pages",
+   "title": "Morning Pages",
+   "tag": "Sleep and reflection • Reflection",
+   "mega": "rest",
+   "icon": "pen",
+   "keywords": "morning pages free writing journal stream of consciousness three pages longhand creativity clear the mind",
+   "quickCue": "First thing in the morning, write three pages by hand, or for ten minutes, about whatever is in your head. Keep the pen moving and do not reread.",
+   "source": "From the book The Artist's Way, and used widely in creativity and journalling courses",
+   "needs": [
+    "focus",
+    "reset",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "supported-recline"
+   ],
+   "prompt": "What kept coming up on the page this morning?",
+   "general": {
+    "setup": [
+     "Do this soon after you wake, before email, news or messages",
+     "Use a notebook and pen; typing works if you must, but handwriting slows you down usefully",
+     "Aim for three sides of an ordinary notebook, or ten minutes on the timer",
+     "Decide now that nobody, including you, has to read these pages"
+    ],
+    "movement": [
+     {
+      "t": "Sit down with the notebook open and take two slow breaths",
+      "s": 20
+     },
+     {
+      "t": "Start writing whatever is in your head, even if it is \"I have nothing to write\"",
+      "s": 60
+     },
+     {
+      "t": "Keep the pen moving; if you get stuck, write the last word again until something comes",
+      "s": 120
+     },
+     {
+      "t": "Let it be messy: lists, complaints, plans, half-sentences are all fine",
+      "s": 120
+     },
+     {
+      "t": "Do not stop to fix spelling, cross out or reread",
+      "s": 120
+     },
+     {
+      "t": "Keep going until you fill the pages or the timer ends",
+      "s": 120
+     },
+     {
+      "t": "Close the notebook without reading back, and take one breath before your day",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Writing for an audience. These pages are for getting things out, not for being good",
+     "Rereading straight away and judging what you wrote",
+     "Stopping when it gets boring. Boring is normal; keep the pen moving",
+     "Saving it for later in the day, when the day has already filled your head"
+    ]
+   },
+   "variations": [
+    {
+     "id": "mp-ten-minutes",
+     "title": "Ten Minutes",
+     "best": "Start Here",
+     "cue": "Set ten minutes and keep the pen moving until it ends.",
+     "setup": [
+      "Set the timer for ten minutes",
+      "Open the notebook to a fresh page"
+     ],
+     "movement": [
+      {
+       "t": "Start with whatever is on your mind",
+       "s": 60
+      },
+      {
+       "t": "Keep writing without stopping",
+       "s": 420
+      },
+      {
+       "t": "If you stall, write the last word again until the next thought comes",
+       "s": 60
+      },
+      {
+       "t": "Stop when the timer ends and close the notebook",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Watching the clock instead of the page"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Each morning",
+      "When": "After waking"
+     }
+    },
+    {
+     "id": "mp-three-pages",
+     "title": "Three Full Pages",
+     "best": "Once It Is a Habit",
+     "cue": "Three sides of paper by hand, however long it takes.",
+     "setup": [
+      "Use an ordinary lined notebook, A5 or letter size"
+     ],
+     "movement": [
+      {
+       "t": "Write the first page about whatever is in your head",
+       "s": 300
+      },
+      {
+       "t": "Write the second page, keeping the pen moving",
+       "s": 300
+      },
+      {
+       "t": "Write the third page, even if it repeats",
+       "s": 300
+      },
+      {
+       "t": "Close the notebook without rereading",
+       "s": 30
+      }
+     ],
+     "mistakes": [
+      "Writing in huge letters to finish sooner"
+     ],
+     "programming": {
+      "Time": "20 min",
+      "Frequency": "Each morning",
+      "Length": "Three pages"
+     },
+     "tip": "Many people find the third page is where something new turns up."
+    },
+    {
+     "id": "mp-weekly-read",
+     "title": "Weekly Read-Back",
+     "best": "After a Month",
+     "cue": "Once a week, skim the last seven days of pages and note what keeps coming up.",
+     "setup": [
+      "Do this only after a few weeks of daily pages",
+      "Have a separate page for notes"
+     ],
+     "movement": [
+      {
+       "t": "Skim the last week of pages without judging them",
+       "s": 300
+      },
+      {
+       "t": "Note any topic that came up three times or more",
+       "s": 120
+      },
+      {
+       "t": "Note any idea worth acting on",
+       "s": 120
+      },
+      {
+       "t": "Choose one small step from what you found",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Correcting or rewriting old pages"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Weekly"
+     }
+    }
+   ],
+   "stages": [
+    {
+     "name": "Five mornings",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Did you keep the pen moving without stopping to reread?"
+    },
+    {
+     "name": "Two weeks",
+     "goal": {
+      "sessions": 10,
+      "minutes": 10
+     },
+     "check": "Did you write before checking your phone?"
+    },
+    {
+     "name": "Three pages",
+     "goal": {
+      "sessions": 15,
+      "minutes": 20
+     },
+     "check": "Did you fill three pages?"
+    },
+    {
+     "name": "A morning habit",
+     "goal": {
+      "sessions": 30,
+      "minutes": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "military-sleep-method",
+   "title": "Military Sleep Method",
+   "tag": "Sleep and reflection • Wind-down",
+   "mega": "rest",
+   "icon": "moon",
+   "keywords": "military sleep method two minute routine relax face shoulders arms legs clear mind picture fall asleep bed",
+   "quickCue": "In bed, relax the face, drop the shoulders, let the arms and legs go loose, then hold one calm, simple picture in mind and let the thoughts quiet down.",
+   "source": "A popular relaxation routine, often credited to a US Navy flight-school programme",
+   "needs": [
+    "sleep",
+    "calm"
+   ],
+   "seats": [
+    "lying",
+    "supported-recline"
+   ],
+   "general": {
+    "setup": [
+     "Do this in bed, lights out, in your usual sleeping position",
+     "Choose a calm picture in advance: lying in a canoe on a still lake, or in a hammock in a quiet room",
+     "Have a fallback phrase ready, such as 'don't think, don't think', for when the picture will not settle",
+     "Let go of any idea of how fast it should work"
+    ],
+    "movement": [
+     {
+      "t": "Take two slow breaths and let the body sink into the bed",
+      "s": 20
+     },
+     {
+      "t": "Relax the forehead, the eyes, the cheeks and the jaw; let the tongue go loose",
+      "s": 30
+     },
+     {
+      "t": "Let the shoulders drop as low as they will go, as if they are melting",
+      "s": 20
+     },
+     {
+      "t": "Let one arm go loose and heavy, from upper arm to fingers, then the other",
+      "s": 30
+     },
+     {
+      "t": "Breathe out slowly and let the chest soften",
+      "s": 15
+     },
+     {
+      "t": "Let the thighs go heavy, then the calves, then the feet",
+      "s": 30
+     },
+     {
+      "t": "Bring your calm picture to mind and rest in it",
+      "s": 60
+     },
+     {
+      "t": "If thoughts keep coming, repeat your fallback phrase softly for a few breaths",
+      "s": 40
+     },
+     {
+      "t": "Let the picture and the phrase go, and simply rest",
+      "s": 75
+     }
+    ],
+    "mistakes": [
+     "Rushing through the body to get to the picture. Each part deserves a few breaths",
+     "Checking whether you are asleep yet. That wakes you up",
+     "Picking a picture that sets off a story or a memory. Keep it still and simple",
+     "Expecting it to work every night from the first try. Most people need practice"
+    ]
+   },
+   "variations": [
+    {
+     "id": "msm-classic",
+     "title": "The Classic Routine",
+     "best": "Start Here",
+     "cue": "Face, shoulders, arms, chest, legs, then a calm picture.",
+     "setup": [
+      "Lie in bed with the lights off",
+      "Pick your calm picture before you start"
+     ],
+     "movement": [
+      {
+       "t": "Relax the whole face, jaw and tongue",
+       "s": 30
+      },
+      {
+       "t": "Drop the shoulders and let the arms go heavy",
+       "s": 40
+      },
+      {
+       "t": "Breathe out and soften the chest",
+       "s": 15
+      },
+      {
+       "t": "Let the legs go heavy, top to bottom",
+       "s": 35
+      },
+      {
+       "t": "Hold your calm picture for a while",
+       "s": 60
+      },
+      {
+       "t": "Let everything go and rest",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Tensing to check whether a part is relaxed"
+     ],
+     "programming": {
+      "Time": "4 min",
+      "Frequency": "Nightly",
+      "Posture": "Lying in bed"
+     }
+    },
+    {
+     "id": "msm-phrase",
+     "title": "With a Quiet Phrase",
+     "best": "Racing Thoughts",
+     "cue": "The same body steps, then a soft repeated phrase instead of a picture.",
+     "setup": [
+      "Choose a short, dull phrase, such as 'don't think' or 'let it go'"
+     ],
+     "movement": [
+      {
+       "t": "Relax the face, then the shoulders, then the arms",
+       "s": 60
+      },
+      {
+       "t": "Breathe out and let the legs go heavy",
+       "s": 40
+      },
+      {
+       "t": "Repeat your phrase softly on each out-breath",
+       "s": 90
+      },
+      {
+       "t": "Let the phrase fade and rest",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Saying the phrase forcefully. Keep it as quiet as a thought"
+     ],
+     "programming": {
+      "Time": "4 min",
+      "Frequency": "When thoughts race",
+      "Posture": "Lying in bed"
+     }
+    },
+    {
+     "id": "msm-daytime",
+     "title": "Daytime Practice Run",
+     "best": "Learning It",
+     "cue": "Practise the routine in a chair during the day so it comes easily at night.",
+     "setup": [
+      "Sit in a comfortable chair somewhere quiet",
+      "Set the timer so you do not have to watch the clock"
+     ],
+     "movement": [
+      {
+       "t": "Close the eyes and relax the face",
+       "s": 30
+      },
+      {
+       "t": "Drop the shoulders and let the arms rest heavy",
+       "s": 40
+      },
+      {
+       "t": "Let the legs go heavy against the chair",
+       "s": 30
+      },
+      {
+       "t": "Hold your calm picture for a minute",
+       "s": 60
+      },
+      {
+       "t": "Open the eyes slowly",
+       "s": 20
+      }
+     ],
+     "mistakes": [
+      "Practising while driving or anywhere you must stay alert"
+     ],
+     "programming": {
+      "Time": "3 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     },
+     "warning": "Never practise this while driving or using machinery."
+    }
+   ],
+   "stages": [
+    {
+     "name": "Learn the steps",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you relax each part of the body before moving to the picture?"
+    },
+    {
+     "name": "A week of nights",
+     "goal": {
+      "sessions": 7,
+      "minutes": 4
+     },
+     "check": "Did you keep the picture simple and still?"
+    },
+    {
+     "name": "Your bedtime routine",
+     "goal": {
+      "sessions": 21,
+      "minutes": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "sleep-breath-count",
+   "title": "Sleep Breath Count",
+   "tag": "Sleep and reflection • Wind-down",
+   "mega": "rest",
+   "icon": "moon",
+   "keywords": "breath count countdown ten to one sleep bed slow out breath counting insomnia drift off",
+   "quickCue": "In bed, breathe slowly and count each out-breath down from ten to one. Lose count? Start again at ten.",
+   "source": "A breath-counting practice used in sleep courses",
+   "caution": "Keep the breath soft and easy. If slowing it feels uncomfortable, let it go back to its own pace and just count.",
+   "needs": [
+    "sleep",
+    "calm"
+   ],
+   "seats": [
+    "lying",
+    "supported-recline"
+   ],
+   "general": {
+    "setup": [
+     "Do this in bed, lights out, in your usual sleeping position",
+     "Set the timer with a soft end sound, or none at all",
+     "Rest a hand on the belly if it helps you feel the breath",
+     "Decide that the count goes on the out-breath, from ten down to one"
+    ],
+    "movement": [
+     {
+      "t": "Breathe in softly through the nose",
+      "s": 4
+     },
+     {
+      "t": "Breathe out slowly and silently say the next number down, starting at ten",
+      "s": 6
+     }
+    ],
+    "mistakes": [
+     "Making the breath big or forced. Slow and soft is enough",
+     "Getting cross when you lose count. Starting again at ten is part of it",
+     "Racing to reach one. When you get there, start again at ten",
+     "Holding the breath between counts"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [
+    4,
+    0,
+    6,
+    0
+   ],
+   "variations": [
+    {
+     "id": "sbc-four-six",
+     "title": "In Four, Out Six",
+     "best": "Start Here",
+     "cue": "A slightly longer out-breath, one number each time.",
+     "setup": [
+      "Lie down and let the body settle"
+     ],
+     "movement": [
+      {
+       "t": "Breathe in for four",
+       "s": 4
+      },
+      {
+       "t": "Breathe out for six and count the next number down",
+       "s": 6
+      }
+     ],
+     "mistakes": [
+      "Pushing the out-breath until it strains"
+     ],
+     "programming": {
+      "Time": "5 min",
+      "Frequency": "Nightly",
+      "Posture": "Lying in bed"
+     },
+     "stepMode": "cycle",
+     "pacer": [
+      4,
+      0,
+      6,
+      0
+     ]
+    },
+    {
+     "id": "sbc-easy",
+     "title": "Easy Pace",
+     "best": "Short Breath",
+     "cue": "A gentler pace for when longer breaths feel like work.",
+     "setup": [
+      "Lie down and let the breath find its own rhythm first"
+     ],
+     "movement": [
+      {
+       "t": "Breathe in for three",
+       "s": 3
+      },
+      {
+       "t": "Breathe out for four and count the next number down",
+       "s": 4
+      }
+     ],
+     "mistakes": [
+      "Feeling you have to move on to the longer pace"
+     ],
+     "programming": {
+      "Time": "5 min",
+      "Frequency": "Nightly",
+      "Posture": "Lying in bed"
+     },
+     "stepMode": "cycle",
+     "pacer": [
+      3,
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "sbc-slow",
+     "title": "Long Out-Breath",
+     "best": "Going Deeper",
+     "cue": "Out-breath twice as long as the in-breath.",
+     "setup": [
+      "Use this once the four-six pace feels easy"
+     ],
+     "movement": [
+      {
+       "t": "Breathe in for four",
+       "s": 4
+      },
+      {
+       "t": "Breathe out for eight and count the next number down",
+       "s": 8
+      }
+     ],
+     "mistakes": [
+      "Gasping on the in-breath to make up for the long out-breath"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Nightly",
+      "Posture": "Lying in bed"
+     },
+     "stepMode": "cycle",
+     "pacer": [
+      4,
+      0,
+      8,
+      0
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you start again at ten each time you lost count?"
+    },
+    {
+     "name": "A week of nights",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     },
+     "check": "Did the breath stay soft and easy?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 14,
+      "minutes": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "brain-dump",
+   "title": "Bedtime Brain Dump",
+   "tag": "Sleep and reflection • Reflection",
+   "mega": "rest",
+   "icon": "pen",
+   "keywords": "brain dump open loops to do list write down before bed racing thoughts unfinished tasks clear head sleep",
+   "quickCue": "Before bed, write down every open loop in your head: tasks, reminders, half-made decisions. Get it all onto paper so it can wait until morning.",
+   "source": "Used in sleep and productivity courses",
+   "needs": [
+    "sleep",
+    "reset",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "supported-recline"
+   ],
+   "prompt": "What was on your list, and which one thing will you do first tomorrow?",
+   "general": {
+    "setup": [
+     "Do this 15 to 30 minutes before bed, away from screens",
+     "Use a notebook or a sheet of paper kept just for this",
+     "Sit somewhere with a soft light",
+     "Remember the aim is to empty your head, not to sort your life out"
+    ],
+    "movement": [
+     {
+      "t": "Take two slow breaths and ask: what is on my mind?",
+      "s": 20
+     },
+     {
+      "t": "Write down every task you have not finished, one line each",
+      "s": 90
+     },
+     {
+      "t": "Add anything you need to remember: calls, messages, things to buy",
+      "s": 60
+     },
+     {
+      "t": "Add decisions you have not made yet, as questions",
+      "s": 60
+     },
+     {
+      "t": "Add anything else still buzzing: worries, ideas, things you said you would do",
+      "s": 60
+     },
+     {
+      "t": "Read the list once and circle the one or two things for tomorrow",
+      "s": 30
+     },
+     {
+      "t": "Close the notebook and tell yourself it is all safe on paper until morning",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Starting to do the tasks. Tonight you only write them down",
+     "Sorting and planning in detail. A rough list is enough",
+     "Leaving things out because they seem small. Small open loops keep you up too",
+     "Doing it in bed at the last minute, so the list sets you thinking"
+    ]
+   },
+   "variations": [
+    {
+     "id": "dump-quick-list",
+     "title": "Quick List",
+     "best": "Start Here",
+     "cue": "Five minutes, every open loop, one line each.",
+     "setup": [
+      "Keep the notebook in the same place each evening"
+     ],
+     "movement": [
+      {
+       "t": "Write down every unfinished task",
+       "s": 120
+      },
+      {
+       "t": "Write down everything you need to remember",
+       "s": 60
+      },
+      {
+       "t": "Write down anything else on your mind",
+       "s": 60
+      },
+      {
+       "t": "Circle one thing to start with tomorrow",
+       "s": 30
+      },
+      {
+       "t": "Close the notebook",
+       "s": 10
+      }
+     ],
+     "mistakes": [
+      "Writing full sentences. A few words each is plenty"
+     ],
+     "programming": {
+      "Time": "5 min",
+      "Frequency": "Nightly",
+      "When": "Before bed"
+     }
+    },
+    {
+     "id": "dump-tomorrow",
+     "title": "Tomorrow's List",
+     "best": "Busy Days",
+     "cue": "Write the specific things you will do tomorrow, so your head can stop rehearsing them.",
+     "setup": [
+      "Have your calendar to hand on paper, or look at it before your screens go away"
+     ],
+     "movement": [
+      {
+       "t": "List what you need to do tomorrow, as specifically as you can",
+       "s": 150
+      },
+      {
+       "t": "Put a rough order on them",
+       "s": 60
+      },
+      {
+       "t": "Note anything you need to take with you",
+       "s": 40
+      },
+      {
+       "t": "Close the notebook and leave it where you will see it in the morning",
+       "s": 20
+      }
+     ],
+     "mistakes": [
+      "Writing a list so long it worries you. Move extras to another day"
+     ],
+     "programming": {
+      "Time": "5 min",
+      "Frequency": "Nightly",
+      "When": "Before bed"
+     },
+     "tip": "Be specific: \"email Sam about Friday\" settles the mind better than \"work stuff\"."
+    },
+    {
+     "id": "dump-night-pad",
+     "title": "Night Pad",
+     "best": "Waking in the Night",
+     "cue": "Woken by something you must not forget? Jot it down and go back to sleep.",
+     "setup": [
+      "Keep a pen and small pad by the bed, with a dim light"
+     ],
+     "movement": [
+      {
+       "t": "Notice what woke your mind",
+       "s": 15
+      },
+      {
+       "t": "Write it in a few words",
+       "s": 30
+      },
+      {
+       "t": "Put the pad down and tell yourself it is safe there",
+       "s": 15
+      },
+      {
+       "t": "Lie back and rest on a few slow out-breaths",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Reaching for the phone to note it. Use paper and a dim light"
+     ],
+     "programming": {
+      "Time": "2 min",
+      "Frequency": "When needed",
+      "Posture": "Sitting up in bed"
+     }
+    }
+   ],
+   "stages": [
+    {
+     "name": "Five evenings",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you write everything down without starting on any of it?"
+    },
+    {
+     "name": "Two weeks",
+     "goal": {
+      "sessions": 10,
+      "minutes": 5
+     },
+     "check": "Did you circle the first thing for tomorrow?"
+    },
+    {
+     "name": "A bedtime habit",
+     "goal": {
+      "sessions": 21,
+      "minutes": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "best-possible-self",
+   "title": "Best Possible Self",
+   "tag": "Sleep and reflection • Reflection",
+   "mega": "rest",
+   "icon": "pen",
+   "keywords": "best possible self future self writing optimism positive psychology goals hope imagine life going well",
+   "quickCue": "Imagine your life some years from now, going as well as it realistically could, and write about it in detail for fifteen minutes.",
+   "source": "From positive psychology research (the 'best possible self' writing exercise)",
+   "caution": "If writing about the future brings up painful comparisons or low mood, keep it short, write about the next few months instead, or stop for the day.",
+   "needs": [
+    "kind",
+    "focus",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged"
+   ],
+   "prompt": "What stood out in your best possible future, and what is one small step toward it?",
+   "general": {
+    "setup": [
+     "Set aside fifteen quiet minutes",
+     "Have a notebook or the note box ready",
+     "Choose a time frame, such as five years from now, or one year if that feels more real",
+     "Aim for realistic, not fantasy: things going well, through your own effort and some luck"
+    ],
+    "movement": [
+     {
+      "t": "Sit and take a few slow breaths",
+      "s": 30
+     },
+     {
+      "t": "Picture yourself at the end of your chosen time frame, with things having gone well",
+      "s": 90
+     },
+     {
+      "t": "Imagine an ordinary day in that life: where you are, who is with you, what you do",
+      "s": 120
+     },
+     {
+      "t": "Start writing about it in the present tense, in as much detail as you can",
+      "s": 180
+     },
+     {
+      "t": "Include the areas that matter to you: work, relationships, health, interests",
+      "s": 180
+     },
+     {
+      "t": "Write about what you did to get there",
+      "s": 120
+     },
+     {
+      "t": "Read it back and pick one small thing you could do this week that points toward it",
+      "s": 60
+     },
+     {
+      "t": "Write that step down and take one more breath",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Writing a fantasy you do not believe in. Keep it realistic",
+     "Comparing it with today and feeling worse. This is a direction, not a verdict",
+     "Staying vague. Detail is what makes it useful",
+     "Writing it once and forgetting it. Coming back to it over a few days helps"
+    ]
+   },
+   "variations": [
+    {
+     "id": "bps-full",
+     "title": "Fifteen-Minute Write",
+     "best": "Start Here",
+     "cue": "One area of life, or all of them, written in detail for fifteen minutes.",
+     "setup": [
+      "Set the timer for fifteen minutes"
+     ],
+     "movement": [
+      {
+       "t": "Picture your future going well",
+       "s": 90
+      },
+      {
+       "t": "Write about a day in that life",
+       "s": 300
+      },
+      {
+       "t": "Write about what you did to get there",
+       "s": 300
+      },
+      {
+       "t": "Write one small step for this week",
+       "s": 60
+      },
+      {
+       "t": "Close the notebook",
+       "s": 10
+      }
+     ],
+     "mistakes": [
+      "Stopping early because it feels strange. Keep writing to the end"
+     ],
+     "programming": {
+      "Time": "15 min",
+      "Frequency": "Daily for a week, then monthly"
+     },
+     "tip": "In the studies, people wrote for several days in a row. Try four or five days running."
+    },
+    {
+     "id": "bps-one-area",
+     "title": "One Area",
+     "best": "Short on Time",
+     "cue": "Choose a single area, such as work or health, and picture just that going well.",
+     "setup": [
+      "Pick one area of life before you start"
+     ],
+     "movement": [
+      {
+       "t": "Picture that area going as well as it realistically could",
+       "s": 60
+      },
+      {
+       "t": "Write about it in detail",
+       "s": 240
+      },
+      {
+       "t": "Write one small step toward it",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Picking the most painful area first. Start with one that feels hopeful"
+     ],
+     "programming": {
+      "Time": "6 min",
+      "Frequency": "Daily"
+     }
+    },
+    {
+     "id": "bps-imagine",
+     "title": "Imagined, Not Written",
+     "best": "Evenings",
+     "cue": "Close the eyes and picture your best possible self, without writing.",
+     "setup": [
+      "Sit or lie comfortably with the lights low"
+     ],
+     "movement": [
+      {
+       "t": "Take a few slow breaths",
+       "s": 30
+      },
+      {
+       "t": "Picture your future going well, in detail",
+       "s": 180
+      },
+      {
+       "t": "Picture what you did to get there",
+       "s": 90
+      },
+      {
+       "t": "Choose one small step and say it to yourself",
+       "s": 30
+      }
+     ],
+     "mistakes": [
+      "Drifting into worry about what could go wrong"
+     ],
+     "programming": {
+      "Time": "5 min",
+      "Frequency": "When you like",
+      "Posture": "Seated or lying"
+     }
+    }
+   ],
+   "stages": [
+    {
+     "name": "Four days running",
+     "goal": {
+      "sessions": 4,
+      "minutes": 10
+     },
+     "check": "Did you keep it realistic and detailed?"
+    },
+    {
+     "name": "Two weeks",
+     "goal": {
+      "sessions": 8,
+      "minutes": 10
+     },
+     "check": "Did you take the small step you chose last time?"
+    },
+    {
+     "name": "A regular check",
+     "goal": {
+      "sessions": 12,
+      "minutes": 15
+     }
+    }
+   ]
   }
  ],
  "importanceMap": {
@@ -600,7 +1824,13 @@
   "body-scan-sleep": 5,
   "cognitive-shuffle": 4,
   "worry-postponement": 4,
-  "values-check-in": 3
+  "values-check-in": 3,
+  "screen-free-wind-down": 4,
+  "morning-pages": 3,
+  "military-sleep-method": 4,
+  "sleep-breath-count": 4,
+  "brain-dump": 4,
+  "best-possible-self": 3
  },
  "esotericMap": {
   "three-good-things": 1,
@@ -609,7 +1839,13 @@
   "body-scan-sleep": 1,
   "cognitive-shuffle": 1,
   "worry-postponement": 1,
-  "values-check-in": 1
+  "values-check-in": 1,
+  "screen-free-wind-down": 1,
+  "morning-pages": 1,
+  "military-sleep-method": 1,
+  "sleep-breath-count": 1,
+  "brain-dump": 1,
+  "best-possible-self": 1
  },
  "difficultyOverrides": {
   "tgt-written": "beg",
@@ -628,20 +1864,44 @@
   "worry-scheduled": "int",
   "worry-bedside": "beg",
   "values-daily": "int",
-  "values-compass": "adv"
+  "values-compass": "adv",
+  "sfw-twenty": "beg",
+  "sfw-thirty": "int",
+  "sfw-family": "int",
+  "mp-ten-minutes": "beg",
+  "mp-three-pages": "int",
+  "mp-weekly-read": "adv",
+  "msm-classic": "beg",
+  "msm-phrase": "beg",
+  "msm-daytime": "beg",
+  "sbc-four-six": "beg",
+  "sbc-easy": "beg",
+  "sbc-slow": "int",
+  "dump-quick-list": "beg",
+  "dump-tomorrow": "beg",
+  "dump-night-pad": "beg",
+  "bps-full": "int",
+  "bps-one-area": "beg",
+  "bps-imagine": "beg"
  },
  "avatarByEx": {
   "three-good-things": "seated",
   "intention-setting": "seated",
   "evening-review": "seated",
   "worry-postponement": "seated",
-  "values-check-in": "seated"
+  "values-check-in": "seated",
+  "morning-pages": "seated",
+  "brain-dump": "seated",
+  "best-possible-self": "seated"
  },
  "glossary": [
   { "term": "Wind-down", "cat": "method", "def": "The last half hour or so before sleep, used on purpose to slow down: lights low, screens away, and something calm to do. Practices in this school are made for it." },
   { "term": "Sleep onset", "cat": "method", "def": "The few minutes in which you pass from awake to asleep. Techniques like the cognitive shuffle aim to make that passage easier, not to force it." },
   { "term": "Rumination", "cat": "mindful", "def": "Going over the same worry or regret again and again without getting anywhere. Worry time and the evening review give it a place and a limit." },
-  { "term": "Values", "cat": "mindful", "def": "The directions you want your life to go in, such as being kind, curious or reliable. Unlike goals, you never finish them; you just act in line with them, or drift from them." }
+  { "term": "Values", "cat": "mindful", "def": "The directions you want your life to go in, such as being kind, curious or reliable. Unlike goals, you never finish them; you just act in line with them, or drift from them." },
+  { "term": "Open loop", "cat": "method", "def": "Anything unfinished your mind keeps hold of: a task, a reminder, a decision not yet made. Writing open loops down, as in the brain dump, lets them wait on paper instead of in your head." },
+  { "term": "Free writing", "cat": "method", "def": "Writing without stopping, planning or correcting, for a set time or number of pages. The aim is to get thoughts out, not to write well. Morning pages are a daily form of it." },
+  { "term": "Screen curfew", "cat": "method", "def": "A set time each evening after which phones, tablets and television go away until morning. It is the first step of a screen-free wind-down." }
  ],
  "icons": {
   "moon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M62 16a34 34 0 1 0 22 52A28 28 0 0 1 62 16z\"/><path d=\"M76 22v10M71 27h10\"/></svg>",
@@ -649,13 +1909,19 @@
  },
  "ladders": {
   "rest": [
+   "screen-free-wind-down",
    "three-good-things",
    "intention-setting",
+   "morning-pages",
    "evening-review",
    "body-scan-sleep",
+   "military-sleep-method",
    "cognitive-shuffle",
+   "sleep-breath-count",
    "worry-postponement",
-   "values-check-in"
+   "brain-dump",
+   "values-check-in",
+   "best-possible-self"
   ]
  }
 }

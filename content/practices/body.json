@@ -508,6 +508,451 @@
      "tip": "This version is easier on tight hamstrings and lower backs."
     }
    ]
+  },
+  {
+   "id": "posture-reset",
+   "title": "Posture Reset",
+   "tag": "Body • Quick reset",
+   "mega": "body",
+   "icon": "seated",
+   "keywords": "posture reset alignment check sit tall stand tall desk slouch one minute feet spine shoulders head neck",
+   "quickCue": "A one-minute check from the ground up: feet, seat, spine, shoulders, head. Find an easy, upright balance, not a stiff one.",
+   "source": "Used in workplace wellbeing and ergonomics courses",
+   "caution": "Move gently and only within comfort. Upright does not mean rigid; skip any adjustment that hurts.",
+   "needs": ["reset", "focus"],
+   "seats": ["chair", "standing"],
+   "general": {
+    "setup": [
+     "Stay where you are, sitting or standing",
+     "If sitting, shuffle forward a little so you are not leaning on the backrest",
+     "Take one ordinary breath"
+    ],
+    "movement": [
+     { "t": "Feel your feet flat on the floor, about hip-width apart", "s": 8 },
+     { "t": "Feel your weight spread evenly between the sit bones, or both feet if standing", "s": 8 },
+     { "t": "Let the spine grow tall, as if a thread lifts the top of the head", "s": 10 },
+     { "t": "Roll the shoulders up, back and down, once, and let them settle", "s": 8 },
+     { "t": "Draw the chin back a little so the ears sit over the shoulders", "s": 8 },
+     { "t": "Let the arms hang or rest, hands soft", "s": 8 },
+     { "t": "Breathe out slowly and keep the height without holding it", "s": 10 }
+    ],
+    "mistakes": [
+     "Pulling the shoulders back hard like a soldier. Let them settle down instead",
+     "Arching the lower back to sit up. Lift from the top of the head",
+     "Tucking the chin down to the chest. Just slide it back a little",
+     "Holding the new posture with effort. Find it, then let it be"
+    ]
+   },
+   "stages": [
+    { "name": "Once a day", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did you notice where you had slumped before you reset?" },
+    { "name": "Three times a day", "goal": { "sessions": 15, "minutes": 1 } },
+    { "name": "When you notice slumping", "goal": { "sessions": 7, "minutes": 1 }, "check": "Did you catch yourself slumping and reset on the spot?" }
+   ],
+   "variations": [
+    {
+     "id": "posture-seated",
+     "title": "Seated",
+     "best": "At Your Desk",
+     "cue": "Feet, sit bones, tall spine, easy shoulders, head over the shoulders.",
+     "setup": ["Sit near the front of your chair", "Feet flat on the floor"],
+     "movement": [
+      { "t": "Feel both feet on the floor", "s": 8 },
+      { "t": "Rock gently side to side and settle on both sit bones", "s": 10 },
+      { "t": "Grow tall through the top of the head", "s": 10 },
+      { "t": "Roll the shoulders back and let them drop", "s": 10 },
+      { "t": "Slide the chin back a little", "s": 10 },
+      { "t": "Breathe out and carry on", "s": 12 }
+     ],
+     "mistakes": ["Perching so far forward that you brace with the legs"],
+     "programming": { "Time": "1 min" }
+    },
+    {
+     "id": "posture-standing",
+     "title": "Standing",
+     "best": "Anywhere",
+     "cue": "Weight even on both feet, knees soft, tall, shoulders easy.",
+     "setup": ["Stand with your feet hip-width apart", "Something to hold nearby if your balance is unsteady"],
+     "movement": [
+      { "t": "Feel the weight on both feet: heels, balls and toes", "s": 10 },
+      { "t": "Unlock the knees so they are soft, not bent", "s": 8 },
+      { "t": "Let the pelvis rest level, neither tipped forward nor tucked", "s": 10 },
+      { "t": "Grow tall through the top of the head", "s": 10 },
+      { "t": "Roll the shoulders back and let them drop", "s": 10 },
+      { "t": "Breathe out and keep the ease", "s": 12 }
+     ],
+     "mistakes": ["Locking the knees", "Leaning back to look tall"],
+     "programming": { "Time": "1 min" }
+    },
+    {
+     "id": "posture-wall",
+     "title": "Against a Wall",
+     "best": "Learn the Feel",
+     "cue": "Stand with your back to a wall to feel where upright is.",
+     "setup": ["Stand with your heels a few centimetres from a wall"],
+     "movement": [
+      { "t": "Let the seat and shoulder blades touch the wall", "s": 10 },
+      { "t": "Let the back of the head come toward the wall without tipping the chin up. It need not touch", "s": 12 },
+      { "t": "Notice the small gap behind the lower back. Leave it there", "s": 10 },
+      { "t": "Step away from the wall and keep the same shape, softly", "s": 15 },
+      { "t": "Breathe out and walk on", "s": 13 }
+     ],
+     "mistakes": ["Pressing the lower back flat into the wall", "Forcing the head back to touch"],
+     "programming": { "Time": "1 min" }
+    }
+   ]
+  },
+  {
+   "id": "self-massage",
+   "title": "Gentle Self-Massage",
+   "tag": "Body • Quick release",
+   "mega": "body",
+   "icon": "body",
+   "keywords": "self massage hands jaw neck shoulders scalp rub knead tension headache desk relax gentle",
+   "quickCue": "Rub, press and knead your own hands, jaw, neck and shoulders, and scalp, slowly and gently. Notice the warmth and let the muscles soften.",
+   "source": "Used in stress-management and workplace wellbeing courses",
+   "caution": "Use gentle pressure only and never press on the front of the neck. Skip any area that is injured, swollen, bruised or has a skin problem, and stop if anything hurts.",
+   "needs": ["calm", "reset"],
+   "seats": ["chair", "cross-legged", "standing"],
+   "prompt": "Which area felt the most different afterwards?",
+   "general": {
+    "setup": [
+     "Sit comfortably with your back supported",
+     "Take off rings and watches if they get in the way",
+     "Rub your palms together for a few seconds to warm them"
+    ],
+    "movement": [
+     { "t": "Press your thumb in small circles over the palm of the other hand", "s": 20 },
+     { "t": "Gently squeeze and slide along each finger, then swap hands", "s": 25 },
+     { "t": "Rest your fingertips on the jaw hinges, just in front of the ears, and make slow circles", "s": 20 },
+     { "t": "Reach one hand across to the opposite shoulder and gently squeeze the muscle, then swap", "s": 25 },
+     { "t": "Rest both hands on the back of the neck and press softly up and down either side of the spine", "s": 20 },
+     { "t": "Spread your fingertips over the scalp and move the skin in slow circles, as if washing your hair", "s": 25 },
+     { "t": "Let your hands rest in your lap and notice the warmth", "s": 15 }
+    ],
+    "mistakes": [
+     "Pressing hard. Gentle pressure is enough to help muscles soften",
+     "Rushing. Slow strokes feel better than quick ones",
+     "Pressing on the front or sides of the throat. Stay on the back of the neck",
+     "Holding the breath. Keep breathing as you go"
+    ]
+   },
+   "stages": [
+    { "name": "Hands only", "goal": { "sessions": 5, "minutes": 2 }, "check": "Did you keep the pressure gentle?" },
+    { "name": "Full sequence", "goal": { "sessions": 5, "minutes": 4 }, "check": "Did the shoulders or jaw feel looser afterwards?" },
+    { "name": "As a daily habit", "goal": { "sessions": 10, "minutes": 3 } }
+   ],
+   "variations": [
+    {
+     "id": "massage-hands",
+     "title": "Hands",
+     "best": "Start Here",
+     "cue": "Palms, fingers and the webbing between thumb and finger.",
+     "setup": ["Sit comfortably", "Warm the palms by rubbing them together"],
+     "movement": [
+      { "t": "Press your thumb in small circles over the other palm", "s": 20 },
+      { "t": "Squeeze and slide along each finger", "s": 20 },
+      { "t": "Gently squeeze the soft webbing between thumb and first finger", "s": 15 },
+      { "t": "Swap hands and repeat", "s": 50 },
+      { "t": "Shake the hands loosely and rest them", "s": 15 }
+     ],
+     "mistakes": ["Squeezing sore joints. Work around them"],
+     "programming": { "Time": "2 min" }
+    },
+    {
+     "id": "massage-desk",
+     "title": "Jaw, Neck and Shoulders",
+     "best": "At Your Desk",
+     "cue": "The places that tighten at a screen.",
+     "setup": ["Sit back from the screen", "Feet flat on the floor"],
+     "movement": [
+      { "t": "Slow circles on the jaw hinges with the fingertips, teeth apart", "s": 25 },
+      { "t": "Squeeze the right shoulder with the left hand", "s": 25 },
+      { "t": "Squeeze the left shoulder with the right hand", "s": 25 },
+      { "t": "Press softly up and down the back of the neck", "s": 25 },
+      { "t": "Drop the shoulders and breathe out slowly", "s": 20 }
+     ],
+     "mistakes": ["Hunching forward to reach. Sit tall and let the arms do the work"],
+     "programming": { "Time": "2 min" }
+    },
+    {
+     "id": "massage-scalp",
+     "title": "Scalp and Face",
+     "best": "Wind Down",
+     "cue": "Slow circles over the scalp, temples and forehead.",
+     "setup": ["Sit or lie comfortably", "Eyes closed if you like"],
+     "movement": [
+      { "t": "Spread the fingertips over the scalp and move the skin in slow circles", "s": 30 },
+      { "t": "Work from the hairline to the back of the head", "s": 30 },
+      { "t": "Make light circles on the temples", "s": 20 },
+      { "t": "Smooth the fingertips across the forehead, from the middle outward", "s": 20 },
+      { "t": "Rest the hands and feel the face soften", "s": 20 }
+     ],
+     "mistakes": ["Pressing on the eyes. Stay on the bony ridges around them"],
+     "programming": { "Time": "2 min" }
+    }
+   ]
+  },
+  {
+   "id": "eye-palming",
+   "title": "Eye Palming",
+   "tag": "Body • Quick release",
+   "mega": "body",
+   "icon": "seated",
+   "keywords": "eye palming palms over eyes screen tired eyes rest darkness warm hands desk break computer",
+   "quickCue": "Rub your palms together until warm, then cup them gently over your closed eyes. Rest in the dark and warmth for a minute or two.",
+   "source": "Used in workplace wellbeing and screen-break routines",
+   "caution": "Cup the eyes; never press on them. Skip it after eye surgery or with an eye infection, and see an optician if your eyes are often sore or your sight changes.",
+   "needs": ["reset", "calm"],
+   "seats": ["chair", "cross-legged"],
+   "prompt": "How did your eyes feel when you opened them?",
+   "general": {
+    "setup": [
+     "Sit at a table or desk so you can rest your elbows on it",
+     "Take off glasses",
+     "Rub your palms together briskly for ten seconds until they feel warm"
+    ],
+    "movement": [
+     { "t": "Close your eyes", "s": 5 },
+     { "t": "Cup your palms over the closed eyes, fingers resting on the forehead, heels of the hands on the cheekbones", "s": 10 },
+     { "t": "Check that no pressure rests on the eyes themselves", "s": 5 },
+     { "t": "Let the elbows rest on the table and the shoulders drop", "s": 10 },
+     { "t": "Rest in the darkness and feel the warmth", "s": 40 },
+     { "t": "Let the muscles around the eyes and forehead soften", "s": 30 },
+     { "t": "Lower the hands slowly and open the eyes gently, looking at something far away", "s": 20 }
+    ],
+    "mistakes": [
+     "Pressing on the eyeballs. The hands make a dome over the eyes",
+     "Hunching forward without support. Rest the elbows so the neck can relax",
+     "Opening the eyes straight onto a bright screen. Look at something distant first"
+    ]
+   },
+   "stages": [
+    { "name": "One minute", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did the hands cup the eyes without pressing?" },
+    { "name": "Two minutes", "goal": { "sessions": 5, "minutes": 2 } },
+    { "name": "In every long screen session", "goal": { "sessions": 10, "minutes": 1 }, "check": "Did you take the break during a long stretch at a screen?" }
+   ],
+   "variations": [
+    {
+     "id": "palming-one",
+     "title": "One-Minute Palming",
+     "best": "Start Here",
+     "cue": "Warm hands, cupped over closed eyes, one minute.",
+     "setup": ["Elbows on the desk", "Glasses off"],
+     "movement": [
+      { "t": "Rub the palms together until warm", "s": 10 },
+      { "t": "Close the eyes and cup the palms over them", "s": 10 },
+      { "t": "Rest in the darkness", "s": 30 },
+      { "t": "Lower the hands and look into the distance", "s": 10 }
+     ],
+     "mistakes": ["Peeking at the screen as soon as you lower your hands"],
+     "programming": { "Time": "1 min" }
+    },
+    {
+     "id": "palming-breath",
+     "title": "With Slow Breaths",
+     "best": "At Your Desk",
+     "cue": "Palming with a few slow out-breaths for a fuller break.",
+     "setup": ["Elbows on the desk", "Glasses off"],
+     "movement": [
+      { "t": "Rub the palms together until warm", "s": 10 },
+      { "t": "Close the eyes and cup the palms over them", "s": 10 },
+      { "t": "Breathe out slowly, a little longer than you breathe in", "s": 40 },
+      { "t": "Rub the palms warm again and return them", "s": 15 },
+      { "t": "Let the forehead and brows soften", "s": 30 },
+      { "t": "Lower the hands and look into the distance", "s": 15 }
+     ],
+     "mistakes": ["Letting the shoulders creep up. Keep the elbows supported"],
+     "programming": { "Time": "2 min" }
+    }
+   ]
+  },
+  {
+   "id": "autogenic-relaxation",
+   "title": "Autogenic Relaxation",
+   "tag": "Body • Guided",
+   "mega": "body",
+   "icon": "lying",
+   "keywords": "autogenic training relaxation heavy warm phrases my arms are heavy and warm self suggestion calm sleep schultz relaxation course",
+   "quickCue": "Lie or sit still and repeat simple phrases silently, such as 'My arms are heavy and warm', letting the body follow the words.",
+   "source": "Taught in relaxation and stress-management courses",
+   "caution": "This is a relaxation exercise, not a substitute for medical or psychological care. If it brings up distress, open your eyes and stop. With heart problems, diabetes or low blood pressure, check with your doctor before practising often. Get up slowly at the end.",
+   "needs": ["calm", "sleep"],
+   "seats": ["lying", "chair", "supported-recline"],
+   "prompt": "Which phrase did your body respond to most?",
+   "general": {
+    "setup": [
+     "Lie on your back, or sit in a chair with your arms resting on your thighs",
+     "Loosen tight clothing",
+     "Close your eyes",
+     "Say each phrase silently and slowly, a few times, without trying to make anything happen"
+    ],
+    "movement": [
+     { "t": "Say silently: 'I am calm.' Rest for a few breaths", "s": 20 },
+     { "t": "Say silently, several times: 'My right arm is heavy.' Then the left arm", "s": 60 },
+     { "t": "Say silently: 'My arms and legs are heavy'", "s": 60 },
+     { "t": "Say silently: 'My arms are heavy and warm'", "s": 60 },
+     { "t": "Say silently: 'My arms and legs are heavy and warm'", "s": 60 },
+     { "t": "Say silently: 'My breathing is calm and easy'", "s": 45 },
+     { "t": "Say silently: 'I am calm.' Rest", "s": 30 },
+     { "t": "To finish, clench the fists, stretch the arms, take a deep breath and open the eyes", "s": 20 }
+    ],
+    "mistakes": [
+     "Trying to make the arms heavy or warm. Say the words and let the body do what it does",
+     "Thinking it failed when nothing seemed to happen. The feelings often come after several sessions",
+     "Skipping the finish. Stretch and open the eyes before you get up",
+     "Saying the phrases fast. Slow and calm, with pauses"
+    ]
+   },
+   "stages": [
+    { "name": "Heaviness", "goal": { "sessions": 7, "minutes": 5 }, "check": "Did your arms or legs feel heavy by the end?" },
+    { "name": "Heaviness and warmth", "goal": { "sessions": 7, "minutes": 10 }, "check": "Did you notice any warmth in the arms or legs?" },
+    { "name": "Full sequence", "goal": { "sessions": 7, "minutes": 15 }, "check": "Did you finish with the stretch before getting up?" }
+   ],
+   "variations": [
+    {
+     "id": "autogenic-heavy",
+     "title": "Heaviness",
+     "best": "Start Here",
+     "cue": "Just the heaviness phrases, arm by arm, leg by leg.",
+     "setup": ["Lie down or sit back", "Eyes closed"],
+     "movement": [
+      { "t": "'I am calm'", "s": 20 },
+      { "t": "'My right arm is heavy'", "s": 40 },
+      { "t": "'My left arm is heavy'", "s": 40 },
+      { "t": "'My legs are heavy'", "s": 50 },
+      { "t": "'My arms and legs are heavy'", "s": 50 },
+      { "t": "'I am calm'", "s": 20 },
+      { "t": "Clench the fists, stretch and open the eyes", "s": 20 }
+     ],
+     "mistakes": ["Moving to check whether the arm feels heavy"],
+     "programming": { "Time": "5 min" }
+    },
+    {
+     "id": "autogenic-warm",
+     "title": "Heavy and Warm",
+     "best": "Everyday",
+     "cue": "Heaviness first, then warmth, in the arms and legs.",
+     "setup": ["Lie down or sit back", "Eyes closed, blanket if you like"],
+     "movement": [
+      { "t": "'I am calm'", "s": 20 },
+      { "t": "'My arms and legs are heavy'", "s": 90 },
+      { "t": "'My right arm is warm.' Then the left arm", "s": 90 },
+      { "t": "'My legs are warm'", "s": 90 },
+      { "t": "'My arms and legs are heavy and warm'", "s": 90 },
+      { "t": "'I am calm'", "s": 60 },
+      { "t": "Clench the fists, stretch and open the eyes", "s": 30 }
+     ],
+     "mistakes": ["Imagining heat so hard that you tense up. Just say the words"],
+     "programming": { "Time": "10 min" }
+    },
+    {
+     "id": "autogenic-bed",
+     "title": "In Bed",
+     "best": "Before Sleep",
+     "cue": "The heavy and warm phrases in bed, without the stretch at the end.",
+     "setup": ["Lie in bed, lights off"],
+     "movement": [
+      { "t": "'I am calm'", "s": 30 },
+      { "t": "'My arms and legs are heavy'", "s": 120 },
+      { "t": "'My arms and legs are heavy and warm'", "s": 150 },
+      { "t": "'My breathing is calm and easy'", "s": 120 },
+      { "t": "'I am calm.' Let sleep come if it wants to", "s": 180 }
+     ],
+     "mistakes": ["Checking whether you are falling asleep. Just repeat the words"],
+     "programming": { "Time": "10 min" }
+    }
+   ]
+  },
+  {
+   "id": "shake-and-settle",
+   "title": "Shake and Settle",
+   "tag": "Body • Movement and stillness",
+   "mega": "body",
+   "icon": "standing",
+   "keywords": "shake and settle shaking shake out hands arms legs loosen release stress energy then stillness standing quick reset",
+   "quickCue": "Shake out the hands, then the arms, then each leg, loosely, for a minute or two. Then stand completely still and feel the tingling settle.",
+   "source": "Used in stress-management and workplace wellbeing courses",
+   "caution": "Keep it gentle and loose, never jerky. Hold a chair or wall if your balance is unsteady, or do it sitting. Go easy on sore or injured joints, and stop on any pain or dizziness.",
+   "needs": ["energy", "reset"],
+   "seats": ["standing", "chair"],
+   "prompt": "What did you notice in the stillness after shaking?",
+   "general": {
+    "setup": [
+     "Stand with your feet hip-width apart, knees soft",
+     "Make sure you have room to move your arms",
+     "Have a chair or wall within reach if you need support"
+    ],
+    "movement": [
+     { "t": "Shake the hands loosely from the wrists, as if flicking off water", "s": 15 },
+     { "t": "Let the shake travel up into the forearms and upper arms", "s": 15 },
+     { "t": "Lift the right foot a little and shake the leg loosely", "s": 10 },
+     { "t": "Put it down, lift the left foot and shake that leg", "s": 10 },
+     { "t": "Bounce gently through the knees and shake everything loosely together", "s": 20 },
+     { "t": "Let the shaking slow down and stop", "s": 10 },
+     { "t": "Stand completely still, eyes closed or soft, and feel the tingling and the breath", "s": 40 }
+    ],
+    "mistakes": [
+     "Shaking hard or fast. Loose and easy is plenty",
+     "Rushing the stillness. It is half the practice",
+     "Shaking a leg without support when your balance is shaky. Hold on, or stay seated",
+     "Locking the knees while you bounce"
+    ]
+   },
+   "stages": [
+    { "name": "Hands and arms", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did you stay loose, not jerky?" },
+    { "name": "Whole body", "goal": { "sessions": 5, "minutes": 2 }, "check": "Did you stand still for a while at the end?" },
+    { "name": "Longer stillness", "goal": { "sessions": 5, "minutes": 3 }, "check": "Could you feel the body settle in the stillness?" }
+   ],
+   "variations": [
+    {
+     "id": "shake-seated",
+     "title": "Seated",
+     "best": "Start Here",
+     "cue": "Hands, arms and feet from a chair, then sit still.",
+     "setup": ["Sit near the front of a chair, feet flat"],
+     "movement": [
+      { "t": "Shake the hands loosely from the wrists", "s": 15 },
+      { "t": "Let the shake spread up the arms", "s": 15 },
+      { "t": "Tap and jiggle the feet on the floor", "s": 15 },
+      { "t": "Let everything slow down and stop", "s": 10 },
+      { "t": "Sit still and feel the tingling settle", "s": 35 }
+     ],
+     "mistakes": ["Hunching the shoulders while shaking the hands"],
+     "programming": { "Time": "1 min" }
+    },
+    {
+     "id": "shake-standing",
+     "title": "Standing",
+     "best": "Everyday",
+     "cue": "Hands, arms, each leg, then the whole body, then stillness.",
+     "setup": ["Stand, feet hip-width apart, knees soft", "Support within reach"],
+     "movement": [
+      { "t": "Shake the hands and arms loosely", "s": 25 },
+      { "t": "Shake the right leg, then the left", "s": 20 },
+      { "t": "Bounce gently and shake the whole body loosely", "s": 25 },
+      { "t": "Slow down and stop", "s": 10 },
+      { "t": "Stand still and feel the body settle", "s": 40 }
+     ],
+     "mistakes": ["Skipping the stillness"],
+     "programming": { "Time": "2 min" }
+    },
+    {
+     "id": "shake-long-still",
+     "title": "Longer Stillness",
+     "best": "Deeper Calm",
+     "cue": "The same shake, then a full minute or more of standing still.",
+     "setup": ["Stand, feet hip-width apart, knees soft"],
+     "movement": [
+      { "t": "Shake the hands and arms loosely", "s": 25 },
+      { "t": "Shake each leg in turn", "s": 20 },
+      { "t": "Bounce gently and shake the whole body", "s": 30 },
+      { "t": "Slow down and stop", "s": 15 },
+      { "t": "Stand still. Feel the feet, the tingling and the breath", "s": 90 }
+     ],
+     "mistakes": ["Starting to fidget in the stillness. Let it be"],
+     "programming": { "Time": "3 min" }
+    }
+   ]
   }
  ],
  "importanceMap": {
@@ -515,7 +960,12 @@
   "progressive-muscle-relaxation": 5,
   "body-scan": 5,
   "guided-rest": 4,
-  "legs-up-the-wall": 3
+  "legs-up-the-wall": 3,
+  "posture-reset": 4,
+  "self-massage": 3,
+  "eye-palming": 3,
+  "autogenic-relaxation": 4,
+  "shake-and-settle": 3
  },
  "difficultyOverrides": {
   "release-one-minute": "beg",
@@ -532,12 +982,31 @@
   "rest-bedtime": "beg",
   "wall-basic": "beg",
   "wall-supported": "int",
-  "wall-chair": "beg"
+  "wall-chair": "beg",
+  "posture-seated": "beg",
+  "posture-standing": "beg",
+  "posture-wall": "beg",
+  "massage-hands": "beg",
+  "massage-desk": "beg",
+  "massage-scalp": "beg",
+  "palming-one": "beg",
+  "palming-breath": "beg",
+  "autogenic-heavy": "beg",
+  "autogenic-warm": "int",
+  "autogenic-bed": "int",
+  "shake-seated": "beg",
+  "shake-standing": "beg",
+  "shake-long-still": "int"
  },
  "ladders": {
   "body": [
+   "posture-reset",
+   "self-massage",
    "jaw-hand-release",
+   "eye-palming",
    "progressive-muscle-relaxation",
+   "autogenic-relaxation",
+   "shake-and-settle",
    "body-scan",
    "guided-rest",
    "legs-up-the-wall"
@@ -547,7 +1016,10 @@
   { "term": "Body scan", "cat": "mindful", "def": "Moving attention slowly through the body, part by part, noticing what is there without trying to change it." },
   { "term": "Tense and release", "cat": "method", "def": "Tightening a muscle group gently for a few seconds, then letting go, so you can feel the difference between held and relaxed." },
   { "term": "Non-sleep deep rest", "cat": "method", "def": "A guided relaxation done lying down, awake, that leaves you rested. Also known by its yoga name." },
-  { "term": "Resolve", "cat": "method", "def": "A short sentence of what you want, such as 'I am rested and ready', said silently at the start and end of guided rest. A reminder, not a spell." }
+  { "term": "Resolve", "cat": "method", "def": "A short sentence of what you want, such as 'I am rested and ready', said silently at the start and end of guided rest. A reminder, not a spell." },
+  { "term": "Autogenic", "cat": "method", "def": "Self-made. Autogenic relaxation uses simple phrases repeated silently, such as 'my arms are heavy and warm', to help the body relax by itself." },
+  { "term": "Palming", "cat": "cues", "def": "Cupping warm palms over closed eyes, without pressing, to rest them in darkness. A common screen break." },
+  { "term": "Sit bones", "cat": "cues", "def": "The two bony points at the bottom of the pelvis that you sit on. Sitting evenly on both helps the spine stay upright without effort." }
  ],
  "icons": {
   "body": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"16\" r=\"8\"/><path d=\"M50 25v32\"/><path d=\"M50 33 30 50M50 33l20 17\"/><path d=\"M50 57 38 86M50 57l12 29\"/><path d=\"M24 50q-6 0-6-6M76 50q6 0 6-6\"/></svg>",

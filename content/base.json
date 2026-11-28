@@ -14,7 +14,8 @@
   "heart": "Heart",
   "mind": "Mind and focus",
   "moment": "In the moment",
-  "rest": "Sleep and reflection"
+  "rest": "Sleep and reflection",
+  "everyday": "Everyday and creative"
  },
  "megaColors": {
   "meditation": "#b48aff",
@@ -24,7 +25,8 @@
   "heart": "#ff80b0",
   "mind": "#80b8ff",
   "moment": "#ffd24a",
-  "rest": "#9a8cff"
+  "rest": "#9a8cff",
+  "everyday": "#5fd0b0"
  },
  "importanceDefaults": {
   "meditation": 4,
@@ -34,7 +36,8 @@
   "heart": 4,
   "mind": 4,
   "moment": 4,
-  "rest": 4
+  "rest": 4,
+  "everyday": 3
  },
  "esotericDefaults": {
   "meditation": 1,
@@ -44,7 +47,8 @@
   "heart": 1,
   "mind": 1,
   "moment": 1,
-  "rest": 1
+  "rest": 1,
+  "everyday": 1
  },
  "importanceMap": {},
  "esotericMap": {},
@@ -77,7 +81,8 @@
   "heart": "seated",
   "mind": "seated",
   "moment": "seated",
-  "rest": "rest"
+  "rest": "rest",
+  "everyday": "seated"
  },
  "glossaryCategories": [
   {

@@ -34,6 +34,7 @@ step, no jargon without a glossary term. British-or-American spelling is fine; b
 | `mind` | Mind and focus |
 | `moment` | In the moment |
 | `rest` | Sleep and reflection |
+| `everyday` | Everyday and creative |
 
 ## A practice
 

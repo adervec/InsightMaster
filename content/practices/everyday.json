@@ -1,0 +1,1379 @@
+{
+ "_readme": "Everyday and creative: informal practices that bring mindful attention to daily tasks and simple creative activities. British spelling. See CONTENT.md.",
+ "exercises": [
+  {
+   "id": "mindful-dishwashing",
+   "title": "Mindful Dishwashing",
+   "tag": "Everyday and creative • Daily task",
+   "mega": "everyday",
+   "icon": "cup",
+   "keywords": "dishes washing up sink chores housework informal practice warm water kitchen daily task",
+   "quickCue": "Wash the dishes to wash the dishes: feel the warm water, the weight of each plate, the sound and smell, one item at a time.",
+   "source": "An informal practice taught in MBSR and many mindfulness courses",
+   "caution": "Check the water temperature with your hand before you start, and take extra care with knives and glass.",
+   "needs": [
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "standing"
+   ],
+   "prompt": "What did you notice about a chore you usually rush?",
+   "general": {
+    "setup": [
+     "Run a bowl or sink of comfortably warm water",
+     "Put your phone out of reach and turn off the radio or TV",
+     "Stand with your weight even on both feet, knees soft"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath and feel your feet on the floor",
+      "s": 10
+     },
+     {
+      "t": "Put your hands in the water and feel its warmth",
+      "s": 20
+     },
+     {
+      "t": "Pick up one item and feel its weight, shape and texture",
+      "s": 30
+     },
+     {
+      "t": "Wash it slowly, following the movement of your hands",
+      "s": 60
+     },
+     {
+      "t": "Listen to the water, the clink of plates, the bubbles",
+      "s": 40
+     },
+     {
+      "t": "Notice the smell of the soap and the steam",
+      "s": 30
+     },
+     {
+      "t": "Rinse the item and watch the water run off it",
+      "s": 30
+     },
+     {
+      "t": "Place it in the rack and pick up the next one",
+      "s": 30
+     },
+     {
+      "t": "When the mind wanders, notice where it went and come back to your hands",
+      "s": 60
+     },
+     {
+      "t": "When you finish, stand still for one breath and look at the clean dishes",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Hurrying to get it over with, so you are only thinking about what comes next",
+     "Treating it as a test you can fail when the mind wanders",
+     "Listening to a podcast at the same time"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One sink, one bowl",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you bring your attention back to your hands at least once?"
+    },
+    {
+     "name": "The whole wash",
+     "goal": {
+      "sessions": 5,
+      "minutes": 8
+     }
+    },
+    {
+     "name": "Every day for a week",
+     "goal": {
+      "sessions": 7,
+      "minutes": 8
+     },
+     "check": "Did you wash without hurrying to finish?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "dishes-one-bowl",
+     "title": "Just One Bowl",
+     "best": "Start Here",
+     "cue": "Give your full attention to washing a single bowl or cup.",
+     "setup": [
+      "Choose one bowl, cup or mug"
+     ],
+     "movement": [
+      "Feel the warm water",
+      "Pick up the bowl and feel its weight",
+      "Wash it slowly, inside and out",
+      "Rinse it and watch the water run off",
+      "Dry it and put it away"
+     ],
+     "mistakes": [
+      "Rushing because it is \"only one\""
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "dishes-full-sink",
+     "title": "The Full Sink",
+     "best": "After a Meal",
+     "cue": "Wash everything, one item at a time, coming back to the senses each time you drift.",
+     "setup": [
+      "Stack the dishes in the order you will wash them"
+     ],
+     "movement": [
+      "Breathe once and feel your feet",
+      "Wash one item at a time",
+      "Notice warmth, weight and sound",
+      "When you drift, come back to your hands",
+      "Pause for a breath when you finish"
+     ],
+     "mistakes": [
+      "Washing two things at once to save time"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "dishes-drying",
+     "title": "Mindful Drying",
+     "best": "With Someone Else",
+     "cue": "Someone else washes; you dry, slowly, feeling the cloth and the clean surfaces.",
+     "setup": [
+      "Hold a clean, dry tea towel"
+     ],
+     "movement": [
+      "Take the item from the rack",
+      "Feel its warmth and wetness",
+      "Dry it slowly with the cloth",
+      "Feel it change from wet to dry",
+      "Put it away and take the next one"
+     ],
+     "mistakes": [
+      "Chatting the whole time; a few quiet minutes is enough"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-cooking",
+   "title": "Mindful Cooking",
+   "tag": "Everyday and creative • Daily task",
+   "mega": "everyday",
+   "icon": "cup",
+   "keywords": "cooking kitchen chopping vegetables food preparation smell taste informal practice meal senses",
+   "quickCue": "Prepare a simple dish with your full attention: the colour and feel of the food, the sound of the knife, the smell as it cooks.",
+   "source": "An informal practice used in mindful eating and stress-management courses",
+   "caution": "Safety comes first: keep your eyes on the knife and the hob, and do not close your eyes near heat or blades. Turn off the heat before you pause.",
+   "needs": [
+    "calm",
+    "focus"
+   ],
+   "seats": [
+    "standing"
+   ],
+   "prompt": "What did you notice about the food that you normally miss?",
+   "general": {
+    "setup": [
+     "Choose a simple recipe you know well",
+     "Lay out the ingredients and tools before you start",
+     "Put your phone in another room or face down",
+     "Stand comfortably, feet hip width apart"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath and look at the ingredients in front of you",
+      "s": 15
+     },
+     {
+      "t": "Pick up one ingredient and notice its colour, weight and texture",
+      "s": 30
+     },
+     {
+      "t": "Smell it before you cut it",
+      "s": 15
+     },
+     {
+      "t": "Cut slowly, watching the knife and listening to the sound",
+      "s": 90
+     },
+     {
+      "t": "Notice how the smell changes as the food starts to cook",
+      "s": 60
+     },
+     {
+      "t": "Listen to the sizzle or the simmer",
+      "s": 30
+     },
+     {
+      "t": "Stir slowly and watch the colours change",
+      "s": 60
+     },
+     {
+      "t": "Taste a small amount and notice the flavours one by one",
+      "s": 30
+     },
+     {
+      "t": "When you finish, pause for one breath before you serve",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Choosing a complicated recipe that needs all your thinking",
+     "Closing your eyes near a hot hob or a knife",
+     "Hurrying because people are waiting; start on a quieter day"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One ingredient",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you notice the colour, smell and feel of the food?"
+    },
+    {
+     "name": "One simple dish",
+     "goal": {
+      "sessions": 5,
+      "minutes": 15
+     }
+    },
+    {
+     "name": "A whole meal",
+     "goal": {
+      "sessions": 5,
+      "minutes": 30
+     },
+     "check": "Did you stay with the cooking, not with your to-do list, most of the time?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "cooking-chop",
+     "title": "Chopping One Vegetable",
+     "best": "Start Here",
+     "cue": "Slice one vegetable slowly and safely, watching and listening.",
+     "setup": [
+      "Choose one vegetable, such as a carrot or an onion",
+      "Use a sharp knife and a steady board"
+     ],
+     "movement": [
+      "Look at the vegetable closely",
+      "Feel its skin and weight",
+      "Cut slowly, eyes on the knife",
+      "Listen to each cut",
+      "Notice the smell that is released",
+      "Look at the pieces when you finish"
+     ],
+     "mistakes": [
+      "Looking away from the knife"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "cooking-tea",
+     "title": "Making Tea or Coffee",
+     "best": "Every Morning",
+     "cue": "Make one hot drink with full attention, from filling the kettle to the first sip.",
+     "setup": [
+      "Lay out the cup and the tea or coffee"
+     ],
+     "movement": [
+      "Fill the kettle and listen to the water",
+      "Wait, listening to it heat, without checking your phone",
+      "Pour slowly and watch the colour change",
+      "Smell the steam",
+      "Hold the warm cup in both hands",
+      "Take the first sip slowly"
+     ],
+     "mistakes": [
+      "Scrolling while the kettle boils"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    },
+    {
+     "id": "cooking-meal",
+     "title": "A Simple Meal",
+     "best": "Weekend",
+     "cue": "Cook a familiar dish from start to finish, coming back to the senses at each step.",
+     "setup": [
+      "Pick a dish you know by heart",
+      "Set out everything before you start"
+     ],
+     "movement": [
+      "Breathe once and look at the ingredients",
+      "Prepare each ingredient one at a time",
+      "Notice smells as the food cooks",
+      "Stir slowly and watch the colours",
+      "Taste and notice the flavours",
+      "Pause for a breath before you serve"
+     ],
+     "mistakes": [
+      "Cooking for a crowd the first time you try this"
+     ],
+     "programming": {
+      "Time": "20 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-commute",
+   "title": "Mindful Commute",
+   "tag": "Everyday and creative • On the move",
+   "mega": "everyday",
+   "icon": "walk",
+   "keywords": "commute travel journey train bus walking passenger eyes open noticing transport daily routine",
+   "quickCue": "With eyes open, use the journey: feel your body moving or being carried, notice the sights and sounds, and come back each time you drift into planning.",
+   "source": "An informal practice used in workplace mindfulness courses",
+   "caution": "Keep your eyes open and stay aware of traffic, platforms and your belongings. If you are driving, do not do a guided practice: simply drive with attention, keep your eyes on the road, and leave any reflection until you have parked.",
+   "needs": [
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "walking",
+    "chair",
+    "standing"
+   ],
+   "prompt": "What did you notice on the journey that you had never seen before?",
+   "general": {
+    "setup": [
+     "Keep your eyes open the whole time",
+     "Put your headphones away, or play nothing through them",
+     "If you are a passenger, sit or stand where you are safe and steady",
+     "If you are walking, keep to your usual safe route"
+    ],
+    "movement": [
+     {
+      "t": "Feel your feet on the ground or the floor of the bus or train",
+      "s": 30
+     },
+     {
+      "t": "Notice the movement: your steps, or the sway and rumble of the vehicle",
+      "s": 60
+     },
+     {
+      "t": "Take in what you can see, without staring at anyone",
+      "s": 60
+     },
+     {
+      "t": "Listen to the sounds around you: voices, engines, wind, announcements",
+      "s": 60
+     },
+     {
+      "t": "Notice the air on your skin, warm or cool",
+      "s": 30
+     },
+     {
+      "t": "When you catch yourself planning the day, notice it and come back to your feet",
+      "s": 60
+     },
+     {
+      "t": "Notice one thing you have never noticed on this route before",
+      "s": 45
+     },
+     {
+      "t": "As you arrive, take one slow breath before you step into the day",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Closing your eyes on a platform or near a road",
+     "Trying to block out noise instead of simply hearing it",
+     "Doing a guided practice while driving"
+    ]
+   },
+   "stages": [
+    {
+     "name": "First five minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you keep your eyes open and stay aware of where you were?"
+    },
+    {
+     "name": "Half the journey",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    },
+    {
+     "name": "The whole way",
+     "goal": {
+      "sessions": 5,
+      "minutes": 20
+     },
+     "check": "Did you arrive feeling less rushed than usual?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "commute-walk",
+     "title": "Walking Commute",
+     "best": "Start Here",
+     "cue": "Walk at your usual pace, feeling each step and taking in the street.",
+     "setup": [
+      "Walk your usual route",
+      "Keep the phone in your pocket"
+     ],
+     "movement": [
+      "Feel your feet strike the ground",
+      "Notice the swing of your arms",
+      "Look around: buildings, trees, sky",
+      "Listen to the street",
+      "Stop fully at each crossing and look both ways",
+      "Come back to your feet when you drift"
+     ],
+     "mistakes": [
+      "Slowing down so much that you hold others up",
+      "Losing track of traffic"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "commute-passenger",
+     "title": "Passenger on a Bus or Train",
+     "best": "Public Transport",
+     "cue": "Feel the seat or the floor, the movement, and the sounds around you, eyes open.",
+     "setup": [
+      "Sit or hold a rail so you are steady",
+      "Keep your bag where you can feel it"
+     ],
+     "movement": [
+      "Feel where your body touches the seat or the floor",
+      "Notice the sway and the stops and starts",
+      "Look out of the window at whatever passes",
+      "Listen to the sounds in the carriage",
+      "Come back to the body when you drift into planning",
+      "Take a breath before your stop"
+     ],
+     "mistakes": [
+      "Missing your stop; set a gentle reminder if you need one"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    },
+    {
+     "id": "commute-arrival",
+     "title": "Arrival Pause",
+     "best": "For Drivers",
+     "cue": "After you park, sit for one minute before you get out.",
+     "setup": [
+      "Park safely and turn off the engine",
+      "Take your hands off the wheel"
+     ],
+     "movement": [
+      "Feel your back against the seat",
+      "Feel your feet on the floor",
+      "Take three slow breaths",
+      "Notice how you feel after the drive",
+      "Choose how you want to walk into the day",
+      "Get out of the car"
+     ],
+     "mistakes": [
+      "Doing this with the engine running or in a place that is not safe"
+     ],
+     "warning": "Never practise with eyes closed or follow guided steps while driving.",
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-reading",
+   "title": "Mindful Reading",
+   "tag": "Everyday and creative • Attention",
+   "mega": "everyday",
+   "icon": "eye",
+   "keywords": "reading book slow reading attention focus page words paper concentration screen free",
+   "quickCue": "Read a few pages slowly and with your full attention, noticing when the mind wanders off the page and gently bringing it back.",
+   "source": "Used in attention training and mindfulness courses",
+   "needs": [
+    "focus",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "supported-recline",
+    "cross-legged"
+   ],
+   "prompt": "How often did your mind leave the page, and what pulled it away?",
+   "general": {
+    "setup": [
+     "Choose a printed book or a reader with notifications off",
+     "Sit somewhere with good light",
+     "Put your phone in another room or out of reach",
+     "Decide how long you will read"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath and feel the book in your hands",
+      "s": 15
+     },
+     {
+      "t": "Notice the weight of the book and the feel of the paper",
+      "s": 15
+     },
+     {
+      "t": "Begin reading at a slightly slower pace than usual",
+      "s": 120
+     },
+     {
+      "t": "Notice the moment your mind wanders from the words",
+      "s": 60
+     },
+     {
+      "t": "Go back to the last sentence you remember and read it again",
+      "s": 60
+     },
+     {
+      "t": "Let yourself picture what the words describe",
+      "s": 90
+     },
+     {
+      "t": "At the end of a page, pause for one breath",
+      "s": 15
+     },
+     {
+      "t": "When you stop, sit for a moment and notice what stays with you",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Pushing on through pages you have not taken in",
+     "Reading with the phone beside you",
+     "Scolding yourself for wandering; noticing it is the practice"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One page",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you notice at least once when your mind left the page?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    },
+    {
+     "name": "Half an hour",
+     "goal": {
+      "sessions": 5,
+      "minutes": 30
+     },
+     "check": "Did you read the whole time without reaching for your phone?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "reading-one-page",
+     "title": "One Slow Page",
+     "best": "Start Here",
+     "cue": "Read one page at half your usual speed.",
+     "setup": [
+      "Pick any page of a book you like"
+     ],
+     "movement": [
+      "Breathe once",
+      "Read the first sentence slowly",
+      "Let the meaning land before you read on",
+      "Notice when you drift",
+      "Go back and reread",
+      "Pause at the end of the page"
+     ],
+     "mistakes": [
+      "Skimming to \"finish\" the page"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "reading-aloud",
+     "title": "Reading Aloud",
+     "best": "Wandering Mind",
+     "cue": "Read a short passage out loud, slowly, hearing each word.",
+     "setup": [
+      "Choose a poem or a short passage",
+      "Find somewhere you will not be overheard, if you prefer"
+     ],
+     "movement": [
+      "Breathe in before the first line",
+      "Read slowly, out loud",
+      "Hear the sound of each word",
+      "Pause at each full stop",
+      "Read the passage once more, silently",
+      "Notice how it feels the second time"
+     ],
+     "mistakes": [
+      "Rushing to the end"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "reading-session",
+     "title": "Screen-Free Reading Session",
+     "best": "Evening",
+     "cue": "Read for a set time with no screens anywhere near you.",
+     "setup": [
+      "Set a timer",
+      "Leave every screen in another room"
+     ],
+     "movement": [
+      "Breathe and feel the book in your hands",
+      "Read at an easy pace",
+      "Come back to the page each time you drift",
+      "Pause for a breath at the end of each chapter or section",
+      "When the timer ends, finish the sentence and close the book"
+     ],
+     "mistakes": [
+      "Checking the time over and over"
+     ],
+     "programming": {
+      "Time": "20 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-music-listening",
+   "title": "Mindful Music Listening",
+   "tag": "Everyday and creative • Listening",
+   "mega": "everyday",
+   "icon": "music",
+   "keywords": "music listening song headphones sound instruments melody rhythm attention relax audio",
+   "quickCue": "Listen to one piece of music from start to finish and do nothing else: follow the instruments, the rhythm and how the music feels in your body.",
+   "source": "Used in mindfulness and stress-management courses",
+   "caution": "Keep the volume moderate, especially on headphones.",
+   "needs": [
+    "calm",
+    "focus",
+    "energy"
+   ],
+   "seats": [
+    "chair",
+    "lying",
+    "supported-recline"
+   ],
+   "prompt": "What did you hear in the music that you had not noticed before?",
+   "general": {
+    "setup": [
+     "Choose one piece of music, ideally without words to start with",
+     "Use headphones or a quiet room",
+     "Set the volume comfortably low",
+     "Sit or lie down and let your eyes close or rest softly"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath before you press play",
+      "s": 15
+     },
+     {
+      "t": "Listen to the very first sound as if it were new",
+      "s": 20
+     },
+     {
+      "t": "Follow one instrument or voice for a while",
+      "s": 60
+     },
+     {
+      "t": "Widen your attention to hear everything together",
+      "s": 60
+     },
+     {
+      "t": "Notice the rhythm and where you feel it in your body",
+      "s": 45
+     },
+     {
+      "t": "Notice any feelings or memories that come, and return to the sound",
+      "s": 60
+     },
+     {
+      "t": "When your mind wanders, come back to whatever you can hear now",
+      "s": 45
+     },
+     {
+      "t": "Listen to the silence after the last note",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Doing something else at the same time",
+     "Choosing music so familiar that you only half hear it",
+     "Judging the music instead of hearing it"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One short piece",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you listen to the whole piece without doing anything else?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    },
+    {
+     "name": "A whole album side",
+     "goal": {
+      "sessions": 5,
+      "minutes": 20
+     },
+     "check": "Did you keep coming back to the sound when you drifted?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "music-one-instrument",
+     "title": "Follow One Instrument",
+     "best": "Start Here",
+     "cue": "Pick one instrument and follow it all the way through.",
+     "setup": [
+      "Choose a piece with a few clear instruments"
+     ],
+     "movement": [
+      "Press play and listen for a moment",
+      "Pick one instrument",
+      "Follow it as it comes and goes",
+      "When it is silent, wait for it",
+      "Notice when you lose it, and find it again"
+     ],
+     "mistakes": [
+      "Switching instruments every few seconds"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    },
+    {
+     "id": "music-body",
+     "title": "Music in the Body",
+     "best": "Low Energy",
+     "cue": "Notice where the music lands in your body: chest, feet, face.",
+     "setup": [
+      "Choose music with a clear beat"
+     ],
+     "movement": [
+      "Press play",
+      "Notice the beat",
+      "Find where you feel it in your body",
+      "Let a foot or finger move with it if it wants to",
+      "Notice any change in your mood",
+      "Rest in the silence at the end"
+     ],
+     "mistakes": [
+      "Turning it up loud to feel more"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "music-new",
+     "title": "Something New",
+     "best": "Curiosity",
+     "cue": "Listen to a style of music you never choose, with an open mind.",
+     "setup": [
+      "Pick a piece from a style you do not know"
+     ],
+     "movement": [
+      "Notice your first reaction",
+      "Set the reaction aside and keep listening",
+      "Listen for one thing you like",
+      "Notice the instruments and the shape of the piece",
+      "At the end, notice whether your view changed"
+     ],
+     "mistakes": [
+      "Switching it off in the first few seconds"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-colouring",
+   "title": "Mindful Colouring",
+   "tag": "Everyday and creative • Creative",
+   "mega": "everyday",
+   "icon": "pencil",
+   "keywords": "colouring coloring book adult colouring pencils pens pattern colour creative relaxing art calm",
+   "quickCue": "Colour a simple pattern slowly, choosing each colour with care and keeping your attention on the tip of the pencil.",
+   "source": "Used in wellbeing workshops and adult colouring books",
+   "needs": [
+    "calm",
+    "focus"
+   ],
+   "seats": [
+    "chair"
+   ],
+   "prompt": "How did your mind feel at the end compared with the start?",
+   "general": {
+    "setup": [
+     "Get a colouring page, or draw a simple grid of squares or circles on any paper",
+     "Lay out a few coloured pencils or pens",
+     "Sit at a table with good light, feet on the floor",
+     "Put your phone out of reach"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath and look at the whole page",
+      "s": 15
+     },
+     {
+      "t": "Choose one small area to start with",
+      "s": 15
+     },
+     {
+      "t": "Pick a colour slowly, noticing why you chose it",
+      "s": 20
+     },
+     {
+      "t": "Colour the area at an easy, even pace",
+      "s": 120
+     },
+     {
+      "t": "Feel the pencil in your fingers and the paper under your hand",
+      "s": 45
+     },
+     {
+      "t": "Listen to the soft sound of the pencil on the paper",
+      "s": 30
+     },
+     {
+      "t": "When your mind wanders, notice it and come back to the tip of the pencil",
+      "s": 60
+     },
+     {
+      "t": "Before you move to a new area, pause and look at what you have done",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Trying to make it perfect",
+     "Racing to finish the page",
+     "Colouring while watching TV"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One small section",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you keep a slow, even pace?"
+    },
+    {
+     "name": "Fifteen minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 15
+     }
+    },
+    {
+     "name": "A whole page",
+     "goal": {
+      "sessions": 5,
+      "minutes": 25
+     },
+     "check": "Did you let go of making it perfect?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "colouring-book",
+     "title": "Colouring Page",
+     "best": "Start Here",
+     "cue": "Choose a pattern you like and colour it slowly.",
+     "setup": [
+      "Pick a page with a simple, repeating pattern"
+     ],
+     "movement": [
+      "Look at the whole page",
+      "Choose one area",
+      "Pick a colour",
+      "Colour slowly, staying with the pencil",
+      "Pause between areas"
+     ],
+     "mistakes": [
+      "Picking a pattern so tiny it makes you tense"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "colouring-blank-paper",
+     "title": "Any Paper",
+     "best": "No Book Needed",
+     "cue": "Draw a simple grid or a few circles on any paper and colour them in.",
+     "setup": [
+      "Take any sheet of paper",
+      "Draw a grid of squares, or a few overlapping circles, with a pen"
+     ],
+     "movement": [
+      "Look at the shapes you drew",
+      "Choose a colour for the first shape",
+      "Fill it in slowly",
+      "Choose the next colour with care",
+      "Keep going, one shape at a time",
+      "Look at the whole page at the end"
+     ],
+     "mistakes": [
+      "Spending the whole time on the grid; keep it simple"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "colouring-one-colour",
+     "title": "One Colour Only",
+     "best": "Busy Mind",
+     "cue": "Use a single colour and pay attention to pressure and shade.",
+     "setup": [
+      "Choose one pencil"
+     ],
+     "movement": [
+      "Colour lightly in one area",
+      "Press a little harder in the next",
+      "Notice the different shades",
+      "Feel the change in pressure in your fingers",
+      "Keep the pace slow"
+     ],
+     "mistakes": [
+      "Pressing so hard the hand gets tired"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-doodling",
+   "title": "Mindful Doodling",
+   "tag": "Everyday and creative • Creative",
+   "mega": "everyday",
+   "icon": "pencil",
+   "keywords": "doodling drawing patterns lines shapes pen paper repeating creative tangle art relax focus",
+   "quickCue": "Fill a small square of paper with one simple shape or line, repeated slowly, one stroke at a time, with no plan and no eraser.",
+   "source": "A pattern-drawing practice used in art and wellbeing workshops",
+   "needs": [
+    "calm",
+    "focus"
+   ],
+   "seats": [
+    "chair"
+   ],
+   "prompt": "What happened in your mind when a line did not go the way you wanted?",
+   "general": {
+    "setup": [
+     "Take a small piece of paper, about the size of a coaster",
+     "Use a pen, so there is no rubbing out",
+     "Draw a light border around the edge",
+     "Sit at a table with the paper in front of you"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath and look at the empty square",
+      "s": 15
+     },
+     {
+      "t": "Draw a few lines to divide the square into sections",
+      "s": 30
+     },
+     {
+      "t": "Choose one simple mark: a line, a dot, a circle or a curve",
+      "s": 15
+     },
+     {
+      "t": "Repeat the mark slowly to fill one section, one stroke at a time",
+      "s": 120
+     },
+     {
+      "t": "Feel the pen moving and watch the line as it forms",
+      "s": 45
+     },
+     {
+      "t": "Choose a different mark for the next section",
+      "s": 90
+     },
+     {
+      "t": "If a line goes wrong, keep it and work it into the pattern",
+      "s": 30
+     },
+     {
+      "t": "When it is full, turn the paper around and look at it from each side",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Planning a picture before you start",
+     "Rubbing out or starting again",
+     "Drawing fast to fill the space"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One section",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you draw one stroke at a time, slowly?"
+    },
+    {
+     "name": "A full square",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    },
+    {
+     "name": "Twenty minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 20
+     },
+     "check": "Did you keep the lines that went wrong and carry on?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "doodle-lines",
+     "title": "Lines Only",
+     "best": "Start Here",
+     "cue": "Fill a square with parallel lines, slowly, one at a time.",
+     "setup": [
+      "Draw a small square"
+     ],
+     "movement": [
+      "Draw one straight line across",
+      "Draw the next one beside it",
+      "Keep the gap even",
+      "Feel the pen and watch the line",
+      "Keep going until the square is full"
+     ],
+     "mistakes": [
+      "Using a ruler; wobbly lines are fine"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "doodle-square",
+     "title": "Pattern Square",
+     "best": "Classic",
+     "cue": "Divide a square into sections and fill each with a different repeating mark.",
+     "setup": [
+      "Draw a border and divide the square with a few curved lines"
+     ],
+     "movement": [
+      "Pick a mark for the first section",
+      "Repeat it to fill the section",
+      "Pick a new mark for the next section",
+      "Fill it slowly",
+      "Carry on until every section is full",
+      "Turn the paper and look at it"
+     ],
+     "mistakes": [
+      "Choosing marks that are too detailed"
+     ],
+     "programming": {
+      "Time": "12 min"
+     }
+    },
+    {
+     "id": "doodle-margin",
+     "title": "Margin Doodle",
+     "best": "During a Call",
+     "cue": "Repeat one shape slowly in the margin of your notebook while you listen.",
+     "setup": [
+      "Open your notebook to a page with space at the edge"
+     ],
+     "movement": [
+      "Draw a small circle",
+      "Draw another beside it",
+      "Keep the pace slow and steady",
+      "Let your listening rest on the voice",
+      "Come back to the pen when you drift"
+     ],
+     "mistakes": [
+      "Letting the doodle take over from the listening"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mindful-photography",
+   "title": "Mindful Photography",
+   "tag": "Everyday and creative • Creative",
+   "mega": "everyday",
+   "icon": "eye",
+   "keywords": "photography photo camera phone walk noticing framing seeing ordinary things light shadow outdoors creative",
+   "quickCue": "Walk slowly with your phone in camera mode only, noticing ordinary things, and take just a few photos, framing each one with care.",
+   "source": "Used in wellbeing walks and creative mindfulness workshops",
+   "caution": "Stay aware of traffic, steps and other people while you look for pictures. Do not stop in a place that blocks a path or a road.",
+   "needs": [
+    "calm",
+    "focus",
+    "energy"
+   ],
+   "seats": [
+    "walking",
+    "standing"
+   ],
+   "prompt": "What ordinary thing looked different once you stopped to frame it?",
+   "general": {
+    "setup": [
+     "Turn on airplane or do-not-disturb mode so nothing pings",
+     "Open the camera and use nothing else on the phone",
+     "Decide on a small number of photos, such as five",
+     "Choose a short, safe route: a park, a garden, your street, or even your home"
+    ],
+    "movement": [
+     {
+      "t": "Stand still for one breath and look around you",
+      "s": 15
+     },
+     {
+      "t": "Begin walking slowly, with the phone lowered",
+      "s": 60
+     },
+     {
+      "t": "Notice light, shadow, colour and texture in ordinary things",
+      "s": 90
+     },
+     {
+      "t": "When something catches your eye, stop and look at it for a few breaths",
+      "s": 45
+     },
+     {
+      "t": "Raise the camera and try a few framings: closer, lower, from the side",
+      "s": 45
+     },
+     {
+      "t": "Take one photo, then lower the phone",
+      "s": 15
+     },
+     {
+      "t": "Notice any urge to check or edit the photo, and keep walking",
+      "s": 30
+     },
+     {
+      "t": "At the end, look through your photos once, slowly",
+      "s": 60
+     }
+    ],
+    "mistakes": [
+     "Opening messages or social media",
+     "Taking dozens of quick photos instead of a few careful ones",
+     "Looking at the world only through the screen"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Three photos at home",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you look at each thing for a few breaths before you took the photo?"
+    },
+    {
+     "name": "A short walk",
+     "goal": {
+      "sessions": 5,
+      "minutes": 15
+     }
+    },
+    {
+     "name": "A theme walk",
+     "goal": {
+      "sessions": 5,
+      "minutes": 25
+     },
+     "check": "Did you keep the phone in camera mode the whole time?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "photo-home",
+     "title": "Three Photos at Home",
+     "best": "Start Here",
+     "cue": "Find three ordinary things in your home and photograph each with care.",
+     "setup": [
+      "Stay indoors",
+      "Open only the camera"
+     ],
+     "movement": [
+      "Walk slowly through one room",
+      "Notice light on a surface or a texture",
+      "Look at it for a few breaths",
+      "Try two or three framings",
+      "Take one photo",
+      "Repeat for two more things"
+     ],
+     "mistakes": [
+      "Tidying up first; ordinary is the point"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "photo-walk",
+     "title": "Slow Photo Walk",
+     "best": "Outdoors",
+     "cue": "Walk slowly and take no more than five photos.",
+     "setup": [
+      "Choose a short, safe route",
+      "Decide on five photos"
+     ],
+     "movement": [
+      "Walk with the phone lowered",
+      "Let something catch your eye",
+      "Stop safely and look",
+      "Frame it with care",
+      "Take one photo",
+      "Walk on"
+     ],
+     "mistakes": [
+      "Using up all five photos in the first minute"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    },
+    {
+     "id": "photo-theme",
+     "title": "One Theme",
+     "best": "Curiosity",
+     "cue": "Choose one theme, such as circles, the colour red or shadows, and look only for that.",
+     "setup": [
+      "Choose a theme before you set out"
+     ],
+     "movement": [
+      "Walk slowly",
+      "Look for your theme everywhere",
+      "Notice how often it appears",
+      "Stop and frame the best ones",
+      "Take a few photos",
+      "Look back at them at the end"
+     ],
+     "mistakes": [
+      "Picking a theme so rare you never find it"
+     ],
+     "programming": {
+      "Time": "20 min"
+     }
+    }
+   ]
+  }
+ ],
+ "ladders": {
+  "everyday": [
+   "mindful-dishwashing",
+   "mindful-cooking",
+   "mindful-commute",
+   "mindful-reading",
+   "mindful-music-listening",
+   "mindful-colouring",
+   "mindful-doodling",
+   "mindful-photography"
+  ]
+ },
+ "glossary": [
+  {
+   "term": "Informal practice",
+   "cat": "method",
+   "def": "Bringing mindful attention to an ordinary activity, such as washing up or walking, instead of setting time aside to sit."
+  },
+  {
+   "term": "Savouring",
+   "cat": "mindful",
+   "def": "Lingering on a pleasant sight, sound, smell or taste for a few breaths, so that you fully take it in."
+  },
+  {
+   "term": "Single-pointed attention",
+   "cat": "mindful",
+   "def": "Resting attention on one thing, such as the tip of a pencil or one instrument, and returning to it whenever the mind wanders."
+  }
+ ],
+ "icons": {
+  "pencil": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M66 16 84 34 38 80 16 84l4-22z\"/><path d=\"M58 24l18 18\"/><path d=\"M20 62l18 18\"/></svg>",
+  "music": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M38 74V24l42-8v50\"/><circle cx=\"28\" cy=\"74\" r=\"10\"/><circle cx=\"70\" cy=\"66\" r=\"10\"/><path d=\"M38 38l42-8\"/></svg>"
+ },
+ "difficultyOverrides": {
+  "dishes-one-bowl": "beg",
+  "dishes-full-sink": "beg",
+  "dishes-drying": "beg",
+  "cooking-chop": "beg",
+  "cooking-tea": "beg",
+  "cooking-meal": "int",
+  "commute-walk": "beg",
+  "commute-passenger": "beg",
+  "commute-arrival": "beg",
+  "reading-one-page": "beg",
+  "reading-aloud": "beg",
+  "reading-session": "int",
+  "music-one-instrument": "beg",
+  "music-body": "beg",
+  "music-new": "int",
+  "colouring-book": "beg",
+  "colouring-blank-paper": "beg",
+  "colouring-one-colour": "int",
+  "doodle-lines": "beg",
+  "doodle-square": "int",
+  "doodle-margin": "int",
+  "photo-home": "beg",
+  "photo-walk": "beg",
+  "photo-theme": "int"
+ }
+}

@@ -687,6 +687,430 @@
      "stepMode": "cycle"
     }
    ]
+  },
+  {
+   "id": "pursed-lip-breathing",
+   "title": "Pursed-Lip Breathing",
+   "tag": "Calming breath • Foundation",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "pursed lip breathing pursed lips breath out slowly blow candle short of breath physiotherapy breathing clinic 2 4 calm walking stairs",
+   "quickCue": "Breathe in through the nose for two, then out through softly pursed lips for four, as if blowing gently on a candle without putting it out.",
+   "source": "Taught in physiotherapy and breathing clinics",
+   "caution": "Keep the out-breath gentle, never forced. It is not a substitute for medical care: if you have a lung condition, follow the plan your care team gave you.",
+   "needs": ["calm", "reset"],
+   "seats": ["chair", "standing", "walking", "lying"],
+   "prompt": "Did the breath feel easier by the end?",
+   "general": {
+    "setup": [
+     "Sit upright with your shoulders loose, or stand still",
+     "Relax your neck and shoulders",
+     "Close the mouth and breathe normally through the nose for a few breaths"
+    ],
+    "movement": [
+     { "t": "Breathe in gently through the nose, a normal-sized breath", "s": 2 },
+     { "t": "Purse the lips as if to whistle, and breathe out slowly and gently through them", "s": 4 }
+    ],
+    "mistakes": [
+     "Blowing hard. The out-breath is a soft, steady stream",
+     "Taking a big breath in. A normal breath is enough",
+     "Puffing out the cheeks",
+     "Lifting the shoulders on the in-breath"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [2, 0, 4, 0],
+   "stages": [
+    { "name": "Two minutes, sitting", "goal": { "sessions": 5, "minutes": 2 }, "check": "Was the out-breath about twice as long as the in-breath?" },
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did the out-breath stay soft, with no blowing?" },
+    { "name": "While moving", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did you use it while walking or on the stairs?" }
+   ],
+   "variations": [
+    {
+     "id": "pursed-seated",
+     "title": "Seated",
+     "best": "Start Here",
+     "cue": "Sitting still, two in through the nose, four out through pursed lips.",
+     "setup": ["Sit upright, feet flat", "Shoulders loose"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 2 },
+      { "t": "Breathe out slowly through pursed lips", "s": 4 }
+     ],
+     "mistakes": ["Squeezing the lips tight. A small, relaxed opening is enough"],
+     "programming": { "Time": "2 min" },
+     "pacer": [2, 0, 4, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "pursed-walking",
+     "title": "While Walking",
+     "best": "On the Move",
+     "cue": "Match the breath to your steps: in for two steps, out for four.",
+     "setup": ["Walk at an easy pace on level ground", "Slow down a little if you need to"],
+     "movement": [
+      { "t": "Breathe in through the nose for two steps", "s": 2 },
+      { "t": "Breathe out through pursed lips for four steps", "s": 4 }
+     ],
+     "mistakes": ["Walking so fast that the breath cannot keep the count. Slow the walk, not the breath"],
+     "programming": { "Time": "3 min" },
+     "pacer": [2, 0, 4, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "pursed-slower",
+     "title": "Slower Count",
+     "best": "Wind Down",
+     "cue": "Three in, six out, once two and four feel easy.",
+     "setup": ["Sit or lie comfortably", "Practise the two-four count first"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 3 },
+      { "t": "Breathe out slowly through pursed lips", "s": 6 }
+     ],
+     "mistakes": ["Running out of air before the end. Go back to two and four"],
+     "programming": { "Time": "5 min" },
+     "pacer": [3, 0, 6, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "five-finger-breathing",
+   "title": "Five-Finger Breathing",
+   "tag": "Calming breath • Foundation",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "five finger breathing hand tracing starfish breathing trace fingers children kids anxiety anxious moment grounding calm school",
+   "quickCue": "Spread one hand and trace around its fingers with a finger of the other. Breathe in as you trace up each finger, and out as you trace down.",
+   "source": "Used in schools and stress-management courses",
+   "caution": "Breathe at an easy pace. If you feel light-headed, slow the tracing down.",
+   "needs": ["calm", "reset", "focus"],
+   "seats": ["chair", "cross-legged", "standing", "lying"],
+   "prompt": "How did you feel after tracing the whole hand?",
+   "general": {
+    "setup": [
+     "Sit comfortably and hold one hand up in front of you, fingers spread like a star",
+     "Rest the pointing finger of your other hand at the base of the thumb, on the outside",
+     "Let the shoulders drop"
+    ],
+    "movement": [
+     { "t": "Breathe in slowly as you trace up the outside of the thumb", "s": 3 },
+     { "t": "Breathe out slowly as you trace down the inside of the thumb", "s": 3 },
+     { "t": "Breathe in as you trace up the first finger", "s": 3 },
+     { "t": "Breathe out as you trace down it", "s": 3 },
+     { "t": "Breathe in as you trace up the middle finger", "s": 3 },
+     { "t": "Breathe out as you trace down it", "s": 3 },
+     { "t": "Breathe in as you trace up the ring finger", "s": 3 },
+     { "t": "Breathe out as you trace down it", "s": 3 },
+     { "t": "Breathe in as you trace up the little finger", "s": 3 },
+     { "t": "Breathe out as you trace down the outside of the hand", "s": 3 }
+    ],
+    "mistakes": [
+     "Tracing fast and letting the breath race to keep up. Let the breath set the speed",
+     "Pressing hard. A light touch is enough to feel",
+     "Taking big breaths. Slow, ordinary breaths are what you want"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [3, 0, 3, 0],
+   "stages": [
+    { "name": "One hand, twice", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did the breath stay in step with the tracing?" },
+    { "name": "Two minutes", "goal": { "sessions": 5, "minutes": 2 }, "check": "Did the breath slow down as you went?" },
+    { "name": "In an anxious moment", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did you use it during a real moment of worry or stress?" }
+   ],
+   "variations": [
+    {
+     "id": "finger-trace",
+     "title": "Trace and Breathe",
+     "best": "Start Here",
+     "cue": "Up each finger on the in-breath, down on the out-breath, once around the hand.",
+     "setup": ["Hold one hand up, fingers spread", "Pointing finger of the other hand at the base of the thumb"],
+     "movement": [
+      { "t": "Breathe in as you trace up the next finger", "s": 3 },
+      { "t": "Breathe out as you trace down it", "s": 3 }
+     ],
+     "mistakes": ["Losing count. You can't get it wrong: just keep tracing"],
+     "programming": { "Time": "1 min" },
+     "pacer": [3, 0, 3, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "finger-children",
+     "title": "With a Child",
+     "best": "For Children",
+     "cue": "Do it side by side, each tracing your own hand, and say 'up' and 'down' together.",
+     "setup": ["Sit next to the child", "Each hold up one hand like a starfish"],
+     "movement": [
+      { "t": "Say 'up' and breathe in as you both trace up a finger", "s": 3 },
+      { "t": "Say 'down' and breathe out as you trace down", "s": 3 }
+     ],
+     "mistakes": ["Correcting the child's breathing. Let them copy you at their own pace"],
+     "programming": { "Time": "1 min" },
+     "pacer": [3, 0, 3, 0],
+     "stepMode": "cycle",
+     "tip": "Children often like to swap hands after one round, or trace a grown-up's hand instead."
+    },
+    {
+     "id": "finger-slow",
+     "title": "Slower Tracing",
+     "best": "Deeper Calm",
+     "cue": "Four up, five down, for a couple of minutes.",
+     "setup": ["Sit comfortably", "Hand spread in your lap or in front of you"],
+     "movement": [
+      { "t": "Breathe in slowly as you trace up a finger", "s": 4 },
+      { "t": "Breathe out more slowly as you trace down", "s": 5 }
+     ],
+     "mistakes": ["Stretching the breath until it feels short. Go back to three and three"],
+     "programming": { "Time": "2 min" },
+     "pacer": [4, 0, 5, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "triangle-breathing",
+   "title": "Triangle Breathing",
+   "tag": "Calming breath • Paced",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "triangle breathing three sides in hold out equal count 3 4 calm focus box breathing easier",
+   "quickCue": "In for three, hold for three, out for three, then straight into the next in-breath. Three equal sides, round and round.",
+   "source": "A paced breathing drill used in stress-management courses",
+   "caution": "Keep the hold soft and short. If it feels uncomfortable, shorten it or drop it. Skip the hold if you are pregnant or have high blood pressure.",
+   "needs": ["calm", "focus"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "Did the counts stay even all the way through?",
+   "general": {
+    "setup": [
+     "Sit upright with your feet on the floor, or lie down",
+     "Let the shoulders drop",
+     "Breathe normally for a few breaths before you start counting",
+     "Picture a triangle if it helps: up one side, along the top, down the other"
+    ],
+    "movement": [
+     { "t": "Breathe in through the nose", "s": 3 },
+     { "t": "Hold softly, with the throat relaxed", "s": 3 },
+     { "t": "Breathe out slowly through the nose or mouth", "s": 3 }
+    ],
+    "mistakes": [
+     "Gripping the throat during the hold",
+     "Taking a big gulp of air before the hold",
+     "Letting the counts speed up as you go"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [3, 3, 3, 0],
+   "stages": [
+    { "name": "Three-count triangle", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did the hold stay soft, with no gripping?" },
+    { "name": "Four-count triangle", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did the counts stay even?" },
+    { "name": "Five minutes", "goal": { "sessions": 7, "minutes": 5 } }
+   ],
+   "variations": [
+    {
+     "id": "triangle-3",
+     "title": "Three-Count Triangle",
+     "best": "Start Here",
+     "cue": "Three in, three hold, three out.",
+     "setup": ["Sit upright", "Breathe normally for a few breaths"],
+     "movement": [
+      { "t": "Breathe in", "s": 3 },
+      { "t": "Hold softly", "s": 3 },
+      { "t": "Breathe out", "s": 3 }
+     ],
+     "mistakes": ["Tensing the shoulders during the hold"],
+     "programming": { "Time": "3 min" },
+     "pacer": [3, 3, 3, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "triangle-4",
+     "title": "Four-Count Triangle",
+     "best": "Everyday",
+     "cue": "Four in, four hold, four out, once three feels easy.",
+     "setup": ["Sit upright or lie down"],
+     "movement": [
+      { "t": "Breathe in", "s": 4 },
+      { "t": "Hold softly", "s": 4 },
+      { "t": "Breathe out", "s": 4 }
+     ],
+     "mistakes": ["Rushing the out-breath after the hold"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 4, 4, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "ocean-breath",
+   "title": "Ocean Breath",
+   "tag": "Calming breath • Sound",
+   "mega": "breathwork",
+   "icon": "lungs",
+   "keywords": "ocean breath ujjayi victorious breath whisper throat sound wave yoga class soft slow calm focus",
+   "quickCue": "Breathe through the nose with the back of the throat gently narrowed, so each breath makes a soft whisper like distant waves. Soft, never forced.",
+   "source": "A yoga breathing practice",
+   "caution": "Keep the sound soft and the throat relaxed; never strain or squeeze. Stop if you feel light-headed, dizzy or short of air, and breathe normally.",
+   "needs": ["calm", "focus"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "Did the sound help you stay with the breath?",
+   "general": {
+    "setup": [
+     "Sit upright with the shoulders loose",
+     "To find the sound, breathe out through an open mouth as if fogging a mirror, with a soft 'haaa'",
+     "Now close the mouth and make the same soft sound breathing out through the nose",
+     "Try the same gentle narrowing on the in-breath"
+    ],
+    "movement": [
+     { "t": "Breathe in through the nose with a soft whisper at the back of the throat", "s": 4 },
+     { "t": "Breathe out through the nose with the same soft whisper", "s": 6 }
+    ],
+    "mistakes": [
+     "Making the sound loud. Only you, or someone right beside you, should hear it",
+     "Squeezing the throat. It is a slight narrowing, like a quiet sigh",
+     "Breathing bigger to make more sound",
+     "Tensing the jaw or face"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 0, 6, 0],
+   "stages": [
+    { "name": "Finding the sound", "goal": { "sessions": 5, "minutes": 2 }, "check": "Could you make the sound softly, without strain?" },
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did the throat stay relaxed throughout?" },
+    { "name": "Ten minutes", "goal": { "sessions": 7, "minutes": 10 } }
+   ],
+   "variations": [
+    {
+     "id": "ocean-mouth-first",
+     "title": "Mouth First",
+     "best": "Start Here",
+     "cue": "Learn the sound with the mouth open, then close it.",
+     "setup": ["Sit upright", "Hold a hand up in front of your mouth like a mirror"],
+     "movement": [
+      { "t": "Breathe in normally through the nose", "s": 4 },
+      { "t": "Breathe out through an open mouth with a soft 'haaa', fogging the hand", "s": 5 },
+      { "t": "Breathe in through the nose", "s": 4 },
+      { "t": "Close the mouth and make the same soft sound out through the nose", "s": 5 }
+     ],
+     "mistakes": ["Forcing the 'haaa'. It should sound like a sigh, not a growl"],
+     "programming": { "Time": "2 min" },
+     "pacer": [4, 0, 5, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "ocean-even",
+     "title": "Even Waves",
+     "best": "Everyday",
+     "cue": "Four in, six out, a soft wave of sound on every breath.",
+     "setup": ["Sit upright or lie down"],
+     "movement": [
+      { "t": "Breathe in with the soft ocean sound", "s": 4 },
+      { "t": "Breathe out with the soft ocean sound", "s": 6 }
+     ],
+     "mistakes": ["Letting the sound grow louder as you go"],
+     "programming": { "Time": "5 min" },
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "ocean-long",
+     "title": "Longer Sit",
+     "best": "Deeper Calm",
+     "cue": "Ten minutes of soft ocean breath, then let the sound go and sit for a moment.",
+     "setup": ["Sit comfortably", "Set ten minutes"],
+     "movement": [
+      { "t": "Breathe in with the soft sound", "s": 5 },
+      { "t": "Breathe out with the soft sound", "s": 6 }
+     ],
+     "mistakes": ["Pushing on through strain. Drop the sound and breathe normally if it tires you"],
+     "programming": { "Time": "10 min" },
+     "pacer": [5, 0, 6, 0],
+     "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "cooling-breath",
+   "title": "Cooling Breath",
+   "tag": "Calming breath • Cooling",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "cooling breath sitali sitkari curled tongue through the teeth cool hot flushed calm yoga summer",
+   "quickCue": "Curl the tongue into a tube and breathe in through it, feeling cool air, then close the mouth and breathe out through the nose. Can't curl it? Breathe in through the teeth instead.",
+   "source": "A yoga breathing practice",
+   "caution": "Skip it if you have asthma or another lung condition, in cold weather or a cold room, or if you already feel chilly. Breathe gently and stop if you feel light-headed. Use clean air only, not dusty or smoky air.",
+   "needs": ["calm", "reset"],
+   "seats": ["chair", "cross-legged"],
+   "prompt": "Did you feel the cool air, and did it change how you felt?",
+   "general": {
+    "setup": [
+     "Sit upright somewhere warm enough and with clean air",
+     "Try curling the sides of the tongue up into a tube. Many people can't; that is just how tongues are",
+     "If you can't, rest the teeth lightly together and part the lips instead",
+     "Breathe normally for a few breaths first"
+    ],
+    "movement": [
+     { "t": "Stick the curled tongue out a little, or part the lips over the teeth, and breathe in slowly through it", "s": 4 },
+     { "t": "Draw the tongue back, close the mouth, and breathe out slowly through the nose", "s": 6 }
+    ],
+    "mistakes": [
+     "Sucking the air in hard. A slow, quiet in-breath is enough to feel the cool",
+     "Doing many minutes in a cool room. Stop if you start to feel cold",
+     "Straining the tongue. Use the teeth version if curling it is uncomfortable"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 0, 6, 0],
+   "stages": [
+    { "name": "One minute", "goal": { "sessions": 5, "minutes": 1 }, "check": "Could you feel cool air on the in-breath?" },
+    { "name": "Three minutes", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did the breath stay slow and gentle?" },
+    { "name": "Five minutes on a warm day", "goal": { "sessions": 5, "minutes": 5 } }
+   ],
+   "variations": [
+    {
+     "id": "cool-tongue",
+     "title": "Curled Tongue",
+     "best": "Start Here",
+     "cue": "In through the curled tongue, out through the nose.",
+     "setup": ["Sit upright", "Curl the tongue into a tube and let the tip rest just past the lips"],
+     "movement": [
+      { "t": "Breathe in slowly through the curled tongue", "s": 4 },
+      { "t": "Close the mouth and breathe out through the nose", "s": 6 }
+     ],
+     "mistakes": ["Breathing out through the mouth. The out-breath goes through the nose"],
+     "programming": { "Time": "1 min" },
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "cool-teeth",
+     "title": "Through the Teeth",
+     "best": "Can't Curl the Tongue",
+     "cue": "Teeth lightly together, lips parted, breathe in through the gaps with a soft hiss.",
+     "setup": ["Sit upright", "Rest the teeth lightly together and draw the lips apart a little"],
+     "movement": [
+      { "t": "Breathe in slowly through the teeth with a soft hiss", "s": 4 },
+      { "t": "Close the lips and breathe out through the nose", "s": 6 }
+     ],
+     "mistakes": ["Clenching the teeth. They only touch", "Doing it with sensitive teeth. Use the curled tongue, or skip it"],
+     "programming": { "Time": "1 min" },
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle"
+    },
+    {
+     "id": "cool-longer",
+     "title": "Three Minutes",
+     "best": "Hot Day",
+     "cue": "Either version, for a few minutes, when you feel hot and bothered.",
+     "setup": ["Sit somewhere shaded and comfortable", "Choose the tongue or the teeth"],
+     "movement": [
+      { "t": "Breathe in slowly through the tongue or teeth", "s": 4 },
+      { "t": "Breathe out slowly through the nose", "s": 7 }
+     ],
+     "mistakes": ["Carrying on once you feel cool. Stop and breathe normally"],
+     "programming": { "Time": "3 min" },
+     "pacer": [4, 0, 7, 0],
+     "stepMode": "cycle"
+    }
+   ]
   }
  ],
  "importanceMap": {
@@ -697,7 +1121,12 @@
   "coherent-breathing": 4,
   "four-seven-eight": 4,
   "humming-breath": 3,
-  "alternate-nostril-gentle": 3
+  "alternate-nostril-gentle": 3,
+  "pursed-lip-breathing": 4,
+  "five-finger-breathing": 4,
+  "triangle-breathing": 3,
+  "ocean-breath": 3,
+  "cooling-breath": 2
  },
  "difficultyOverrides": {
   "belly-lying": "beg",
@@ -722,17 +1151,36 @@
   "hum-ears": "int",
   "nostril-even": "beg",
   "nostril-long-out": "int",
-  "nostril-hands-free": "int"
+  "nostril-hands-free": "int",
+  "pursed-seated": "beg",
+  "pursed-walking": "beg",
+  "pursed-slower": "int",
+  "finger-trace": "beg",
+  "finger-children": "beg",
+  "finger-slow": "beg",
+  "triangle-3": "beg",
+  "triangle-4": "int",
+  "ocean-mouth-first": "beg",
+  "ocean-even": "int",
+  "ocean-long": "int",
+  "cool-tongue": "beg",
+  "cool-teeth": "beg",
+  "cool-longer": "int"
  },
  "ladders": {
   "breathwork": [
    "belly-breathing",
+   "five-finger-breathing",
+   "pursed-lip-breathing",
    "extended-exhale",
+   "triangle-breathing",
    "physiological-sigh",
    "box-breathing",
    "coherent-breathing",
    "four-seven-eight",
+   "ocean-breath",
    "humming-breath",
+   "cooling-breath",
    "alternate-nostril-gentle"
   ]
  },
@@ -740,7 +1188,10 @@
   { "term": "Diaphragm", "cat": "breath", "def": "The dome-shaped muscle under the lungs. When it moves down on the in-breath, the belly rises; that is belly breathing." },
   { "term": "Pacer", "cat": "method", "def": "The breathing circle on the timer. It grows as you breathe in, holds still for a hold, and shrinks as you breathe out." },
   { "term": "Extended exhale", "cat": "breath", "def": "An out-breath that is longer than the in-breath. One of the simplest ways to slow down and settle." },
-  { "term": "Breath hold", "cat": "breath", "def": "A pause with the breath held in or out. Keep it soft, with the throat open, and never strain. In this library no hold is longer than seven seconds." }
+  { "term": "Breath hold", "cat": "breath", "def": "A pause with the breath held in or out. Keep it soft, with the throat open, and never strain. In this library no hold is longer than seven seconds." },
+  { "term": "Pursed lips", "cat": "breath", "def": "Lips gently rounded and nearly closed, as if to whistle or blow on a candle. Breathing out through them slows the out-breath down." },
+  { "term": "Ujjayi", "cat": "breath", "def": "The yoga name for ocean breath: breathing through the nose with the throat slightly narrowed, so the breath makes a soft whisper." },
+  { "term": "Sitali and sitkari", "cat": "breath", "def": "Two yoga cooling breaths: sitali draws air in through a curled tongue, sitkari through the teeth. Both breathe out through the nose." }
  ],
  "icons": {
   "lungs": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 14v34\"/><path d=\"M50 40q-6 0-10-6\"/><path d=\"M50 40q6 0 10-6\"/><path d=\"M38 30q-16 6-20 32-3 18 8 20 12 2 16-8V34q0-4-4-4z\"/><path d=\"M62 30q16 6 20 32 3 18-8 20-12 2-16-8V34q0-4 4-4z\"/></svg>"

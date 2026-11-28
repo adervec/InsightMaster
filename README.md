@@ -5,10 +5,10 @@ walks you through a technique one step at a time, follow plans, keep a streak, a
 practice has actually gone — all offline, all in your browser, no account.
 
 It ships with a **mainstream mindfulness library**: the practices you'd meet at a workplace
-wellness day, a lunch-hour seminar or in a beginner's book. That's 52 practices in eight schools
+wellness day, a lunch-hour seminar or in a beginner's book. That's 95 practices in nine schools
 (Settle and sit, Calming breath, Body, Mindful movement, Heart, Mind and focus, In the moment,
-Sleep and reflection), 146 variations, 8 day-by-day courses, a compendium of 12 meditation seats
-with a safe readiness ladder, and a mantra generator. All of it is secular, safe and taught
+Sleep and reflection, Everyday and creative), 274 variations, 9 day-by-day courses, a compendium
+of 14 meditation seats with a safe readiness ladder, and a mantra generator. All of it is secular, safe and taught
 without belief or lineage. The content is data: the app knows none of it in advance, and a
 content pack can add to it. See [Content](#content) and [CONTENT.md](CONTENT.md).
 
@@ -18,7 +18,7 @@ recommends what to try next. And every school has a level, as does the whole pra
 also counts toward Focus on the maker's hub. Moving up is always your choice, and nothing is ever
 locked.
 
-The whole thing is one file, [`insight-hunter.html`](insight-hunter.html) (about 500 KB, inline
+The whole thing is one file, [`insight-hunter.html`](insight-hunter.html) (about 660 KB, inline
 HTML/CSS/JS and the library, no build step to use it; it loads the house font module, and the
 cowork panel on demand, from the same site).
 

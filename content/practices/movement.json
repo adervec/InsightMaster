@@ -1158,6 +1158,836 @@
      }
     }
    ]
+  },
+  {
+   "id": "chair-yoga",
+   "title": "Chair Yoga",
+   "tag": "Mindful movement • Stretch",
+   "mega": "movement",
+   "icon": "seated",
+   "keywords": "chair yoga seated stretches limited mobility gentle older adults wheelchair desk sitting arms legs spine",
+   "quickCue": "A full set of gentle stretches done sitting in a chair, from the neck to the ankles, moving slowly with the breath.",
+   "source": "Chair yoga as taught in community, hospital and workplace wellness programmes",
+   "caution": "Use a sturdy chair without wheels, or lock the wheels. Keep every movement small and comfortable, and stop if you feel pain, tingling or dizziness. After recent surgery or with a joint replacement, check with your doctor or physiotherapist which movements suit you.",
+   "needs": [
+    "reset",
+    "calm",
+    "energy"
+   ],
+   "seats": [
+    "chair"
+   ],
+   "prompt": "Which movement felt most welcome today?",
+   "general": {
+    "setup": [
+     "Choose a sturdy chair without arms, or with arms that leave room to move",
+     "Sit near the front of the seat with both feet flat and hip-width apart",
+     "Rest your hands on your thighs and sit tall without stiffening"
+    ],
+    "movement": [
+     {
+      "t": "Breathe slowly three times and feel the seat beneath you",
+      "s": 20
+     },
+     {
+      "t": "Breathing in, raise the arms as high as is comfortable; breathing out, lower them. Repeat three times",
+      "s": 40
+     },
+     {
+      "t": "Lower the right ear towards the right shoulder, then the left",
+      "s": 30
+     },
+     {
+      "t": "Roll the shoulders slowly backwards five times",
+      "s": 20
+     },
+     {
+      "t": "With hands on the knees, arch the back as you breathe in and round it as you breathe out, five times",
+      "s": 40
+     },
+     {
+      "t": "Turn gently to the right, one hand on the outside of the right knee. Breathe. Then the left",
+      "s": 40
+     },
+     {
+      "t": "Straighten the right leg a little in front of you and circle the ankle. Then the left",
+      "s": 40
+     },
+     {
+      "t": "Lift each heel, then each toe, in turn, a few times",
+      "s": 20
+     },
+     {
+      "t": "Rest the hands, close the eyes if you like, and notice how the body feels",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Reaching further than is comfortable. Small movements count fully",
+     "Holding the breath while you move. Let it flow, or slow down",
+     "Twisting by pulling hard on the chair. Let the turn come from the middle of the back, gently"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Upper body",
+     "goal": {
+      "sessions": 5,
+      "minutes": 4
+     },
+     "check": "Did every movement stay comfortable?"
+    },
+    {
+     "name": "The full set",
+     "goal": {
+      "sessions": 7,
+      "minutes": 6
+     }
+    },
+    {
+     "name": "Moving with the breath",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did each movement follow the breath, in and out?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "cy-upper",
+     "title": "Upper Body",
+     "best": "Start Here",
+     "cue": "Arms, neck, shoulders and a gentle twist.",
+     "setup": [
+      "Sit tall near the front of the chair, feet flat"
+     ],
+     "movement": [
+      "Raise the arms on an in-breath, lower them on an out-breath, three times",
+      "Lower each ear towards its shoulder in turn",
+      "Roll the shoulders backwards five times",
+      "Turn gently to each side, one hand on the opposite knee",
+      "Rest the hands and notice"
+     ],
+     "mistakes": [
+      "Raising the arms past the point where the shoulders pinch. Stop lower"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    },
+    {
+     "id": "cy-lower",
+     "title": "Legs and Feet",
+     "best": "Stiff Legs",
+     "cue": "Ankle circles, heel and toe lifts, gentle leg extensions.",
+     "setup": [
+      "Sit near the front of the chair, holding the seat if you like"
+     ],
+     "movement": [
+      "Lift the right heel, then the right toes, five times; then the left",
+      "Straighten the right leg a little and circle the ankle each way",
+      "Do the same with the left",
+      "March the feet slowly, lifting each knee a little",
+      "Place both feet flat and rest"
+     ],
+     "mistakes": [
+      "Locking the knee hard when straightening the leg. Keep it soft"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    },
+    {
+     "id": "cy-full",
+     "title": "Full Chair Flow",
+     "best": "Daily Routine",
+     "cue": "The whole body, slowly, one movement to each breath.",
+     "setup": [
+      "Sit tall with both feet flat and the hands on the thighs"
+     ],
+     "movement": [
+      "Take three settling breaths",
+      "Arm raises with the breath, five times",
+      "Seated cat and cow, five times",
+      "A gentle twist to each side",
+      "A side bend to each side, one arm reaching over",
+      "Ankle circles and heel lifts",
+      "Rest for a minute with the eyes closed"
+     ],
+     "mistakes": [
+      "Rushing the last rest. It is part of the practice"
+     ],
+     "warning": "Skip any forward bending if you have high blood pressure or glaucoma, or if you feel light-headed.",
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gentle-sun-salutation",
+   "title": "Gentle Sun Salutation",
+   "tag": "Mindful movement • Flow",
+   "mega": "movement",
+   "icon": "standing",
+   "keywords": "sun salutation gentle flow beginner yoga morning stretch standing chair slow breath warm up",
+   "quickCue": "A slow, simple flow of reaches, bends and steps, one movement to each breath, with a chair or a standing-only version.",
+   "source": "A gentle beginner's version of a common yoga sequence",
+   "caution": "Never force a forward fold: bend the knees as much as you need and stop well before any pull in the back of the legs or the low back. Go easy on the wrists, or use the chair or standing versions. With a sore low back, high blood pressure, glaucoma or dizziness, keep the head above the heart and use the standing or chair version. In pregnancy, use the chair or standing version, avoid lying on the front and deep folds, and follow your midwife's or doctor's advice. Stop on any pain.",
+   "needs": [
+    "energy",
+    "reset"
+   ],
+   "seats": [
+    "standing",
+    "chair"
+   ],
+   "prompt": "How did your body feel at the start, and how does it feel now?",
+   "general": {
+    "setup": [
+     "Stand at the front of a mat or a clear space, feet hip-width apart",
+     "Keep a sturdy chair nearby, against a wall, in case you want it",
+     "Let the arms hang and take a few easy breaths"
+    ],
+    "movement": [
+     {
+      "t": "Stand tall and feel both feet on the floor",
+      "s": 15
+     },
+     {
+      "t": "Breathing in, sweep the arms out and up as far as is comfortable",
+      "s": 10
+     },
+     {
+      "t": "Breathing out, bend the knees well and fold forward only as far as feels easy, hands on the thighs, shins or the chair",
+      "s": 15
+     },
+     {
+      "t": "Breathing in, lift halfway with a long back, hands on the thighs",
+      "s": 10
+     },
+     {
+      "t": "Breathing out, step the right foot back into a small lunge, holding the chair or with hands on the front thigh",
+      "s": 15
+     },
+     {
+      "t": "Breathing in, step the right foot forward again",
+      "s": 10
+     },
+     {
+      "t": "Breathing out, step the left foot back into a small lunge",
+      "s": 15
+     },
+     {
+      "t": "Breathing in, step forward again and rise slowly to standing, arms up, head last",
+      "s": 15
+     },
+     {
+      "t": "Breathing out, lower the arms and rest. Repeat the round if you like",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Forcing the fold with straight legs. Bend the knees; there is no prize for touching the floor",
+     "Rushing to keep up with the breath. Take an extra breath in any position",
+     "Coming up quickly from a fold. Rise slowly, head last, to avoid dizziness"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One slow round",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did every movement stay comfortable, with no strain in the back?"
+    },
+    {
+     "name": "Three rounds",
+     "goal": {
+      "sessions": 7,
+      "minutes": 6
+     }
+    },
+    {
+     "name": "Moving with the breath",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did each movement match one breath without rushing?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "sun-chair",
+     "title": "Chair Salutation",
+     "best": "Start Here",
+     "cue": "The whole flow sitting down: reach up, fold a little, lift one knee, rise.",
+     "setup": [
+      "Sit near the front of a sturdy chair, feet flat and hip-width apart"
+     ],
+     "movement": [
+      "Breathing in, raise the arms as high as is comfortable",
+      "Breathing out, lower the hands to the thighs and lean forward a little with a long back",
+      "Breathing in, sit up and hug the right knee gently towards you",
+      "Breathing out, lower the foot",
+      "Breathing in, hug the left knee",
+      "Breathing out, lower the foot and rest the hands",
+      "Repeat for a few rounds"
+     ],
+     "mistakes": [
+      "Rounding hard over the legs. A small lean with a long back is enough"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "sun-standing",
+     "title": "Standing Only",
+     "best": "No Floor",
+     "cue": "Reach, half fold with hands on the thighs, side bends, return.",
+     "setup": [
+      "Stand tall, feet hip-width apart, a chair nearby for balance"
+     ],
+     "movement": [
+      "Breathing in, sweep the arms up",
+      "Breathing out, bend the knees and lean forward a little, hands on the thighs",
+      "Breathing in, rise slowly to standing",
+      "Breathing out, reach the right arm over to the left in a gentle side bend",
+      "Breathing in, come back to centre",
+      "Breathing out, bend to the other side",
+      "Breathing in, return to centre and lower the arms"
+     ],
+     "mistakes": [
+      "Locking the knees. Keep them soft throughout"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "sun-mat",
+     "title": "On a Mat",
+     "best": "More Mobile",
+     "cue": "Adds a supported step back and an easy kneeling rest, if the knees and wrists allow.",
+     "setup": [
+      "Stand at the front of a mat with a folded blanket for the knees"
+     ],
+     "movement": [
+      "Breathing in, sweep the arms up",
+      "Breathing out, bend the knees and fold, hands to the shins or blocks",
+      "Breathing in, step the right foot back and lower the right knee to the blanket",
+      "Breathing out, step the left foot back and come onto hands and knees",
+      "Breathe here, hands under shoulders, fingers spread",
+      "Breathing in, step the right foot forward between the hands, using a block or the chair if needed",
+      "Breathing out, step the left foot forward and fold softly, knees bent",
+      "Breathing in, rise slowly, head last"
+     ],
+     "mistakes": [
+      "Sinking into the wrists. Spread the fingers and press through the whole hand, or rest on the fists or forearms"
+     ],
+     "warning": "Skip the hands-and-knees part with sore wrists or knees, and in later pregnancy use the chair or standing version.",
+     "programming": {
+      "Time": "8 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "restorative-poses",
+   "title": "Restorative Poses",
+   "tag": "Mindful movement • Rest",
+   "mega": "movement",
+   "icon": "lying",
+   "keywords": "restorative yoga supported child's pose reclined butterfly legs on chair props bolster cushion rest relax",
+   "quickCue": "A few fully supported resting shapes, held for several minutes each, so the body can let go without stretching.",
+   "source": "A restorative yoga practice taught in many beginner and wellness classes",
+   "caution": "Every pose should feel easy: you are resting, not stretching. Add support until it does, and come out if anything aches, tingles or goes numb. If kneeling hurts, skip child's pose. In pregnancy, after the first trimester, avoid lying flat on your back: prop the upper body up high or rest on your side.",
+   "needs": [
+    "calm",
+    "sleep",
+    "reset"
+   ],
+   "seats": [
+    "lying",
+    "supported-recline"
+   ],
+   "prompt": "Where in your body did you feel yourself let go?",
+   "general": {
+    "setup": [
+     "Gather props: two or three firm cushions or a bolster, two folded blankets, a sturdy chair and something to cover your eyes if you like",
+     "Lay a mat or a blanket on the floor in a warm, quiet place",
+     "Keep a light blanket to cover yourself; the body cools when it rests"
+    ],
+    "movement": [
+     {
+      "t": "Kneel with the knees wide and a bolster or stacked cushions lengthwise between them",
+      "s": 30
+     },
+     {
+      "t": "Lie forward onto the support, turning the head to one side. Rest here",
+      "s": 150
+     },
+     {
+      "t": "Halfway through, turn the head to the other side",
+      "s": 120
+     },
+     {
+      "t": "Come up slowly and sit with your back to a bolster or cushions propped against something firm",
+      "s": 30
+     },
+     {
+      "t": "Bring the soles of the feet together, knees out, with a cushion under each knee. Lean back and rest",
+      "s": 240
+     },
+     {
+      "t": "Bring the knees together and roll to one side, then lie on your back near the chair",
+      "s": 30
+     },
+     {
+      "t": "Rest your calves on the chair seat, a folded blanket under the head. Let the arms rest wide",
+      "s": 240
+     },
+     {
+      "t": "Lower the legs, roll to your side, and rest a moment before slowly sitting up",
+      "s": 60
+     }
+    ],
+    "mistakes": [
+     "Settling for a pose that pulls. Add cushions until nothing is working",
+     "Getting cold. Cover up before you start",
+     "Getting up quickly. Roll to the side and pause first"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One pose",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did the pose feel fully supported, with no stretching?"
+    },
+    {
+     "name": "Two poses",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     }
+    },
+    {
+     "name": "The full set",
+     "goal": {
+      "sessions": 7,
+      "minutes": 15
+     },
+     "check": "Did you feel the body soften as you stayed?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "rp-legs-chair",
+     "title": "Legs on a Chair",
+     "best": "Start Here",
+     "cue": "Lie on your back with the calves resting on a chair seat.",
+     "setup": [
+      "Lay a blanket on the floor in front of a sturdy chair",
+      "Have a folded blanket for under the head"
+     ],
+     "movement": [
+      "Sit sideways close to the chair",
+      "Lie back and lift both legs so the calves rest on the seat",
+      "Shuffle so the knees are roughly above the hips",
+      "Rest the head on the folded blanket and the arms wide, palms up",
+      "Let the back of the body be heavy",
+      "To come out, lower the legs, roll to your side and pause"
+     ],
+     "mistakes": [
+      "A chair seat too high or too far away. The calves should rest fully, with no pull behind the knees"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    },
+    {
+     "id": "rp-child",
+     "title": "Supported Child's Pose",
+     "best": "Tired Back",
+     "cue": "Kneel and lie forward over a bolster or stacked cushions.",
+     "setup": [
+      "Lay a folded blanket under the knees",
+      "Place a bolster or two or three firm cushions lengthwise in front of you"
+     ],
+     "movement": [
+      "Kneel with the big toes together and the knees wide",
+      "Draw the support in close between the knees",
+      "Lie forward so the chest and belly rest on it",
+      "Turn the head to one side and rest the arms beside the support",
+      "Halfway through, turn the head the other way",
+      "Come up slowly, using the hands"
+     ],
+     "mistakes": [
+      "Too little height, so the hips pull. Stack more cushions, or put one between the thighs and calves"
+     ],
+     "warning": "Skip this one if kneeling hurts your knees; rest over a chair seat or a table instead.",
+     "programming": {
+      "Time": "6 min"
+     }
+    },
+    {
+     "id": "rp-butterfly",
+     "title": "Supported Reclined Butterfly",
+     "best": "Open Rest",
+     "cue": "Lean back on a propped bolster with the soles together and the knees supported.",
+     "setup": [
+      "Prop a bolster or stacked cushions at a slope against a sofa or a block",
+      "Have a cushion or rolled blanket ready for under each knee"
+     ],
+     "movement": [
+      "Sit with your back to the low end of the support",
+      "Bring the soles of the feet together and let the knees fall out",
+      "Slide a cushion under each knee so the thighs are fully held",
+      "Lean back onto the support, a folded blanket under the head",
+      "Rest the arms wide, palms up",
+      "To come out, bring the knees together with the hands and roll to your side"
+     ],
+     "mistakes": [
+      "Letting the knees hang unsupported. Raise the cushions until the inner thighs feel nothing"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "forest-bathing",
+   "title": "Forest Bathing",
+   "tag": "Mindful movement • Outdoors",
+   "mega": "movement",
+   "icon": "walk",
+   "keywords": "forest bathing shinrin-yoku nature walk park woods trees senses outdoors slow phone away green",
+   "quickCue": "An unhurried, aimless walk among trees, phone away, taking in the place through each sense in turn.",
+   "source": "Based on shinrin-yoku, the Japanese practice of spending mindful time among trees",
+   "caution": "Choose a safe, familiar place, stay on paths, and tell someone where you are going if you go alone. Dress for the weather, watch your footing, and check for ticks afterwards in areas where they are common.",
+   "needs": [
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "walking",
+    "standing"
+   ],
+   "prompt": "What did you notice today that you would normally walk past?",
+   "general": {
+    "setup": [
+     "Pick a park, wood or tree-lined path you can reach easily",
+     "Switch your phone to silent and put it away, or leave it behind if that is safe",
+     "Decide on a rough time and let go of any destination"
+    ],
+    "movement": [
+     {
+      "t": "Stand still at the start. Take three slow breaths and arrive",
+      "s": 60
+     },
+     {
+      "t": "Begin walking at half your usual pace, with no aim",
+      "s": 120
+     },
+     {
+      "t": "Listen: notice the nearest sound, then the furthest",
+      "s": 120
+     },
+     {
+      "t": "Look: let the eyes rest on colours, light and movement in the leaves",
+      "s": 120
+     },
+     {
+      "t": "Smell: breathe in the air, the earth, the plants",
+      "s": 90
+     },
+     {
+      "t": "Touch: rest a hand on bark, a leaf or a stone, and feel its texture and temperature",
+      "s": 90
+     },
+     {
+      "t": "Find a place to stand or sit still for a few minutes and simply watch",
+      "s": 180
+     },
+     {
+      "t": "Walk slowly back, and pause at the end to notice how you feel",
+      "s": 120
+     }
+    ],
+    "mistakes": [
+     "Turning it into exercise. Slow down until it feels almost too slow",
+     "Checking the phone \"just once\". Leave it out of reach",
+     "Looking for something special. The ordinary is the point"
+    ]
+   },
+   "stages": [
+    {
+     "name": "A short wander",
+     "goal": {
+      "sessions": 3,
+      "minutes": 10
+     },
+     "check": "Did you keep the phone away the whole time?"
+    },
+    {
+     "name": "Each sense in turn",
+     "goal": {
+      "sessions": 4,
+      "minutes": 20
+     },
+     "check": "Did you spend time with every sense?"
+    },
+    {
+     "name": "An unhurried hour",
+     "goal": {
+      "sessions": 4,
+      "minutes": 45
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "forest-park",
+     "title": "Park Wander",
+     "best": "Start Here",
+     "cue": "Fifteen slow minutes in the nearest park.",
+     "setup": [
+      "Go to the nearest green space, phone on silent and in a pocket"
+     ],
+     "movement": [
+      "Stand still and take three slow breaths",
+      "Walk at half your usual pace",
+      "Choose one tree and look at it closely for a minute",
+      "Listen for birds, wind and distant sounds",
+      "Touch a leaf or some bark",
+      "Walk back slowly, noticing how you feel"
+     ],
+     "mistakes": [
+      "Choosing the busiest path. Find a quieter corner"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    },
+    {
+     "id": "forest-senses",
+     "title": "Five Senses Walk",
+     "best": "Full Practice",
+     "cue": "A longer walk that spends a few minutes on each sense.",
+     "setup": [
+      "Choose a wood or a large park with paths you know"
+     ],
+     "movement": [
+      "Arrive and stand still for a minute",
+      "Walk slowly, listening, for five minutes",
+      "Walk slowly, looking, for five minutes",
+      "Pause to smell the air and the plants",
+      "Touch bark, moss, water or stone",
+      "Sit or stand still and watch for five minutes",
+      "Walk back without hurry"
+     ],
+     "mistakes": [
+      "Tasting wild plants. Leave taste out unless you brought a drink"
+     ],
+     "programming": {
+      "Time": "40 min"
+     }
+    },
+    {
+     "id": "forest-sit-spot",
+     "title": "Sit Spot",
+     "best": "Limited Walking",
+     "cue": "Sit in one place among trees and let the place come to you.",
+     "setup": [
+      "Find a bench or a dry spot under or near trees",
+      "Bring a cushion or something to sit on if the ground is damp"
+     ],
+     "movement": [
+      "Sit comfortably and let the eyes soften",
+      "Notice sounds near and far",
+      "Watch small movements: leaves, insects, birds, light",
+      "Feel the air on your skin",
+      "Notice how the place changes the longer you stay",
+      "Before you leave, take one last slow look around"
+     ],
+     "mistakes": [
+      "Waiting for something to happen. Let it be quiet"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "balance-practice",
+   "title": "Balance Practice",
+   "tag": "Mindful movement • Balance",
+   "mega": "movement",
+   "icon": "standing",
+   "keywords": "balance one foot standing wall chair steadiness wobble tree pose mindfulness of balance falls",
+   "quickCue": "Stand on one foot near a wall or chair and pay close attention to the small movements that keep you upright.",
+   "source": "Simple balance drills used in mindfulness-based movement and falls-prevention classes",
+   "caution": "Always practise beside a wall, worktop or sturdy chair you can hold at once, on a firm, clear floor, in flat shoes or bare feet. If you are unsteady, have fallen recently, or have dizziness or a condition that affects balance, keep a hand on the support throughout and ask your doctor or physiotherapist first. Stop if you feel dizzy.",
+   "needs": [
+    "focus",
+    "reset"
+   ],
+   "seats": [
+    "standing"
+   ],
+   "prompt": "What did the wobbles feel like, and how did you respond to them?",
+   "general": {
+    "setup": [
+     "Stand side-on to a wall, worktop or the back of a sturdy chair, close enough to touch it",
+     "Clear the floor around you",
+     "Rest one hand lightly on the support"
+    ],
+    "movement": [
+     {
+      "t": "Stand on both feet and feel the weight spread across the soles",
+      "s": 20
+     },
+     {
+      "t": "Slowly shift your weight onto the foot nearer the support",
+      "s": 15
+     },
+     {
+      "t": "Lift the other heel, keeping the toes on the floor",
+      "s": 20
+     },
+     {
+      "t": "If steady, lift the foot just off the floor. Keep a fingertip on the support",
+      "s": 30
+     },
+     {
+      "t": "Notice the tiny movements in the ankle and foot that keep you balanced",
+      "s": 30
+     },
+     {
+      "t": "Lower the foot and stand evenly for a breath",
+      "s": 15
+     },
+     {
+      "t": "Turn round and repeat on the other side",
+      "s": 90
+     },
+     {
+      "t": "Stand on both feet and notice how steady the ground feels now",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Letting go of the support too soon. Steadiness first, then lighter touch",
+     "Fighting the wobble. Wobbling is the practice; notice it and let the body correct",
+     "Holding the breath. Keep it easy and low"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Heel lifted, hand on support",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you keep a hand within reach of the support the whole time?"
+    },
+    {
+     "name": "Foot lifted, fingertip touch",
+     "goal": {
+      "sessions": 7,
+      "minutes": 4
+     },
+     "check": "Could you stay for five slow breaths on each foot?"
+    },
+    {
+     "name": "Hands hovering near the support",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     },
+     "check": "Did you stay calm and attentive through the wobbles?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "bal-wall",
+     "title": "Wall-Side Balance",
+     "best": "Start Here",
+     "cue": "One heel lifted, then one foot lifted, a hand on the wall.",
+     "setup": [
+      "Stand side-on to a wall, one hand flat on it"
+     ],
+     "movement": [
+      "Shift the weight onto the foot nearer the wall",
+      "Lift the other heel and breathe",
+      "If steady, lift the foot a little",
+      "Notice the ankle working",
+      "Lower and change sides"
+     ],
+     "mistakes": [
+      "Standing too far from the wall. Stay close enough to lean on it at once"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "bal-tree",
+     "title": "Supported Tree",
+     "best": "Steadier",
+     "cue": "Rest the lifted foot against the standing ankle or calf, never the knee.",
+     "setup": [
+      "Stand beside a chair back or worktop, one hand on it"
+     ],
+     "movement": [
+      "Shift the weight onto one foot",
+      "Turn the other knee out and rest its heel against the standing ankle, toes on the floor",
+      "If steady, slide the foot up to the calf",
+      "Bring the free hand to the chest or let it hang",
+      "Breathe and notice the sway",
+      "Lower slowly and change sides"
+     ],
+     "mistakes": [
+      "Pressing the foot into the side of the knee. Keep it below or above the knee joint, ideally at the ankle or calf"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    },
+    {
+     "id": "bal-heel-toe",
+     "title": "Heel-to-Toe Line",
+     "best": "Moving Balance",
+     "cue": "Walk slowly along a wall, each heel placed just in front of the other toes.",
+     "setup": [
+      "Stand beside a long wall or worktop with a clear floor along it",
+      "Rest one hand on the support"
+     ],
+     "movement": [
+      "Place the right heel just in front of the left toes",
+      "Pause and feel the balance settle",
+      "Place the left heel just in front of the right toes",
+      "Take ten slow steps like this",
+      "Turn round and walk back with the other hand on the support",
+      "Stand still and notice"
+     ],
+     "mistakes": [
+      "Looking down at the feet. Look ahead at a fixed point"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    }
+   ]
   }
  ],
  "importanceMap": {
@@ -1165,7 +1995,12 @@
   "walking-meditation": 5,
   "mindful-stretching": 4,
   "desk-yoga": 4,
-  "hip-opening-sequence": 4
+  "hip-opening-sequence": 4,
+  "chair-yoga": 4,
+  "gentle-sun-salutation": 3,
+  "restorative-poses": 3,
+  "forest-bathing": 3,
+  "balance-practice": 3
  },
  "difficultyOverrides": {
   "eat-raisin": "beg",
@@ -1188,17 +2023,37 @@
   "hips-chair": "beg",
   "taichi-weight-shift": "beg",
   "taichi-clouds": "int",
-  "taichi-seated": "beg"
+  "taichi-seated": "beg",
+  "cy-upper": "beg",
+  "cy-lower": "beg",
+  "cy-full": "beg",
+  "sun-chair": "beg",
+  "sun-standing": "beg",
+  "sun-mat": "int",
+  "rp-legs-chair": "beg",
+  "rp-child": "beg",
+  "rp-butterfly": "beg",
+  "forest-park": "beg",
+  "forest-senses": "int",
+  "forest-sit-spot": "beg",
+  "bal-wall": "beg",
+  "bal-tree": "int",
+  "bal-heel-toe": "int"
  },
  "ladders": {
   "movement": [
    "mindful-eating",
    "tea-meditation",
    "walking-meditation",
+   "forest-bathing",
    "mindful-stretching",
+   "gentle-sun-salutation",
    "desk-yoga",
+   "chair-yoga",
    "hip-opening-sequence",
-   "tai-chi-warm-up"
+   "restorative-poses",
+   "tai-chi-warm-up",
+   "balance-practice"
   ]
  },
  "glossary": [
@@ -1221,6 +2076,21 @@
    "term": "Raisin exercise",
    "cat": "method",
    "def": "The classic first exercise of mindfulness courses: eating a single raisin very slowly, with every sense, to discover how much we usually miss."
+  },
+  {
+   "term": "Restorative pose",
+   "cat": "cues",
+   "def": "A resting shape held for several minutes with cushions, blankets or a chair taking all the weight, so nothing has to stretch or work."
+  },
+  {
+   "term": "Forest bathing",
+   "cat": "method",
+   "def": "From the Japanese shinrin-yoku: spending slow, unhurried time among trees, taking the place in through the senses rather than walking for exercise."
+  },
+  {
+   "term": "Bolster",
+   "cat": "cues",
+   "def": "A long, firm cushion used to support the body in resting poses. Two or three firm cushions or a rolled blanket work just as well."
   }
  ],
  "icons": {

@@ -1033,6 +1033,90 @@
      ]
     }
    ]
+  },
+  {
+   "id": "everyday-week",
+   "name": "Everyday Mindfulness Week",
+   "desc": "Seven days of bringing attention to things you do anyway.",
+   "days": [
+    {
+     "title": "Mindful Dishwashing",
+     "note": "Ordinary chores are the easiest place to start: the water, the warmth, the sound.",
+     "steps": [
+      {
+       "exId": "mindful-dishwashing",
+       "varId": null,
+       "min": 2
+      }
+     ]
+    },
+    {
+     "title": "Mindful Cooking",
+     "note": "Cook one thing slowly today. Smell before you taste.",
+     "steps": [
+      {
+       "exId": "mindful-cooking",
+       "varId": null,
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Mindful Commute",
+     "note": "On the way somewhere, arrive a little before you get there. Eyes open the whole time.",
+     "steps": [
+      {
+       "exId": "mindful-commute",
+       "varId": null,
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Mindful Reading",
+     "note": "Read one page as if it were the only page.",
+     "steps": [
+      {
+       "exId": "mindful-reading",
+       "varId": null,
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Mindful Music Listening",
+     "note": "One piece of music, start to finish, doing nothing else.",
+     "steps": [
+      {
+       "exId": "mindful-music-listening",
+       "varId": null,
+       "min": 4
+      }
+     ]
+    },
+    {
+     "title": "Mindful Colouring",
+     "note": "Colour for its own sake. Nobody will see it.",
+     "steps": [
+      {
+       "exId": "mindful-colouring",
+       "varId": null,
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Mindful Photography",
+     "note": "Take one walk to notice, not to capture. A few photos at most.",
+     "steps": [
+      {
+       "exId": "mindful-photography",
+       "varId": null,
+       "min": 5
+      }
+     ]
+    }
+   ]
   }
  ]
 }

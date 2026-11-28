@@ -514,10 +514,471 @@
     { "name": "Thirty minutes", "goal": { "sessions": 12, "minutes": 30 }, "check": "When you got lost in thought, did you simply know it and carry on?" },
     { "name": "Forty minutes", "goal": { "sessions": 12, "minutes": 40 } }
    ]
+  },
+  {
+   "id": "body-anchor",
+   "title": "Body Anchor",
+   "tag": "Settle and sit • Anchor",
+   "mega": "meditation",
+   "sub": "seated",
+   "icon": "meditation",
+   "keywords": "body anchor sitting feel the body hands feet contact seat alternative to breath anchor uncomfortable breath",
+   "quickCue": "Rest your attention on the feeling of the body sitting: the seat, the hands or the feet. Come back to it whenever you drift. A good choice if watching the breath feels uncomfortable.",
+   "source": "Taught in MBSR and trauma-sensitive mindfulness courses as an alternative to the breath",
+   "caution": "If attention on one part of the body becomes uncomfortable, switch to another part, to sounds, or open the eyes.",
+   "needs": [
+    "calm",
+    "focus",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "kneeling-bench",
+    "lying"
+   ],
+   "prompt": "Which part of the body made the easiest anchor today?",
+   "general": {
+    "setup": [
+     "Sit in your usual seat with the timer set",
+     "Choose your anchor before you start: the seat, the hands or the feet",
+     "Keep the eyes closed or softly open, whichever feels steadier",
+     "Let the breath do whatever it does; you do not need to watch it"
+    ],
+    "movement": [
+     {
+      "t": "Sit down and feel the weight of the body settle",
+      "s": 30
+     },
+     {
+      "t": "Bring attention to your chosen anchor",
+      "s": 20
+     },
+     {
+      "t": "Notice what is there: pressure, warmth, coolness, tingling, or nothing much",
+      "s": 90
+     },
+     {
+      "t": "Rest on that feeling, the way you might rest a hand on a table",
+      "s": 120
+     },
+     {
+      "t": "When you notice you have drifted, come back to the same place",
+      "s": 120
+     },
+     {
+      "t": "If the anchor becomes uncomfortable, move to another one and carry on",
+      "s": 60
+     },
+     {
+      "t": "For the last minute, feel the whole body sitting",
+      "s": 60
+     },
+     {
+      "t": "Open the eyes slowly before you move",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Hunting for strong sensations. A faint feeling is enough to rest on",
+     "Switching anchors every few breaths. Change only if one becomes uncomfortable",
+     "Trying to relax the anchor. You are feeling it, not fixing it",
+     "Thinking you must use the breath. The body is a full anchor in its own right"
+    ]
+   },
+   "variations": [
+    {
+     "id": "banchor-seat",
+     "title": "Seat and Ground",
+     "best": "Start Here",
+     "cue": "Feel where the body meets the chair and the floor.",
+     "setup": [
+      "Sit on a chair with both feet flat on the floor"
+     ],
+     "movement": [
+      {
+       "t": "Feel the weight of the body on the seat",
+       "s": 120
+      },
+      {
+       "t": "Feel the feet on the floor",
+       "s": 120
+      },
+      {
+       "t": "Rest on both points of contact together",
+       "s": 180
+      },
+      {
+       "t": "Come back to them each time you drift",
+       "s": 180
+      }
+     ],
+     "mistakes": [
+      "Shifting about to feel the contact more strongly"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     }
+    },
+    {
+     "id": "banchor-hands",
+     "title": "Hands",
+     "best": "Breath Feels Uncomfortable",
+     "cue": "Rest attention on the hands where they lie.",
+     "setup": [
+      "Rest the hands on the thighs or in the lap, palms up or down"
+     ],
+     "movement": [
+      {
+       "t": "Feel the hands where they rest",
+       "s": 60
+      },
+      {
+       "t": "Notice temperature, tingling or pulse in the palms and fingers",
+       "s": 180
+      },
+      {
+       "t": "Rest on whatever you feel there",
+       "s": 240
+      },
+      {
+       "t": "Come back to the hands each time you drift",
+       "s": 120
+      }
+     ],
+     "mistakes": [
+      "Moving the fingers to make the feeling stronger"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     },
+     "tip": "Pressing the fingertips lightly together can give you something clearer to feel."
+    },
+    {
+     "id": "banchor-feet",
+     "title": "Feet",
+     "best": "Restless or Anxious",
+     "cue": "Bring attention down to the soles of the feet.",
+     "setup": [
+      "Sit with the feet flat on the floor, shoes off if you like"
+     ],
+     "movement": [
+      {
+       "t": "Feel the soles of the feet on the floor",
+       "s": 120
+      },
+      {
+       "t": "Notice the heels, the balls of the feet and the toes",
+       "s": 120
+      },
+      {
+       "t": "Rest on the whole of both feet",
+       "s": 240
+      },
+      {
+       "t": "Come back to the feet each time you drift",
+       "s": 120
+      }
+     ],
+     "mistakes": [
+      "Pressing the feet down hard to feel them"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     }
+    }
+   ],
+   "stages": [
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you come back to your anchor each time you noticed you had drifted?"
+    },
+    {
+     "name": "Ten minutes",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did you keep the same anchor unless it became uncomfortable?"
+    },
+    {
+     "name": "Fifteen minutes",
+     "goal": {
+      "sessions": 10,
+      "minutes": 15
+     }
+    },
+    {
+     "name": "Whole body",
+     "goal": {
+      "sessions": 10,
+      "minutes": 20
+     },
+     "check": "Could you rest on the whole body sitting for part of the sit?"
+    }
+   ]
+  },
+  {
+   "id": "counting-meditation",
+   "title": "Counting Meditation",
+   "tag": "Settle and sit • Anchor",
+   "mega": "meditation",
+   "sub": "seated",
+   "icon": "meditation",
+   "keywords": "counting meditation count breaths one to ten start over busy mind beginner breath counting concentration",
+   "quickCue": "Count each out-breath silently from one to ten, then start again at one. Lose count, and you simply start at one. Over time, the counting falls away.",
+   "source": "A breath-counting practice taught in many mindfulness courses",
+   "needs": [
+    "focus",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "kneeling-bench"
+   ],
+   "prompt": "How often did you lose count, and what pulled you away?",
+   "general": {
+    "setup": [
+     "Sit in your usual seat with the timer set",
+     "Let the breath go at its own pace; you count it, you do not change it",
+     "Decide the count goes on the out-breath",
+     "Expect to lose count often. That is normal"
+    ],
+    "movement": [
+     {
+      "t": "Sit, close the eyes, and take three slower breaths",
+      "s": 30
+     },
+     {
+      "t": "On the next out-breath, silently count 'one'",
+      "s": 20
+     },
+     {
+      "t": "Count each out-breath after that, 'two', 'three', up to ten",
+      "s": 120
+     },
+     {
+      "t": "At ten, start again at one",
+      "s": 120
+     },
+     {
+      "t": "If you lose count, or find you have gone past ten, start again at one without fuss",
+      "s": 180
+     },
+     {
+      "t": "Keep the counting quiet, like a soft label on each breath",
+      "s": 120
+     },
+     {
+      "t": "For the last minute, drop the count and just feel the breath",
+      "s": 60
+     },
+     {
+      "t": "Open the eyes slowly before you move",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Counting so firmly that the numbers drown out the breath",
+     "Treating a lost count as failure. Starting again is the practice",
+     "Speeding the breath up to reach ten",
+     "Holding on to the counting long after the mind has settled"
+    ]
+   },
+   "variations": [
+    {
+     "id": "count-out-breath",
+     "title": "Count the Out-Breath",
+     "best": "Start Here",
+     "cue": "One number on each out-breath, one to ten, then again.",
+     "setup": [
+      "Settle with three slower breaths"
+     ],
+     "movement": [
+      {
+       "t": "Count each out-breath from one to ten",
+       "s": 240
+      },
+      {
+       "t": "At ten, start again at one",
+       "s": 180
+      },
+      {
+       "t": "Lost count? Start again at one",
+       "s": 120
+      },
+      {
+       "t": "Drop the count for the last minute",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Saying the number before the out-breath has begun"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Daily",
+      "Posture": "Seated",
+      "Count": "1 to 10, repeating"
+     }
+    },
+    {
+     "id": "count-in-and-out",
+     "title": "Count In and Out",
+     "best": "Very Busy Mind",
+     "cue": "'One' on the in-breath, 'one' on the out-breath, then 'two', and so on.",
+     "setup": [
+      "Use this on days when one count per breath is not enough to hold you"
+     ],
+     "movement": [
+      {
+       "t": "Say the number on the in-breath, and again on the out-breath",
+       "s": 240
+      },
+      {
+       "t": "Move to the next number with the next breath, up to ten",
+       "s": 180
+      },
+      {
+       "t": "At ten, or when you lose count, start again at one",
+       "s": 120
+      },
+      {
+       "t": "Drop the count for the last minute",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Stretching the breath to fit the words"
+     ],
+     "programming": {
+      "Time": "10 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     }
+    },
+    {
+     "id": "count-then-follow",
+     "title": "Count, Then Follow",
+     "best": "Going Deeper",
+     "cue": "Count a few rounds to settle, then let the numbers go and follow the breath.",
+     "setup": [
+      "Use this once counting to ten feels steady"
+     ],
+     "movement": [
+      {
+       "t": "Count out-breaths from one to ten, two or three times through",
+       "s": 240
+      },
+      {
+       "t": "Let the counting go and feel each breath without a number",
+       "s": 360
+      },
+      {
+       "t": "If the mind gets busy, pick the count back up for a round",
+       "s": 180
+      },
+      {
+       "t": "Let it go again and keep following the breath",
+       "s": 300
+      }
+     ],
+     "mistakes": [
+      "Dropping the count before the mind has settled"
+     ],
+     "programming": {
+      "Time": "15 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     }
+    },
+    {
+     "id": "count-none",
+     "title": "Without Counting",
+     "best": "Once It Is Easy",
+     "cue": "Sit with the breath and no numbers; count only if you need to.",
+     "setup": [
+      "Use this once you rarely lose count"
+     ],
+     "movement": [
+      {
+       "t": "Take three slower breaths",
+       "s": 30
+      },
+      {
+       "t": "Rest on the breath without counting",
+       "s": 600
+      },
+      {
+       "t": "If you drift again and again, count one round, then let it go",
+       "s": 300
+      },
+      {
+       "t": "Sit quietly for the last minute",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Counting out of habit when you no longer need it"
+     ],
+     "programming": {
+      "Time": "20 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     }
+    }
+   ],
+   "stages": [
+    {
+     "name": "Counting to ten",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you start again at one each time you lost count?"
+    },
+    {
+     "name": "Ten minutes counting",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did you reach ten at least a few times without losing count?"
+    },
+    {
+     "name": "Count, then follow",
+     "goal": {
+      "sessions": 10,
+      "minutes": 15
+     },
+     "check": "Could you drop the count and follow the breath for part of the sit?"
+    },
+    {
+     "name": "No counting",
+     "goal": {
+      "sessions": 10,
+      "minutes": 20
+     },
+     "check": "Did you sit with the breath without counting for most of the time?"
+    }
+   ]
   }
  ],
  "importanceMap": {
   "sitting-meditation": 5,
+  "body-anchor": 4,
+  "counting-meditation": 4,
   "word-anchor": 4,
   "sound-meditation": 4,
   "open-awareness": 3,
@@ -525,6 +986,8 @@
  },
  "esotericMap": {
   "sitting-meditation": 1,
+  "body-anchor": 1,
+  "counting-meditation": 1,
   "word-anchor": 1,
   "sound-meditation": 1,
   "open-awareness": 2,
@@ -543,12 +1006,20 @@
   "open-widening": "adv",
   "open-noting": "adv",
   "choiceless-from-breath": "adv",
-  "choiceless-direct": "adv"
+  "choiceless-direct": "adv",
+  "banchor-seat": "beg",
+  "banchor-hands": "beg",
+  "banchor-feet": "beg",
+  "count-out-breath": "beg",
+  "count-in-and-out": "beg",
+  "count-then-follow": "int",
+  "count-none": "int"
  },
  "glossary": [
   { "term": "Mantra", "cat": "method", "aka": "word anchor", "def": "Here, simply a plain word or short phrase you repeat silently to give attention somewhere to rest. No meaning or belief is needed; 'calm' or 'one' works." },
   { "term": "Open monitoring", "cat": "mindful", "aka": "open awareness", "def": "Attention kept wide instead of on one anchor, noticing sounds, sensations and thoughts as they come and go, without holding on to any of them." },
-  { "term": "Choiceless awareness", "cat": "mindful", "def": "The widest form of open sitting: no anchor and no choosing what to attend to, simply knowing whatever is happening as it happens." }
+  { "term": "Choiceless awareness", "cat": "mindful", "def": "The widest form of open sitting: no anchor and no choosing what to attend to, simply knowing whatever is happening as it happens." },
+  { "term": "Breath counting", "cat": "method", "def": "Silently numbering each breath, usually from one to ten and then starting again. The count gives a busy mind something to hold, and losing it shows you when you have drifted." }
  ],
  "icons": {
   "ear": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 40a20 20 0 0 1 40 0c0 14-12 18-12 30a12 12 0 0 1-22 6\"/><path d=\"M44 42a8 8 0 0 1 16 0c0 6-6 8-6 14\"/><path d=\"M80 30q6 10 0 20\"/></svg>"
@@ -574,11 +1045,15 @@
   }
  },
  "avatarByEx": {
-  "sitting-meditation": "seated"
+  "sitting-meditation": "seated",
+  "body-anchor": "seated",
+  "counting-meditation": "seated"
  },
  "ladders": {
   "meditation": [
    "sitting-meditation",
+   "body-anchor",
+   "counting-meditation",
    "word-anchor",
    "sound-meditation",
    "open-awareness",

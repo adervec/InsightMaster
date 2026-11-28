@@ -163,6 +163,144 @@
           "I can take up space",
           "I trust myself to handle this"
         ]
+      },
+      {
+        "id": "patience",
+        "label": "Patience",
+        "words": [
+          "wait",
+          "slow",
+          "easy",
+          "allow",
+          "breathe",
+          "pause",
+          "steady",
+          "unhurried",
+          "time",
+          "soften"
+        ],
+        "pairs": [
+          [
+            "breathing in, I can wait",
+            "breathing out, there is time"
+          ],
+          [
+            "breathing in, I notice the hurry",
+            "breathing out, I slow down"
+          ],
+          [
+            "in, pause",
+            "out, allow"
+          ],
+          [
+            "breathing in, this takes as long as it takes",
+            "breathing out, I let it"
+          ],
+          [
+            "breathing in, one breath",
+            "breathing out, then another"
+          ]
+        ],
+        "phrases": [
+          "Things take the time they take",
+          "I do not have to rush",
+          "This will unfold in its own time",
+          "I can wait without fighting the wait",
+          "Slow is still moving",
+          "I can be patient with myself too"
+        ]
+      },
+      {
+        "id": "joy",
+        "label": "Joy",
+        "words": [
+          "joy",
+          "light",
+          "bright",
+          "smile",
+          "delight",
+          "glad",
+          "play",
+          "warm",
+          "open",
+          "alive"
+        ],
+        "pairs": [
+          [
+            "breathing in, I notice something good",
+            "breathing out, I let it in"
+          ],
+          [
+            "breathing in, I smile",
+            "breathing out, I feel light"
+          ],
+          [
+            "in, bright",
+            "out, glad"
+          ],
+          [
+            "breathing in, I am alive",
+            "breathing out, I enjoy this breath"
+          ],
+          [
+            "breathing in, I remember a happy moment",
+            "breathing out, I let it warm me"
+          ]
+        ],
+        "phrases": [
+          "I can let myself enjoy this",
+          "Small joys count",
+          "There is lightness here too",
+          "I am allowed to feel good",
+          "I notice what makes me smile",
+          "Joy can sit beside everything else"
+        ]
+      },
+      {
+        "id": "strength",
+        "label": "Strength",
+        "words": [
+          "strong",
+          "solid",
+          "steady",
+          "grounded",
+          "firm",
+          "capable",
+          "endure",
+          "root",
+          "resilient",
+          "whole"
+        ],
+        "pairs": [
+          [
+            "breathing in, I feel my strength",
+            "breathing out, I stay steady"
+          ],
+          [
+            "breathing in, I am grounded",
+            "breathing out, I can hold this"
+          ],
+          [
+            "in, solid",
+            "out, steady"
+          ],
+          [
+            "breathing in, I have come this far",
+            "breathing out, I can go on"
+          ],
+          [
+            "breathing in, I bend",
+            "breathing out, I do not break"
+          ]
+        ],
+        "phrases": [
+          "I am stronger than I feel right now",
+          "I can carry this for today",
+          "I have got through hard things before",
+          "I can rest and still be strong",
+          "Strength can be quiet",
+          "I stand on solid ground"
+        ]
       }
     ],
     "sounds": [

@@ -635,17 +635,18 @@ test('house themes: picking Light repaints the app, and the choice sticks', asyn
 });
 
 /* ---------- guided timer: timed steps, the breath pacer, voice and background sound ---------- */
-const startPractice = async (page, query) => {
+const startPractice = async (page, query, id) => {
   await page.click('.tab[data-tab="library"]');
   await page.fill('#search', query);
-  await page.locator('.exercise-header').first().click();
-  await page.locator('.exercise.open > .exercise-body > .ex-actions .btn.accent').first().click();
+  const card = id ? page.locator(`.exercise[data-id="${id}"]`) : page.locator('.exercise').first();
+  await card.locator('.exercise-header').click();
+  await card.locator(':scope > .exercise-body > .ex-actions .btn.accent').first().click();
   await page.click('#ls-timer');
   await expect(page.locator('.timer-wrap')).toBeVisible();
 };
 
 test('a cycle practice repeats its steps at their exact seconds, and the pacer follows the breath', async ({ page }) => {
-  await startPractice(page, 'box breathing');
+  await startPractice(page, 'box breathing', 'box-breathing');
   await expect(page.locator('#t-pacer')).toBeVisible();
   const jump = (sec) => page.evaluate((s) => { T.endTs = Date.now() + T.durMs - s * 1000; }, sec);
   await jump(9); // 0-4 in, 4-8 hold, 8-12 out
@@ -676,7 +677,7 @@ test('guidance settings persist, and background sound plays only while the timer
   await page.reload();
   await page.click('.tab[data-tab="settings"]');
   await expect(page.locator('#set-ambient')).toHaveValue('rain');
-  await startPractice(page, 'sitting');
+  await startPractice(page, 'sitting', 'sitting-meditation');
   expect(await page.evaluate(() => !!_amb)).toBe(true);
   await page.click('#t-pause');
   expect(await page.evaluate(() => !!_amb)).toBe(false);
@@ -711,7 +712,7 @@ test('"I want to…" filters the library by need and by length', async ({ page }
 test('seats: the compendium opens, and the ladder suggests a seat only after pain-free sits below it', async ({ page }) => {
   await page.click('.tab[data-tab="library"]');
   await page.click('#lib-mode [data-m="seats"]');
-  await expect(page.locator('.seat-card')).toHaveCount(12);
+  await expect(page.locator('.seat-card')).toHaveCount(await page.evaluate(() => SEATS.length));
   await page.locator('.seat-card', { hasText: 'Full Lotus' }).click();
   await expect(page.locator('#seat-ov')).toContainText('Getting in');
   await expect(page.locator('#seat-ov')).toContainText('🔒');

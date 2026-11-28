@@ -975,13 +975,659 @@
      }
     }
    ]
+  },
+  {
+   "id": "appreciative-joy",
+   "title": "Appreciative Joy",
+   "tag": "Heart • Kind wishes",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "appreciative joy gladness other people good fortune happiness envy celebrate kind wishes",
+   "quickCue": "Bring to mind someone's good fortune and wish it well: \"I am glad for you. May your good fortune continue.\"",
+   "source": "Taught alongside kind-wishes practice in mindfulness and compassion courses",
+   "needs": [
+    "kind"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "prompt": "Whose good news did you bring to mind, and what did you feel?",
+   "general": {
+    "setup": [
+     "Sit comfortably and close your eyes, or lower your gaze",
+     "Take a few easy breaths to settle"
+    ],
+    "movement": [
+     {
+      "t": "Bring to mind someone you like who is doing well at the moment",
+      "s": 30
+     },
+     {
+      "t": "Picture them enjoying it: a success, a happy time, some good news",
+      "s": 30
+     },
+     {
+      "t": "Silently say: \"I am glad for you\"",
+      "s": 30
+     },
+     {
+      "t": "\"May your good fortune continue\"",
+      "s": 30
+     },
+     {
+      "t": "\"May your happiness grow\"",
+      "s": 30
+     },
+     {
+      "t": "Notice whatever you feel, warm or not, and let it be",
+      "s": 30
+     },
+     {
+      "t": "Now bring to mind someone you know less well, and offer them the same phrases",
+      "s": 60
+     },
+     {
+      "t": "Remember a recent good moment of your own, and offer yourself the same gladness",
+      "s": 40
+     },
+     {
+      "t": "Rest for a few breaths",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Starting with someone whose success stings. Begin where gladness comes easily",
+     "Hiding envy. If it shows up, notice it kindly; it is a normal human feeling",
+     "Forcing a feeling. The wish is the practice"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Someone easy",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you stay with one person's good fortune for a few minutes?"
+    },
+    {
+     "name": "Wider circles",
+     "goal": {
+      "sessions": 7,
+      "minutes": 8
+     }
+    },
+    {
+     "name": "When it is harder",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Could you notice any envy kindly and return to the phrases?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "aj-friend",
+     "title": "A Friend's Good News",
+     "best": "Start Here",
+     "cue": "One person you like, one piece of good news, three phrases.",
+     "setup": [
+      "Sit comfortably and settle"
+     ],
+     "movement": [
+      "Bring to mind a friend who has had good news",
+      "Picture them hearing it",
+      "Silently say: \"I am glad for you\"",
+      "\"May your good fortune continue\"",
+      "\"May your happiness grow\"",
+      "Rest and notice"
+     ],
+     "mistakes": [
+      "Comparing their news with your own. Come back to the phrases"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "aj-everyday",
+     "title": "Everyday Gladness",
+     "best": "On the Go",
+     "cue": "Notice strangers enjoying something, and silently wish them well.",
+     "setup": [
+      "Use this anywhere: a café, a park, a street"
+     ],
+     "movement": [
+      "Notice someone enjoying something: a laugh, a meal, the sun",
+      "Silently say: \"I am glad for you\"",
+      "Notice another person, and do the same",
+      "Notice how it feels to be glad for others",
+      "Carry on with your day"
+     ],
+     "mistakes": [
+      "Staring. A glance is enough"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "aj-harder",
+     "title": "When It Stings",
+     "best": "Stretching",
+     "cue": "Offer gladness to someone whose success stirs envy, kindly and in small steps.",
+     "setup": [
+      "Sit comfortably and settle",
+      "Begin with a minute of gladness for an easy person"
+     ],
+     "movement": [
+      "Bring to mind someone whose success you find hard to welcome",
+      "Notice what you feel, and name it gently: \"envy\", \"comparison\"",
+      "Place a hand on your chest and offer yourself kindness first",
+      "Then try the phrase: \"I wish you well in this\"",
+      "If it feels false, return to an easy person",
+      "Rest for a few breaths"
+     ],
+     "mistakes": [
+      "Expecting the envy to vanish. A small softening is plenty"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gratitude-letter",
+   "title": "Gratitude Letter",
+   "tag": "Heart • Writing",
+   "mega": "heart",
+   "icon": "pen",
+   "keywords": "gratitude letter thank you writing journal appreciation visit share someone who helped",
+   "quickCue": "Write a letter to someone who made a difference to you, saying specifically what they did and what it meant. Sharing it is optional.",
+   "source": "From positive psychology research (the \"gratitude visit\")",
+   "needs": [
+    "kind"
+   ],
+   "seats": [
+    "chair"
+   ],
+   "prompt": "Who did you write to, and how did it feel to put your thanks into words?",
+   "general": {
+    "setup": [
+     "Sit at a table with paper and a pen, or a blank note",
+     "Allow about fifteen minutes without interruptions"
+    ],
+    "movement": [
+     {
+      "t": "Take a few breaths and bring to mind people who have helped you",
+      "s": 60
+     },
+     {
+      "t": "Choose one person you have never properly thanked",
+      "s": 60
+     },
+     {
+      "t": "Remember what they did, as specifically as you can",
+      "s": 90
+     },
+     {
+      "t": "Write \"Dear …\" and describe what they did",
+      "s": 180
+     },
+     {
+      "t": "Write how it affected you and your life, then and now",
+      "s": 180
+     },
+     {
+      "t": "Write how you think of them now",
+      "s": 90
+     },
+     {
+      "t": "Read the letter back slowly once",
+      "s": 60
+     },
+     {
+      "t": "Decide, with no pressure, whether to send it, read it to them, or keep it",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Writing in general terms. Specific moments carry the feeling",
+     "Polishing it for ever. Honest beats perfect",
+     "Feeling you must send it. Writing it is the practice; sharing is extra"
+    ]
+   },
+   "stages": [
+    {
+     "name": "A first letter",
+     "goal": {
+      "sessions": 1,
+      "minutes": 10
+     },
+     "check": "Did you name a specific thing the person did?"
+    },
+    {
+     "name": "Three letters",
+     "goal": {
+      "sessions": 3,
+      "minutes": 15
+     }
+    },
+    {
+     "name": "Sharing one",
+     "goal": {
+      "sessions": 1,
+      "minutes": 15
+     },
+     "check": "Did you send, read or give a letter to its person?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "gl-write",
+     "title": "Write the Letter",
+     "best": "Start Here",
+     "cue": "A full letter to one person, kept or shared as you choose.",
+     "setup": [
+      "Sit with paper and a pen"
+     ],
+     "movement": [
+      "Choose one person who made a difference",
+      "Write what they did, specifically",
+      "Write what it meant to you then",
+      "Write what it means to you now",
+      "Read it back once",
+      "Keep it, or decide to share it"
+     ],
+     "mistakes": [
+      "Starting with someone the relationship is complicated with. Choose an easy first person"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    },
+    {
+     "id": "gl-visit",
+     "title": "Gratitude Visit",
+     "best": "Sharing",
+     "cue": "Read your letter to the person, in person or on a call.",
+     "setup": [
+      "Write the letter first",
+      "Arrange to see or call the person, without saying why if you prefer"
+     ],
+     "movement": [
+      "Tell them you have written something you would like to read",
+      "Read it slowly",
+      "Pause and let them respond",
+      "Talk about it as long as feels natural",
+      "Give them the letter to keep",
+      "Afterwards, notice how you feel"
+     ],
+     "mistakes": [
+      "Rushing through the reading. Slow down; pauses are fine"
+     ],
+     "programming": {
+      "Time": "20 min"
+     }
+    },
+    {
+     "id": "gl-note",
+     "title": "A Short Thank-You",
+     "best": "Busy Days",
+     "cue": "Three or four sentences, sent today.",
+     "setup": [
+      "Open a card, a note or a message"
+     ],
+     "movement": [
+      "Think of someone who helped you recently",
+      "Write one sentence on what they did",
+      "Write one sentence on what difference it made",
+      "Add a warm closing line",
+      "Send it, or save it to send later"
+     ],
+     "mistakes": [
+      "A plain \"thanks for everything\". Name the specific thing"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "compassionate-letter",
+   "title": "Compassionate Letter",
+   "tag": "Heart • Writing",
+   "mega": "heart",
+   "icon": "pen",
+   "keywords": "compassionate letter self-compassion writing kind friend journal self-criticism kindness",
+   "quickCue": "Write to yourself about something you struggle with, in the voice of a kind, wise friend who sees you clearly and wishes you well.",
+   "source": "A self-compassion writing exercise used in compassion-focused courses",
+   "caution": "Choose something mildly to moderately hard, not your most painful memory. If writing brings up more than you can hold, stop, ground yourself, and consider talking it through with someone you trust or a professional.",
+   "needs": [
+    "kind",
+    "calm"
+   ],
+   "seats": [
+    "chair"
+   ],
+   "prompt": "What did the kind friend in your letter say that you most needed to hear?",
+   "general": {
+    "setup": [
+     "Sit at a table with paper and a pen, or a blank note",
+     "Allow about fifteen minutes in a private place"
+    ],
+    "movement": [
+     {
+      "t": "Take a few breaths and bring to mind something about yourself you often criticise",
+      "s": 60
+     },
+     {
+      "t": "Notice how it feels to think about it, and be gentle with that feeling",
+      "s": 60
+     },
+     {
+      "t": "Imagine a friend who is kind, wise and accepting, and who knows this about you",
+      "s": 60
+     },
+     {
+      "t": "Write to yourself from that friend: \"Dear …\"",
+      "s": 60
+     },
+     {
+      "t": "Let the friend write what they understand about why this is hard for you",
+      "s": 150
+     },
+     {
+      "t": "Let them remind you that everyone struggles and nobody is perfect",
+      "s": 90
+     },
+     {
+      "t": "Let them suggest, kindly, a small step that might help",
+      "s": 90
+     },
+     {
+      "t": "Put the letter down, rest for a few breaths, then read it back slowly",
+      "s": 90
+     }
+    ],
+    "mistakes": [
+     "Slipping back into the critic's voice. If you notice blame, return to the friend's tone",
+     "Promising to fix everything. Kind friends suggest small, possible steps",
+     "Starting with the hardest thing. Build the skill on something smaller"
+    ]
+   },
+   "stages": [
+    {
+     "name": "A first letter",
+     "goal": {
+      "sessions": 1,
+      "minutes": 10
+     },
+     "check": "Did the letter keep a kind tone throughout?"
+    },
+    {
+     "name": "Three letters",
+     "goal": {
+      "sessions": 3,
+      "minutes": 15
+     }
+    },
+    {
+     "name": "Reading it back later",
+     "goal": {
+      "sessions": 3,
+      "minutes": 10
+     },
+     "check": "Did you re-read an earlier letter on a hard day?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "cl-friend-voice",
+     "title": "A Kind Friend's Letter",
+     "best": "Start Here",
+     "cue": "A full letter to yourself, in a caring friend's voice.",
+     "setup": [
+      "Sit with paper and a pen in a private place"
+     ],
+     "movement": [
+      "Choose one thing you are hard on yourself about",
+      "Picture a kind, wise friend",
+      "Write to yourself as they would",
+      "Include understanding, common humanity and one small step",
+      "Read it back slowly"
+     ],
+     "mistakes": [
+      "Writing what you think you should hear. Write what a real, caring friend would say"
+     ],
+     "programming": {
+      "Time": "15 min"
+     }
+    },
+    {
+     "id": "cl-short",
+     "title": "Three Kind Sentences",
+     "best": "Busy Days",
+     "cue": "A short note to yourself about today.",
+     "setup": [
+      "Open a notebook or the session note"
+     ],
+     "movement": [
+      "Write one sentence naming what was hard today",
+      "Write one sentence reminding yourself that others feel this too",
+      "Write one kind thing you would say to a friend in the same place",
+      "Read the three sentences back"
+     ],
+     "mistakes": [
+      "Adding \"but\" and a criticism. Let the kind sentence end the note"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "cl-read-back",
+     "title": "Read It Back",
+     "best": "Hard Days",
+     "cue": "Re-read a letter you wrote before, slowly, as if receiving it.",
+     "setup": [
+      "Find a compassionate letter you wrote on an earlier day",
+      "Sit comfortably somewhere private"
+     ],
+     "movement": [
+      "Take a few breaths",
+      "Read the letter slowly, as if a friend had just sent it",
+      "Pause on any line that touches you",
+      "Place a hand on your chest if it helps",
+      "Add a line for today, if one comes",
+      "Rest for a few breaths"
+     ],
+     "mistakes": [
+      "Judging how the letter was written. Receive it; do not edit it"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "equanimity-phrases",
+   "title": "Equanimity Phrases",
+   "tag": "Heart • Phrases",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "equanimity balance steadiness acceptance phrases things are as they are calm let be care without control",
+   "quickCue": "Rest with the breath and repeat steadying phrases such as \"Things are as they are\" and \"I can care and still let be\".",
+   "source": "Taught in mindfulness and compassion courses alongside kind-wishes practice",
+   "caution": "This is about balance, not indifference or giving up. If a situation needs action, the phrases are a pause, not a replacement for it.",
+   "needs": [
+    "calm",
+    "kind"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "prompt": "Which phrase steadied you most, and in what situation might you use it?",
+   "general": {
+    "setup": [
+     "Sit comfortably, upright but relaxed",
+     "Take a few easy breaths and feel the body supported"
+    ],
+    "movement": [
+     {
+      "t": "Breathe naturally and feel the breath move in and out",
+      "s": 30
+     },
+     {
+      "t": "Silently say: \"Things are as they are\"",
+      "s": 30
+     },
+     {
+      "t": "\"I can care, and still let be\"",
+      "s": 30
+     },
+     {
+      "t": "\"This moment is like this\"",
+      "s": 30
+     },
+     {
+      "t": "\"I do my part; I cannot control everything\"",
+      "s": 30
+     },
+     {
+      "t": "Bring to mind a situation that is mildly unsettled, and repeat the phrases slowly",
+      "s": 90
+     },
+     {
+      "t": "Let the situation go and rest with the breath",
+      "s": 40
+     },
+     {
+      "t": "Notice any steadiness, however small",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Using the phrases to push feelings away. Let the feelings be here too",
+     "Starting with the hardest thing in your life. Begin with something mild",
+     "Saying the phrases quickly. Let each one land before the next"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Phrases and breath",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you let each phrase settle before the next?"
+    },
+    {
+     "name": "A mild situation",
+     "goal": {
+      "sessions": 7,
+      "minutes": 8
+     }
+    },
+    {
+     "name": "In daily life",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did you use a phrase in a real moment today?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "eq-phrases",
+     "title": "Steadying Phrases",
+     "best": "Start Here",
+     "cue": "Four phrases, slowly, with the breath.",
+     "setup": [
+      "Sit comfortably and settle"
+     ],
+     "movement": [
+      "Breathe in, and silently say: \"Things are as they are\"",
+      "Breathe out: \"I can care, and still let be\"",
+      "Breathe in: \"This moment is like this\"",
+      "Breathe out: \"I do my part\"",
+      "Repeat for a few rounds",
+      "Rest with the breath"
+     ],
+     "mistakes": [
+      "Matching words to breath so tightly it becomes a chore. Let it be loose"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "eq-situation",
+     "title": "For a Worry",
+     "best": "Unsettled",
+     "cue": "Hold a mild worry in mind and meet it with the phrases.",
+     "setup": [
+      "Sit comfortably and choose a mild, current worry"
+     ],
+     "movement": [
+      "Bring the situation to mind briefly",
+      "Notice how it feels in the body",
+      "Silently say: \"Things are as they are right now\"",
+      "\"I can do what I can, and let the rest be\"",
+      "\"May I meet this with balance\"",
+      "Let the situation go and feel the breath"
+     ],
+     "mistakes": [
+      "Starting to problem-solve. Note any useful idea and return to the phrases"
+     ],
+     "programming": {
+      "Time": "8 min"
+     }
+    },
+    {
+     "id": "eq-others",
+     "title": "For Someone You Care About",
+     "best": "Carers",
+     "cue": "Balance caring for someone with accepting what you cannot change for them.",
+     "setup": [
+      "Sit comfortably and bring to mind someone you care about who is going through something"
+     ],
+     "movement": [
+      "Picture them kindly",
+      "Silently say: \"I care about you\"",
+      "\"Your life is your own journey\"",
+      "\"I cannot always make things right for you\"",
+      "\"May I help where I can, and let be where I cannot\"",
+      "Rest with the breath"
+     ],
+     "mistakes": [
+      "Treating the phrases as giving up on them. Caring continues; the strain eases"
+     ],
+     "programming": {
+      "Time": "6 min"
+     }
+    }
+   ]
   }
  ],
  "importanceMap": {
   "gratitude": 4,
   "self-compassion-break": 5,
   "loving-kindness": 5,
-  "rain": 4
+  "rain": 4,
+  "appreciative-joy": 3,
+  "equanimity-phrases": 3,
+  "gratitude-letter": 4,
+  "compassionate-letter": 4
  },
  "difficultyOverrides": {
   "grat-three-things": "beg",
@@ -1002,16 +1648,32 @@
   "forgive-letter": "int",
   "rain-full": "int",
   "rain-short": "beg",
-  "rain-written": "int"
+  "rain-written": "int",
+  "aj-friend": "beg",
+  "aj-everyday": "beg",
+  "aj-harder": "int",
+  "eq-phrases": "beg",
+  "eq-situation": "int",
+  "eq-others": "int",
+  "gl-write": "beg",
+  "gl-visit": "int",
+  "gl-note": "beg",
+  "cl-friend-voice": "beg",
+  "cl-short": "beg",
+  "cl-read-back": "beg"
  },
  "ladders": {
   "heart": [
    "gratitude",
+   "gratitude-letter",
    "self-compassion-break",
+   "compassionate-letter",
    "loving-kindness",
+   "appreciative-joy",
    "kind-wishes-difficult",
    "forgiveness-reflection",
-   "rain"
+   "rain",
+   "equanimity-phrases"
   ]
  },
  "glossary": [
@@ -1034,6 +1696,16 @@
    "term": "RAIN",
    "cat": "method",
    "def": "Recognise, Allow, Investigate, Nurture: four steps for meeting a difficult feeling with attention and kindness instead of pushing it away."
+  },
+  {
+   "term": "Appreciative joy",
+   "cat": "mindful",
+   "def": "Gladness at other people's happiness and good fortune. Practised with simple wishes such as \"I am glad for you\"; a gentle counterweight to envy."
+  },
+  {
+   "term": "Equanimity",
+   "cat": "mindful",
+   "def": "A steady, balanced mind that can care about what happens without being thrown by it. Not indifference: you still care and act, with less strain."
   }
  ],
  "icons": {

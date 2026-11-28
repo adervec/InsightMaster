@@ -1099,17 +1099,679 @@
      }
     }
    ]
+  },
+  {
+   "id": "name-it-to-tame-it",
+   "title": "Name It to Tame It",
+   "tag": "Mind and focus • Emotions",
+   "mega": "mind",
+   "icon": "meditation",
+   "keywords": "name it to tame it emotion labeling feelings naming frustration anger worry stress affect label calm",
+   "quickCue": "When a strong feeling shows up, pause and name it gently to yourself: \"this is frustration\". Then feel where it sits in the body and breathe.",
+   "source": "Drawn from emotion-labeling research and taught in many mindfulness courses",
+   "caution": "This is for everyday feelings. If a feeling is overwhelming or keeps coming back, talk to someone you trust or a qualified professional.",
+   "needs": [
+    "calm",
+    "reset",
+    "kind"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "cross-legged"
+   ],
+   "prompt": "Which word fitted the feeling best, and did naming it change anything?",
+   "general": {
+    "setup": [
+     "Use this when you notice a feeling rising, or recall a mildly annoying moment from today",
+     "Sit or stand comfortably",
+     "Let the eyes close, or rest them on the floor"
+    ],
+    "movement": [
+     {
+      "t": "Take one slow breath in and out",
+      "s": 15
+     },
+     {
+      "t": "Notice that a feeling is here, without arguing with it",
+      "s": 30
+     },
+     {
+      "t": "Find a simple word for it: frustration, worry, sadness, excitement",
+      "s": 30
+     },
+     {
+      "t": "Say it gently to yourself: \"this is frustration\"",
+      "s": 20
+     },
+     {
+      "t": "Notice where you feel it in the body: jaw, chest, belly, hands",
+      "s": 45
+     },
+     {
+      "t": "Breathe slowly and let the feeling be there",
+      "s": 45
+     },
+     {
+      "t": "Name it again, and notice whether it has changed",
+      "s": 30
+     },
+     {
+      "t": "Take one more breath and carry on with your day",
+      "s": 15
+     }
+    ],
+    "mistakes": [
+     "Explaining the feeling instead of naming it",
+     "Using a harsh tone: \"stupid frustration again\"",
+     "Hunting for the perfect word; a rough one is fine",
+     "Naming it to make it go away; it may stay, and that is fine"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One feeling, one word",
+     "goal": {
+      "sessions": 5,
+      "minutes": 2
+     },
+     "check": "Did you find a word for the feeling?"
+    },
+    {
+     "name": "Name and feel",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you notice where the feeling sat in your body?"
+    },
+    {
+     "name": "In the moment",
+     "goal": {
+      "sessions": 7,
+      "minutes": 3
+     },
+     "check": "Did you name a feeling while it was happening, not only afterwards?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "name-it-pause",
+     "title": "Two-Minute Pause",
+     "best": "Start Here",
+     "cue": "Stop, name it, breathe.",
+     "setup": [
+      "Sit somewhere quiet for two minutes"
+     ],
+     "movement": [
+      "Notice the feeling that is strongest right now",
+      "Give it one word",
+      "Say \"this is…\" and the word, kindly",
+      "Breathe slowly three times",
+      "Notice what is left"
+     ],
+     "mistakes": [
+      "Telling yourself the story behind it again"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "name-it-body",
+     "title": "Name and Locate",
+     "best": "Going Deeper",
+     "cue": "The word, then the place in the body.",
+     "setup": [
+      "Recall a mildly difficult moment from today, not the hardest one"
+     ],
+     "movement": [
+      "Let the moment come back for a few seconds",
+      "Name the feeling it brings",
+      "Find where it shows in the body",
+      "Rest a hand there if that helps",
+      "Breathe into that area",
+      "Let the memory go and come back to the room"
+     ],
+     "mistakes": [
+      "Choosing a painful memory to practise on"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    },
+    {
+     "id": "name-it-on-the-spot",
+     "title": "On the Spot",
+     "best": "At Work",
+     "cue": "Name it silently in the middle of things.",
+     "setup": [
+      "Keep your eyes open; nobody needs to know"
+     ],
+     "movement": [
+      "Notice the tightness or heat of a feeling",
+      "Name it silently: \"this is irritation\"",
+      "Breathe out a little longer than you breathe in",
+      "Choose what to do next"
+     ],
+     "mistakes": [
+      "Saying it out loud in a tense conversation"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "beginners-mind",
+   "title": "Beginner's Mind",
+   "tag": "Mind and focus • Curiosity",
+   "mega": "mind",
+   "icon": "eye",
+   "keywords": "beginners mind fresh eyes first time curiosity ordinary object routine noticing wonder attention",
+   "quickCue": "Look at an ordinary object or routine as if you had never met it before. Notice its colors, shape, weight and sound, with curiosity instead of labels.",
+   "source": "One of the attitudes taught in MBSR and many mindfulness courses",
+   "needs": [
+    "focus",
+    "calm",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "cross-legged"
+   ],
+   "prompt": "What did you notice that you had never noticed before?",
+   "general": {
+    "setup": [
+     "Pick an ordinary object: a cup, a key, a leaf, a piece of fruit",
+     "Hold it in your hands, or set it in front of you",
+     "Put your phone out of reach"
+    ],
+    "movement": [
+     {
+      "t": "Take one breath and set aside what you already know about it",
+      "s": 20
+     },
+     {
+      "t": "Look at it as if it had just arrived from another planet",
+      "s": 60
+     },
+     {
+      "t": "Notice its colors, edges, marks and how the light falls on it",
+      "s": 60
+     },
+     {
+      "t": "Feel its weight, temperature and texture",
+      "s": 60
+     },
+     {
+      "t": "Listen: does it make a sound when you move or tap it?",
+      "s": 40
+     },
+     {
+      "t": "When the mind says \"it is just a cup\", notice the label and look again",
+      "s": 60
+     },
+     {
+      "t": "Put it down and notice how it feels to look this closely",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Naming it and moving on",
+     "Judging it as boring; boredom is something to notice too",
+     "Rushing to the next object",
+     "Thinking about the object instead of sensing it"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One object",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you notice at least one detail you had never seen before?"
+    },
+    {
+     "name": "One routine",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you do a familiar routine as if for the first time?"
+    },
+    {
+     "name": "Fresh eyes on a person",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "beginners-object",
+     "title": "One Object",
+     "best": "Start Here",
+     "cue": "A cup, seen for the first time.",
+     "setup": [
+      "Choose something small you can hold"
+     ],
+     "movement": [
+      "Look at it slowly from every side",
+      "Feel its weight and surface",
+      "Notice any smell or sound",
+      "Each time a label comes, look again"
+     ],
+     "mistakes": [
+      "Choosing something new; ordinary works best"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "beginners-routine",
+     "title": "A Familiar Routine",
+     "best": "Daily Life",
+     "cue": "Brush your teeth as if for the first time.",
+     "setup": [
+      "Pick a routine you do on autopilot: brushing teeth, making coffee, the walk to the bus"
+     ],
+     "movement": [
+      "Begin the routine a little slower than usual",
+      "Notice each small step as if learning it",
+      "Feel the sensations: water, taste, steps",
+      "When autopilot returns, notice it and start fresh",
+      "Finish and pause for one breath"
+     ],
+     "mistakes": [
+      "Doing it so slowly that it gets in the way of your day"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "beginners-person",
+     "title": "Fresh Eyes on Someone",
+     "best": "Going Deeper",
+     "cue": "Listen to someone you know as if you had just met.",
+     "setup": [
+      "Use this in an ordinary conversation with a friend, partner or colleague"
+     ],
+     "movement": [
+      "Set aside what you expect them to say",
+      "Notice their voice, face and words",
+      "When you think \"I know what they mean\", listen again",
+      "Ask one curious question"
+     ],
+     "mistakes": [
+      "Staring, or making it feel like a test"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "counting-backwards",
+   "title": "Counting Backwards",
+   "tag": "Mind and focus • Concentration",
+   "mega": "mind",
+   "icon": "meditation",
+   "keywords": "counting backwards count down 100 threes sevens racing mind busy thoughts focus steady concentration",
+   "quickCue": "Count down slowly from 100 in threes or sevens, one number per breath. When you lose your place, start again at 100.",
+   "source": "A concentration exercise used in stress-management and grounding courses",
+   "needs": [
+    "focus",
+    "calm",
+    "sleep"
+   ],
+   "seats": [
+    "chair",
+    "lying",
+    "cross-legged"
+   ],
+   "prompt": "How far did you get before you lost count, and what pulled you away?",
+   "general": {
+    "setup": [
+     "Sit or lie comfortably",
+     "Let the eyes close, or rest them on one spot",
+     "Choose your step: ones for an easy start, threes or sevens to take more attention"
+    ],
+    "movement": [
+     {
+      "t": "Take two slow breaths to settle",
+      "s": 20
+     },
+     {
+      "t": "Breathe out and say \"100\" silently",
+      "s": 10
+     },
+     {
+      "t": "On the next out-breath, say the next number down: 97, if you count in threes",
+      "s": 60
+     },
+     {
+      "t": "Keep going, one number per out-breath, at an easy pace",
+      "s": 120
+     },
+     {
+      "t": "When a thought pulls you away or you lose your place, start again at 100",
+      "s": 60
+     },
+     {
+      "t": "If the sums feel hard, switch to counting down in ones",
+      "s": 30
+     },
+     {
+      "t": "Stop counting and notice how the mind feels now",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Racing through the numbers",
+     "Getting cross when you lose count; starting again is part of it",
+     "Choosing a step so hard it becomes stressful",
+     "Checking whether the sums are right on paper"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Down in ones",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you keep to one number per breath?"
+    },
+    {
+     "name": "Down in threes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you start again kindly each time you lost your place?"
+    },
+    {
+     "name": "Down in sevens",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "count-ones",
+     "title": "Down in Ones",
+     "best": "Start Here",
+     "cue": "100, 99, 98, one per breath.",
+     "setup": [
+      "Sit or lie comfortably"
+     ],
+     "movement": [
+      "Breathe out and say \"100\"",
+      "On each out-breath, count one down",
+      "When you lose your place, return to 100",
+      "Stop at the bell or when you reach zero"
+     ],
+     "mistakes": [
+      "Counting faster than the breath"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "count-threes",
+     "title": "Down in Threes",
+     "best": "Busy Mind",
+     "cue": "100, 97, 94, 91.",
+     "setup": [
+      "Sit upright with the eyes closed"
+     ],
+     "movement": [
+      "Say \"100\" on the out-breath",
+      "Take three away on each out-breath",
+      "Let the in-breath be a rest between numbers",
+      "When you lose count, start again at 100",
+      "Notice the mind settling around the task"
+     ],
+     "mistakes": [
+      "Holding the breath while you work out the sum"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "count-sevens",
+     "title": "Down in Sevens",
+     "best": "Racing Thoughts",
+     "cue": "100, 93, 86, 79.",
+     "setup": [
+      "Use this when the mind is very busy and an easy count is not enough"
+     ],
+     "movement": [
+      "Say \"100\" on the out-breath",
+      "Take seven away on each out-breath",
+      "Take as many breaths as you need for each sum",
+      "Start again at 100 whenever you lose your place"
+     ],
+     "mistakes": [
+      "Turning it into a test you can fail"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "count-bedtime",
+     "title": "In Bed",
+     "best": "Before Sleep",
+     "cue": "Count down slowly in the dark.",
+     "setup": [
+      "Lie in bed with the lights off"
+     ],
+     "movement": [
+      "Breathe out and say \"100\"",
+      "Count down in threes, slowly",
+      "Let the numbers grow quieter",
+      "If you drift off, that is fine"
+     ],
+     "mistakes": [
+      "Checking how far you got"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "urge-surfing",
+   "title": "Urge Surfing",
+   "tag": "Mind and focus • Urges",
+   "mega": "mind",
+   "icon": "breath",
+   "keywords": "urge surfing craving wave impulse snacking phone checking habit ride out pause self control",
+   "quickCue": "When an urge arrives, such as reaching for a snack or the phone, pause and watch it like a wave: notice it rise, peak and fall, while you breathe and do not act on it yet.",
+   "source": "Taught in mindfulness-based relapse-prevention courses, here for everyday urges",
+   "caution": "This is for everyday urges such as snacking or checking the phone. For addiction, gambling or drinking problems, or urges to harm yourself, please seek support from a doctor, a helpline or a qualified professional.",
+   "needs": [
+    "calm",
+    "focus",
+    "reset"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "walking"
+   ],
+   "prompt": "How did the urge change from the moment it arrived to the end?",
+   "general": {
+    "setup": [
+     "Use this the moment you notice an urge: to snack, scroll, check messages or buy something",
+     "Stay where you are, sitting or standing",
+     "Tell yourself you can still decide afterwards; for now you are only watching"
+    ],
+    "movement": [
+     {
+      "t": "Notice the urge and name it: \"wanting to check the phone\"",
+      "s": 20
+     },
+     {
+      "t": "Take a slow breath in and a longer breath out",
+      "s": 20
+     },
+     {
+      "t": "Find where the urge shows in the body: hands, mouth, chest, belly",
+      "s": 40
+     },
+     {
+      "t": "Picture it as a wave, and notice whether it is rising, peaking or falling",
+      "s": 60
+     },
+     {
+      "t": "Breathe with it, riding the wave rather than fighting it",
+      "s": 60
+     },
+     {
+      "t": "When the mind argues for acting, notice the thought and return to the body",
+      "s": 40
+     },
+     {
+      "t": "Notice the urge as it eases, even a little",
+      "s": 40
+     },
+     {
+      "t": "Now choose what to do, calmly",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Fighting the urge or scolding yourself for having it",
+     "Waiting for it to vanish completely; easing is enough",
+     "Treating it as a test of willpower",
+     "Using it for serious addiction instead of getting support"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One wave",
+     "goal": {
+      "sessions": 5,
+      "minutes": 2
+     },
+     "check": "Did you watch the urge for two minutes before acting?"
+    },
+    {
+     "name": "Rise and fall",
+     "goal": {
+      "sessions": 5,
+      "minutes": 4
+     },
+     "check": "Did you notice the urge peak and begin to ease?"
+    },
+    {
+     "name": "Everyday habit",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     },
+     "check": "Did you make a calm choice after the wave passed?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "urge-phone",
+     "title": "The Phone Urge",
+     "best": "Start Here",
+     "cue": "Hand off the phone, ride the wave.",
+     "setup": [
+      "Put the phone face down when you feel the pull to pick it up"
+     ],
+     "movement": [
+      "Name the urge: \"wanting to check\"",
+      "Feel the hands and the pull in them",
+      "Breathe out slowly three times",
+      "Watch the urge rise and fall",
+      "Then decide if you really need the phone"
+     ],
+     "mistakes": [
+      "Picking it up \"just to check the time\""
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "urge-snack",
+     "title": "The Snack Urge",
+     "best": "Daily Life",
+     "cue": "Pause between wanting and reaching.",
+     "setup": [
+      "Use this when you reach for a snack without being hungry"
+     ],
+     "movement": [
+      "Stop with the hands still",
+      "Ask: hungry, bored, tired or stressed?",
+      "Feel the wanting in the mouth and belly",
+      "Breathe with it for a few minutes",
+      "Then choose, without guilt either way"
+     ],
+     "mistakes": [
+      "Turning it into a diet rule"
+     ],
+     "programming": {
+      "Time": "4 min"
+     }
+    },
+    {
+     "id": "urge-wave",
+     "title": "Full Wave",
+     "best": "Going Deeper",
+     "cue": "Stay with the whole wave, from rise to fall.",
+     "setup": [
+      "Sit down with an urge you notice often"
+     ],
+     "movement": [
+      "Name the urge",
+      "Rate how strong it is from 1 to 10",
+      "Feel where it lives in the body",
+      "Breathe and watch it change from moment to moment",
+      "Rate it again after a few minutes",
+      "Notice that urges pass even when you do not act on them"
+     ],
+     "mistakes": [
+      "Choosing an urge you need support for"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
   }
  ],
  "ladders": {
   "mind": [
    "single-tasking",
+   "beginners-mind",
    "point-gaze",
+   "counting-backwards",
    "safe-place",
    "mountain-meditation",
    "lake-meditation",
    "noting",
-   "leaves-on-a-stream"
+   "name-it-to-tame-it",
+   "leaves-on-a-stream",
+   "urge-surfing"
   ]
  },
  "glossary": [
@@ -1132,6 +1794,21 @@
    "term": "Soft gaze",
    "cat": "cues",
    "def": "Eyes open and relaxed, resting on a point without staring, blinking whenever you need to."
+  },
+  {
+   "term": "Emotion labeling",
+   "cat": "mindful",
+   "def": "Putting a feeling into a simple word, such as \"frustration\". Many people find that naming a feeling makes it a little easier to hold."
+  },
+  {
+   "term": "Urge surfing",
+   "cat": "method",
+   "def": "Watching an urge rise, peak and fall like a wave, without acting on it straight away."
+  },
+  {
+   "term": "Beginner's mind",
+   "cat": "mindful",
+   "def": "Meeting something familiar with fresh curiosity, as if for the first time."
   }
  ],
  "icons": {
@@ -1157,6 +1834,19 @@
   "noting-walking": "beg",
   "leaves-classic": "beg",
   "leaves-clouds": "beg",
-  "leaves-words": "int"
+  "leaves-words": "int",
+  "name-it-pause": "beg",
+  "name-it-body": "int",
+  "name-it-on-the-spot": "int",
+  "beginners-object": "beg",
+  "beginners-routine": "beg",
+  "beginners-person": "int",
+  "count-ones": "beg",
+  "count-threes": "beg",
+  "count-sevens": "int",
+  "count-bedtime": "beg",
+  "urge-phone": "beg",
+  "urge-snack": "beg",
+  "urge-wave": "int"
  }
 }
