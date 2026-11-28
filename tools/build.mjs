@@ -99,6 +99,23 @@ const contentFiles = ['base.json']
   .concat(readdirSync(join(root, 'content', 'practices')).filter((f) => f.endsWith('.json')).sort().map((f) => 'practices/' + f))
   .concat(['seats.json', 'mantras.json', 'plans.json', 'courses.json'].filter((f) => existsSync(join(root, 'content', f))));
 const starter = contentFiles.reduce((acc, f) => mergeInto(acc, readJson('content', ...f.split('/'))), {});
+// --with-pack <file>: check a content pack against this library. The pack is merged exactly as the
+// browser merges one (it adds; replace: true stands alone), the merged library is validated, and
+// nothing is written. Pack practices that replace a library one by id are listed, not refused.
+const packArg = process.argv.indexOf('--with-pack');
+if (packArg > 0) {
+  const file = process.argv[packArg + 1];
+  const win = {};
+  new Function('window', readFileSync(file, 'utf8'))(win);
+  const pack = win.IH_CONTENT;
+  if (!pack || typeof pack !== 'object') throw new Error(`${file} does not set window.IH_CONTENT`);
+  const own = new Set(starter.exercises.map((e) => e.id));
+  const replaced = (pack.exercises || []).filter((e) => own.has(e.id)).map((e) => e.id);
+  if (pack.replace === true) { for (const k of Object.keys(starter)) delete starter[k]; }
+  mergeInto(starter, pack);
+  console.log(`pack: ${(pack.exercises || []).length} practices` + (replaced.length ? `; replaces library practice(s): ${replaced.join(', ')}` : ''));
+  if (!process.argv.includes('--dry')) process.argv.push('--dry');
+}
 const missing = CONTENT_KEYS.filter((k) => starter[k] === undefined);
 if (missing.length) throw new Error('content/ is missing: ' + missing.join(', '));
 if (!starter.exercises.length) throw new Error('content/ has no practices');
