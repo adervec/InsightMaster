@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "Um boneco de palitos faz a prática enquanto você cronometra. Arraste para girá-lo.",
  "A word": "Uma palavra",
  "A → Z": "A → Z",
+ "AI cowork": "Cowork com IA",
+ "AI review": "Revisão da IA",
  "About": "Sobre",
  "Achy": "Dolorido",
  "Add Practice": "Adicionar prática",
  "Add at least one step": "Adicione pelo menos um passo",
  "Add step": "Adicionar passo",
+ "Add the plan “{name}” ({time})": "Adicionar o plano “{name}” ({time})",
  "Add": "Adicionar",
  "Advanced": "Avançado",
  "After the sit": "Depois da sessão",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "Qualquer uma destas é uma prática completa. Suba só até onde seus quadris e joelhos estiverem à vontade.",
  "As": "Como",
  "Ask before and after a sit": "Perguntar antes e depois de uma sessão",
+ "Ask the plan builder for": "Pedir ao criador de planos:",
  "Atomic steps": "Passos detalhados",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "one": "Sensação média: {avg}/5 em {n} sessão avaliada",
@@ -132,6 +136,7 @@
  "Great": "Ótimo",
  "Guidance": "Orientação",
  "Guide order": "Ordem do guia",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "Passe trabalho para a sua própria IA: uma nota semanal de prática, uma revisão curta de cada sessão e novos planos montados a partir da biblioteca. Os pedidos vão para uma pasta privada na sua própria nuvem e o executor de IA do seu computador responde lá. Cada resposta aguarda a sua revisão e pode ser desfeita.",
  "Hermetic": "Hermético",
  "History": "Histórico",
  "Hold": "Segure",
@@ -213,6 +218,7 @@
  "New plan": "Novo plano",
  "Next day unlocks tomorrow": "O próximo dia libera amanhã",
  "Next month": "Próximo mês",
+ "Next time:": "Na próxima vez:",
  "Next: {name}": "Próximo: {name}",
  "Niche": "De nicho",
  "Night": "Madrugada",
@@ -255,6 +261,7 @@
  "Pause": "Pausar",
  "Pick a practice at random": "Escolher uma prática aleatória",
  "Pick a valid date": "Escolha uma data válida",
+ "Plan builder": "Criador de planos",
  "Plan saved": "Plano salvo",
  "Plan": "Plano",
  "Plans": "Planos",
@@ -291,6 +298,7 @@
  "Reset fast": "Recomeçar rápido",
  "Restless": "Inquieto",
  "Resume": "Retomar",
+ "Review of the {day} sit": "Revisão da sessão de {day}",
  "Rough": "Difícil",
  "Run a session in the app to see when you practise.": "Faça uma sessão no app para ver quando você pratica.",
  "Save Plan": "Salvar plano",
@@ -321,7 +329,6 @@
  "Setup": "Preparação",
  "Setup: {steps}": "Preparação: {steps}",
  "Share summary": "Compartilhar resumo",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "Compartilhe seu registro com um agente de IA por uma pasta neste dispositivo e leia a nota dele aqui. Nada sai do dispositivo, a menos que você mesmo sincronize essa pasta. Por padrão, as respostas aguardam sua revisão.",
  "Sharpen focus": "Aguçar o foco",
  "Shortest first": "Mais curtas primeiro",
  "Show a 3D figure in the timer": "Mostrar uma figura 3D no timer",
@@ -332,6 +339,7 @@
  "Signed in to {cloud}": "Conectado ao {cloud}",
  "Signed out": "Desconectado",
  "Sit here next time": "Sentar aqui da próxima vez",
+ "Sit review": "Revisão da sessão",
  "Sit with it": "Meditar com isso",
  "Sit: InsightHunter": "Prática: InsightHunter",
  "Skip": "Pular",
@@ -370,6 +378,7 @@
  "The Hunter’s Path": "O caminho do caçador",
  "The cowork panel loads on the hosted copy, when online.": "O painel cowork carrega na versão hospedada, quando houver conexão.",
  "The last year": "O último ano",
+ "The reply was empty": "A resposta veio vazia",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "O tema segue o seu dispositivo até você escolher um. Fonte, idioma e região são compartilhados por todos os apps deste site.",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "one": "{n} prática registrada será perdida.",
@@ -403,6 +412,7 @@
  "Watch out": "Atenção",
  "Waves": "Ondas",
  "Weekly minutes target": "Meta de minutos por semana",
+ "Went well:": "Correu bem:",
  "When (for “Log it”)": "Quando (para “Registrar”)",
  "With the breath": "Com a respiração",
  "Yes": "Sim",
@@ -442,6 +452,7 @@
  "calmer after a sit": "mais calma após uma sessão",
  "day streak": "dias seguidos",
  "e.g. Lunch-break Reset": "ex.: Pausa do almoço",
+ "e.g. a 15-minute morning routine for focus": "ex.: uma rotina matinal de 15 minutos para o foco",
  "explored": "exploradas",
  "goal {time}": "meta {time}",
  "in session · {time} logged": "em sessão · {time} registrado",
@@ -498,6 +509,11 @@
   "many": "{n} minutos",
   "other": "{n} minutos"
  },
+ "{n} plan added|{n} plans added": {
+  "one": "{n} plano adicionado",
+  "many": "{n} de planos adicionados",
+  "other": "{n} planos adicionados"
+ },
  "{n} plan|{n} plans": {
   "one": "{n} plano",
   "many": "{n} planos",
@@ -517,6 +533,11 @@
   "one": "{n} sessão",
   "many": "{n} sessões",
   "other": "{n} sessões"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "one": "{n} sessão revisada",
+  "many": "{n} de sessões revisadas",
+  "other": "{n} sessões revisadas"
  },
  "{n} term|{n} terms": {
   "one": "{n} termo",

@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "Figurica izvodi vježbu dok mjeriš vrijeme. Povuci da je okreneš.",
  "A word": "Riječ",
  "A → Z": "A → Z",
+ "AI cowork": "AI suradnja",
+ "AI review": "AI osvrt",
  "About": "O aplikaciji",
  "Achy": "Bolno",
  "Add Practice": "Dodaj vježbu",
  "Add at least one step": "Dodaj barem jedan korak",
  "Add step": "Dodaj korak",
+ "Add the plan “{name}” ({time})": "Dodaj plan „{name}” ({time})",
  "Add": "Dodaj",
  "Advanced": "Napredno",
  "After the sit": "Nakon sjedenja",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "Svaka od ovih potpuna je praksa. Penji se samo onoliko koliko ti kukovi i koljena rado dopuštaju.",
  "As": "Kao",
  "Ask before and after a sit": "Pitaj prije i nakon sjedenja",
+ "Ask the plan builder for": "Zatraži od izrađivača planova:",
  "Atomic steps": "Mali koraci",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "one": "Prosječni osjećaj: {avg}/5 u {n} ocijenjenoj sesiji",
@@ -132,6 +136,7 @@
  "Great": "Odlično",
  "Guidance": "Upute",
  "Guide order": "Redoslijed vodiča",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "Prepusti posao vlastitom AI-ju: tjednu bilješku o vježbi, kratki osvrt na svaku sesiju i nove planove složene iz knjižnice. Zahtjevi idu u privatnu mapu u tvom oblaku, a AI izvršitelj na tvom računalu tamo odgovara. Svaki odgovor čeka tvoj pregled i može se poništiti.",
  "Hermetic": "Hermetično",
  "History": "Povijest",
  "Hold": "Zadrži",
@@ -213,6 +218,7 @@
  "New plan": "Novi plan",
  "Next day unlocks tomorrow": "Sljedeći dan otključava se sutra",
  "Next month": "Sljedeći mjesec",
+ "Next time:": "Sljedeći put:",
  "Next: {name}": "Sljedeće: {name}",
  "Niche": "Nišno",
  "Night": "Noć",
@@ -255,6 +261,7 @@
  "Pause": "Pauza",
  "Pick a practice at random": "Odaberi nasumičnu vježbu",
  "Pick a valid date": "Odaberi valjan datum",
+ "Plan builder": "Izrađivač planova",
  "Plan saved": "Plan spremljen",
  "Plan": "Plan",
  "Plans": "Planovi",
@@ -291,6 +298,7 @@
  "Reset fast": "Brzi predah",
  "Restless": "Nemirno",
  "Resume": "Nastavi",
+ "Review of the {day} sit": "Osvrt na sesiju od {day}",
  "Rough": "Teško",
  "Run a session in the app to see when you practise.": "Provedi sesiju u aplikaciji da vidiš kada vježbaš.",
  "Save Plan": "Spremi plan",
@@ -321,7 +329,6 @@
  "Setup": "Priprema",
  "Setup: {steps}": "Priprema: {steps}",
  "Share summary": "Podijeli sažetak",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "Podijeli vlastiti dnevnik s AI agentom putem mape na ovom uređaju i ovdje pročitaj njegovu bilješku. Ništa ne napušta uređaj osim ako sam ne sinkroniziraš tu mapu. Odgovori prema zadanim postavkama čekaju tvoj pregled.",
  "Sharpen focus": "Izoštriti fokus",
  "Shortest first": "Najkraće prvo",
  "Show a 3D figure in the timer": "Prikaži 3D figuru u mjeraču vremena",
@@ -332,6 +339,7 @@
  "Signed in to {cloud}": "Prijavljen si na {cloud}",
  "Signed out": "Odjavljen si",
  "Sit here next time": "Sjedni ovdje sljedeći put",
+ "Sit review": "Osvrt na sesiju",
  "Sit with it": "Ostani s tim",
  "Sit: InsightHunter": "Sjedenje: InsightHunter",
  "Skip": "Preskoči",
@@ -370,6 +378,7 @@
  "The Hunter’s Path": "Lovčev put",
  "The cowork panel loads on the hosted copy, when online.": "Panel za suradnju učitava se u hostiranoj verziji, kad si na mreži.",
  "The last year": "Zadnja godina",
+ "The reply was empty": "Odgovor je bio prazan",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "Tema prati tvoj uređaj dok ne odabereš neku. Font, jezik i regija dijele se sa svim aplikacijama na ovoj stranici.",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "one": "{n} zabilježena vježba bit će izgubljena.",
@@ -403,6 +412,7 @@
  "Watch out": "Pazi",
  "Waves": "Valovi",
  "Weekly minutes target": "Tjedni cilj u minutama",
+ "Went well:": "Išlo je dobro:",
  "When (for “Log it”)": "Kada (za „Zabilježi”)",
  "With the breath": "S dahom",
  "Yes": "Da",
@@ -442,6 +452,7 @@
  "calmer after a sit": "mirniji nakon sjedenja",
  "day streak": "dana zaredom",
  "e.g. Lunch-break Reset": "npr. Reset u pauzi za ručak",
+ "e.g. a 15-minute morning routine for focus": "npr. jutarnja rutina od 15 minuta za fokus",
  "explored": "istraženo",
  "goal {time}": "cilj {time}",
  "in session · {time} logged": "u sesiji · {time} zabilježeno",
@@ -498,6 +509,11 @@
   "few": "{n} minute",
   "other": "{n} minuta"
  },
+ "{n} plan added|{n} plans added": {
+  "one": "{n} plan dodan",
+  "few": "{n} plana dodana",
+  "other": "{n} planova dodano"
+ },
  "{n} plan|{n} plans": {
   "one": "{n} plan",
   "few": "{n} plana",
@@ -517,6 +533,11 @@
   "one": "{n} sesija",
   "few": "{n} sesije",
   "other": "{n} sesija"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "one": "{n} sesija pregledana",
+  "few": "{n} sesije pregledane",
+  "other": "{n} sesija pregledano"
  },
  "{n} term|{n} terms": {
   "one": "{n} pojam",

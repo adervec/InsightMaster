@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 10 · 2026-11-28';
+const APP_BUILD = 'build 11 · 2026-11-28';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -120,6 +120,7 @@ function defaultState() {
     mantra: '',         // the current anchor for a word-anchor sit
     lastSeat: '',       // the seat you last chose (src/seats.js)
     checkin: true,      // ask how you feel before and after, and the short after-sit questions
+    planAsk: '',        // what the AI plan builder is asked for (src/cowork.js)
     guide: { voice: false, ambient: 'off' }, // spoken steps and background sound (src/guide.js)
     avatar: false,      // opt-in 3D figure in the timer
     hideCount: false,   // tap the timer ring to sit without watching the clock
@@ -1546,6 +1547,7 @@ function renderHistory() {
           <div class="feel-row">${[1, 2, 3, 4, 5].map((n) => `
             <button type="button" class="feel ${s.feel === n ? 'on' : ''}" aria-pressed="${s.feel === n}" onclick="setSessFeel('${s.id}',${n})">${FEELS[n].i}<span class="fl">${t(FEELS[n].l)}</span></button>`).join('')}</div>
           <textarea class="session-note" placeholder="${t('Session notes: what did you notice?')}" onchange="setSessNote('${s.id}',this.value)">${esc(s.notes || '')}</textarea>
+          ${aiReviewHtml(s)}
           <div class="btn-row">
             <button class="btn accent small" onclick="repeatSession('${s.id}')">🔁 ${t('Practice this again')}</button>
             <button class="btn danger small" onclick="delSession('${s.id}')">${t('Delete session')}</button>
@@ -1943,12 +1945,7 @@ function renderSettings() {
     </div>
     ${guideSettingsHtml()}
     ${syncSettingsHtml()}
-    <div class="card">
-      <h2>🤝 ${t('Practice coach')}</h2>
-      <div class="muted">${t('Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.')}</div>
-      <div class="coach-reply" id="coach-reply" data-clamp ${getCoachReply() ? '' : 'hidden'}>${esc(getCoachReply())}</div>
-      <div id="coach-slot"></div>
-    </div>
+    ${coworkCardHtml()}
     <div class="card">
       <h2>ℹ️ ${t('About')}</h2>
       <div class="about-block">
@@ -1990,7 +1987,7 @@ function renderSettings() {
   bindSyncSettings();
   bindGuideSettings();
   $('set-checkin').addEventListener('change', (e) => { state.checkin = e.target.checked; saveState(); });
-  mountCoach($('coach-slot'));
+  bindCoworkCard();
   $('set-copy').addEventListener('click', copySummary);
   $('set-reseed').addEventListener('click', () => { state.seededPlanIds = []; state.plans = state.plans.filter((pl) => !pl.seeded); seedPlans(); toast(t('Seed plans restored')); });
   $('set-clear').addEventListener('click', clearAll);
@@ -2131,105 +2128,7 @@ async function clearAll() {
   toast(t('All data cleared. Drive backup untouched.'));
 }
 
-/* ==================================================================
-   COWORK — the practice coach, through the maker's shared panel
-   (https://adervec.github.io/cowork.js, folder mode). It writes request files into a folder you
-   choose on this device and reads the reply an agent leaves there; nothing goes over the network.
-   Only your own log is sent: dates, minutes, practice names, feel and notes. Never the library's
-   steps or cues.
-   ================================================================== */
-const COACH_KEY = 'ih_coach_reply';
-const COWORK_STATE_KEY = 'cowork-state:insightmaster'; // the engine's own per-app state
-function loadCowork() {
-  if (window.cowork) return Promise.resolve(window.cowork);
-  return new Promise((res) => {
-    try {
-      const s = document.createElement('script');
-      s.src = 'https://adervec.github.io/cowork.js'; s.async = true;
-      s.onload = () => res(window.cowork || null); s.onerror = () => res(null);
-      document.head.appendChild(s);
-    } catch (e) { res(null); }
-  });
-}
-// djb2, as the cowork protocol and the sibling apps use it
-function coworkHash(text) { let h = 5381; for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0; return h.toString(16); }
-const COWORK_MANIFEST = { protocol: 'cowork-manifest', protocolVersion: 1, app: 'insightmaster', channels: [
-  { name: 'coach', request: ['coach/request.json'], instructions: 'coach/INSTRUCTIONS.md', replyPath: 'coach/reply.json' }] };
-function coachPayload() {
-  const s = streaks(), days = dayTotals();
-  const recent = allSessions().filter((x) => x.entries.length).slice(-40).map((x) => ({
-    date: x.date, minutes: sessionMin(x), feel: x.feel || null, notes: x.notes || '', plan: x.planName || null,
-    practices: x.entries.map((e) => ({ name: displayName(e.exId, e.varId), minutes: e.min })),
-  }));
-  const week = Object.entries(days).filter(([d]) => weekStart(new Date(d + 'T12:00:00')) === weekStart(new Date())).reduce((t, [, m]) => t + m, 0);
-  return {
-    today: todayStr(), streak: s.current, bestStreak: s.best, weeklyGoalMin: state.goal.weeklyMin, thisWeekMin: week,
-    totalMin: Object.values(days).reduce((a, b) => a + b, 0), recentSessions: recent,
-    plans: state.plans.map((p) => ({ name: p.name, steps: p.steps.map((st) => ({ name: displayName(st.exId, st.varId), minutes: st.min })) })),
-  };
-}
-const COACH_INSTRUCTIONS = [
-  '# InsightMaster — practice coach channel', '',
-  'Read `coach/request.json`. `payload` is the practitioner\'s own log: streak and best streak, the weekly',
-  'goal and minutes so far this week, the last 40 sessions (date, minutes, how it felt 1-5, notes, the',
-  'practices done) and their saved plans.', '',
-  'Write `coach/reply.json`:', '', '```json',
-  '{ "requestHash": "<copy the request\'s requestHash verbatim>",',
-  '  "reply": "<a short practice note in plain text or light markdown: one pattern you notice in their log, a realistic plan for the coming week that fits their goal, and one thing they are doing well. Warm, specific, never pushy. Do not prescribe breath holds, fasting or anything risky; suggest a teacher for anything advanced.>" }',
-  '```', '',
-  'If you cannot do the job, write `coach/error.json` with `{ "requestHash": "…", "error": "why" }` instead.', '',
-].join('\n');
-function coachFiles() {
-  const payload = coachPayload();
-  return {
-    'coach/request.json': { protocol: 'insightmaster-coach', protocolVersion: 1, kind: 'request', generatedAt: new Date().toISOString(),
-      requestHash: coworkHash(JSON.stringify(payload)), payload },
-    'coach/INSTRUCTIONS.md': COACH_INSTRUCTIONS,
-  };
-}
-function coachReplyText(r) {
-  return typeof r === 'string' ? r : (r && (r.reply || (r.payload && r.payload.reply))) || JSON.stringify(r, null, 2);
-}
-function getCoachReply() { try { return localStorage.getItem(COACH_KEY) || ''; } catch (e) { return ''; } }
-function setCoachReply(text) {
-  try { if (text) localStorage.setItem(COACH_KEY, text); else localStorage.removeItem(COACH_KEY); } catch (e) { /* quota */ }
-  const out = $('coach-reply');
-  if (out) { out.textContent = text; out.hidden = !text; }
-}
-const COACH_CHANNEL = {
-  get label() { return t('Practice coach'); }, // read when the panel draws, so it is in the reader's language
-  preview: (r) => [{ id: 'reply', label: t('Show this advice in Settings (replaces the current note)'), detail: coachReplyText(r).slice(0, 600) }],
-  apply: (r) => { const prev = getCoachReply(); setCoachReply(coachReplyText(r)); return { summary: t('New coach note shown'), undo: { prev } }; },
-  undo: (d) => setCoachReply((d && d.prev) || ''),
-};
-function coachBrief() {
-  const p = coachPayload();
-  const last = p.recentSessions.slice(-7).reverse().map((x) => '- ' + x.date + ': ' + fmtMin(x.minutes) + (x.feel ? ' · felt ' + x.feel + '/5' : ''));
-  return {
-    markdown: '# InsightMaster brief\n\nStreak ' + p.streak + ' days (best ' + p.bestStreak + '). This week ' + p.thisWeekMin + ' of ' + p.weeklyGoalMin + ' min.\n\n## Last sessions\n\n' + (last.join('\n') || '- (none yet)') + '\n',
-    data: { app: 'insightmaster', generatedAt: new Date().toISOString(), streak: p.streak, bestStreak: p.bestStreak, thisWeekMin: p.thisWeekMin, weeklyGoalMin: p.weeklyGoalMin },
-  };
-}
-// The panel lives in one host element that survives Settings re-renders, so it mounts once.
-let _coachHost = null;
-function mountCoach(slot) {
-  if (!slot) return;
-  if (!_coachHost) {
-    _coachHost = document.createElement('div');
-    _coachHost.id = 'coach-host';
-    loadCowork().then((cw) => {
-      if (!cw) { _coachHost.textContent = t('The cowork panel loads on the hosted copy, when online.'); return; }
-      cw.mount(_coachHost, {
-        app: 'insightmaster', manifest: COWORK_MANIFEST, files: coachFiles,
-        apply: (_ch, r) => COACH_CHANNEL.apply(r), // v1 fallback
-        channels: { coach: COACH_CHANNEL },
-        brief: coachBrief,
-      });
-    });
-  }
-  slot.appendChild(_coachHost);
-}
-
+/* AI cowork lives in src/cowork.js */
 /* ==================================================================
    GLOSSARY (ported from the guide)
    ================================================================== */

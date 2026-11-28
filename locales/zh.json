@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "计时时，一个火柴人会演示这项练习。拖动可旋转。",
  "A word": "一个词",
  "A → Z": "A → Z",
+ "AI cowork": "AI 协作",
+ "AI review": "AI 点评",
  "About": "关于",
  "Achy": "酸痛",
  "Add Practice": "添加练习",
  "Add at least one step": "请至少添加一个步骤",
  "Add step": "添加步骤",
+ "Add the plan “{name}” ({time})": "添加计划“{name}”（{time}）",
  "Add": "添加",
  "Advanced": "高级",
  "After the sit": "静坐之后",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "每一种都是完整的练习。只在髋部和膝盖舒适的范围内往上走。",
  "As": "作为",
  "Ask before and after a sit": "静坐前后询问",
+ "Ask the plan builder for": "让计划生成器制定",
  "Atomic steps": "原子步骤",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "other": "平均感受：{avg}/5，共 {n} 次评分练习"
@@ -130,6 +134,7 @@
  "Great": "很好",
  "Guidance": "指导",
  "Guide order": "指南顺序",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "把工作交给你自己的 AI：每周一条练习笔记、每次静坐的简短点评，以及根据练习库制定的新计划。请求会发送到你自己云端的一个私人文件夹，由你电脑上的 AI 运行程序在那里答复。每条答复都会等你审阅，也都可以撤销。",
  "Hermetic": "秘传",
  "History": "历史",
  "Hold": "屏息",
@@ -209,6 +214,7 @@
  "New plan": "新计划",
  "Next day unlocks tomorrow": "下一天明天解锁",
  "Next month": "下个月",
+ "Next time:": "下次：",
  "Next: {name}": "下一步：{name}",
  "Niche": "小众",
  "Night": "夜晚",
@@ -251,6 +257,7 @@
  "Pause": "暂停",
  "Pick a practice at random": "随机选一项练习",
  "Pick a valid date": "请选择有效日期",
+ "Plan builder": "计划生成器",
  "Plan saved": "计划已保存",
  "Plan": "计划",
  "Plans": "计划",
@@ -287,6 +294,7 @@
  "Reset fast": "快速重置",
  "Restless": "躁动",
  "Resume": "继续",
+ "Review of the {day} sit": "{day} 静坐点评",
  "Rough": "不太好",
  "Run a session in the app to see when you practise.": "在应用中完成一次练习，即可查看你何时练习。",
  "Save Plan": "保存计划",
@@ -317,7 +325,6 @@
  "Setup": "准备",
  "Setup: {steps}": "准备：{steps}",
  "Share summary": "分享摘要",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "通过本设备上的一个文件夹与 AI 助手分享你的记录，并在这里阅读它的回复。除非你自己同步该文件夹，否则任何内容都不会离开本设备。回复默认等待你审核。",
  "Sharpen focus": "提升专注",
  "Shortest first": "最短优先",
  "Show a 3D figure in the timer": "在计时器中显示 3D 人物",
@@ -328,6 +335,7 @@
  "Signed in to {cloud}": "已登录 {cloud}",
  "Signed out": "已退出登录",
  "Sit here next time": "下次坐在这里",
+ "Sit review": "静坐点评",
  "Sit with it": "与它同在",
  "Sit: InsightHunter": "打坐：InsightHunter",
  "Skip": "跳过",
@@ -364,6 +372,7 @@
  "The Hunter’s Path": "猎人之路",
  "The cowork panel loads on the hosted copy, when online.": "协作面板在联网时于托管版本中加载。",
  "The last year": "过去一年",
+ "The reply was empty": "答复为空",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "在你选择主题之前，主题会跟随你的设备。字体、语言和地区由本网站上的所有应用共享。",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "other": "已记录的 {n} 项练习将会丢失。"
@@ -393,6 +402,7 @@
  "Watch out": "当心",
  "Waves": "海浪声",
  "Weekly minutes target": "每周分钟目标",
+ "Went well:": "做得好的：",
  "When (for “Log it”)": "时间（用于“记录”）",
  "With the breath": "随着呼吸",
  "Yes": "是",
@@ -426,6 +436,7 @@
  "calmer after a sit": "静坐后更平静",
  "day streak": "连续天数",
  "e.g. Lunch-break Reset": "例如：午休重置",
+ "e.g. a 15-minute morning routine for focus": "例如：一套 15 分钟的晨间专注练习",
  "explored": "已探索",
  "goal {time}": "目标 {time}",
  "in session · {time} logged": "练习中 · 已记录 {time}",
@@ -474,6 +485,9 @@
  "{n} minute|{n} minutes": {
   "other": "{n} 分钟"
  },
+ "{n} plan added|{n} plans added": {
+  "other": "已添加 {n} 个计划"
+ },
  "{n} plan|{n} plans": {
   "other": "{n} 个计划"
  },
@@ -485,6 +499,9 @@
  },
  "{n} session|{n} sessions": {
   "other": "{n} 次练习"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "other": "已点评 {n} 次静坐"
  },
  "{n} term|{n} terms": {
   "other": "{n} 个术语"

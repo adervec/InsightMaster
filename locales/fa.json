@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "در حالی که زمان می‌گیرید، یک آدمک خطی تمرین را اجرا می‌کند. برای چرخاندن بکشید.",
  "A word": "یک کلمه",
  "A → Z": "الف → ی",
+ "AI cowork": "همکاری با هوش مصنوعی",
+ "AI review": "بازبینی هوش مصنوعی",
  "About": "درباره",
  "Achy": "کوفته",
  "Add Practice": "افزودن تمرین",
  "Add at least one step": "دست‌کم یک گام اضافه کنید",
  "Add step": "افزودن گام",
+ "Add the plan “{name}” ({time})": "افزودن برنامهٔ «{name}» ({time})",
  "Add": "افزودن",
  "Advanced": "پیشرفته",
  "After the sit": "بعد از نشست",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "هر کدام از این‌ها یک تمرین کامل است. فقط تا جایی بالا برو که لگن و زانوهایت راحت باشند.",
  "As": "به‌صورت",
  "Ask before and after a sit": "قبل و بعد از نشست بپرس",
+ "Ask the plan builder for": "از برنامه‌ساز بخواه",
  "Atomic steps": "گام‌های ریز",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "one": "میانگین حس: {avg}/5 در {n} جلسه امتیازدار",
@@ -131,6 +135,7 @@
  "Great": "عالی",
  "Guidance": "راهنمایی",
  "Guide order": "ترتیب راهنما",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "کار را به هوش مصنوعی خودت بسپار: یادداشت هفتگی تمرین، بازبینی کوتاه هر نشست و برنامه‌های تازه‌ای که از کتابخانه ساخته می‌شوند. درخواست‌ها به پوشه‌ای خصوصی در فضای ابری خودت می‌روند و اجراکنندهٔ هوش مصنوعی روی رایانه‌ات همان‌جا پاسخ می‌دهد. هر پاسخ منتظر بازبینی توست و می‌شود آن را واگرد کرد.",
  "Hermetic": "بسیار باطنی",
  "History": "تاریخچه",
  "Hold": "نگه دار",
@@ -211,6 +216,7 @@
  "New plan": "برنامه جدید",
  "Next day unlocks tomorrow": "روز بعد فردا باز می‌شود",
  "Next month": "ماه بعد",
+ "Next time:": "دفعهٔ بعد:",
  "Next: {name}": "بعدی: {name}",
  "Niche": "تخصصی",
  "Night": "شب",
@@ -253,6 +259,7 @@
  "Pause": "مکث",
  "Pick a practice at random": "انتخاب تصادفی یک تمرین",
  "Pick a valid date": "یک تاریخ معتبر انتخاب کنید",
+ "Plan builder": "برنامه‌ساز",
  "Plan saved": "برنامه ذخیره شد",
  "Plan": "برنامه",
  "Plans": "برنامه‌ها",
@@ -289,6 +296,7 @@
  "Reset fast": "بازیابی سریع",
  "Restless": "بی‌قرار",
  "Resume": "ادامه",
+ "Review of the {day} sit": "بازبینی نشست {day}",
  "Rough": "سخت",
  "Run a session in the app to see when you practise.": "یک جلسه در برنامه اجرا کنید تا ببینید چه زمانی تمرین می‌کنید.",
  "Save Plan": "ذخیره برنامه",
@@ -319,7 +327,6 @@
  "Setup": "آماده‌سازی",
  "Setup: {steps}": "آماده‌سازی: {steps}",
  "Share summary": "اشتراک خلاصه",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "گزارش خود را از طریق پوشه‌ای روی این دستگاه با یک عامل هوش مصنوعی به اشتراک بگذارید و یادداشتش را اینجا بخوانید. تا خودتان آن پوشه را همگام نکنید، چیزی از دستگاه خارج نمی‌شود. پاسخ‌ها به‌طور پیش‌فرض منتظر بازبینی شما می‌مانند.",
  "Sharpen focus": "تیز کردن تمرکز",
  "Shortest first": "کوتاه‌ترین اول",
  "Show a 3D figure in the timer": "نمایش پیکر سه‌بعدی در زمان‌سنج",
@@ -330,6 +337,7 @@
  "Signed in to {cloud}": "وارد {cloud} شده‌اید",
  "Signed out": "خارج شده‌اید",
  "Sit here next time": "دفعه بعد این‌جا بنشین",
+ "Sit review": "بازبینی نشست",
  "Sit with it": "با آن بنشین",
  "Sit: InsightHunter": "نشست: InsightHunter",
  "Skip": "رد شدن",
@@ -367,6 +375,7 @@
  "The Hunter’s Path": "راه شکارچی",
  "The cowork panel loads on the hosted copy, when online.": "پنل cowork در نسخه میزبانی‌شده و هنگام آنلاین بودن بارگیری می‌شود.",
  "The last year": "سال گذشته",
+ "The reply was empty": "پاسخ خالی بود",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "تا وقتی پوسته‌ای انتخاب نکنید، پوسته از دستگاه شما پیروی می‌کند. قلم، زبان و منطقه در همهٔ برنامه‌های این سایت مشترک است.",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "one": "{n} تمرین ثبت‌شده از دست می‌رود.",
@@ -398,6 +407,7 @@
  "Watch out": "مراقب باشید",
  "Waves": "موج‌ها",
  "Weekly minutes target": "هدف دقیقه‌های هفتگی",
+ "Went well:": "چه خوب پیش رفت:",
  "When (for “Log it”)": "چه زمانی (برای «ثبت کن»)",
  "With the breath": "همراه با نفس",
  "Yes": "بله",
@@ -434,6 +444,7 @@
  "calmer after a sit": "آرام‌تر بعد از نشست",
  "day streak": "روز پیاپی",
  "e.g. Lunch-break Reset": "مثلاً تجدید قوای وقت ناهار",
+ "e.g. a 15-minute morning routine for focus": "مثلاً یک برنامهٔ صبحگاهی ۱۵ دقیقه‌ای برای تمرکز",
  "explored": "کاوش‌شده",
  "goal {time}": "هدف {time}",
  "in session · {time} logged": "در جلسه · {time} ثبت‌شده",
@@ -486,6 +497,10 @@
   "one": "{n} دقیقه",
   "other": "{n} دقیقه"
  },
+ "{n} plan added|{n} plans added": {
+  "one": "{n} برنامه افزوده شد",
+  "other": "{n} برنامه افزوده شد"
+ },
  "{n} plan|{n} plans": {
   "one": "{n} برنامه",
   "other": "{n} برنامه"
@@ -501,6 +516,10 @@
  "{n} session|{n} sessions": {
   "one": "{n} جلسه",
   "other": "{n} جلسه"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "one": "{n} نشست بازبینی شد",
+  "other": "{n} نشست بازبینی شد"
  },
  "{n} term|{n} terms": {
   "one": "{n} اصطلاح",

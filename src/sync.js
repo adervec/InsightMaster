@@ -13,7 +13,7 @@
 const SYNC_DOC = 'insight-hunter-sync.json';
 const LEGACY_BACKUP = 'insight-hunter-backup.json'; // the old whole-snapshot backup: read once and merged in, never written or deleted
 const SYNC_PREFS = ['sound', 'goal', 'reminder', 'avatar', 'hideCount', 'seededPlanIds', 'guide',
-  'progress', 'courses', 'mantras', 'mantra', 'lastSeat', 'checkin']; // settings and progress that follow the reader across devices
+  'progress', 'courses', 'mantras', 'mantra', 'lastSeat', 'checkin', 'planAsk']; // settings and progress that follow the reader across devices
 const TOMB_DAYS = 90;
 const cloudReady = () => !!(window.appFont && appFont.cloud && appFont.cloud.syncDoc);
 

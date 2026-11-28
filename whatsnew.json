@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-11-28",
+  "version": "Build 11",
+  "items": [
+   "AI cowork, in Settings: hand work to your own AI through a private folder in your own cloud, answered by the AI runner on your computer. It works the same from your phone.",
+   "Sit review: a short review of each sit, what went well and one thing to try next, kept beside that session in History.",
+   "Plan builder: say what you would like (\"a calm 10-minute morning\") and get up to three plans built from the library. Tick the ones to add.",
+   "The weekly practice note now sees your path, your seats and how much calmer you are after a sit. Every reply waits for your review and can be undone."
+  ]
+ },
+ {
+  "date": "2026-11-28",
   "version": "Build 10",
   "items": [
    "Studied practices, each with the study named: cyclic sighing (five minutes of the double sigh, from a 2023 Stanford trial) and a 13-minute daily sit (from a study of new meditators).",

@@ -11,12 +11,15 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "A stick figure performs the practice while you time it. Drag it to turn.",
  "A word": "A word",
  "A → Z": "A → Z",
+ "AI cowork": "AI cowork",
+ "AI review": "AI review",
  "About": "About",
  "Achy": "Achy",
  "Add": "Add",
  "Add Practice": "Add Practice",
  "Add at least one step": "Add at least one step",
  "Add step": "Add step",
+ "Add the plan “{name}” ({time})": "Add the plan “{name}” ({time})",
  "Advanced": "Advanced",
  "After the sit": "After the sit",
  "All": "All",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.",
  "As": "As",
  "Ask before and after a sit": "Ask before and after a sit",
+ "Ask the plan builder for": "Ask the plan builder for",
  "Atomic steps": "Atomic steps",
  "Back up your practice log": "Back up your practice log",
  "Background sound": "Background sound",
@@ -127,6 +131,7 @@
  "Great": "Great",
  "Guidance": "Guidance",
  "Guide order": "Guide order",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.",
  "Hermetic": "Hermetic",
  "History": "History",
  "Hold": "Hold",
@@ -203,6 +208,7 @@
  "New plan": "New plan",
  "Next day unlocks tomorrow": "Next day unlocks tomorrow",
  "Next month": "Next month",
+ "Next time:": "Next time:",
  "Next: {name}": "Next: {name}",
  "Niche": "Niche",
  "Night": "Night",
@@ -246,6 +252,7 @@
  "Pick a practice at random": "Pick a practice at random",
  "Pick a valid date": "Pick a valid date",
  "Plan": "Plan",
+ "Plan builder": "Plan builder",
  "Plan saved": "Plan saved",
  "Plans": "Plans",
  "Plays quietly while the timer runs": "Plays quietly while the timer runs",
@@ -281,6 +288,7 @@
  "Reset fast": "Reset fast",
  "Restless": "Restless",
  "Resume": "Resume",
+ "Review of the {day} sit": "Review of the {day} sit",
  "Rough": "Rough",
  "Run a session in the app to see when you practise.": "Run a session in the app to see when you practise.",
  "Save": "Save",
@@ -311,7 +319,6 @@
  "Setup": "Setup",
  "Setup: {steps}": "Setup: {steps}",
  "Share summary": "Share summary",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.",
  "Sharpen focus": "Sharpen focus",
  "Shortest first": "Shortest first",
  "Show a 3D figure in the timer": "Show a 3D figure in the timer",
@@ -322,6 +329,7 @@
  "Signed in to {cloud}": "Signed in to {cloud}",
  "Signed out": "Signed out",
  "Sit here next time": "Sit here next time",
+ "Sit review": "Sit review",
  "Sit with it": "Sit with it",
  "Sit: InsightHunter": "Sit: InsightHunter",
  "Skip": "Skip",
@@ -355,6 +363,7 @@
  "The Hunter’s Path": "The Hunter’s Path",
  "The cowork panel loads on the hosted copy, when online.": "The cowork panel loads on the hosted copy, when online.",
  "The last year": "The last year",
+ "The reply was empty": "The reply was empty",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.",
  "This app is a personal practice log built by a software developer, not a doctor, physiotherapist, or meditation teacher. Its steps, cues, and dosages are educational and may not be right for you. Several traditions represented here are normally learned with an experienced teacher. Move gently, never force a stretch or a breath hold, and stop on pain, dizziness, or distress. Consult a qualified professional where appropriate. You use this app entirely at your own risk.": "This app is a personal practice log built by a software developer, not a doctor, physiotherapist, or meditation teacher. Its steps, cues, and dosages are educational and may not be right for you. Several traditions represented here are normally learned with an experienced teacher. Move gently, never force a stretch or a breath hold, and stop on pain, dizziness, or distress. Consult a qualified professional where appropriate. You use this app entirely at your own risk.",
  "This cannot be undone. Export a backup first if in doubt.": "This cannot be undone. Export a backup first if in doubt.",
@@ -378,6 +387,7 @@
  "Watch out": "Watch out",
  "Waves": "Waves",
  "Weekly minutes target": "Weekly minutes target",
+ "Went well:": "Went well:",
  "When (for “Log it”)": "When (for “Log it”)",
  "With the breath": "With the breath",
  "Yes": "Yes",
@@ -402,6 +412,7 @@
  "calmer after a sit": "calmer after a sit",
  "day streak": "day streak",
  "e.g. Lunch-break Reset": "e.g. Lunch-break Reset",
+ "e.g. a 15-minute morning routine for focus": "e.g. a 15-minute morning routine for focus",
  "explored": "explored",
  "goal {time}": "goal {time}",
  "in session · {time} logged": "in session · {time} logged",
@@ -495,6 +506,10 @@
   "one": "{n} minute",
   "other": "{n} minutes"
  },
+ "{n} plan added|{n} plans added": {
+  "one": "{n} plan added",
+  "other": "{n} plans added"
+ },
  "{n} plan|{n} plans": {
   "one": "{n} plan",
   "other": "{n} plans"
@@ -510,6 +525,10 @@
  "{n} session|{n} sessions": {
   "one": "{n} session",
   "other": "{n} sessions"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "one": "{n} sit reviewed",
+  "other": "{n} sits reviewed"
  },
  "{n} term|{n} terms": {
   "one": "{n} term",

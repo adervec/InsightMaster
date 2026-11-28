@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "Mchoro wa mtu hufanya zoezi unapopima muda. Buruta ili kuzungusha.",
  "A word": "Neno",
  "A → Z": "A → Z",
+ "AI cowork": "Ushirikiano wa AI",
+ "AI review": "Tathmini ya AI",
  "About": "Kuhusu",
  "Achy": "Maumivu kidogo",
  "Add Practice": "Ongeza Zoezi",
  "Add at least one step": "Ongeza angalau hatua moja",
  "Add step": "Ongeza hatua",
+ "Add the plan “{name}” ({time})": "Ongeza mpango “{name}” ({time})",
  "Add": "Ongeza",
  "Advanced": "Ya juu",
  "After the sit": "Baada ya kikao",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "Yoyote kati ya hizi ni mazoezi kamili. Panda tu kadiri nyonga na magoti yako yanavyostarehe.",
  "As": "Kama",
  "Ask before and after a sit": "Uliza kabla na baada ya kikao",
+ "Ask the plan builder for": "Mwombe mjenzi wa mipango",
  "Atomic steps": "Hatua ndogo",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "one": "Hisia wastani: {avg}/5 katika kipindi {n} kilichokadiriwa",
@@ -131,6 +135,7 @@
  "Great": "Vizuri sana",
  "Guidance": "Mwongozo",
  "Guide order": "Mpangilio wa mwongozo",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "Kabidhi kazi kwa AI yako mwenyewe: dokezo la mazoezi kila wiki, tathmini fupi ya kila kikao, na mipango mipya iliyojengwa kutoka maktaba. Maombi huenda kwenye folda ya faragha katika wingu lako, na programu ya AI kwenye kompyuta yako hujibu hapo. Kila jibu husubiri ulikague na linaweza kutenduliwa.",
  "Hermetic": "Ya siri kabisa",
  "History": "Historia",
  "Hold": "Shikilia",
@@ -211,6 +216,7 @@
  "New plan": "Mpango mpya",
  "Next day unlocks tomorrow": "Siku inayofuata itafunguka kesho",
  "Next month": "Mwezi ujao",
+ "Next time:": "Wakati ujao:",
  "Next: {name}": "Ifuatayo: {name}",
  "Niche": "Nadra",
  "Night": "Usiku",
@@ -253,6 +259,7 @@
  "Pause": "Sitisha",
  "Pick a practice at random": "Chagua zoezi bila mpangilio",
  "Pick a valid date": "Chagua tarehe sahihi",
+ "Plan builder": "Mjenzi wa mipango",
  "Plan saved": "Mpango umehifadhiwa",
  "Plan": "Mpango",
  "Plans": "Mipango",
@@ -289,6 +296,7 @@
  "Reset fast": "Rudi haraka",
  "Restless": "Bila utulivu",
  "Resume": "Endelea",
+ "Review of the {day} sit": "Tathmini ya kikao cha {day}",
  "Rough": "Vigumu",
  "Run a session in the app to see when you practise.": "Endesha kipindi kwenye programu ili kuona unapofanya mazoezi.",
  "Save Plan": "Hifadhi Mpango",
@@ -319,7 +327,6 @@
  "Setup": "Maandalizi",
  "Setup: {steps}": "Maandalizi: {steps}",
  "Share summary": "Shiriki muhtasari",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "Shiriki kumbukumbu yako na wakala wa AI kupitia folda kwenye kifaa hiki, na usome dokezo lake hapa. Hakuna kinachotoka kwenye kifaa isipokuwa ukisawazisha folda hiyo mwenyewe. Majibu husubiri ukaguzi wako kwa chaguo-msingi.",
  "Sharpen focus": "Noa umakini",
  "Shortest first": "Fupi kwanza",
  "Show a 3D figure in the timer": "Onyesha mchoro wa 3D kwenye kipima muda",
@@ -330,6 +337,7 @@
  "Signed in to {cloud}": "Umeingia kwenye {cloud}",
  "Signed out": "Umetoka",
  "Sit here next time": "Kaa hapa wakati ujao",
+ "Sit review": "Tathmini ya kikao",
  "Sit with it": "Kaa nacho",
  "Sit: InsightHunter": "Kikao: InsightHunter",
  "Skip": "Ruka",
@@ -367,6 +375,7 @@
  "The Hunter’s Path": "Njia ya Mwindaji",
  "The cowork panel loads on the hosted copy, when online.": "Paneli ya ushirikiano hupakia kwenye nakala iliyopangishwa, ukiwa mtandaoni.",
  "The last year": "Mwaka uliopita",
+ "The reply was empty": "Jibu lilikuwa tupu",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "Mandhari hufuata kifaa chako hadi uchague moja. Fonti, lugha na eneo vinashirikiwa na programu zote kwenye tovuti hii.",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "one": "Zoezi {n} lililorekodiwa litapotea.",
@@ -398,6 +407,7 @@
  "Watch out": "Jihadhari",
  "Waves": "Mawimbi",
  "Weekly minutes target": "Lengo la dakika kwa wiki",
+ "Went well:": "Kilichoenda vizuri:",
  "When (for “Log it”)": "Lini (kwa “Rekodi”)",
  "With the breath": "Pamoja na pumzi",
  "Yes": "Ndiyo",
@@ -434,6 +444,7 @@
  "calmer after a sit": "mtulivu zaidi baada ya kikao",
  "day streak": "mfululizo wa siku",
  "e.g. Lunch-break Reset": "mf. Kupumzika Wakati wa Chakula cha Mchana",
+ "e.g. a 15-minute morning routine for focus": "k.m. utaratibu wa asubuhi wa dakika 15 kwa umakini",
  "explored": "imechunguzwa",
  "goal {time}": "lengo {time}",
  "in session · {time} logged": "kipindini · {time} imerekodiwa",
@@ -486,6 +497,10 @@
   "one": "dakika {n}",
   "other": "dakika {n}"
  },
+ "{n} plan added|{n} plans added": {
+  "one": "Mpango {n} umeongezwa",
+  "other": "Mipango {n} imeongezwa"
+ },
  "{n} plan|{n} plans": {
   "one": "mpango {n}",
   "other": "mipango {n}"
@@ -501,6 +516,10 @@
  "{n} session|{n} sessions": {
   "one": "kipindi {n}",
   "other": "vipindi {n}"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "one": "Kikao {n} kimetathminiwa",
+  "other": "Vikao {n} vimetathminiwa"
  },
  "{n} term|{n} terms": {
   "one": "istilahi {n}",

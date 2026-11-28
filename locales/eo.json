@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "Strekfiguro plenumas la praktikon dum vi tempumas ĝin. Trenu por turni ĝin.",
  "A word": "Vorto",
  "A → Z": "A → Z",
+ "AI cowork": "AI-kunlaboro",
+ "AI review": "AI-recenzo",
  "About": "Pri",
  "Achy": "Dolora",
  "Add Practice": "Aldoni praktikon",
  "Add at least one step": "Aldonu almenaŭ unu paŝon",
  "Add step": "Aldoni paŝon",
+ "Add the plan “{name}” ({time})": "Aldoni la planon “{name}” ({time})",
  "Add": "Aldoni",
  "Advanced": "Progresinta",
  "After the sit": "Post la sido",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "Ĉiu el ĉi tiuj estas kompleta praktiko. Grimpu nur tiom alte, kiom viaj koksoj kaj genuoj volonte permesas.",
  "As": "Kiel",
  "Ask before and after a sit": "Demandi antaŭ kaj post sido",
+ "Ask the plan builder for": "Peti de la planokreilo:",
  "Atomic steps": "Paŝetoj",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "one": "Meza sento: {avg}/5 dum {n} taksita seanco",
@@ -131,6 +135,7 @@
  "Great": "Bonege",
  "Guidance": "Gvidado",
  "Guide order": "Ordo de la gvidilo",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "Transdonu laboron al via propra AI: semajna notaĵo pri praktiko, mallonga recenzo de ĉiu sesio, kaj novaj planoj el la biblioteko. Petoj iras al privata dosierujo en via propra nubo, kaj la AI-rulilo en via komputilo respondas tie. Ĉiu respondo atendas vian kontrolon kaj malfareblas.",
  "Hermetic": "Hermetika",
  "History": "Historio",
  "Hold": "Tenu",
@@ -211,6 +216,7 @@
  "New plan": "Nova plano",
  "Next day unlocks tomorrow": "La sekva tago malŝlosiĝos morgaŭ",
  "Next month": "Sekva monato",
+ "Next time:": "Venontfoje:",
  "Next: {name}": "Sekva: {name}",
  "Niche": "Niĉa",
  "Night": "Nokto",
@@ -253,6 +259,7 @@
  "Pause": "Paŭzi",
  "Pick a practice at random": "Elekti hazardan praktikon",
  "Pick a valid date": "Elektu validan daton",
+ "Plan builder": "Planokreilo",
  "Plan saved": "Plano konservita",
  "Plan": "Plano",
  "Plans": "Planoj",
@@ -289,6 +296,7 @@
  "Reset fast": "Rapide rekomenci",
  "Restless": "Maltrankvila",
  "Resume": "Daŭrigi",
+ "Review of the {day} sit": "Recenzo de la sesio de {day}",
  "Rough": "Malfacila",
  "Run a session in the app to see when you practise.": "Rulu seancon en la apo por vidi, kiam vi praktikas.",
  "Save Plan": "Konservi planon",
@@ -319,7 +327,6 @@
  "Setup": "Preparo",
  "Setup: {steps}": "Preparo: {steps}",
  "Share summary": "Kunhavigi resumon",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "Kunhavigu vian propran protokolon kun AI-agento per dosierujo en ĉi tiu aparato, kaj legu ĝian noton ĉi tie. Nenio forlasas la aparaton, krom se vi mem sinkronigas tiun dosierujon. Respondoj defaŭlte atendas vian kontrolon.",
  "Sharpen focus": "Akrigi fokuson",
  "Shortest first": "Plej mallongaj unue",
  "Show a 3D figure in the timer": "Montri 3D-figuron en la tempumilo",
@@ -330,6 +337,7 @@
  "Signed in to {cloud}": "Ensalutinta en {cloud}",
  "Signed out": "Elsalutinta",
  "Sit here next time": "Sidi ĉi tie venontfoje",
+ "Sit review": "Sesia recenzo",
  "Sit with it": "Resti kun ĝi",
  "Sit: InsightHunter": "Sido: InsightHunter",
  "Skip": "Preterlasi",
@@ -367,6 +375,7 @@
  "The Hunter’s Path": "La Vojo de la Ĉasisto",
  "The cowork panel loads on the hosted copy, when online.": "La kunlabora panelo ŝargiĝas en la gastigita kopio, kiam vi estas enrete.",
  "The last year": "La lasta jaro",
+ "The reply was empty": "La respondo estis malplena",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "La etoso sekvas vian aparaton ĝis vi elektas iun. Tiparo, lingvo kaj regiono estas komunaj por ĉiuj aplikaĵoj en ĉi tiu retejo.",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "one": "La {n} registrita praktiko perdiĝos.",
@@ -398,6 +407,7 @@
  "Watch out": "Atentu",
  "Waves": "Ondoj",
  "Weekly minutes target": "Semajna minuta celo",
+ "Went well:": "Iris bone:",
  "When (for “Log it”)": "Kiam (por “Registri”)",
  "With the breath": "Kun la spiro",
  "Yes": "Jes",
@@ -434,6 +444,7 @@
  "calmer after a sit": "pli trankvila post sido",
  "day streak": "tagoj sinsekve",
  "e.g. Lunch-break Reset": "ekz. Tagmanĝpaŭza restarigo",
+ "e.g. a 15-minute morning routine for focus": "ekz. 15-minuta matena rutino por koncentriĝo",
  "explored": "esplorita",
  "goal {time}": "celo {time}",
  "in session · {time} logged": "en seanco · {time} registrita",
@@ -486,6 +497,10 @@
   "one": "{n} minuto",
   "other": "{n} minutoj"
  },
+ "{n} plan added|{n} plans added": {
+  "one": "{n} plano aldonita",
+  "other": "{n} planoj aldonitaj"
+ },
  "{n} plan|{n} plans": {
   "one": "{n} plano",
   "other": "{n} planoj"
@@ -501,6 +516,10 @@
  "{n} session|{n} sessions": {
   "one": "{n} seanco",
   "other": "{n} seancoj"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "one": "{n} sesio recenzita",
+  "other": "{n} sesioj recenzitaj"
  },
  "{n} term|{n} terms": {
   "one": "{n} termino",

@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "जब आप समय गिनते हैं, एक स्टिक फ़िगर अभ्यास करके दिखाता है। घुमाने के लिए खींचें।",
  "A word": "एक शब्द",
  "A → Z": "A → Z",
+ "AI cowork": "AI सहयोग",
+ "AI review": "AI समीक्षा",
  "About": "परिचय",
  "Achy": "दर्द-सा",
  "Add Practice": "अभ्यास जोड़ें",
  "Add at least one step": "कम से कम एक चरण जोड़ें",
  "Add step": "चरण जोड़ें",
+ "Add the plan “{name}” ({time})": "योजना “{name}” ({time}) जोड़ें",
  "Add": "जोड़ें",
  "Advanced": "उन्नत",
  "After the sit": "बैठक के बाद",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "इनमें से हर एक पूरा अभ्यास है। उतना ही ऊपर जाएँ जितना आपके कूल्हे और घुटने आराम से जा सकें।",
  "As": "के रूप में",
  "Ask before and after a sit": "बैठक से पहले और बाद में पूछें",
+ "Ask the plan builder for": "योजना निर्माता से माँगें",
  "Atomic steps": "छोटे चरण",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "one": "औसत अनुभव: {n} रेटेड सत्र में {avg}/5",
@@ -131,6 +135,7 @@
  "Great": "बढ़िया",
  "Guidance": "मार्गदर्शन",
  "Guide order": "गाइड क्रम",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "अपने AI को काम सौंपें: हर हफ़्ते अभ्यास पर एक नोट, हर बैठक की छोटी समीक्षा, और लाइब्रेरी से बनी नई योजनाएँ। अनुरोध आपके अपने क्लाउड के एक निजी फ़ोल्डर में जाते हैं और आपके कंप्यूटर पर चलने वाला AI रनर वहीं जवाब देता है। हर जवाब आपकी समीक्षा का इंतज़ार करता है और उसे पूर्ववत किया जा सकता है।",
  "Hermetic": "अति गूढ़",
  "History": "इतिहास",
  "Hold": "रोकें",
@@ -211,6 +216,7 @@
  "New plan": "नई योजना",
  "Next day unlocks tomorrow": "अगला दिन कल खुलेगा",
  "Next month": "अगला महीना",
+ "Next time:": "अगली बार:",
  "Next: {name}": "अगला: {name}",
  "Niche": "विशिष्ट",
  "Night": "रात",
@@ -253,6 +259,7 @@
  "Pause": "रोकें",
  "Pick a practice at random": "कोई भी अभ्यास बेतरतीब चुनें",
  "Pick a valid date": "एक मान्य तारीख चुनें",
+ "Plan builder": "योजना निर्माता",
  "Plan saved": "योजना सहेजी गई",
  "Plan": "योजना",
  "Plans": "योजनाएँ",
@@ -289,6 +296,7 @@
  "Reset fast": "जल्दी रीसेट",
  "Restless": "बेचैन",
  "Resume": "फिर शुरू करें",
+ "Review of the {day} sit": "{day} की बैठक की समीक्षा",
  "Rough": "कठिन",
  "Run a session in the app to see when you practise.": "आप कब अभ्यास करते हैं, यह देखने के लिए ऐप में एक सत्र चलाएँ।",
  "Save Plan": "योजना सहेजें",
@@ -319,7 +327,6 @@
  "Setup": "तैयारी",
  "Setup: {steps}": "तैयारी: {steps}",
  "Share summary": "सारांश साझा करें",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "इस डिवाइस के एक फ़ोल्डर के ज़रिए अपना लॉग किसी AI एजेंट के साथ साझा करें, और उसका नोट यहाँ पढ़ें। जब तक आप खुद उस फ़ोल्डर को सिंक न करें, कुछ भी डिवाइस से बाहर नहीं जाता। जवाब डिफ़ॉल्ट रूप से आपकी समीक्षा का इंतज़ार करते हैं।",
  "Sharpen focus": "ध्यान तेज़ करें",
  "Shortest first": "सबसे छोटा पहले",
  "Show a 3D figure in the timer": "टाइमर में 3D आकृति दिखाएँ",
@@ -330,6 +337,7 @@
  "Signed in to {cloud}": "{cloud} में साइन इन है",
  "Signed out": "साइन आउट है",
  "Sit here next time": "अगली बार यहीं बैठें",
+ "Sit review": "बैठक समीक्षा",
  "Sit with it": "इसके साथ रहें",
  "Sit: InsightHunter": "बैठक: InsightHunter",
  "Skip": "छोड़ें",
@@ -367,6 +375,7 @@
  "The Hunter’s Path": "शिकारी का मार्ग",
  "The cowork panel loads on the hosted copy, when online.": "कोवर्क पैनल ऑनलाइन होने पर होस्ट की गई कॉपी में लोड होता है।",
  "The last year": "पिछला वर्ष",
+ "The reply was empty": "जवाब खाली था",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "जब तक आप कोई थीम नहीं चुनते, थीम आपके डिवाइस के अनुसार रहती है। फ़ॉन्ट, भाषा और क्षेत्र इस साइट के सभी ऐप्स में साझा होते हैं।",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "one": "दर्ज किया गया {n} अभ्यास खो जाएगा।",
@@ -398,6 +407,7 @@
  "Watch out": "ध्यान दें",
  "Waves": "लहरें",
  "Weekly minutes target": "साप्ताहिक मिनट लक्ष्य",
+ "Went well:": "क्या अच्छा रहा:",
  "When (for “Log it”)": "कब (“दर्ज करें” के लिए)",
  "With the breath": "साँस के साथ",
  "Yes": "हाँ",
@@ -434,6 +444,7 @@
  "calmer after a sit": "बैठक के बाद ज़्यादा शांत",
  "day streak": "दिन की शृंखला",
  "e.g. Lunch-break Reset": "जैसे: लंच-ब्रेक रीसेट",
+ "e.g. a 15-minute morning routine for focus": "जैसे, ध्यान केंद्रित करने के लिए 15 मिनट की सुबह की दिनचर्या",
  "explored": "खोजे गए",
  "goal {time}": "लक्ष्य {time}",
  "in session · {time} logged": "सत्र में · {time} दर्ज",
@@ -486,6 +497,10 @@
   "one": "{n} मिनट",
   "other": "{n} मिनट"
  },
+ "{n} plan added|{n} plans added": {
+  "one": "{n} योजना जोड़ी गई",
+  "other": "{n} योजनाएँ जोड़ी गईं"
+ },
  "{n} plan|{n} plans": {
   "one": "{n} योजना",
   "other": "{n} योजनाएँ"
@@ -501,6 +516,10 @@
  "{n} session|{n} sessions": {
   "one": "{n} सत्र",
   "other": "{n} सत्र"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "one": "{n} बैठक की समीक्षा हुई",
+  "other": "{n} बैठकों की समीक्षा हुई"
  },
  "{n} term|{n} terms": {
   "one": "{n} शब्द",

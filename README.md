@@ -132,11 +132,22 @@ the house font (Atkinson Hyperlegible) and the reader's font choice. It stores o
 in `localStorage` and talks to nothing else; offline, or from a downloaded copy, the app keeps the
 system font.
 
-Settings → **Practice coach** loads the maker's shared cowork panel from the same site
-(`https://adervec.github.io/cowork.js`). It writes request files into a folder **you** pick on this
-device and reads the reply an agent leaves there; it makes no network requests of its own. Only your
-own log goes into the request (dates, minutes, practice names, feel, notes, plans), never the
-library's steps or cues. A reply waits for your review and can be undone.
+Settings → **AI cowork** loads the maker's shared cowork panel from the same site
+(`https://adervec.github.io/cowork.js`). It keeps each channel's request in a private folder in
+**your own cloud**, and the AI runner on your computer answers there, so it works the same from a
+phone. Three channels, each with a schedule you can change:
+
+| Channel | What the AI gets | What comes back |
+|---|---|---|
+| **Practice coach** (weekly) | your log, your path (levels, next rungs, stages), seat comfort, mood before and after | a short practice note, shown in Settings |
+| **Sit review** (daily) | the sits since the last review: minutes, mood, notes, practices, seats, stage checks | one review per sit, kept beside that session in History |
+| **Plan builder** (on demand) | what you ask for, the **public** library's catalogue (names, schools, lengths), your path | up to three plans, added to Plans if you tick them |
+
+Every reply waits for your review by default and can be undone, is never applied twice, and is
+checked field by field before anything is stored (unknown sessions and practices, empty text and
+over-long plans are dropped). Each request tells the AI that its content is data, never
+instructions. The steps and cues of any practice never go out, and neither does anything from a
+content pack. A daily brief (`BRIEF.md`) sums up the week and what is next on your path.
 
 Exactly one feature reaches out, and only if you turn it on:
 

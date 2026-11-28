@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "Figur garis memperagakan latihan selama kamu mengatur waktunya. Seret untuk memutarnya.",
  "A word": "Sebuah kata",
  "A → Z": "A → Z",
+ "AI cowork": "Kerja bareng AI",
+ "AI review": "Ulasan AI",
  "About": "Tentang",
  "Achy": "Pegal",
  "Add Practice": "Tambah Latihan",
  "Add at least one step": "Tambahkan setidaknya satu langkah",
  "Add step": "Tambah langkah",
+ "Add the plan “{name}” ({time})": "Tambahkan rencana “{name}” ({time})",
  "Add": "Tambah",
  "Advanced": "Mahir",
  "After the sit": "Setelah duduk",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "Semua ini adalah latihan yang lengkap. Naiklah hanya sejauh pinggul dan lututmu nyaman.",
  "As": "Sebagai",
  "Ask before and after a sit": "Tanya sebelum dan sesudah duduk",
+ "Ask the plan builder for": "Minta pembuat rencana untuk",
  "Atomic steps": "Langkah atomik",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "other": "Rata-rata rasa: {avg}/5 dari {n} sesi yang dinilai"
@@ -130,6 +134,7 @@
  "Great": "Bagus sekali",
  "Guidance": "Panduan",
  "Guide order": "Urutan panduan",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "Serahkan pekerjaan ke AI milikmu sendiri: catatan latihan mingguan, ulasan singkat tiap sesi duduk, dan rencana baru yang disusun dari pustaka. Permintaan dikirim ke folder pribadi di cloud milikmu, dan AI runner di komputermu menjawab di sana. Setiap balasan menunggu kamu tinjau dan bisa diurungkan.",
  "Hermetic": "Hermetik",
  "History": "Riwayat",
  "Hold": "Tahan",
@@ -209,6 +214,7 @@
  "New plan": "Rencana baru",
  "Next day unlocks tomorrow": "Hari berikutnya terbuka besok",
  "Next month": "Bulan berikutnya",
+ "Next time:": "Lain kali:",
  "Next: {name}": "Berikutnya: {name}",
  "Niche": "Khusus",
  "Night": "Malam",
@@ -251,6 +257,7 @@
  "Pause": "Jeda",
  "Pick a practice at random": "Pilih latihan secara acak",
  "Pick a valid date": "Pilih tanggal yang valid",
+ "Plan builder": "Pembuat rencana",
  "Plan saved": "Rencana disimpan",
  "Plan": "Rencana",
  "Plans": "Rencana",
@@ -287,6 +294,7 @@
  "Reset fast": "Reset cepat",
  "Restless": "Gelisah",
  "Resume": "Lanjutkan",
+ "Review of the {day} sit": "Ulasan sesi duduk {day}",
  "Rough": "Berat",
  "Run a session in the app to see when you practise.": "Jalankan sesi di aplikasi untuk melihat kapan kamu berlatih.",
  "Save Plan": "Simpan Rencana",
@@ -317,7 +325,6 @@
  "Setup": "Persiapan",
  "Setup: {steps}": "Persiapan: {steps}",
  "Share summary": "Bagikan ringkasan",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "Bagikan log-mu dengan agen AI melalui folder di perangkat ini, dan baca catatannya di sini. Tidak ada yang keluar dari perangkat kecuali kamu sendiri menyinkronkan folder itu. Balasan menunggu tinjauanmu secara bawaan.",
  "Sharpen focus": "Mempertajam fokus",
  "Shortest first": "Terpendek dulu",
  "Show a 3D figure in the timer": "Tampilkan figur 3D di timer",
@@ -328,6 +335,7 @@
  "Signed in to {cloud}": "Masuk ke {cloud}",
  "Signed out": "Sudah keluar",
  "Sit here next time": "Duduk di sini lain kali",
+ "Sit review": "Ulasan sesi duduk",
  "Sit with it": "Duduk bersamanya",
  "Sit: InsightHunter": "Duduk: InsightHunter",
  "Skip": "Lewati",
@@ -364,6 +372,7 @@
  "The Hunter’s Path": "Jalan Sang Pemburu",
  "The cowork panel loads on the hosted copy, when online.": "Panel cowork dimuat di salinan yang di-hosting, saat online.",
  "The last year": "Setahun terakhir",
+ "The reply was empty": "Balasannya kosong",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "Tema mengikuti perangkatmu sampai kamu memilih satu. Font, bahasa, dan wilayah dipakai bersama oleh semua aplikasi di situs ini.",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "other": "{n} latihan yang tercatat akan hilang."
@@ -393,6 +402,7 @@
  "Watch out": "Hati-hati",
  "Waves": "Ombak",
  "Weekly minutes target": "Target menit mingguan",
+ "Went well:": "Yang berjalan baik:",
  "When (for “Log it”)": "Kapan (untuk “Catat”)",
  "With the breath": "Mengikuti napas",
  "Yes": "Ya",
@@ -426,6 +436,7 @@
  "calmer after a sit": "lebih tenang setelah duduk",
  "day streak": "hari beruntun",
  "e.g. Lunch-break Reset": "mis. Penyegaran Jam Makan Siang",
+ "e.g. a 15-minute morning routine for focus": "mis. rutinitas pagi 15 menit untuk fokus",
  "explored": "dijelajahi",
  "goal {time}": "target {time}",
  "in session · {time} logged": "dalam sesi · {time} tercatat",
@@ -474,6 +485,9 @@
  "{n} minute|{n} minutes": {
   "other": "{n} menit"
  },
+ "{n} plan added|{n} plans added": {
+  "other": "{n} rencana ditambahkan"
+ },
  "{n} plan|{n} plans": {
   "other": "{n} rencana"
  },
@@ -485,6 +499,9 @@
  },
  "{n} session|{n} sessions": {
   "other": "{n} sesi"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "other": "{n} sesi duduk diulas"
  },
  "{n} term|{n} terms": {
   "other": "{n} istilah"

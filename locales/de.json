@@ -11,11 +11,14 @@
  "A stick figure performs the practice while you time it. Drag it to turn.": "Eine Strichfigur führt die Übung vor, während du die Zeit nimmst. Ziehen zum Drehen.",
  "A word": "Ein Wort",
  "A → Z": "A → Z",
+ "AI cowork": "KI-Cowork",
+ "AI review": "KI-Auswertung",
  "About": "Über",
  "Achy": "Schmerzhaft",
  "Add Practice": "Übung hinzufügen",
  "Add at least one step": "Füge mindestens einen Schritt hinzu",
  "Add step": "Schritt hinzufügen",
+ "Add the plan “{name}” ({time})": "Plan „{name}“ hinzufügen ({time})",
  "Add": "Hinzufügen",
  "Advanced": "Fortgeschritten",
  "After the sit": "Nach der Sitzung",
@@ -27,6 +30,7 @@
  "Any of these is a complete practice. Climb only as far as your hips and knees are happy to go.": "Jede davon ist eine vollständige Praxis. Steig nur so weit auf, wie deine Hüften und Knie gern mitgehen.",
  "As": "Als",
  "Ask before and after a sit": "Vor und nach einer Sitzung fragen",
+ "Ask the plan builder for": "Den Planersteller bitten um:",
  "Atomic steps": "Einzelschritte",
  "Average feel: {avg}/5 over {n} rated session|Average feel: {avg}/5 over {n} rated sessions": {
   "one": "Ø Gefühl: {avg}/5 über {n} bewertete Sitzung",
@@ -131,6 +135,7 @@
  "Great": "Großartig",
  "Guidance": "Anleitung",
  "Guide order": "Reihenfolge des Leitfadens",
+ "Hand work to your own AI: a weekly practice note, a short review of each sit, and new plans built from the library. Requests go to a private folder in your own cloud and the AI runner on your computer answers there. Every reply waits for your review and can be undone.": "Gib Arbeit an deine eigene KI ab: eine wöchentliche Übungsnotiz, eine kurze Auswertung jeder Sitzung und neue Pläne aus der Bibliothek. Anfragen landen in einem privaten Ordner in deiner eigenen Cloud, und der KI-Runner auf deinem Computer antwortet dort. Jede Antwort wartet auf deine Prüfung und lässt sich rückgängig machen.",
  "Hermetic": "Hermetisch",
  "History": "Verlauf",
  "Hold": "Halten",
@@ -211,6 +216,7 @@
  "New plan": "Neuer Plan",
  "Next day unlocks tomorrow": "Der nächste Tag wird morgen freigeschaltet",
  "Next month": "Nächster Monat",
+ "Next time:": "Nächstes Mal:",
  "Next: {name}": "Als Nächstes: {name}",
  "Niche": "Nische",
  "Night": "Nacht",
@@ -253,6 +259,7 @@
  "Pause": "Pause",
  "Pick a practice at random": "Zufällige Übung wählen",
  "Pick a valid date": "Wähle ein gültiges Datum",
+ "Plan builder": "Planersteller",
  "Plan saved": "Plan gespeichert",
  "Plan": "Plan",
  "Plans": "Pläne",
@@ -289,6 +296,7 @@
  "Reset fast": "Schnell neu ansetzen",
  "Restless": "Unruhig",
  "Resume": "Fortsetzen",
+ "Review of the {day} sit": "Auswertung der Sitzung vom {day}",
  "Rough": "Schwierig",
  "Run a session in the app to see when you practise.": "Führe eine Sitzung in der App durch, um zu sehen, wann du übst.",
  "Save Plan": "Plan speichern",
@@ -319,7 +327,6 @@
  "Setup": "Vorbereitung",
  "Setup: {steps}": "Vorbereitung: {steps}",
  "Share summary": "Zusammenfassung teilen",
- "Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.": "Teile dein Protokoll über einen Ordner auf diesem Gerät mit einem KI-Agenten und lies seine Notiz hier. Nichts verlässt das Gerät, außer du synchronisierst diesen Ordner selbst. Antworten warten standardmäßig auf deine Prüfung.",
  "Sharpen focus": "Fokus schärfen",
  "Shortest first": "Kürzeste zuerst",
  "Show a 3D figure in the timer": "3D-Figur im Timer zeigen",
@@ -330,6 +337,7 @@
  "Signed in to {cloud}": "Bei {cloud} angemeldet",
  "Signed out": "Abgemeldet",
  "Sit here next time": "Nächstes Mal hier sitzen",
+ "Sit review": "Sitzungsauswertung",
  "Sit with it": "Dabei bleiben",
  "Sit: InsightHunter": "Sitzung: InsightHunter",
  "Skip": "Überspringen",
@@ -367,6 +375,7 @@
  "The Hunter’s Path": "Der Pfad des Jägers",
  "The cowork panel loads on the hosted copy, when online.": "Das Cowork-Panel lädt in der gehosteten Version, wenn du online bist.",
  "The last year": "Das letzte Jahr",
+ "The reply was empty": "Die Antwort war leer",
  "The theme follows your device until you pick one. Font, language and region are shared by every app on this site.": "Das Design folgt deinem Gerät, bis du eines auswählst. Schrift, Sprache und Region gelten für alle Apps auf dieser Website.",
  "The {n} logged practice will be lost.|The {n} logged practices will be lost.": {
   "one": "Die {n} eingetragene Übung geht verloren.",
@@ -398,6 +407,7 @@
  "Watch out": "Achtung",
  "Waves": "Wellen",
  "Weekly minutes target": "Wochenziel in Minuten",
+ "Went well:": "Lief gut:",
  "When (for “Log it”)": "Wann (für „Eintragen“)",
  "With the breath": "Mit dem Atem",
  "Yes": "Ja",
@@ -434,6 +444,7 @@
  "calmer after a sit": "ruhiger nach einer Sitzung",
  "day streak": "Tage-Serie",
  "e.g. Lunch-break Reset": "z. B. Mittagspausen-Reset",
+ "e.g. a 15-minute morning routine for focus": "z. B. eine 15-minütige Morgenroutine für Fokus",
  "explored": "erkundet",
  "goal {time}": "Ziel {time}",
  "in session · {time} logged": "in Sitzung · {time} eingetragen",
@@ -486,6 +497,10 @@
   "one": "{n} Minute",
   "other": "{n} Minuten"
  },
+ "{n} plan added|{n} plans added": {
+  "one": "{n} Plan hinzugefügt",
+  "other": "{n} Pläne hinzugefügt"
+ },
  "{n} plan|{n} plans": {
   "one": "{n} Plan",
   "other": "{n} Pläne"
@@ -501,6 +516,10 @@
  "{n} session|{n} sessions": {
   "one": "{n} Sitzung",
   "other": "{n} Sitzungen"
+ },
+ "{n} sit reviewed|{n} sits reviewed": {
+  "one": "{n} Sitzung ausgewertet",
+  "other": "{n} Sitzungen ausgewertet"
  },
  "{n} term|{n} terms": {
   "one": "{n} Begriff",

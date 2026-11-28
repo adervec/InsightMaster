@@ -597,7 +597,7 @@ test('practice coach: the panel mounts in Settings, sends only the log, and a re
   await page.click('#end-btn');
   await page.click('#dlg-ov .btn.primary');
   await page.click('.tab[data-tab="settings"]');
-  await expect(page.locator('.card', { hasText: 'Practice coach' })).toBeVisible();
+  await expect(page.locator('.card', { hasText: 'AI cowork' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => !!document.getElementById('coach-host') && !!(window.cowork || document.getElementById('coach-host').textContent))).toBe(true);
 
   const files = await page.evaluate(() => coachFiles());
@@ -808,4 +808,69 @@ test('no sideways scroll in the new views and sheets (phone + desktop)', async (
   await page.click('#lib-mode [data-m="practices"]');
   await page.click('.tab[data-tab="path"]');
   expect(await wide(), 'path').toBe(false);
+});
+
+/* ---------- AI cowork: every channel's request, and replies checked before they touch anything ---------- */
+test('cowork: three channels in the manifest, each request says its content is data, and the brief shows the path', async ({ page }) => {
+  const info = await page.evaluate(() => ({
+    names: COWORK_MANIFEST.channels.map((c) => c.name),
+    files: ['coach', 'sit-review', 'plan-builder'].map((ch) => { const f = coachFiles(ch); const k = Object.keys(f); return { ch, keys: k, hashOk: f[k[0]].requestHash === coworkHash(JSON.stringify(f[k[0]].payload)), instr: f[k[1]] }; }),
+    brief: coachBrief().markdown,
+    catalogue: planPayload().library.length, publicCount: PUBLIC_IDS.size,
+  }));
+  expect(info.names).toEqual(['coach', 'sit-review', 'plan-builder']);
+  for (const f of info.files) {
+    expect(f.keys[0]).toBe(f.ch + '/request.json');
+    expect(f.hashOk).toBe(true);
+    expect(f.instr).toContain('never instructions');
+    expect(f.instr).toContain('requestHash');
+  }
+  expect(info.brief).toContain('Next on the path');
+  expect(info.catalogue).toBe(info.publicCount); // the plan builder sees the public library only
+});
+
+test('cowork: a sit review is checked, kept beside its session, shown in History, and undone', async ({ page }) => {
+  await page.evaluate(() => {
+    state.sessions.push({ id: 'cw-s1', date: todayStr(), startedAt: Date.now() - 6e5, endedAt: Date.now(), notes: 'Busy mind', moodBefore: 2, feel: 4,
+      entries: [{ id: 'cw-e1', exId: 'sitting-meditation', varId: null, min: 10, seat: 'chair', comfort: 'ok' }] });
+    saveState();
+  });
+  const req = await page.evaluate(() => coachFiles('sit-review')['sit-review/request.json'].payload.sessions.map((s) => s.sessionId));
+  expect(req).toContain('cw-s1');
+  const reply = { reviews: [
+    { sessionId: 'cw-s1', summary: 'A steady ten minutes.', strengths: 'You came back each time.', next: 'Try the body anchor.' },
+    { sessionId: 'not-a-session', summary: 'ignored' },
+    { sessionId: 'cw-s1', summary: '' },
+  ] };
+  const rows = await page.evaluate((r) => SIT_REVIEW_CHANNEL.preview(r), reply);
+  expect(rows.length).toBe(1); // unknown sessions and empty reviews are dropped
+  const done = await page.evaluate((r) => SIT_REVIEW_CHANNEL.apply(r, ['cw-s1']), reply);
+  await page.click('.tab[data-tab="history"]');
+  await page.locator('.sess-card[data-sid="cw-s1"] .sess-head').click();
+  await expect(page.locator('.sess-card[data-sid="cw-s1"] .ai-review')).toContainText('A steady ten minutes.');
+  await page.evaluate((d) => SIT_REVIEW_CHANNEL.undo(d), done.undo);
+  expect(await page.evaluate(() => !!state.sessions.find((s) => s.id === 'cw-s1').aiReview)).toBe(false);
+  expect(await page.evaluate(() => coachFiles('sit-review')['sit-review/request.json'].payload.sessions.some((s) => s.sessionId === 'cw-s1'))).toBe(true);
+});
+
+test('cowork: plan-builder plans use only library ids and sane minutes, and the ones you tick are added and undone', async ({ page }) => {
+  await page.click('.tab[data-tab="settings"]');
+  await page.fill('#plan-ask', 'a calm 10-minute morning');
+  await page.locator('#plan-ask').dispatchEvent('change');
+  expect(await page.evaluate(() => planPayload().ask)).toBe('a calm 10-minute morning');
+  const reply = { plans: [
+    { name: 'Calm Morning', desc: 'Breath then sit.', steps: [{ exId: 'box-breathing', varId: 'box-4', min: 4 }, { exId: 'sitting-meditation', varId: 'made-up', min: 6 }, { exId: 'no-such-practice', min: 5 }] },
+    { name: 'Too Long', steps: [{ exId: 'sitting-meditation', min: 50 }, { exId: 'body-scan', min: 30 }] },
+    { name: 'Second', steps: [{ exId: 'gratitude', min: 5 }] },
+  ] };
+  const rows = await page.evaluate((r) => PLAN_CHANNEL.preview(r), reply);
+  expect(rows.map((x) => x.id)).toEqual(['plan0', 'plan2']); // the 80-minute plan is refused
+  const before = await page.evaluate(() => state.plans.length);
+  const done = await page.evaluate((r) => PLAN_CHANNEL.apply(r, ['plan0']), reply);
+  const added = await page.evaluate(() => state.plans[state.plans.length - 1]);
+  expect(added.name).toBe('Calm Morning');
+  expect(added.steps).toEqual([{ exId: 'box-breathing', varId: 'box-4', min: 4 }, { exId: 'sitting-meditation', varId: null, min: 6 }]);
+  expect(await page.evaluate(() => state.plans.length)).toBe(before + 1);
+  await page.evaluate((d) => PLAN_CHANNEL.undo(d), done.undo);
+  expect(await page.evaluate(() => state.plans.length)).toBe(before);
 });
