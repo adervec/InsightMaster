@@ -126,3 +126,11 @@ test('a timer runs a practice the app has never seen before', async ({ page }) =
   await page.click('.tab[data-tab="practice"]');
   await expect(page.locator('.entry-row')).toContainText('Zebra Crossing Drill');
 });
+
+test('a pack adds to nested lists too: its mantra intentions join the library\'s', async ({ page }) => {
+  page.on('pageerror', (err) => { throw new Error('page error: ' + err.message); });
+  await page.goto(deploy(`window.IH_CONTENT = { mantraBank: { intentions: [{ id: 'pack-only', label: 'Pack Only', words: ['one'], pairs: [], phrases: [] }] } };`));
+  const ids = await page.evaluate(() => MANTRA_BANK.intentions.map((i) => i.id));
+  expect(ids).toContain('pack-only');
+  expect(ids).toContain('calm'); // the library's own intentions survive
+});

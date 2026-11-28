@@ -37,7 +37,7 @@ function mergeContent(base, pack) {
       const seen = new Map();
       a.concat(b).forEach((x, i) => { const key = keyOf(x) || 'i:' + i; if (seen.has(key)) seen.delete(key); seen.set(key, x); });
       out[k] = [...seen.values()];
-    } else if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) out[k] = { ...a, ...b };
+    } else if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) out[k] = mergeContent(a, b); // nested lists join too (mantraBank.intentions, ladders)
     else out[k] = b;
   });
   return out;
