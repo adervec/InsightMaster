@@ -1117,6 +1117,100 @@
      ]
     }
    ]
+  },
+  {
+   "id": "science-basics",
+   "name": "Science-Backed Basics",
+   "desc": "Seven days of short practices that have been studied, each a few minutes long.",
+   "days": [
+    {
+     "title": "Cyclic sighing",
+     "note": "Five minutes of the double inhale and long exhale, the practice used in a 2023 breathwork trial.",
+     "steps": [
+      {
+       "exId": "cyclic-sighing",
+       "varId": null,
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Your own slow pace",
+     "note": "Try a few paces and keep the one that feels easiest. Slow and comfortable beats slow and strained.",
+     "steps": [
+      {
+       "exId": "resonance-breathing",
+       "varId": null,
+       "min": 8
+      }
+     ]
+    },
+    {
+     "title": "Wide eyes, quiet mind",
+     "note": "Let the edges of your vision in. Then take a short sit with the breath.",
+     "steps": [
+      {
+       "exId": "panoramic-vision",
+       "varId": null,
+       "min": 3
+      },
+      {
+       "exId": "sitting-meditation",
+       "varId": null,
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Daylight first",
+     "note": "Get outside early, even briefly. Never look at the sun.",
+     "steps": [
+      {
+       "exId": "morning-light-walk",
+       "varId": null,
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Feel the heartbeat",
+     "note": "If attention to the heart feels uneasy, move it to your hands or feet. That counts too.",
+     "steps": [
+      {
+       "exId": "heartbeat-awareness",
+       "varId": null,
+       "min": 5
+      },
+      {
+       "exId": "cyclic-sighing",
+       "varId": null,
+       "min": 3
+      }
+     ]
+    },
+    {
+     "title": "Rest on purpose",
+     "note": "Lie down, close your eyes and let nothing be required of you for a while.",
+     "steps": [
+      {
+       "exId": "guided-rest",
+       "varId": null,
+       "min": 15
+      }
+     ]
+    },
+    {
+     "title": "Thirteen minutes",
+     "note": "The dose from a study of new meditators. If it helps, make it a daily habit from here.",
+     "steps": [
+      {
+       "exId": "thirteen-minute-sit",
+       "varId": null,
+       "min": 13
+      }
+     ]
+    }
+   ]
   }
  ]
 }

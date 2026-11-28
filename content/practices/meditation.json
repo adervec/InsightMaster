@@ -973,12 +973,223 @@
      "check": "Did you sit with the breath without counting for most of the time?"
     }
    ]
+  },
+  {
+   "id": "thirteen-minute-sit",
+   "title": "Thirteen-Minute Daily Sit",
+   "tag": "Settle and sit • Daily habit",
+   "mega": "meditation",
+   "sub": "seated",
+   "icon": "meditation",
+   "keywords": "thirteen minute 13 minutes daily sit breath focus habit consistency every day new meditator beginner eight weeks study routine dose",
+   "quickCue": "Sit for 13 minutes every day with your attention on the breath, starting again whenever you drift. The length is the daily dose used in a 2019 study of new meditators; the practice is showing up each day.",
+   "source": "Studied in a 2019 trial of new meditators (Basso et al., Behavioural Brain Research, \"Brief, daily meditation enhances attention, memory, mood, and emotional regulation in non-experienced meditators\"); in that study, eight weeks of 13 minutes a day was linked to better attention and mood",
+   "needs": [
+    "focus",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "kneeling-bench"
+   ],
+   "prompt": "How did today's sit compare with the last few?",
+   "general": {
+    "setup": [
+     "Pick a time you can keep every day, such as after breakfast or before lunch",
+     "Sit in your usual seat with the timer set to 13 minutes",
+     "Let the breath go at its own pace; you watch it, you do not change it",
+     "Expect the mind to wander often. That is normal"
+    ],
+    "movement": [
+     {
+      "t": "Sit, close your eyes or lower your gaze, and take three slower breaths",
+      "s": 60
+     },
+     {
+      "t": "Find the breath where it is easiest to feel: nose, chest or belly",
+      "s": 60
+     },
+     {
+      "t": "Rest your attention on each breath as it comes and goes",
+      "s": 240
+     },
+     {
+      "t": "When you notice you have drifted, name it \"thinking\" and come back to the breath",
+      "s": 180
+     },
+     {
+      "t": "Keep resting on the breath, beginning again as often as you need",
+      "s": 180
+     },
+     {
+      "t": "For the last minute, widen your attention to the whole body sitting",
+      "s": 50
+     },
+     {
+      "t": "Open your eyes slowly before you move",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Skipping a day because there is no time for a \"proper\" sit. Thirteen minutes is the whole sit",
+     "Judging a sit by how calm it felt. Showing up is what counts here",
+     "Changing the time of day so often that the habit never settles",
+     "Controlling the breath instead of watching it"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One week",
+     "goal": {
+      "sessions": 7,
+      "minutes": 13
+     },
+     "check": "Did you sit for the full 13 minutes?"
+    },
+    {
+     "name": "Two weeks",
+     "goal": {
+      "sessions": 14,
+      "minutes": 13
+     },
+     "check": "Did you sit at about your usual time today?"
+    },
+    {
+     "name": "Four weeks",
+     "goal": {
+      "sessions": 28,
+      "minutes": 13
+     },
+     "check": "Did you come back to the breath each time you noticed drifting?"
+    },
+    {
+     "name": "Eight weeks",
+     "goal": {
+      "sessions": 56,
+      "minutes": 13
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "t13-breath",
+     "title": "Breath Focus",
+     "best": "Start Here",
+     "cue": "Thirteen minutes resting on the breath, beginning again whenever you drift.",
+     "setup": [
+      "Set the timer to 13 minutes"
+     ],
+     "movement": [
+      {
+       "t": "Settle with three slower breaths",
+       "s": 60
+      },
+      {
+       "t": "Rest your attention on the breath",
+       "s": 360
+      },
+      {
+       "t": "Drifted? Notice, and come back to the breath",
+       "s": 300
+      },
+      {
+       "t": "Widen to the whole body for the last minute",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Checking the clock. Trust the timer"
+     ],
+     "programming": {
+      "Time": "13 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     }
+    },
+    {
+     "id": "t13-same-time",
+     "title": "Same Time Every Day",
+     "best": "Building the Habit",
+     "cue": "Tie the sit to something you already do each day.",
+     "setup": [
+      "Choose an anchor you never miss: the first coffee, arriving home, brushing your teeth",
+      "Sit straight after it"
+     ],
+     "movement": [
+      {
+       "t": "Finish your anchor habit and go straight to your seat",
+       "s": 30
+      },
+      {
+       "t": "Settle with three slower breaths",
+       "s": 60
+      },
+      {
+       "t": "Rest your attention on the breath",
+       "s": 360
+      },
+      {
+       "t": "Drifted? Notice, and come back",
+       "s": 270
+      },
+      {
+       "t": "Widen to the whole body for the last minute",
+       "s": 60
+      }
+     ],
+     "mistakes": [
+      "Choosing an anchor that only happens on some days"
+     ],
+     "programming": {
+      "Time": "13 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     }
+    },
+    {
+     "id": "t13-counted",
+     "title": "With a Count",
+     "best": "Busy Mind",
+     "cue": "Count out-breaths from one to ten to hold the attention, then let the count go.",
+     "setup": [
+      "Use this on days when the mind will not settle"
+     ],
+     "movement": [
+      {
+       "t": "Settle with three slower breaths",
+       "s": 60
+      },
+      {
+       "t": "Count each out-breath from one to ten, then start again",
+       "s": 300
+      },
+      {
+       "t": "Lost count? Start again at one",
+       "s": 180
+      },
+      {
+       "t": "Let the count go and simply feel the breath",
+       "s": 240
+      }
+     ],
+     "mistakes": [
+      "Counting so firmly that the numbers drown out the breath"
+     ],
+     "programming": {
+      "Time": "13 min",
+      "Frequency": "Daily",
+      "Posture": "Seated"
+     }
+    }
+   ]
   }
  ],
  "importanceMap": {
   "sitting-meditation": 5,
   "body-anchor": 4,
   "counting-meditation": 4,
+  "thirteen-minute-sit": 4,
   "word-anchor": 4,
   "sound-meditation": 4,
   "open-awareness": 3,
@@ -988,6 +1199,7 @@
   "sitting-meditation": 1,
   "body-anchor": 1,
   "counting-meditation": 1,
+  "thirteen-minute-sit": 1,
   "word-anchor": 1,
   "sound-meditation": 1,
   "open-awareness": 2,
@@ -1013,7 +1225,10 @@
   "count-out-breath": "beg",
   "count-in-and-out": "beg",
   "count-then-follow": "int",
-  "count-none": "int"
+  "count-none": "int",
+  "t13-breath": "beg",
+  "t13-same-time": "beg",
+  "t13-counted": "beg"
  },
  "glossary": [
   { "term": "Mantra", "cat": "method", "aka": "word anchor", "def": "Here, simply a plain word or short phrase you repeat silently to give attention somewhere to rest. No meaning or belief is needed; 'calm' or 'one' works." },
@@ -1054,6 +1269,7 @@
    "sitting-meditation",
    "body-anchor",
    "counting-meditation",
+   "thirteen-minute-sit",
    "word-anchor",
    "sound-meditation",
    "open-awareness",

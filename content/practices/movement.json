@@ -502,6 +502,173 @@
    ]
   },
   {
+   "id": "morning-light-walk",
+   "title": "Morning Light Walk",
+   "tag": "Mindful movement • Walking",
+   "mega": "movement",
+   "icon": "walk",
+   "keywords": "morning light walk daylight outside outdoors early day wake up sleep body clock circadian sunlight fresh air mindful walk not walking meditation",
+   "quickCue": "Within an hour or so of waking, spend ten minutes or more walking outside in daylight, attention on your steps and surroundings. Unlike Walking Meditation, being outdoors early in the day is part of the practice. Never look directly at the sun.",
+   "source": "Draws on sleep and circadian research: many sleep researchers suggest daylight early in the day",
+   "caution": "Never look directly at the sun, even briefly or through sunglasses. Sunglasses are fine for comfort. Walk somewhere safe, dress for the weather and use sun protection as you normally would. If you have an eye condition or take medicine that makes you sensitive to light, ask your doctor first.",
+   "needs": [
+    "energy",
+    "calm",
+    "sleep"
+   ],
+   "seats": [
+    "walking",
+    "standing"
+   ],
+   "prompt": "How did the rest of your morning feel after the walk?",
+   "general": {
+    "setup": [
+     "Plan to go out within about an hour of waking",
+     "Dress for the weather; sunglasses are fine if the light is uncomfortable",
+     "Leave headphones off, or keep them silent",
+     "Choose a safe route: a street, a park, a garden path"
+    ],
+    "movement": [
+     {
+      "t": "Step outside, stop for a moment and notice the light and the air",
+      "s": 30
+     },
+     {
+      "t": "Start walking at an easy, natural pace",
+      "s": 60
+     },
+     {
+      "t": "Feel your feet meeting the ground with each step",
+      "s": 90
+     },
+     {
+      "t": "Let your eyes take in the scene ahead and around you, never looking at the sun itself",
+      "s": 120
+     },
+     {
+      "t": "Notice sounds: birds, traffic, wind, your own footsteps",
+      "s": 90
+     },
+     {
+      "t": "When the mind drifts into the day ahead, come back to your steps and the light",
+      "s": 120
+     },
+     {
+      "t": "Turn for home and keep the same easy pace",
+      "s": 60
+     },
+     {
+      "t": "Before going in, stand still for a few breaths",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Looking at the sun or at bright sky right next to it",
+     "Scrolling your phone as you walk",
+     "Skipping grey days. Daylight on a cloudy morning still counts",
+     "Rushing it as a workout. An easy pace is enough"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Ten minutes outside",
+     "goal": {
+      "sessions": 5,
+      "minutes": 10
+     },
+     "check": "Did you get outside within about an hour of waking?"
+    },
+    {
+     "name": "A week of mornings",
+     "goal": {
+      "sessions": 7,
+      "minutes": 10
+     },
+     "check": "Did you walk without your phone in your hand?"
+    },
+    {
+     "name": "Fifteen minutes",
+     "goal": {
+      "sessions": 10,
+      "minutes": 15
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "light-walk-ten",
+     "title": "Ten Minutes Out",
+     "best": "Start Here",
+     "cue": "Ten easy minutes outside, soon after waking.",
+     "setup": [
+      "Pick a short loop from your door"
+     ],
+     "movement": [
+      "Step out and notice the light",
+      "Walk at an easy pace",
+      "Feel your feet on the ground",
+      "Look around you, never at the sun",
+      "Come back to your steps when the mind drifts",
+      "Stand still for a breath before going in"
+     ],
+     "mistakes": [
+      "Waiting until the afternoon"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    },
+    {
+     "id": "light-walk-commute",
+     "title": "On the Way",
+     "best": "Work Days",
+     "cue": "Walk part of your morning journey and make it the practice.",
+     "setup": [
+      "Get off a stop early, or park a little further away"
+     ],
+     "movement": [
+      "As you set off, notice the light and the air",
+      "Walk at a steady, easy pace",
+      "Feel each step",
+      "Take in the street around you",
+      "When work thoughts arrive, come back to the walk",
+      "Pause for a breath before you go in"
+     ],
+     "mistakes": [
+      "Answering messages while you walk"
+     ],
+     "warning": "Keep normal attention on traffic and crossings.",
+     "programming": {
+      "Time": "15 min"
+     }
+    },
+    {
+     "id": "light-walk-step-out",
+     "title": "Step Outside",
+     "best": "Limited Mobility",
+     "cue": "Sit or stand outside in daylight for ten minutes, noticing what is around you.",
+     "setup": [
+      "Find a balcony, doorstep, garden or bench",
+      "Take a chair out if you need one"
+     ],
+     "movement": [
+      "Settle where you can see the sky, without looking at the sun",
+      "Notice the light on things around you",
+      "Listen to the sounds near and far",
+      "Feel the air on your skin",
+      "Come back to the senses whenever the mind drifts",
+      "Take a last breath before going in"
+     ],
+     "mistakes": [
+      "Staying behind a window. Outside is the point"
+     ],
+     "programming": {
+      "Time": "10 min"
+     }
+    }
+   ]
+  },
+  {
    "id": "mindful-stretching",
    "title": "Mindful Stretching",
    "tag": "Mindful movement • Stretch",
@@ -2000,7 +2167,8 @@
   "gentle-sun-salutation": 3,
   "restorative-poses": 3,
   "forest-bathing": 3,
-  "balance-practice": 3
+  "balance-practice": 3,
+  "morning-light-walk": 4
  },
  "difficultyOverrides": {
   "eat-raisin": "beg",
@@ -2038,13 +2206,17 @@
   "forest-sit-spot": "beg",
   "bal-wall": "beg",
   "bal-tree": "int",
-  "bal-heel-toe": "int"
+  "bal-heel-toe": "int",
+  "light-walk-ten": "beg",
+  "light-walk-commute": "beg",
+  "light-walk-step-out": "beg"
  },
  "ladders": {
   "movement": [
    "mindful-eating",
    "tea-meditation",
    "walking-meditation",
+   "morning-light-walk",
    "forest-bathing",
    "mindful-stretching",
    "gentle-sun-salutation",
@@ -2091,6 +2263,12 @@
    "term": "Bolster",
    "cat": "cues",
    "def": "A long, firm cushion used to support the body in resting poses. Two or three firm cushions or a rolled blanket work just as well."
+  },
+  {
+   "term": "Body clock",
+   "cat": "method",
+   "aka": "circadian rhythm",
+   "def": "The body's roughly 24-hour cycle of feeling alert and sleepy. Light, especially daylight, is one of the main signals that keeps it in time."
   }
  ],
  "icons": {

@@ -162,6 +162,164 @@
    ]
   },
   {
+   "id": "gratitude-story",
+   "title": "Gratitude Story",
+   "tag": "Heart • Reflection",
+   "mega": "heart",
+   "icon": "heart",
+   "keywords": "gratitude story true story someone helped kindness help moved elevation read watch recall feel it not a list",
+   "quickCue": "Recall, read or watch one true story of someone being helped, and let yourself feel it. Unlike Gratitude Practice, you are not listing good things in your own life; you are taking in one story of help.",
+   "source": "From positive psychology research on gratitude and on being moved by others' kindness",
+   "caution": "Choose a story that moves you without overwhelming you. If it brings up grief or a hard memory, pause, feel your feet on the floor, and choose a lighter story next time.",
+   "needs": [
+    "kind",
+    "calm"
+   ],
+   "seats": [
+    "chair",
+    "cross-legged",
+    "lying"
+   ],
+   "prompt": "What in the story moved you, and where did you feel it in your body?",
+   "general": {
+    "setup": [
+     "Choose one true story of someone being helped: one you know, one you read, or a short video",
+     "Sit comfortably somewhere quiet",
+     "Take a few easy breaths to settle"
+    ],
+    "movement": [
+     {
+      "t": "Bring the story to mind, or begin reading or watching it",
+      "s": 60
+     },
+     {
+      "t": "Picture the person who needed help, and what they were facing",
+      "s": 40
+     },
+     {
+      "t": "Picture the person who helped, and what they did",
+      "s": 40
+     },
+     {
+      "t": "Stay with the moment the help arrived",
+      "s": 40
+     },
+     {
+      "t": "Let yourself feel whatever comes: warmth, a lump in the throat, being moved",
+      "s": 60
+     },
+     {
+      "t": "Notice where you feel it in the body",
+      "s": 30
+     },
+     {
+      "t": "Rest with that feeling for a few breaths, without explaining it",
+      "s": 30
+     }
+    ],
+    "mistakes": [
+     "Turning it into a list of things you are grateful for. Stay with one story",
+     "Rushing past the feeling to the next story",
+     "Choosing a story so sad that it overwhelms you",
+     "Forcing tears or a feeling that is not there. Noticing is enough"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One story",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Did you stay with one story long enough to feel something?"
+    },
+    {
+     "name": "A week of stories",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     }
+    },
+    {
+     "name": "Staying with the feeling",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     },
+     "check": "Did you rest with the feeling for a few breaths before moving on?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "gstory-recall",
+     "title": "Recall a Story",
+     "best": "Start Here",
+     "cue": "Remember a time you saw someone being helped.",
+     "setup": [
+      "Sit comfortably and close your eyes if you like"
+     ],
+     "movement": [
+      "Bring to mind a time you saw someone helped, or were told about it",
+      "Picture who needed help and who gave it",
+      "Replay the moment the help arrived",
+      "Notice the feeling that comes",
+      "Rest with it for a few breaths"
+     ],
+     "mistakes": [
+      "Choosing a story where you were the hero. Let it be about others"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "gstory-read",
+     "title": "Read a Story",
+     "best": "Readers",
+     "cue": "Read one short, true account of help, slowly.",
+     "setup": [
+      "Find one short true story: a news piece, a letter, a page from a book"
+     ],
+     "movement": [
+      "Read the story slowly, once",
+      "Pause at the moment someone helps",
+      "Look up from the page and let it land",
+      "Notice where you feel it",
+      "Sit for a few breaths before doing anything else"
+     ],
+     "mistakes": [
+      "Scrolling on to the next story straight away"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "gstory-watch",
+     "title": "Watch a Story",
+     "best": "Evenings",
+     "cue": "Watch one short video of real help, then sit with it.",
+     "setup": [
+      "Pick one short video ahead of time",
+      "Turn off autoplay so nothing follows it"
+     ],
+     "movement": [
+      "Watch the video once, giving it your full attention",
+      "When it ends, put the screen down or look away",
+      "Picture the moment of help again",
+      "Notice the feeling in the body",
+      "Rest with it for a few breaths"
+     ],
+     "mistakes": [
+      "Letting the next video play"
+     ],
+     "programming": {
+      "Time": "5 min"
+     }
+    }
+   ]
+  },
+  {
    "id": "self-compassion-break",
    "title": "Self-Compassion Break",
    "tag": "Heart • Kindness",
@@ -1627,7 +1785,8 @@
   "appreciative-joy": 3,
   "equanimity-phrases": 3,
   "gratitude-letter": 4,
-  "compassionate-letter": 4
+  "compassionate-letter": 4,
+  "gratitude-story": 3
  },
  "difficultyOverrides": {
   "grat-three-things": "beg",
@@ -1660,11 +1819,15 @@
   "gl-note": "beg",
   "cl-friend-voice": "beg",
   "cl-short": "beg",
-  "cl-read-back": "beg"
+  "cl-read-back": "beg",
+  "gstory-recall": "beg",
+  "gstory-read": "beg",
+  "gstory-watch": "beg"
  },
  "ladders": {
   "heart": [
    "gratitude",
+   "gratitude-story",
    "gratitude-letter",
    "self-compassion-break",
    "compassionate-letter",
@@ -1706,6 +1869,11 @@
    "term": "Equanimity",
    "cat": "mindful",
    "def": "A steady, balanced mind that can care about what happens without being thrown by it. Not indifference: you still care and act, with less strain."
+  },
+  {
+   "term": "Elevation",
+   "cat": "mindful",
+   "def": "The warm, uplifted feeling many people get when they see or hear about someone helping another person. Emotion researchers use the word for it."
   }
  ],
  "icons": {

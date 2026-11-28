@@ -88,6 +88,94 @@
    ]
   },
   {
+   "id": "nasal-breathing-reset",
+   "title": "Nasal Breathing Reset",
+   "tag": "Calming breath • Quick reset",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "nasal breathing nose breathing reset quiet breath low slow breath noticing mouth breathing desk break light breathing",
+   "quickCue": "Two to five minutes of quiet, low, slow breathing through the nose, simply noticing the air at the nostrils and the belly moving. No counting, no holds.",
+   "source": "Used in breathing retraining and stress-management courses",
+   "caution": "If your nose is blocked, breathe through the mouth or come back to it another time; never force air through. No taping and no holds.",
+   "needs": ["calm", "reset", "focus"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "What did you notice about your breathing before you started, and after?",
+   "general": {
+    "setup": [
+     "Sit or lie comfortably, mouth gently closed, teeth apart",
+     "Rest one hand on the belly if you like",
+     "Let the breath be quiet: if you can hear it, it is bigger than it needs to be"
+    ],
+    "movement": [
+     { "t": "Breathe in quietly through the nose, low into the belly", "s": 4 },
+     { "t": "Breathe out through the nose, slow and soft", "s": 5 },
+     { "t": "Let the breath rest for a moment by itself before the next one", "s": 1 }
+    ],
+    "mistakes": [
+     "Breathing big through the nose. Quiet and gentle is the point",
+     "Lifting the chest and shoulders. Let the belly do the moving",
+     "Holding the pause. It is a natural rest, not a hold"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4, 0, 5, 1],
+   "stages": [
+    { "name": "Two minutes", "goal": { "sessions": 5, "minutes": 2 }, "check": "Did the breath stay in the nose and quiet the whole time?" },
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 } },
+    { "name": "Through the day", "goal": { "sessions": 10, "minutes": 2 }, "check": "Did you use it at a moment you noticed mouth breathing or tension?" }
+   ],
+   "variations": [
+    {
+     "id": "nasal-two",
+     "title": "Two-Minute Reset",
+     "best": "Start Here",
+     "cue": "Mouth closed, nose only, quiet breath, two minutes.",
+     "setup": ["Wherever you are", "Set two minutes"],
+     "movement": [
+      { "t": "Breathe in quietly through the nose", "s": 4 },
+      { "t": "Breathe out softly through the nose", "s": 5 },
+      { "t": "Let it rest", "s": 1 }
+     ],
+     "pacer": [4, 0, 5, 1],
+     "stepMode": "cycle",
+     "mistakes": ["Checking the screen while you do it"],
+     "programming": { "Time": "2 min" }
+    },
+    {
+     "id": "nasal-five",
+     "title": "Five Quiet Minutes",
+     "best": "Everyday",
+     "cue": "A longer sit, noticing the cool air in and the warm air out.",
+     "setup": ["Sit comfortably", "Set five minutes"],
+     "movement": [
+      { "t": "Breathe in through the nose and notice the cool air", "s": 4 },
+      { "t": "Breathe out through the nose and notice the warm air", "s": 5 },
+      { "t": "Let it rest", "s": 1 }
+     ],
+     "pacer": [4, 0, 5, 1],
+     "stepMode": "cycle",
+     "mistakes": ["Trying to make each breath perfect. Just notice"],
+     "programming": { "Time": "5 min" }
+    },
+    {
+     "id": "nasal-bedtime",
+     "title": "In Bed",
+     "best": "Before Sleep",
+     "cue": "Lying down, a slightly slower out-breath through the nose.",
+     "setup": ["Lie on your back or side", "Set five minutes, or let it run until you drift off"],
+     "movement": [
+      { "t": "Breathe in quietly through the nose", "s": 4 },
+      { "t": "Breathe out slowly through the nose", "s": 6 },
+      { "t": "Let it rest", "s": 1 }
+     ],
+     "pacer": [4, 0, 6, 1],
+     "stepMode": "cycle",
+     "mistakes": ["Breathing deeper as you relax. Keep it light"],
+     "programming": { "Time": "5 min" }
+    }
+   ]
+  },
+  {
    "id": "extended-exhale",
    "title": "Extended Exhale",
    "tag": "Calming breath • Paced",
@@ -243,6 +331,96 @@
      "programming": { "Time": "2 min" },
      "pacer": [3, 0, 7, 2],
      "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "cyclic-sighing",
+   "title": "Cyclic Sighing",
+   "tag": "Calming breath • Paced",
+   "mega": "breathwork",
+   "icon": "breath",
+   "keywords": "cyclic sighing five minutes daily double inhale long exhale sigh session daily breathwork mood stanford study not a quick reset",
+   "quickCue": "Five minutes of the double in-breath and long, slow out-breath, one round straight after another. The physiological sigh is a few sighs to reset in the moment; this is a steady five-minute session, done daily.",
+   "source": "Studied in a 2023 Stanford trial of daily breathwork (Balban et al., Cell Reports Medicine, \"Brief structured respiration practices enhance mood and reduce physiological arousal\")",
+   "caution": "Keep every breath soft and unhurried, and keep the out-breath the longest part. If you feel dizzy or tingly, stop and breathe normally.",
+   "needs": ["calm", "reset"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "How did your mood feel before the five minutes, and after?",
+   "general": {
+    "setup": [
+     "Sit upright or lie down somewhere you will not be disturbed for five minutes",
+     "Let your shoulders drop and your hands rest",
+     "Follow the pacer: in through the nose twice, out through the mouth once, long and slow"
+    ],
+    "movement": [
+     { "t": "Breathe in through the nose, a comfortable full breath", "s": 2 },
+     { "t": "Take a second short sip of air in through the nose on top", "s": 1 },
+     { "t": "Breathe out slowly through the mouth, all the way to the end", "s": 6 }
+    ],
+    "mistakes": [
+     "Breathing hard or fast. The rounds follow each other, but each one is slow",
+     "Making the second sip as big as the first. It is a small top-up",
+     "Shortening the out-breath as you go. It stays the longest part",
+     "Using it only in a crisis. This version is a daily session; the physiological sigh is the quick reset"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [3, 0, 6, 0],
+   "stages": [
+    { "name": "Three minutes", "goal": { "sessions": 5, "minutes": 3 }, "check": "Was the out-breath longer than the two in-breaths together?" },
+    { "name": "Five minutes", "goal": { "sessions": 7, "minutes": 5 }, "check": "Did it stay soft, with no dizziness or tingling?" },
+    { "name": "A month of days", "goal": { "sessions": 28, "minutes": 5 } }
+   ],
+   "variations": [
+    {
+     "id": "cyclic-three",
+     "title": "Three-Minute Start",
+     "best": "Start Here",
+     "cue": "A slightly shorter out-breath and three minutes, to learn the rhythm.",
+     "setup": ["Sit comfortably", "Set three minutes"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 2 },
+      { "t": "Top up with a short second sip", "s": 1 },
+      { "t": "Breathe out slowly through the mouth", "s": 5 }
+     ],
+     "pacer": [3, 0, 5, 0],
+     "stepMode": "cycle",
+     "mistakes": ["Pausing between rounds. Turn straight into the next in-breath"],
+     "programming": { "Time": "3 min" }
+    },
+    {
+     "id": "cyclic-five",
+     "title": "Five Minutes a Day",
+     "best": "As Studied",
+     "cue": "The five-minute daily session, double in-breath and long out-breath, round after round.",
+     "setup": ["Sit or lie comfortably", "Set five minutes", "Pick a regular time of day"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 2 },
+      { "t": "Top up with a short second sip", "s": 1 },
+      { "t": "Breathe out slowly through the mouth, all the way", "s": 6 }
+     ],
+     "pacer": [3, 0, 6, 0],
+     "stepMode": "cycle",
+     "mistakes": ["Letting the breaths speed up towards the end"],
+     "programming": { "Time": "5 min", "Frequency": "Daily" },
+     "tip": "In that study, people who did five minutes a day for a month reported better mood on average. It is one trial, so treat it as a finding, not a promise."
+    },
+    {
+     "id": "cyclic-long-out",
+     "title": "Longer Out-Breath",
+     "best": "Deeper Calm",
+     "cue": "The same double in-breath with an even slower out-breath.",
+     "setup": ["Sit or lie comfortably", "Set five minutes", "Use this once the five-minute session feels easy"],
+     "movement": [
+      { "t": "Breathe in through the nose", "s": 2 },
+      { "t": "Top up with a short second sip", "s": 1 },
+      { "t": "Breathe out very slowly through the mouth", "s": 8 }
+     ],
+     "pacer": [3, 0, 8, 0],
+     "stepMode": "cycle",
+     "mistakes": ["Squeezing out the last of the air. Stop when the out-breath ends by itself"],
+     "programming": { "Time": "5 min" }
     }
    ]
   },
@@ -420,6 +598,121 @@
      "programming": { "Time": "20 min" },
      "pacer": [5.5, 0, 5.5, 0],
      "stepMode": "cycle"
+    }
+   ]
+  },
+  {
+   "id": "resonance-breathing",
+   "title": "Resonance Breathing",
+   "tag": "Calming breath • Paced",
+   "mega": "breathwork",
+   "icon": "lungs",
+   "keywords": "resonance breathing resonance frequency find your pace slow breathing 4.5 5 5.5 6 6.5 breaths a minute heart rate variability hrv biofeedback personal pace",
+   "quickCue": "Try slow paces between about 4.5 and 6.5 breaths a minute, and settle on the one that feels easiest for you. Coherent breathing keeps one fixed pace; this is about finding your own.",
+   "source": "From heart-rate-variability biofeedback research, where each person's own slow breathing pace is found",
+   "caution": "Slow, not deep. If you feel short of air or light-headed, move to a quicker pace or stop and breathe normally.",
+   "needs": ["calm", "focus"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "Which pace felt easiest today, and how could you tell?",
+   "general": {
+    "setup": [
+     "Sit upright or lie down, shoulders loose",
+     "Breathe through the nose if you can",
+     "Start at six breaths a minute; on later sits try one step slower or quicker",
+     "The pace that feels smoothest, with no air hunger, is yours for now"
+    ],
+    "movement": [
+     { "t": "Breathe in smoothly through the nose", "s": 4.5 },
+     { "t": "Breathe out smoothly and a little longer, turning straight into the next in-breath", "s": 6.4 }
+    ],
+    "mistakes": [
+     "Choosing the slowest pace because it sounds best. The right pace is the comfortable one",
+     "Breathing bigger to fill the time. Slow, gentle breaths, not deep ones",
+     "Changing pace in the middle of a sit. Try one pace per session"
+    ]
+   },
+   "stepMode": "cycle",
+   "pacer": [4.5, 0, 6.4, 0],
+   "stages": [
+    { "name": "Try the paces", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did you try a pace you had not tried before and notice how it felt?" },
+    { "name": "Your pace, ten minutes", "goal": { "sessions": 7, "minutes": 10 }, "check": "Did you stay at the pace that felt easiest, with no gasping?" },
+    { "name": "Twenty minutes", "goal": { "sessions": 7, "minutes": 20 } }
+   ],
+   "variations": [
+    {
+     "id": "resonance-6-5",
+     "title": "6.5 Breaths a Minute",
+     "best": "Quickest",
+     "cue": "The quickest of the slow paces: about four seconds in, five out.",
+     "setup": ["Sit comfortably", "Set five minutes"],
+     "movement": [
+      { "t": "Breathe in smoothly", "s": 4 },
+      { "t": "Breathe out smoothly", "s": 5.2 }
+     ],
+     "pacer": [4, 0, 5.2, 0],
+     "stepMode": "cycle",
+     "mistakes": ["Deciding after one minute. Give each pace the whole sit"],
+     "programming": { "Time": "5 min" }
+    },
+    {
+     "id": "resonance-6",
+     "title": "6 Breaths a Minute",
+     "best": "Start Here",
+     "cue": "Four seconds in, six out: the usual place to begin.",
+     "setup": ["Sit comfortably", "Set five minutes"],
+     "movement": [
+      { "t": "Breathe in smoothly", "s": 4 },
+      { "t": "Breathe out smoothly", "s": 6 }
+     ],
+     "pacer": [4, 0, 6, 0],
+     "stepMode": "cycle",
+     "mistakes": ["Pausing at the turns. Let the breath roll over"],
+     "programming": { "Time": "5 min" }
+    },
+    {
+     "id": "resonance-5-5",
+     "title": "5.5 Breaths a Minute",
+     "best": "Everyday",
+     "cue": "Four and a half seconds in, a little over six out.",
+     "setup": ["Sit or lie comfortably", "Set ten minutes"],
+     "movement": [
+      { "t": "Breathe in smoothly", "s": 4.5 },
+      { "t": "Breathe out smoothly", "s": 6.4 }
+     ],
+     "pacer": [4.5, 0, 6.4, 0],
+     "stepMode": "cycle",
+     "mistakes": ["Letting the breaths grow deeper as time goes on"],
+     "programming": { "Time": "10 min" }
+    },
+    {
+     "id": "resonance-5",
+     "title": "5 Breaths a Minute",
+     "best": "Slower",
+     "cue": "Five seconds in, seven out.",
+     "setup": ["Sit or lie comfortably", "Set ten minutes"],
+     "movement": [
+      { "t": "Breathe in smoothly", "s": 5 },
+      { "t": "Breathe out smoothly", "s": 7 }
+     ],
+     "pacer": [5, 0, 7, 0],
+     "stepMode": "cycle",
+     "mistakes": ["Pushing on when you feel short of air. Go back to a quicker pace"],
+     "programming": { "Time": "10 min" }
+    },
+    {
+     "id": "resonance-4-5",
+     "title": "4.5 Breaths a Minute",
+     "best": "Slowest",
+     "cue": "The slowest pace: five and a half seconds in, nearly eight out.",
+     "setup": ["Lie down or sit with support", "Set ten minutes", "Try it only after the quicker paces feel easy"],
+     "movement": [
+      { "t": "Breathe in smoothly", "s": 5.5 },
+      { "t": "Breathe out smoothly", "s": 7.8 }
+     ],
+     "pacer": [5.5, 0, 7.8, 0],
+     "stepMode": "cycle",
+     "mistakes": ["Straining to stretch the breath. If it feels like work, this pace is not yours"],
+     "programming": { "Time": "10 min" }
     }
    ]
   },
@@ -1114,6 +1407,9 @@
   }
  ],
  "importanceMap": {
+  "nasal-breathing-reset": 4,
+  "resonance-breathing": 3,
+  "cyclic-sighing": 4,
   "belly-breathing": 5,
   "extended-exhale": 5,
   "physiological-sigh": 4,
@@ -1129,6 +1425,17 @@
   "cooling-breath": 2
  },
  "difficultyOverrides": {
+  "nasal-two": "beg",
+  "nasal-five": "beg",
+  "nasal-bedtime": "beg",
+  "resonance-6-5": "beg",
+  "resonance-6": "beg",
+  "resonance-5-5": "beg",
+  "resonance-5": "int",
+  "resonance-4-5": "int",
+  "cyclic-three": "beg",
+  "cyclic-five": "beg",
+  "cyclic-long-out": "int",
   "belly-lying": "beg",
   "belly-seated": "beg",
   "belly-slow": "beg",
@@ -1170,13 +1477,16 @@
  "ladders": {
   "breathwork": [
    "belly-breathing",
+   "nasal-breathing-reset",
    "five-finger-breathing",
    "pursed-lip-breathing",
    "extended-exhale",
    "triangle-breathing",
    "physiological-sigh",
+   "cyclic-sighing",
    "box-breathing",
    "coherent-breathing",
+   "resonance-breathing",
    "four-seven-eight",
    "ocean-breath",
    "humming-breath",
@@ -1191,7 +1501,9 @@
   { "term": "Breath hold", "cat": "breath", "def": "A pause with the breath held in or out. Keep it soft, with the throat open, and never strain. In this library no hold is longer than seven seconds." },
   { "term": "Pursed lips", "cat": "breath", "def": "Lips gently rounded and nearly closed, as if to whistle or blow on a candle. Breathing out through them slows the out-breath down." },
   { "term": "Ujjayi", "cat": "breath", "def": "The yoga name for ocean breath: breathing through the nose with the throat slightly narrowed, so the breath makes a soft whisper." },
-  { "term": "Sitali and sitkari", "cat": "breath", "def": "Two yoga cooling breaths: sitali draws air in through a curled tongue, sitkari through the teeth. Both breathe out through the nose." }
+  { "term": "Sitali and sitkari", "cat": "breath", "def": "Two yoga cooling breaths: sitali draws air in through a curled tongue, sitkari through the teeth. Both breathe out through the nose." },
+  { "term": "Cyclic sighing", "cat": "breath", "def": "Repeating the double in-breath and long out-breath of the physiological sigh, round after round, for about five minutes. A daily session rather than a quick reset." },
+  { "term": "Resonance frequency", "cat": "breath", "def": "The slow breathing pace, usually between about 4.5 and 6.5 breaths a minute, at which a person's heart rate rises and falls most with each breath. It differs a little from person to person." }
  ],
  "icons": {
   "lungs": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 14v34\"/><path d=\"M50 40q-6 0-10-6\"/><path d=\"M50 40q6 0 10-6\"/><path d=\"M38 30q-16 6-20 32-3 18 8 20 12 2 16-8V34q0-4-4-4z\"/><path d=\"M62 30q16 6 20 32 3 18-8 20-12 2-16-8V34q0-4 4-4z\"/></svg>"

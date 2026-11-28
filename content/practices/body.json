@@ -307,6 +307,104 @@
    ]
   },
   {
+   "id": "heartbeat-awareness",
+   "title": "Heartbeat Awareness",
+   "tag": "Body • Awareness",
+   "mega": "body",
+   "icon": "body",
+   "keywords": "heartbeat awareness feel your heartbeat interoception heartbeat counting inner sense body awareness pulse check",
+   "quickCue": "Sit still and try to feel your heartbeat from the inside, without touching your pulse. Afterwards you can check it at the wrist if you like.",
+   "source": "From interoception research, which uses heartbeat-counting tasks",
+   "caution": "Some people find attention on the heart unsettling, especially with anxiety or a heart condition. If it makes you uneasy, move your attention to your feet or hands instead. Feeling nothing is normal and fine.",
+   "needs": ["calm", "focus"],
+   "seats": ["chair", "cross-legged", "lying"],
+   "prompt": "Where did you feel your heartbeat, if anywhere?",
+   "general": {
+    "setup": [
+     "Sit or lie still in a quiet place",
+     "Rest your hands on your thighs, away from your wrists and neck",
+     "Decide now: if this feels uneasy, you will switch to the feet or hands"
+    ],
+    "movement": [
+     { "t": "Close your eyes or lower your gaze and let the breath settle", "s": 30 },
+     { "t": "Notice the body as a whole: its weight and its warmth", "s": 30 },
+     { "t": "Bring your attention to the chest, without touching anything", "s": 30 },
+     { "t": "Wait quietly for any sense of a beat or a pulse", "s": 90 },
+     { "t": "Notice whether you feel it somewhere else: the throat, the fingers, the ears", "s": 60 },
+     { "t": "If you feel nothing, rest with whatever sensations the chest has", "s": 60 },
+     { "t": "If you like, place two fingers on the inside of the wrist and feel the pulse there", "s": 60 },
+     { "t": "Let the hands rest again and open your eyes", "s": 20 }
+    ],
+    "mistakes": [
+     "Pressing a hand on the chest. The practice is feeling it from the inside",
+     "Breathing hard to make the heart easier to find. Breathe normally",
+     "Treating it as a test. Many people feel little or nothing at first",
+     "Staying with it when it makes you anxious. Switch to the feet or hands"
+    ]
+   },
+   "stages": [
+    { "name": "Three minutes", "goal": { "sessions": 5, "minutes": 3 }, "check": "Did you stay with it, even if you felt little?" },
+    { "name": "Five minutes", "goal": { "sessions": 5, "minutes": 5 } },
+    { "name": "With a counting check", "goal": { "sessions": 5, "minutes": 5 }, "check": "Did you compare your felt count with your pulse, without judging the result?" }
+   ],
+   "variations": [
+    {
+     "id": "heartbeat-sense",
+     "title": "Just Sensing",
+     "best": "Start Here",
+     "cue": "Attention on the chest, waiting for the beat, no touching.",
+     "setup": ["Sit comfortably", "Hands away from the wrists"],
+     "movement": [
+      { "t": "Let the breath settle", "s": 20 },
+      { "t": "Bring attention to the chest", "s": 20 },
+      { "t": "Wait for any sense of a beat", "s": 90 },
+      { "t": "Notice where else you feel it", "s": 40 },
+      { "t": "Open your eyes", "s": 10 }
+     ],
+     "mistakes": ["Giving up after a few seconds. The sense can take a while to come"],
+     "programming": { "Time": "3 min" }
+    },
+    {
+     "id": "heartbeat-count",
+     "title": "Count and Check",
+     "best": "Curious",
+     "cue": "Count the beats you feel for a while, then count your pulse at the wrist and compare.",
+     "setup": ["Sit comfortably", "Have a timer that can mark 30 seconds"],
+     "movement": [
+      { "t": "Let the breath settle and find the chest", "s": 40 },
+      { "t": "Silently count each beat you feel, for 30 seconds, without touching", "s": 30 },
+      { "t": "Note the number", "s": 10 },
+      { "t": "Rest for a moment", "s": 20 },
+      { "t": "Now hold two fingers on the inside of the wrist and count the pulse for 30 seconds", "s": 30 },
+      { "t": "Compare the two numbers, with curiosity", "s": 20 },
+      { "t": "Let the hands rest and sit for a minute", "s": 60 }
+     ],
+     "mistakes": [
+      "Guessing a number. Count only the beats you actually feel",
+      "Being hard on yourself over the gap. It usually narrows with practice"
+     ],
+     "programming": { "Time": "4 min" }
+    },
+    {
+     "id": "heartbeat-feet-hands",
+     "title": "Feet and Hands Instead",
+     "best": "If It Feels Uneasy",
+     "cue": "The same quiet attention, resting on the feet and hands rather than the heart.",
+     "setup": ["Sit with both feet on the floor", "Hands resting open"],
+     "movement": [
+      { "t": "Let the breath settle", "s": 20 },
+      { "t": "Feel the soles of the feet against the floor", "s": 50 },
+      { "t": "Notice warmth, tingling or pulsing in the feet", "s": 40 },
+      { "t": "Move attention to the palms and fingers", "s": 50 },
+      { "t": "Notice any warmth, tingling or pulsing in the hands", "s": 40 },
+      { "t": "Open your eyes", "s": 10 }
+     ],
+     "mistakes": ["Going back to the heart if it unsettled you. Stay with the feet and hands"],
+     "programming": { "Time": "3 min" }
+    }
+   ]
+  },
+  {
    "id": "guided-rest",
    "title": "Guided Deep Rest",
    "tag": "Body • Guided",
@@ -767,6 +865,93 @@
    ]
   },
   {
+   "id": "eye-break-20-20-20",
+   "title": "20-20-20 Eye Break",
+   "tag": "Body • Quick release",
+   "mega": "body",
+   "icon": "seated",
+   "keywords": "20-20-20 rule eye break screen break look far away distance focus tired eyes computer desk blink twenty seconds twenty feet six metres",
+   "quickCue": "Every 20 minutes of screen work, look at something about 20 feet (6 metres) away for 20 seconds. Unlike palming, the eyes stay open and rest by focusing far away.",
+   "source": "Recommended in eye-care guidance for screen work",
+   "caution": "A simple break, not a treatment. If your eyes are often sore or dry, or your sight changes, see an optician or eye doctor.",
+   "needs": ["reset", "focus"],
+   "seats": ["chair", "standing"],
+   "prompt": "How did your eyes feel when you looked back at the screen?",
+   "general": {
+    "setup": [
+     "Set a repeating 20-minute reminder while you work at a screen",
+     "Find a spot about 20 feet (6 metres) away: a window, the far end of a room or corridor"
+    ],
+    "movement": [
+     { "t": "When the reminder goes, finish the sentence you are on", "s": 5 },
+     { "t": "Turn your eyes away from the screen", "s": 3 },
+     { "t": "Find something about 20 feet (6 metres) away and let your eyes rest on it", "s": 5 },
+     { "t": "Keep looking for 20 seconds, letting the details come into focus", "s": 20 },
+     { "t": "Blink slowly a few times", "s": 5 },
+     { "t": "Let your shoulders drop, then go back to the screen", "s": 5 }
+    ],
+    "mistakes": [
+     "Looking at your phone instead. A near screen is not a break",
+     "Staring hard. Let the eyes rest on the distant point, softly",
+     "Skipping it when busy. It only takes 20 seconds"
+    ]
+   },
+   "stages": [
+    { "name": "Once an hour", "goal": { "sessions": 5, "minutes": 1 }, "check": "Did you look properly far away, not at another screen?" },
+    { "name": "Every 20 minutes", "goal": { "sessions": 15, "minutes": 1 }, "check": "Did you take at least two breaks in an hour of screen work?" },
+    { "name": "Through the workday", "goal": { "sessions": 30, "minutes": 1 } }
+   ],
+   "variations": [
+    {
+     "id": "eyebreak-basic",
+     "title": "Twenty Seconds Far",
+     "best": "Start Here",
+     "cue": "Twenty feet away, twenty seconds, back to work.",
+     "setup": ["Set a 20-minute reminder"],
+     "movement": [
+      { "t": "Look away from the screen", "s": 5 },
+      { "t": "Find something about 20 feet away", "s": 5 },
+      { "t": "Rest your eyes on it for 20 seconds", "s": 20 },
+      { "t": "Blink a few times and go back", "s": 5 }
+     ],
+     "mistakes": ["Looking only a few feet away. Find the farthest point you can"],
+     "programming": { "Time": "1 min", "Frequency": "Every 20 min of screen work" }
+    },
+    {
+     "id": "eyebreak-blink-palm",
+     "title": "Blink and Palm",
+     "best": "Tired Eyes",
+     "cue": "Far focus, then slow full blinks, then a short rest under warm palms.",
+     "setup": ["Elbows on the desk", "Glasses off for the palming"],
+     "movement": [
+      { "t": "Look at something about 20 feet away for 20 seconds", "s": 20 },
+      { "t": "Blink slowly and fully ten times, letting the lids touch each time", "s": 15 },
+      { "t": "Rub your palms together until warm", "s": 10 },
+      { "t": "Cup them over your closed eyes without pressing", "s": 20 },
+      { "t": "Lower the hands and look into the distance again", "s": 10 }
+     ],
+     "mistakes": ["Pressing on the eyes during palming. The hands make a dome", "Half blinks. Let the lids meet"],
+     "programming": { "Time": "2 min" }
+    },
+    {
+     "id": "eyebreak-window",
+     "title": "At the Window",
+     "best": "Longer Break",
+     "cue": "Stand at a window and let your eyes travel to the farthest thing you can see.",
+     "setup": ["Stand up and go to a window"],
+     "movement": [
+      { "t": "Look at something across the street", "s": 15 },
+      { "t": "Let your eyes move further: a roof, a tree, the sky line", "s": 20 },
+      { "t": "Rest on the farthest point", "s": 20 },
+      { "t": "Blink slowly a few times", "s": 10 },
+      { "t": "Roll the shoulders and go back", "s": 10 }
+     ],
+     "mistakes": ["Looking straight at the sun or a bright sky. Choose something shaded"],
+     "programming": { "Time": "1 min" }
+    }
+   ]
+  },
+  {
    "id": "autogenic-relaxation",
    "title": "Autogenic Relaxation",
    "tag": "Body • Guided",
@@ -956,6 +1141,8 @@
   }
  ],
  "importanceMap": {
+  "eye-break-20-20-20": 4,
+  "heartbeat-awareness": 3,
   "jaw-hand-release": 4,
   "progressive-muscle-relaxation": 5,
   "body-scan": 5,
@@ -968,6 +1155,12 @@
   "shake-and-settle": 3
  },
  "difficultyOverrides": {
+  "eyebreak-basic": "beg",
+  "eyebreak-blink-palm": "beg",
+  "eyebreak-window": "beg",
+  "heartbeat-sense": "beg",
+  "heartbeat-count": "int",
+  "heartbeat-feet-hands": "beg",
   "release-one-minute": "beg",
   "release-desk": "beg",
   "release-bedtime": "beg",
@@ -1004,10 +1197,12 @@
    "self-massage",
    "jaw-hand-release",
    "eye-palming",
+   "eye-break-20-20-20",
    "progressive-muscle-relaxation",
    "autogenic-relaxation",
    "shake-and-settle",
    "body-scan",
+   "heartbeat-awareness",
    "guided-rest",
    "legs-up-the-wall"
   ]
@@ -1019,7 +1214,9 @@
   { "term": "Resolve", "cat": "method", "def": "A short sentence of what you want, such as 'I am rested and ready', said silently at the start and end of guided rest. A reminder, not a spell." },
   { "term": "Autogenic", "cat": "method", "def": "Self-made. Autogenic relaxation uses simple phrases repeated silently, such as 'my arms are heavy and warm', to help the body relax by itself." },
   { "term": "Palming", "cat": "cues", "def": "Cupping warm palms over closed eyes, without pressing, to rest them in darkness. A common screen break." },
-  { "term": "Sit bones", "cat": "cues", "def": "The two bony points at the bottom of the pelvis that you sit on. Sitting evenly on both helps the spine stay upright without effort." }
+  { "term": "Sit bones", "cat": "cues", "def": "The two bony points at the bottom of the pelvis that you sit on. Sitting evenly on both helps the spine stay upright without effort." },
+  { "term": "Interoception", "cat": "mindful", "def": "The sense of what is going on inside the body: the heartbeat, the breath, hunger, warmth. Researchers sometimes study it by asking people to count heartbeats without touching their pulse." },
+  { "term": "20-20-20 rule", "cat": "cues", "def": "An eye-care rule of thumb for screen work: every 20 minutes, look at something about 20 feet (6 metres) away for 20 seconds." }
  ],
  "icons": {
   "body": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"16\" r=\"8\"/><path d=\"M50 25v32\"/><path d=\"M50 33 30 50M50 33l20 17\"/><path d=\"M50 57 38 86M50 57l12 29\"/><path d=\"M24 50q-6 0-6-6M76 50q6 0 6-6\"/></svg>",

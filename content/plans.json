@@ -200,6 +200,45 @@
      "min": 8
     }
    ]
+  },
+  {
+   "id": "seed-focus-primer",
+   "name": "Focus Primer",
+   "desc": "Two minutes to settle the eyes and the breath before a block of work.",
+   "steps": [
+    {
+     "exId": "focus-primer",
+     "varId": null,
+     "min": 1
+    },
+    {
+     "exId": "box-breathing",
+     "varId": null,
+     "min": 2
+    }
+   ]
+  },
+  {
+   "id": "seed-ultradian-reset",
+   "name": "Ultradian Reset",
+   "desc": "A proper break after about ninety minutes of focused work.",
+   "steps": [
+    {
+     "exId": "eye-break-20-20-20",
+     "varId": null,
+     "min": 1
+    },
+    {
+     "exId": "cyclic-sighing",
+     "varId": null,
+     "min": 3
+    },
+    {
+     "exId": "ultradian-rest",
+     "varId": null,
+     "min": 10
+    }
+   ]
   }
  ]
 }

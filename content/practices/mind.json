@@ -159,6 +159,185 @@
    ]
   },
   {
+   "id": "focus-primer",
+   "title": "Focus Primer",
+   "tag": "Mind and focus • Warm-up",
+   "mega": "mind",
+   "icon": "eye",
+   "keywords": "focus primer warm up before work steady visual focus one point arm length start task concentration study desk short not point gaze",
+   "quickCue": "Before a block of work, hold your eyes steadily on one point at arm's length for 30 to 60 seconds, then start the task straight away. Unlike Soft Gaze on a Point, this is a short warm-up before work, not a meditation.",
+   "source": "A short attention warm-up used in workplace focus and study-skills training",
+   "caution": "Look steadily but without staring hard. Blink normally, and stop if your eyes ache, water or feel dry.",
+   "needs": [
+    "focus",
+    "energy"
+   ],
+   "seats": [
+    "chair",
+    "standing"
+   ],
+   "general": {
+    "setup": [
+     "Decide the task you will start next, and write the first small step down",
+     "Pick a point at arm's length: a mark on a sticky note, a pen tip, a corner of the screen",
+     "Put your phone face down and out of reach",
+     "Sit upright at your desk, ready to begin"
+    ],
+    "movement": [
+     {
+      "t": "Take one easy breath and name the task to yourself",
+      "s": 10
+     },
+     {
+      "t": "Bring your eyes to the point and hold them there, steady and relaxed",
+      "s": 20
+     },
+     {
+      "t": "If the eyes drift, bring them straight back to the point",
+      "s": 20
+     },
+     {
+      "t": "Blink whenever you need to, and keep looking at the same point",
+      "s": 10
+     },
+     {
+      "t": "Look away from the point and begin the first small step of the task at once",
+      "s": 10
+     }
+    ],
+    "mistakes": [
+     "Staring so hard that the eyes water",
+     "Making it longer. It is a warm-up, not a sit",
+     "Checking messages between the primer and the task",
+     "Using it instead of a break when you are already tired"
+    ]
+   },
+   "stages": [
+    {
+     "name": "One primer",
+     "goal": {
+      "sessions": 5,
+      "minutes": 1
+     },
+     "check": "Did you start the task straight after the primer?"
+    },
+    {
+     "name": "A week of primers",
+     "goal": {
+      "sessions": 7,
+      "minutes": 1
+     },
+     "check": "Did you keep your eyes on the point for the whole time?"
+    },
+    {
+     "name": "Primer, then a full block",
+     "goal": {
+      "sessions": 10,
+      "minutes": 1
+     },
+     "check": "Did you stay with the task for the block you planned?"
+    }
+   ],
+   "variations": [
+    {
+     "id": "primer-30",
+     "title": "Thirty Seconds",
+     "best": "Start Here",
+     "cue": "Half a minute on one point, then straight into the task.",
+     "setup": [
+      "Pick a point at arm's length"
+     ],
+     "movement": [
+      {
+       "t": "Name the task to yourself",
+       "s": 10
+      },
+      {
+       "t": "Hold your eyes on the point for about 30 seconds",
+       "s": 30
+      },
+      {
+       "t": "Look away and begin the first step",
+       "s": 20
+      }
+     ],
+     "mistakes": [
+      "Glancing at the clock while you look"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    },
+    {
+     "id": "primer-60",
+     "title": "Sixty Seconds",
+     "best": "Long Work Block",
+     "cue": "A full minute on one point before a longer stretch of work.",
+     "setup": [
+      "Pick a point at arm's length",
+      "Write down the single outcome for the block"
+     ],
+     "movement": [
+      {
+       "t": "Read the outcome you wrote and take one breath",
+       "s": 20
+      },
+      {
+       "t": "Hold your eyes on the point for about a minute",
+       "s": 60
+      },
+      {
+       "t": "If the eyes drift, bring them straight back",
+       "s": 20
+      },
+      {
+       "t": "Look away and start the first step of the work",
+       "s": 20
+      }
+     ],
+     "mistakes": [
+      "Planning the task in your head while you look. Just look"
+     ],
+     "programming": {
+      "Time": "2 min"
+     }
+    },
+    {
+     "id": "primer-breath",
+     "title": "With a Breath Count",
+     "best": "Restless Days",
+     "cue": "Eyes on the point for ten easy breaths, then begin.",
+     "setup": [
+      "Pick a point at arm's length"
+     ],
+     "movement": [
+      {
+       "t": "Bring your eyes to the point",
+       "s": 5
+      },
+      {
+       "t": "Count ten easy breaths without changing them, eyes steady on the point",
+       "s": 45
+      },
+      {
+       "t": "Lose count? Start again at one",
+       "s": 5
+      },
+      {
+       "t": "On the tenth breath, look away and begin the task",
+       "s": 5
+      }
+     ],
+     "mistakes": [
+      "Slowing or deepening the breath to make it calmer"
+     ],
+     "programming": {
+      "Time": "1 min"
+     }
+    }
+   ]
+  },
+  {
    "id": "point-gaze",
    "title": "Soft Gaze on a Point",
    "tag": "Mind and focus • Concentration",
@@ -312,6 +491,178 @@
      ],
      "programming": {
       "Time": "2 min"
+     }
+    }
+   ]
+  },
+  {
+   "id": "panoramic-vision",
+   "title": "Panoramic Vision",
+   "tag": "Mind and focus • Visual relaxation",
+   "mega": "mind",
+   "icon": "eye",
+   "keywords": "panoramic vision wide gaze peripheral vision edges visual field soften eyes widen relax calm horizon head still not point gaze",
+   "quickCue": "Keep your head still, soften your eyes and let your view widen until you take in the edges of what you can see, all at once. Unlike Soft Gaze on a Point, nothing is held in focus; you rest in the whole scene.",
+   "source": "A visual relaxation exercise taught in stress-management courses; many people find it calming",
+   "caution": "Keep the eyes soft and blink normally; do not strain to see further to the sides. If you feel dizzy or your eyes ache, close them and rest. When walking, keep looking where you are going and practice only on a safe, quiet path.",
+   "needs": [
+    "calm",
+    "reset",
+    "sleep"
+   ],
+   "seats": [
+    "chair",
+    "standing",
+    "walking",
+    "lying"
+   ],
+   "prompt": "What did you notice at the edges of your view that you usually miss?",
+   "general": {
+    "setup": [
+     "Sit or stand where you can see a fairly wide space: a room, a window, a view",
+     "Keep your head still and level, facing straight ahead",
+     "Let your face and jaw soften",
+     "Take a couple of easy breaths"
+    ],
+    "movement": [
+     {
+      "t": "Look straight ahead at the scene in front of you",
+      "s": 20
+     },
+     {
+      "t": "Let your eyes soften, as if the scene were coming to you rather than you reaching for it",
+      "s": 30
+     },
+     {
+      "t": "Without moving your eyes or head, notice what you can see to the left and right",
+      "s": 40
+     },
+     {
+      "t": "Now notice what is at the top and bottom edges of your view",
+      "s": 40
+     },
+     {
+      "t": "Take in the whole wide view at once, center and edges together",
+      "s": 90
+     },
+     {
+      "t": "When your eyes lock onto one thing, notice it and let the view widen again",
+      "s": 60
+     },
+     {
+      "t": "Blink whenever you need to, and keep the breath easy",
+      "s": 40
+     },
+     {
+      "t": "At the end, close your eyes for a few breaths before you carry on",
+      "s": 20
+     }
+    ],
+    "mistakes": [
+     "Moving the eyes from side to side to check the edges. Let the edges come to you",
+     "Straining or widening the eyes on purpose",
+     "Trying to see the edges sharply. They stay blurry, and that is fine",
+     "Holding the breath while you concentrate"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Three minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 3
+     },
+     "check": "Could you take in the edges of your view without moving your eyes?"
+    },
+    {
+     "name": "Five minutes",
+     "goal": {
+      "sessions": 5,
+      "minutes": 5
+     },
+     "check": "Did you widen again each time your eyes locked onto something?"
+    },
+    {
+     "name": "In daily life",
+     "goal": {
+      "sessions": 7,
+      "minutes": 5
+     }
+    }
+   ],
+   "variations": [
+    {
+     "id": "pano-seated",
+     "title": "Seated",
+     "best": "Start Here",
+     "cue": "Head still, eyes soft, the whole room at once.",
+     "setup": [
+      "Sit facing a wall or window a few metres away",
+      "Rest your hands in your lap"
+     ],
+     "movement": [
+      "Look straight ahead and soften your eyes",
+      "Notice the left and right edges of your view",
+      "Notice the top and bottom edges",
+      "Take in the whole view at once",
+      "Widen again whenever your eyes fix on one thing",
+      "Close your eyes for a breath or two to finish"
+     ],
+     "mistakes": [
+      "Turning your head to see more"
+     ],
+     "programming": {
+      "Time": "3 min"
+     }
+    },
+    {
+     "id": "pano-walking",
+     "title": "While Walking Outside",
+     "best": "Outdoors",
+     "cue": "Walk at an easy pace and let the whole scene flow past you.",
+     "setup": [
+      "Choose a safe, quiet path with no traffic to cross",
+      "Walk at your normal pace"
+     ],
+     "movement": [
+      "Look ahead along the path, eyes soft",
+      "Let your view widen to take in both sides of the path",
+      "Notice movement at the edges: trees, people, sky",
+      "Keep your eyes on where you are going",
+      "When your gaze narrows, let it widen again",
+      "Stop and stand still for a few breaths to finish"
+     ],
+     "mistakes": [
+      "Practicing near roads or in crowds",
+      "Walking so slowly that it feels unnatural"
+     ],
+     "warning": "Practice only where it is safe to walk with a relaxed gaze. Stay aware of traffic and other people.",
+     "programming": {
+      "Time": "5 min"
+     }
+    },
+    {
+     "id": "pano-sleep",
+     "title": "Before Sleep",
+     "best": "Bedtime",
+     "cue": "Lying down in dim light, let your view of the ceiling go wide, then close your eyes.",
+     "setup": [
+      "Lie on your back in bed with a dim light on",
+      "Let your arms rest by your sides"
+     ],
+     "movement": [
+      "Look up at the ceiling, eyes soft",
+      "Notice the edges of your view without moving your eyes",
+      "Take in the whole ceiling and walls at once",
+      "Let the breath slow on its own",
+      "Close your eyes and keep the sense of a wide, open space",
+      "Turn out the light when you are ready"
+     ],
+     "mistakes": [
+      "Doing it in a bright room or with a screen in view"
+     ],
+     "programming": {
+      "Time": "3 min"
      }
     }
    ]
@@ -1762,8 +2113,10 @@
  "ladders": {
   "mind": [
    "single-tasking",
+   "focus-primer",
    "beginners-mind",
    "point-gaze",
+   "panoramic-vision",
    "counting-backwards",
    "safe-place",
    "mountain-meditation",
@@ -1809,6 +2162,11 @@
    "term": "Beginner's mind",
    "cat": "mindful",
    "def": "Meeting something familiar with fresh curiosity, as if for the first time."
+  },
+  {
+   "term": "Peripheral vision",
+   "cat": "cues",
+   "def": "What you can see at the edges of your view without moving your eyes. It is blurry and less detailed than the center, and that is normal."
   }
  ],
  "icons": {
@@ -1847,6 +2205,12 @@
   "count-bedtime": "beg",
   "urge-phone": "beg",
   "urge-snack": "beg",
-  "urge-wave": "int"
+  "urge-wave": "int",
+  "pano-seated": "beg",
+  "pano-walking": "int",
+  "pano-sleep": "beg",
+  "primer-30": "beg",
+  "primer-60": "beg",
+  "primer-breath": "int"
  }
 }

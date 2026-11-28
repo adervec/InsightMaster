@@ -813,6 +813,104 @@
    ]
   },
   {
+   "id": "ultradian-rest",
+   "title": "Ultradian Rest",
+   "tag": "Sleep and reflection • Rest break",
+   "mega": "rest",
+   "icon": "moon",
+   "keywords": "ultradian rest work rest rhythm 90 minutes focus break deliberate rest daytime rest eyes closed no phone recharge not a nap unguided",
+   "quickCue": "After about 90 minutes of focused work, stop and rest on purpose for 10 to 20 minutes: eyes closed, lying or reclined, no phone. A common work-rest rhythm, with no script to follow, unlike guided rest.",
+   "source": "A common work-rest rhythm, named after the roughly 90-minute ultradian cycles described in sleep research. The daytime timing is a rule of thumb, not a fixed law",
+   "caution": "If you tend to fall asleep, set an alarm so the rest stays under about 20 minutes; longer naps can leave you groggy. It does not replace a night's sleep.",
+   "needs": ["reset", "energy", "focus"],
+   "seats": ["supported-recline", "lying", "chair"],
+   "prompt": "How did the next stretch of work feel after the rest?",
+   "general": {
+    "setup": [
+     "Notice when you start a stretch of focused work, and plan to stop after about 90 minutes",
+     "Have a place to lie down or recline: a sofa, a mat, a chair that tips back",
+     "Set an alarm for the length of the rest"
+    ],
+    "movement": [
+     { "t": "Finish the sentence you are on and write a note of where you stopped", "s": 30 },
+     { "t": "Put the phone on silent and out of reach", "s": 30 },
+     { "t": "Lie down or recline and close your eyes", "s": 30 },
+     { "t": "Take a few slow out-breaths and let the body go heavy", "s": 60 },
+     { "t": "Let your mind wander where it likes; there is nothing to do", "s": 600 },
+     { "t": "When work thoughts arrive, let them pass without following them", "s": 60 },
+     { "t": "When the alarm goes, open your eyes slowly and sit up", "s": 30 },
+     { "t": "Drink some water and stretch before you start again", "s": 60 }
+    ],
+    "mistakes": [
+     "Resting with the phone. Scrolling is not rest",
+     "Working through the break and promising to rest later",
+     "Treating 90 minutes as exact. Stop when focus starts to fade, somewhere around there",
+     "Sleeping long without an alarm"
+    ]
+   },
+   "stages": [
+    { "name": "Once a day", "goal": { "sessions": 3, "minutes": 10 }, "check": "Did the phone stay away for the whole rest?" },
+    { "name": "A week of workdays", "goal": { "sessions": 5, "minutes": 10 }, "check": "Did you take the rest after a long stretch of focus, rather than skipping it?" },
+    { "name": "Twice a day", "goal": { "sessions": 10, "minutes": 15 } }
+   ],
+   "variations": [
+    {
+     "id": "ultradian-short",
+     "title": "Ten-Minute Rest",
+     "best": "Start Here",
+     "cue": "Ten minutes, eyes closed, phone away.",
+     "setup": ["Set an alarm for ten minutes"],
+     "movement": [
+      { "t": "Note where you stopped", "s": 20 },
+      { "t": "Phone away, lie or recline", "s": 30 },
+      { "t": "Close your eyes and take a few slow out-breaths", "s": 50 },
+      { "t": "Rest and let the mind wander", "s": 440 },
+      { "t": "Open your eyes slowly and sit up", "s": 30 },
+      { "t": "Drink some water", "s": 30 }
+     ],
+     "mistakes": ["Opening your eyes to check the time. Trust the alarm"],
+     "programming": { "Time": "10 min", "When": "After about 90 min of focus" }
+    },
+    {
+     "id": "ultradian-long",
+     "title": "Twenty-Minute Rest",
+     "best": "After Deep Work",
+     "cue": "A full twenty minutes lying down, after a long morning or afternoon of focus.",
+     "setup": ["Set an alarm for twenty minutes", "Lie down if you can"],
+     "movement": [
+      { "t": "Note where you stopped", "s": 30 },
+      { "t": "Phone away, lie down", "s": 30 },
+      { "t": "Close your eyes and let the body go heavy", "s": 90 },
+      { "t": "Rest and let the mind wander", "s": 900 },
+      { "t": "Open your eyes slowly and sit up", "s": 60 },
+      { "t": "Drink some water and stretch", "s": 90 }
+     ],
+     "mistakes": ["Going past twenty minutes. Get up when the alarm goes"],
+     "programming": { "Time": "20 min", "When": "After about 90 min of focus" }
+    },
+    {
+     "id": "ultradian-walk",
+     "title": "Walking Rest",
+     "best": "No Place to Lie Down",
+     "cue": "An easy, phone-free walk instead, with no technique to follow; just let the mind wander.",
+     "setup": [
+      "Leave the phone at your desk, or keep it in a pocket on silent",
+      "Pick a short, easy route, outdoors if you can"
+     ],
+     "movement": [
+      { "t": "Note where you stopped", "s": 30 },
+      { "t": "Walk out at an easy pace", "s": 120 },
+      { "t": "Look around and let your eyes rest on distant things", "s": 300 },
+      { "t": "Let the mind wander; there is nothing to solve", "s": 300 },
+      { "t": "Walk back slowly", "s": 120 },
+      { "t": "Drink some water before you start again", "s": 30 }
+     ],
+     "mistakes": ["Taking a work call on the walk", "Walking fast for exercise. This is an easy stroll"],
+     "programming": { "Time": "15 min", "When": "After about 90 min of focus" }
+    }
+   ]
+  },
+  {
    "id": "morning-pages",
    "title": "Morning Pages",
    "tag": "Sleep and reflection • Reflection",
@@ -1818,6 +1916,7 @@
   }
  ],
  "importanceMap": {
+  "ultradian-rest": 3,
   "three-good-things": 4,
   "intention-setting": 3,
   "evening-review": 4,
@@ -1833,6 +1932,7 @@
   "best-possible-self": 3
  },
  "esotericMap": {
+  "ultradian-rest": 1,
   "three-good-things": 1,
   "intention-setting": 1,
   "evening-review": 1,
@@ -1848,6 +1948,9 @@
   "best-possible-self": 1
  },
  "difficultyOverrides": {
+  "ultradian-short": "beg",
+  "ultradian-long": "beg",
+  "ultradian-walk": "beg",
   "tgt-written": "beg",
   "tgt-spoken": "beg",
   "tgt-quick": "beg",
@@ -1901,7 +2004,8 @@
   { "term": "Values", "cat": "mindful", "def": "The directions you want your life to go in, such as being kind, curious or reliable. Unlike goals, you never finish them; you just act in line with them, or drift from them." },
   { "term": "Open loop", "cat": "method", "def": "Anything unfinished your mind keeps hold of: a task, a reminder, a decision not yet made. Writing open loops down, as in the brain dump, lets them wait on paper instead of in your head." },
   { "term": "Free writing", "cat": "method", "def": "Writing without stopping, planning or correcting, for a set time or number of pages. The aim is to get thoughts out, not to write well. Morning pages are a daily form of it." },
-  { "term": "Screen curfew", "cat": "method", "def": "A set time each evening after which phones, tablets and television go away until morning. It is the first step of a screen-free wind-down." }
+  { "term": "Screen curfew", "cat": "method", "def": "A set time each evening after which phones, tablets and television go away until morning. It is the first step of a screen-free wind-down." },
+  { "term": "Ultradian rhythm", "cat": "method", "def": "A body rhythm that repeats more than once a day. Sleep runs in cycles of roughly 90 minutes, and many people use a similar rhythm by day: a stretch of focus, then a short rest." }
  ],
  "icons": {
   "moon": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M62 16a34 34 0 1 0 22 52A28 28 0 0 1 62 16z\"/><path d=\"M76 22v10M71 27h10\"/></svg>",
@@ -1910,6 +2014,7 @@
  "ladders": {
   "rest": [
    "screen-free-wind-down",
+   "ultradian-rest",
    "three-good-things",
    "intention-setting",
    "morning-pages",
