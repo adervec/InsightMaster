@@ -61,9 +61,34 @@ test('with no pack beside it, the starter module is what you get', async ({ page
   await expect(page.locator('#results-count')).toContainText('1 practice');
 });
 
-test('a content pack replaces the starter entirely', async ({ page }) => {
+test('a content pack adds to the starter: both libraries side by side', async ({ page }) => {
   page.on('pageerror', (err) => { throw new Error('page error: ' + err.message); });
   await page.goto(deploy(FAKE_PACK));
+  await page.click('.tab[data-tab="library"]');
+  await expect(page.locator('#exercises')).toContainText('Zebra Crossing Drill');
+  await expect(page.locator('#exercises')).toContainText('Sitting Meditation');
+  await expect(page.locator('#mega-filter')).toContainText('Movement');
+  await expect(page.locator('#mega-filter')).toContainText('Meditation');
+  await page.click('.tab[data-tab="plans"]');
+  await expect(page.locator('.plan-card .pt', { hasText: 'Fixture Plan' })).toHaveCount(1);
+  expect(await page.locator('.plan-card').count()).toBeGreaterThan(1);
+  await page.click('#gloss-btn');
+  await expect(page.locator('.gloss-entry', { hasText: 'Zebra' })).toHaveCount(1);
+  expect(await page.locator('.gloss-entry').count()).toBeGreaterThan(1);
+});
+
+test('a pack item with the same id replaces the starter\'s own', async ({ page }) => {
+  page.on('pageerror', (err) => { throw new Error('page error: ' + err.message); });
+  await page.goto(deploy(`window.IH_CONTENT = { exercises: [{ id: 'sitting-meditation', title: 'Sitting, Rewritten', tag: 'Meditation • Pack', mega: 'meditation', icon: 'meditation',
+    general: { setup: ['Sit'], movement: ['Breathe'], mistakes: ['Rushing'] }, variations: [] }] };`));
+  await page.click('.tab[data-tab="library"]');
+  await expect(page.locator('#exercises .exercise')).toHaveCount(1);
+  await expect(page.locator('#exercises')).toContainText('Sitting, Rewritten');
+});
+
+test('a content pack with replace: true stands alone', async ({ page }) => {
+  page.on('pageerror', (err) => { throw new Error('page error: ' + err.message); });
+  await page.goto(deploy(FAKE_PACK.replace('window.IH_CONTENT = {', 'window.IH_CONTENT = {"replace":true,')));
 
   await page.click('.tab[data-tab="library"]');
   await expect(page.locator('#exercises .ex-title').first()).toContainText('Zebra Crossing Drill');
@@ -92,7 +117,7 @@ test('a timer runs a practice the app has never seen before', async ({ page }) =
   page.on('pageerror', (err) => { throw new Error('page error: ' + err.message); });
   await page.goto(deploy(FAKE_PACK));
   await page.click('.tab[data-tab="plans"]');
-  await page.locator('.plan-card .btn.accent').first().click();
+  await page.locator('.plan-card', { hasText: 'Fixture Plan' }).locator('.btn.accent').click();
   await expect(page.locator('.timer-wrap')).toBeVisible();
   await expect(page.locator('#t-cue')).toContainText('Step 1 of 2');
   await expect(page.locator('#t-steps li').first()).toContainText('Walk slowly');

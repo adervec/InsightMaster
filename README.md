@@ -78,7 +78,7 @@ module gives it, including the category names and colours. There are two ways to
 | | |
 |---|---|
 | **`content/starter.json`** | The module that ships. Edit it and run `npm run build` to bake your own library into the file. |
-| **`content-pack.js`** | A file sitting next to the built app that sets `window.IH_CONTENT`. If present it **replaces** the starter, so you can extend a deployed copy without rebuilding. An empty placeholder ships. |
+| **`content-pack.js`** | A file sitting next to the built app that sets `window.IH_CONTENT`. If present it **adds to** the starter: its practices, glossary terms and plans join the library (one with the same `id` replaces the starter's), and its categories, colours and ratings merge in. Set `replace: true` in the pack to use it on its own. This is how you extend a deployed copy without rebuilding. An empty placeholder ships. |
 
 Both use the same shape. The minimum that renders is a practice with steps:
 
@@ -189,7 +189,7 @@ src/sync.js               cloud sync: records, tombstones and appFont.cloud.sync
 src/render-helpers.js     badge and body-position rendering
 tools/                    build.mjs · make-icons.mjs · serve.mjs
 test/                     check.mjs (static) · app.spec.mjs · pwa.spec.mjs
-                          pack-override.spec.mjs (proves a pack replaces the starter)
+                          pack-override.spec.mjs (proves a pack adds to, or replaces, the starter)
 manifest.webmanifest, sw.js, icon-*.png   PWA shell
 ```
 
