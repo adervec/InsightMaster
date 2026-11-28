@@ -47,16 +47,15 @@ test('service worker registers, activates, and caches the shell', async ({ page 
   expect(cached).toBeGreaterThanOrEqual(5); // './' + manifest + icons
 });
 
-test('on an authorized origin the built-in Drive client id is offered', async ({ page }) => {
-  // 127.0.0.1 counts as local dev in the origin gate, so no per-user setup is needed
+test('served: cloud sync names the reader\'s cloud and waits for a click', async ({ page }) => {
   const googleHits = [];
   page.on('request', (r) => { if (/google|gstatic/.test(new URL(r.url()).hostname || '')) googleHits.push(r.url()); });
   await page.goto(APP);
   await page.click('.tab[data-tab="settings"]');
-  const card = page.locator('.card', { hasText: 'Cloud backup' });
+  const card = page.locator('.card', { hasText: 'Cloud sync' });
+  await expect(card).toContainText('Google Drive');
   await expect(card).toContainText('Not connected');
-  await expect(page.locator('#drive-backup')).toBeVisible();
-  await expect(page.locator('#drive-cid')).toHaveCount(0); // no client-ID field needed here
+  await expect(page.locator('#sync-now')).toBeVisible();
   expect(googleHits, 'sign-in must wait for a click').toEqual([]);
 });
 

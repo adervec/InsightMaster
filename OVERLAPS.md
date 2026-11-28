@@ -1,0 +1,16 @@
+# Overlaps
+
+Places where this app and another app, or the hub, hold the same data, do the same job, or could
+feed each other (house standard 27). Written down, not acted on: building one is the maker's call,
+after a plan. The hub's register is `../CoworkSyncHub/OVERLAPS.md`.
+
+Reviewed: 2026-11-28
+
+- [idea] InsightMaster + GymTracker: recovery metrics from the wearable and meditation sits are both "recovery" -> the hub's VIT and PSI could read both; no app change (from the hub register)
+- [idea] ChessRetabled + HandwritingHelper + learning-pit + InsightMaster + hub: each keeps its own day streak, while the hub moved to weeks on target -> decide whether app streaks stay, or read the hub's weekly targets (from the hub register)
+- [idea] InsightMaster + hub: both want reminders -> one reminder mechanism (the hub's calendar file, not yet built); InsightMaster's daily .ics download would be the first user of it (from the hub register)
+- [idea] InsightMaster + GymTracker + WorkoutTimer: each runs a countdown with bells, interval cues, wake lock and recovery after the tab is discarded -> one timer-and-bell helper in font.js (WebAudio bell, vibration, wake lock, resume after reload)
+- [idea] InsightMaster + GymTracker: InsightMaster began as a GymTracker port, so the plan builder, history calendar, year heatmap and milestone ladders exist twice -> shared stats widgets in font.js, each app passing its own numbers
+- [idea] InsightMaster + Tachyread + SpeechImprover: InsightMaster's planned spoken guidance (read each step aloud) is text-to-speech, which Tachyread already does -> one speak helper in font.js using the browser's own voices, so voice choice is picked once for every app
+- [idea] InsightMaster + GymTracker: stretching, mobility and yoga-style flows could sit in both libraries -> keep mind-body practice in InsightMaster and physical training in GymTracker; if both need a practice, one app owns a `shared-practices.json` and the other reads it
+- [idea] InsightMaster + hub: the before-and-after mood check-in planned for sits is a daily wellbeing signal other apps and the hub's character sheet could use -> InsightMaster owns a `shared-mood.json` the hub reads

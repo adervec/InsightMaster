@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 6 · 2026-11-13';
+const APP_BUILD = 'build 7 · 2026-11-28';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -29,20 +29,25 @@ const fmtClock = (sec) => {
 /* Dates, times and numbers follow the reader's shared regional settings (font.js appFont.fmt):
    language, first day of the week and clock. The plain fallbacks only run in a copy that can't
    reach font.js. */
-function fmtDate(d, opts) { return window.appFont ? appFont.fmt.custom(d, opts) : d.toLocaleDateString(undefined, opts); }
-function fmtTime(d) { return window.appFont ? appFont.fmt.time(d) : d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+// names only (a month, a weekday): whole dates go through fmtDay / fmtTime below
+function fmtDate(d, opts) { return window.appFont ? appFont.fmt.custom(d, opts) : d.toLocaleDateString(undefined, opts); } // iso-ok: month or weekday names only, offline fallback
+// a whole date or time the reader sees: ISO by default (Sat 2026-11-21, 14:05), or the reader's regional style
+function fmtDay(d) { return window.appFont ? appFont.fmt.date(d, 'full') : todayStr(d); }
+function fmtTime(d) { return window.appFont ? appFont.fmt.time(d) : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+// a moment for a file or an export: ISO 8601 with the local offset
+function fmtIso(d) { return window.appFont ? appFont.fmt.iso(d) : d.toISOString(); }
 function fmtNum(n, max, min) { return window.appFont ? appFont.fmt.number(n, { max: max == null ? 1 : max, min: min || 0 }) : n.toLocaleString(undefined, { maximumFractionDigits: max == null ? 1 : max, minimumFractionDigits: min || 0 }); }
 function firstDay() { return window.appFont ? appFont.weekStart() : 1; } // 0 = Sunday … 6 = Saturday
 function weekdayNames(width) { // seven names, starting on the shared first day of the week
   if (window.appFont) return appFont.fmt.weekdays(width);
-  const f = new Intl.DateTimeFormat(undefined, { weekday: width || 'short' });
+  const f = new Intl.DateTimeFormat(undefined, { weekday: width || 'short' }); // iso-ok: weekday names only, offline fallback
   return Array.from({ length: 7 }, (_, i) => f.format(new Date(2026, 0, 4 + ((1 + i) % 7))));
 }
 function dateLabel(ds) {
   if (ds === todayStr()) return t('Today');
   const y = new Date(); y.setDate(y.getDate() - 1);
   if (ds === todayStr(y)) return t('Yesterday');
-  return fmtDate(new Date(ds + 'T12:00:00'), { weekday: 'short', month: 'short', day: 'numeric' });
+  return fmtDay(new Date(ds + 'T00:00:00'));
 }
 
 /* ---------- content index ---------- */
@@ -112,9 +117,11 @@ function defaultState() {
     hideCount: false,   // tap the timer ring to sit without watching the clock
     lastExportAt: 0,    // localStorage is the only copy until you export one
     backupNudgedAt: 0,
-    // Google Drive backup. driveClientId is a fork's own OAuth client id (kept on this device);
-    // no token is ever stored here — see src/drive.js.
-    sync: { driveClientId: '', lastSync: 0, auto: false },
+    // Cloud sync through font.js (src/sync.js): device settings only, never a token.
+    sync: { on: false, lastSync: 0, legacyDone: false },
+    tombs: [],          // deleted sessions and plans, kept 90 days so a stale device can't revive them
+    prefsAt: {},        // when each synced setting last changed
+    favAt: {},          // when each favourite was last toggled
 
     savedAt: 0,
   };
@@ -128,15 +135,21 @@ function loadState() {
     s.sound = { ...defaultState().sound, ...(s.sound || {}) };
     s.goal = { ...defaultState().goal, ...(s.goal || {}) };
     s.reminder = { ...defaultState().reminder, ...(s.reminder || {}) };
-    s.sync = { ...defaultState().sync, ...(s.sync || {}) };
+    const oldSync = s.sync || {};
+    s.sync = { ...defaultState().sync, ...oldSync };
+    if (oldSync.auto && oldSync.on === undefined) s.sync.on = true; // "back up when a session ends" becomes "keep in sync"
+    delete s.sync.auto; delete s.sync.driveClientId; // the cloud door owns sign-in now
+    if (!Array.isArray(s.tombs)) s.tombs = [];
     if (!Array.isArray(s.sessions)) s.sessions = [];
     if (!Array.isArray(s.plans)) s.plans = [];
     return s;
   } catch (e) { return defaultState(); }
 }
 function saveState() {
+  const changed = stampChanges(); // src/sync.js: stamp what changed, tombstone what was deleted
   state.savedAt = Date.now();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (changed) scheduleSync();
 }
 let active = null; // in-progress session
 try { active = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { active = null; }
@@ -686,7 +699,7 @@ async function endSession() {
   saveState();
   renderAll();
   bell(2);
-  if (state.sync.auto) driveBackupNow({ silent: true }); // never blocks the summary
+
   const s = streaks();
   let msg = t.n('Streak: {n} day.', 'Streak: {n} days.', s.current);
   if (last) {
@@ -759,7 +772,7 @@ function backupNudgeHtml() {
       ${t('It lives in this browser only. Clearing site data would erase it.')}</div>
     <div class="btn-row">
       <button class="btn accent" id="nudge-export">⬇ ${t('Export now')}</button>
-      ${driveClientId() ? `<button class="btn" id="nudge-drive">☁️ ${t('To Drive')}</button>` : ''}
+      ${cloudReady() ? `<button class="btn" id="nudge-drive">☁️ ${t('Sync to the cloud')}</button>` : ''}
       <button class="btn" id="nudge-later">${t('Later')}</button>
     </div>
   </div>`;
@@ -769,7 +782,7 @@ function bindBackupNudge() {
   if (!ex) return;
   ex.addEventListener('click', () => { exportJson(); renderPractice(); });
   const dr = $('nudge-drive');
-  if (dr) dr.addEventListener('click', async () => { if (await driveBackupNow({})) renderPractice(); });
+  if (dr) dr.addEventListener('click', async () => { state.sync.on = true; saveState(); if (await syncNow({})) renderPractice(); });
   $('nudge-later').addEventListener('click', () => { state.backupNudgedAt = Date.now(); saveState(); renderPractice(); });
 }
 function renderPractice() {
@@ -1835,7 +1848,7 @@ function renderSettings() {
       <input type="file" id="set-import-file" accept=".json,application/json" style="display:none">
       <div class="muted" style="margin-top:8px">${t('Everything lives in this browser’s storage. Export regularly: the JSON file is your backup.')}</div>
     </div>
-    ${driveSettingsHtml()}
+    ${syncSettingsHtml()}
     <div class="card">
       <h2>🤝 ${t('Practice coach')}</h2>
       <div class="muted">${t('Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.')}</div>
@@ -1880,7 +1893,7 @@ function renderSettings() {
   $('set-export').addEventListener('click', exportJson);
   $('set-import').addEventListener('click', () => $('set-import-file').click());
   $('set-import-file').addEventListener('change', importJson);
-  bindDriveSettings();
+  bindSyncSettings();
   mountCoach($('coach-slot'));
   $('set-copy').addEventListener('click', copySummary);
   $('set-reseed').addEventListener('click', () => { state.seededPlanIds = []; state.plans = state.plans.filter((pl) => !pl.seeded); seedPlans(); toast(t('Seed plans restored')); });
@@ -1902,7 +1915,7 @@ function csvText() {
   const rows = [['date', 'session_start', 'practice', 'variation', 'minutes', 'feel', 'plan', 'notes']];
   allSessions().slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).forEach((s) => s.entries.forEach((e) => {
     const ex = exFor(e.exId), v = getVar(e.exId, e.varId);
-    rows.push([s.date, s.startedAt ? new Date(s.startedAt).toISOString() : '', ex ? ex.title : e.exId, v ? v.title : '', e.min, s.feel || '', s.planName || '', s.notes || '']);
+    rows.push([s.date, s.startedAt ? fmtIso(new Date(s.startedAt)) : '', ex ? ex.title : e.exId, v ? v.title : '', e.min, s.feel || '', s.planName || '', s.notes || '']);
   }));
   return rows.map((r) => r.map(q).join(',')).join('\r\n');
 }
@@ -1950,11 +1963,11 @@ async function applyBackup(obj, title) {
   });
   if (!mode) return false;
   if (mode === 'overwrite') {
-    // the OAuth client id is device config, not user data — never lose it to a restore
-    const keepCid = (state.sync && state.sync.driveClientId) || '';
+    // sync settings belong to this device, not to the backup
+    const keepSync = state.sync;
     state = { ...defaultState(), ...imp };
-    state.sync = { ...defaultState().sync, ...(imp.sync || {}) };
-    if (!state.sync.driveClientId) state.sync.driveClientId = keepCid;
+    state.sync = keepSync;
+    forgetSyncBaseline(); // the next sync merges the cloud into this copy instead of overwriting it
   } else {
     const byId = (arr) => { const m = {}; (arr || []).forEach((x) => { m[x.id] = x; }); return m; };
     const mergeArr = (cur, inc) => {
@@ -2014,6 +2027,7 @@ async function clearAll() {
   appKeys().forEach((k) => localStorage.removeItem(k));
   T = null;
   state = defaultState();
+  forgetSyncBaseline(); // sync is off now; switching it back on re-reads the cloud instead of emptying it
   active = null;
   seedPlans();
   renderAll();
@@ -2237,7 +2251,7 @@ function boot() {
   renderStreakChip();
   resumeTimer(); // offer to pick up a timer the browser interrupted
   // reuse an existing Drive grant so auto-backup can fire; never pops a sign-in
-  if (state.sync.auto && driveClientId()) driveConnect({ silent: true }).catch(() => {});
+  if (state.sync.on) syncNow({ silent: true }); // never opens a sign-in window by itself
 
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* ask the browser not to evict years of history */ }
   if (location.protocol.startsWith('http') && 'serviceWorker' in navigator) {

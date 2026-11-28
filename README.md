@@ -68,7 +68,7 @@ toast, and the app asks the browser for persistent storage so years of history a
   reader's region and first day of the week. All of it is chosen once, under Settings, for every
   app on this site. The practice library's own text stays in English.
 - **Data** — JSON export/import (merge or overwrite), CSV export, copy or share a text summary, and an
-  optional [Google Drive backup](#privacy).
+  optional [cloud sync](#privacy) that merges your devices without ever overwriting newer data.
 
 ## Content
 
@@ -130,16 +130,20 @@ Exactly one feature reaches out, and only if you turn it on:
 
 | Feature | Talks to | What happens |
 |---|---|---|
-| Settings → **Cloud backup** | Google Identity Services + Drive API | **Only if you connect.** Loads Google's sign-in script, signs you in, and keeps one backup file in a **private app-data folder in your Drive** that only this app can see. What travels is the same JSON that Export writes. Your browser talks to Drive directly; nothing passes through any server of this app. The access token is kept in memory and never written to storage or an export. Google's privacy policy applies. |
+| Settings → **Cloud sync** | Your own cloud, through font.js (`appFont.cloud`); Google Drive today | **Only if you turn it on.** Signs you in and keeps one file, `insight-hunter-sync.json`, in a **private app folder in your own cloud** that only these apps can see. Your browser talks to the cloud directly; nothing passes through any server of this app. The sign-in pass stays in memory and is never written to storage or an export. The cloud provider's own privacy policy applies. |
 
-Drive uses one **public** OAuth client ID (an identifier, not a secret) that Google honours only on
-its registered JavaScript origins, plus an app-side origin gate so a fork deployed elsewhere can't
-use it. The requested scope is `drive.appdata` only — the app cannot see the rest of your Drive. On
-the official deployment and on `localhost` there is nothing to set up; anywhere else the settings
-card asks for your own client ID, which is stored on that device.
+The app itself talks to no cloud vendor: sign-in, the vendor and the private folder belong to
+font.js and are shared by every app on this site, so one sign-in serves them all.
 
-`npm run check` fails the build if the scope ever widens, if a client secret or refresh token
-appears in the published file, or if a token is written to storage.
+Sync never overwrites newer data with an older copy. Every session, plan, favourite and setting is a
+record with its own last-changed time, and a deletion is kept as a record too, so a phone that was
+offline for a week merges in instead of wiping what the desktop did meanwhile
+(`appFont.cloud.syncDoc` reads and merges before it writes). An older whole-file backup
+(`insight-hunter-backup.json`) is folded in on the first sync and left in place.
+
+`npm run check` fails the build if the app code ever calls a cloud vendor itself, if sync stops going
+through `syncDoc`, if a client secret or refresh token appears in the published file, or if a token
+is written to storage.
 
 ## Develop & test
 
@@ -181,7 +185,7 @@ content-pack.js           empty placeholder; replace to load your own library
 src/shell.html            HTML + CSS shell
 src/app.js                app logic
 src/avatar.js             3D avatar: pose vocabulary + SVG projection renderer
-src/drive.js              Google Drive backup: OAuth + appDataFolder REST
+src/sync.js               cloud sync: records, tombstones and appFont.cloud.syncDoc
 src/render-helpers.js     badge and body-position rendering
 tools/                    build.mjs · make-icons.mjs · serve.mjs
 test/                     check.mjs (static) · app.spec.mjs · pwa.spec.mjs

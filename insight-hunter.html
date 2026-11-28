@@ -891,227 +891,215 @@ const AV = {
 };
 
 /* ==================================================================
-   GOOGLE DRIVE BACKUP — the same OAuth setup Tachyread uses:
-   Google Identity Services token client, the private appDataFolder
-   scope, one shared public client id gated to the authorized origin,
-   and a bring-your-own-client-id escape hatch for forks.
+   CLOUD SYNC — through font.js's shared cloud door, appFont.cloud (house standards 1 and 30).
 
-   Nothing in here runs, and Google's script is never fetched, until
-   you connect. The access token lives in memory only — never in
-   localStorage, never in an export.
+   The app talks to no vendor itself. Everything that syncs is a record with an id and an
+   updatedAt; a deletion is a record too (a tombstone), so a stale phone can never bring a deleted
+   session back or overwrite a week of newer desktop practice. appFont.cloud.syncDoc reads the
+   cloud copy first whenever it changed, merges record by record, and writes only what differs.
+
+   Change tracking lives in one place: saveState() calls stampChanges(), which compares the state
+   with the last save and stamps whatever changed. No edit path in the app has to remember to.
    ================================================================== */
 
-const DRIVE_FILE_NAME = 'insight-hunter-backup.json';
-// Public OAuth client id, shared with the sibling apps — an identifier, not a secret. It only
-// works from the JavaScript origins registered with Google; the origin gate below ALSO refuses
-// it app-side anywhere else, so a fork deployed elsewhere must supply its own id.
-const BUILTIN_DRIVE_CLIENT_ID = '547617739897-br6dj2facmsc34qnkjb5u4dbfhju39pu.apps.googleusercontent.com';
-const OAUTH_ORIGINS = ['https://adervec.github.io'];
-// The private app-data folder for the backup, plus the standard identity scopes so the settings
-// card can show which account is signed in. drive.appdata sees only this app's own folder.
-const DRIVE_SCOPE = 'openid email profile https://www.googleapis.com/auth/drive.appdata';
+const SYNC_DOC = 'insight-hunter-sync.json';
+const LEGACY_BACKUP = 'insight-hunter-backup.json'; // the old whole-snapshot backup: read once and merged in, never written or deleted
+const SYNC_PREFS = ['sound', 'goal', 'reminder', 'avatar', 'hideCount', 'seededPlanIds']; // settings that follow the reader across devices
+const TOMB_DAYS = 90;
+const cloudReady = () => !!(window.appFont && appFont.cloud && appFont.cloud.syncDoc);
 
-function driveOriginAllowed() {
-  try {
-    const h = location.hostname;
-    if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]') return true; // local dev, any port
-    return OAUTH_ORIGINS.indexOf(location.origin) !== -1;
-  } catch (e) { return false; }
+/* ---------- change stamping ---------- */
+let _shadow = null; // what the last save looked like
+const idMap = (arr) => { const m = {}; (arr || []).forEach((r) => { if (r && r.id) m[r.id] = JSON.stringify(r); }); return m; };
+function syncShadow() {
+  return {
+    sessions: idMap(state.sessions), plans: idMap(state.plans), fav: { ...state.favorites },
+    prefs: Object.fromEntries(SYNC_PREFS.map((k) => [k, JSON.stringify(state[k])])),
+  };
 }
-// A user-supplied id (fork / self-host) wins; otherwise the built-in id on the authorized
-// origin. Empty means Drive backup simply isn't offered here.
-function driveClientId() {
-  const own = ((state.sync && state.sync.driveClientId) || '').trim();
-  return own || (driveOriginAllowed() ? BUILTIN_DRIVE_CLIENT_ID : '');
-}
-
-let _gis = null;
-function loadGis() {
-  if (_gis) return _gis;
-  _gis = new Promise((resolve, reject) => {
-    if (window.google && window.google.accounts && window.google.accounts.oauth2) { resolve(); return; }
-    const s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client';
-    s.async = true;
-    s.onload = () => resolve();
-    s.onerror = () => reject(driveFail(t('Could not load Google sign-in.')));
-    document.head.appendChild(s);
-  });
-  return _gis;
-}
-
-let _driveToken = null;   // { value, exp } — memory only, so a shared device keeps no grant
-let _driveProfile = null; // { name, email, picture } — cosmetic, for the settings card
-function driveTokenValid() { return !!_driveToken && _driveToken.exp > Date.now() + 60000; }
-function getDriveProfile() { return _driveProfile; }
-
-async function fetchDriveProfile(token) {
-  try {
-    const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + token } });
-    if (r.ok) {
-      const j = await r.json();
-      _driveProfile = { name: j.name || j.email || t('Google account'), picture: j.picture || '', email: j.email || '' }; window.appFont?.setAccount(_driveProfile);
-    }
-  } catch (e) { /* cosmetic only — never blocks a backup */ }
-  return _driveProfile;
-}
-
-function requestDriveToken(clientId, prompt) {
-  return new Promise((resolve, reject) => {
-    const client = window.google.accounts.oauth2.initTokenClient({
-      client_id: clientId,
-      scope: DRIVE_SCOPE,
-      callback: (resp) => {
-        if (resp && resp.access_token) {
-          _driveToken = { value: resp.access_token, exp: Date.now() + ((resp.expires_in || 3600) * 1000) };
-          resolve(resp.access_token);
-        } else reject(resp && resp.error ? new Error(resp.error) : driveFail(t('Sign-in failed.')));
-      },
-      // Fires when the flow cannot produce a response at all (popup closed or blocked, network) —
-      // without it the promise would hang forever on a dismissed popup.
-      error_callback: (err) => reject(err && (err.message || err.type) ? new Error(err.message || err.type) : driveFail(t('Sign-in was dismissed.'))),
+// -> true when something that syncs changed since the last save
+function stampChanges() {
+  state.tombs = state.tombs || []; state.prefsAt = state.prefsAt || {}; state.favAt = state.favAt || {};
+  if (!_shadow) { _shadow = syncShadow(); return false; }
+  const now = Date.now();
+  let changed = false;
+  for (const kind of ['sessions', 'plans']) {
+    const before = _shadow[kind], here = new Set();
+    state[kind].forEach((r) => {
+      if (!r || !r.id) return;
+      here.add(r.id);
+      if (!before[r.id]) { // new here, or brought back by an undo
+        const tomb = state.tombs.find((x) => x.id === r.id);
+        if (tomb) { state.tombs = state.tombs.filter((x) => x !== tomb); r.updatedAt = now; } // must beat its own tombstone
+        else r.updatedAt = r.updatedAt || now;
+        changed = true;
+      } else if (before[r.id] !== JSON.stringify(r)) { r.updatedAt = Math.max(now, r.updatedAt || 0); changed = true; }
     });
-    // prompt '' → silent when a prior grant and an active Google session exist (boot / auto-backup);
-    // 'consent' forces the account chooser and must come from a click.
-    client.requestAccessToken({ prompt: prompt });
+    Object.keys(before).forEach((id) => {
+      if (!here.has(id)) { state.tombs.push({ id: id, kind: kind, deleted: true, updatedAt: now }); changed = true; }
+    });
+  }
+  const favIds = new Set([...Object.keys(_shadow.fav), ...Object.keys(state.favorites)]);
+  favIds.forEach((id) => { if (!!_shadow.fav[id] !== !!state.favorites[id]) { state.favAt[id] = now; changed = true; } });
+  SYNC_PREFS.forEach((k) => { if (_shadow.prefs[k] !== JSON.stringify(state[k])) { state.prefsAt[k] = now; changed = true; } });
+  state.tombs = state.tombs.filter((x) => now - x.updatedAt < TOMB_DAYS * DAY_MS);
+  _shadow = syncShadow();
+  return changed;
+}
+// Local data was replaced wholesale (an overwrite import, Erase everything): forget what the cloud
+// was last seen as, so the next sync reads and merges it instead of pushing this copy over it.
+function forgetSyncBaseline() {
+  _shadow = null;
+  try { Object.keys(localStorage).filter((k) => k.startsWith('maker-sync:') && k.endsWith(':' + SYNC_DOC)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* private mode */ }
+}
+
+/* ---------- the synced document ---------- */
+function toDoc() {
+  const tombs = (kind) => (state.tombs || []).filter((x) => x.kind === kind).map((x) => ({ id: x.id, deleted: true, updatedAt: x.updatedAt }));
+  const favAt = state.favAt || {}, prefsAt = state.prefsAt || {};
+  return {
+    schema: 2, app: 'InsightHunter',
+    sessions: state.sessions.concat(tombs('sessions')),
+    plans: state.plans.concat(tombs('plans')),
+    favorites: [...new Set([...Object.keys(favAt), ...Object.keys(state.favorites)])].map((id) => ({ id: id, on: !!state.favorites[id], updatedAt: favAt[id] || 0 })),
+    prefs: SYNC_PREFS.map((k) => ({ id: k, value: state[k], updatedAt: prefsAt[k] || 0 })),
+  };
+}
+// Cloud data is outside data (house standard 22): keep only well-formed records and known settings.
+function cleanDoc(d) {
+  d = d && typeof d === 'object' ? d : {};
+  const str = (v, n) => typeof v === 'string' && v.length <= n;
+  const keep = (arr, ok) => (Array.isArray(arr) ? arr : []).filter((r) => r && typeof r === 'object' && str(r.id, 80) && (r.deleted === true || ok(r)));
+  const okSession = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s.date || '') && Array.isArray(s.entries)
+    && s.entries.every((e) => e && str(e.exId, 200) && Number.isFinite(e.min));
+  const okPlan = (p) => str(p.name, 200) && Array.isArray(p.steps) && p.steps.every((x) => x && str(x.exId, 200) && Number.isFinite(x.min));
+  return {
+    schema: 2, app: 'InsightHunter',
+    sessions: keep(d.sessions, okSession), plans: keep(d.plans, okPlan),
+    favorites: keep(d.favorites, (f) => typeof f.on === 'boolean'),
+    prefs: keep(d.prefs, (p) => SYNC_PREFS.includes(p.id)),
+  };
+}
+function mergeDocs(local, remote) {
+  const M = appFont.cloud.mergeRecords;
+  remote = cleanDoc(remote);
+  return { schema: 2, app: 'InsightHunter', sessions: M(local.sessions, remote.sessions), plans: M(local.plans, remote.plans),
+    favorites: M(local.favorites, remote.favorites), prefs: M(local.prefs, remote.prefs) };
+}
+function applyDoc(d) {
+  d = cleanDoc(d);
+  const live = (arr) => arr.filter((r) => !r.deleted);
+  const dead = (arr, kind) => arr.filter((r) => r.deleted).map((r) => ({ id: r.id, kind: kind, deleted: true, updatedAt: r.updatedAt }));
+  state.sessions = live(d.sessions); sortSessions();
+  state.plans = live(d.plans);
+  state.tombs = dead(d.sessions, 'sessions').concat(dead(d.plans, 'plans'));
+  state.favorites = {}; state.favAt = {};
+  d.favorites.forEach((f) => { state.favAt[f.id] = f.updatedAt; if (f.on) state.favorites[f.id] = true; });
+  state.prefsAt = state.prefsAt || {};
+  const defs = defaultState();
+  d.prefs.forEach((p) => {
+    const def = defs[p.id];
+    state[p.id] = def && typeof def === 'object' && !Array.isArray(def) ? { ...def, ...(p.value || {}) } : p.value;
+    state.prefsAt[p.id] = p.updatedAt;
   });
 }
 
-/* silent: only reuse an existing grant — never open a sign-in popup */
-async function driveConnect(opts) {
+/* ---------- syncing ---------- */
+let _syncing = null, _syncT = 0;
+// The first sync on a device also folds in the old whole-snapshot backup, if there is one, so the
+// move to record sync loses nothing. Its records count as old (no updatedAt wins over them).
+async function mergeLegacyBackup() {
+  if (state.sync.legacyDone) return;
+  const text = await appFont.cloud.read(LEGACY_BACKUP);
+  const obj = text ? appFont.parseJSON(text, 20e6) : null;
+  const old = obj && obj.state;
+  if (old && Array.isArray(old.sessions)) {
+    const legacy = {
+      sessions: old.sessions, plans: old.plans || [],
+      favorites: Object.keys(old.favorites || {}).map((id) => ({ id: id, on: true, updatedAt: 0 })),
+      prefs: SYNC_PREFS.filter((k) => old[k] !== undefined).map((k) => ({ id: k, value: old[k], updatedAt: 0 })),
+    };
+    applyDoc(mergeDocs(toDoc(), legacy));
+    _shadow = null;
+  }
+  state.sync.legacyDone = true;
+  saveState();
+}
+function syncNow(opts) {
   const silent = !!(opts && opts.silent);
-  const clientId = driveClientId();
-  if (!clientId) throw driveFail(t('Drive backup isn’t enabled here.'));
-  if (driveTokenValid()) {
-    if (!_driveProfile) await fetchDriveProfile(_driveToken.value);
-    return _driveToken.value;
-  }
-  await loadGis();
-  let token;
-  try {
-    token = await requestDriveToken(clientId, '');          // existing grant, no popup
-  } catch (e) {
-    if (silent) throw e;                                    // auto/boot: stay quiet
-    token = await requestDriveToken(clientId, 'consent');   // user asked for it: ask once
-  }
-  await fetchDriveProfile(token);
-  return token;
+  if (!cloudReady() || !state.sync.on) return Promise.resolve(false);
+  if (_syncing) return _syncing;
+  _syncing = (async () => {
+    try {
+      if (!appFont.cloud.signedIn()) await appFont.cloud.signIn({ silent: silent });
+      await mergeLegacyBackup();
+      const r = await appFont.cloud.syncDoc(SYNC_DOC, {
+        load: () => toDoc(),
+        save: (doc) => { applyDoc(doc); _shadow = null; saveState(); renderAll(); renderLibrary(); },
+        merge: mergeDocs,
+      });
+      state.sync.lastSync = Date.now();
+      state.lastExportAt = Date.now(); // a cloud copy counts as a backup for the nudge
+      state.backupNudgedAt = 0;
+      saveState();
+      if (!silent) { toast(r.pulled ? t('Synced. Changes from your other devices are in.') : t('Synced')); renderSettings(); }
+      return true;
+    } catch (e) {
+      if (!silent) toast(t('Sync failed: {why}', { why: String((e && e.message) || e).slice(0, 120) }));
+      return false;
+    } finally { _syncing = null; }
+  })();
+  return _syncing;
 }
-function driveDisconnect() { _driveToken = null; _driveProfile = null; window.appFont?.setAccount(null); }
+// shortly after a change, so a burst of edits goes up as one write
+function scheduleSync() {
+  if (!state.sync.on || !cloudReady()) return;
+  clearTimeout(_syncT);
+  _syncT = setTimeout(() => syncNow({ silent: true }), 4000);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow({ silent: true }); });
+window.addEventListener('online', () => syncNow({ silent: true }));
 
-async function driveFind(token) {
-  const q = encodeURIComponent("name='" + DRIVE_FILE_NAME + "' and trashed=false");
-  const r = await fetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=' + q + '&fields=files(id,name,modifiedTime)',
-    { headers: { Authorization: 'Bearer ' + token } });
-  if (!r.ok) throw driveFail(t('Drive list failed ({status}).', { status: r.status }));
-  const j = await r.json();
-  return (j.files && j.files[0]) || null;
-}
-// ponytail: one multipart request. A practice log is tens of KB, so Drive's 5 MB multipart cap
-// never bites — add the resumable protocol only if a backup ever approaches it.
-async function driveUpload(token, text) {
-  const existing = await driveFind(token);
-  const meta = existing ? {} : { name: DRIVE_FILE_NAME, parents: ['appDataFolder'] };
-  const form = new FormData();
-  form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
-  form.append('file', new Blob([text], { type: 'application/json' }));
-  const url = existing
-    ? 'https://www.googleapis.com/upload/drive/v3/files/' + existing.id + '?uploadType=multipart'
-    : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
-  const r = await fetch(url, { method: existing ? 'PATCH' : 'POST', headers: { Authorization: 'Bearer ' + token }, body: form });
-  if (!r.ok) throw driveFail(t('Drive upload failed ({status}).', { status: r.status }));
-}
-async function driveDownload(token) {
-  const f = await driveFind(token);
-  if (!f) return null;
-  const r = await fetch('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media', { headers: { Authorization: 'Bearer ' + token } });
-  if (!r.ok) throw driveFail(t('Drive download failed ({status}).', { status: r.status }));
-  return await r.text();
-}
-
-// Our own messages are already translated when thrown; anything else (a raw Google error) is shown
-// only if it is short plain text, so a strange payload can never reach the page.
-function driveFail(msg) { const e = new Error(msg); e.ihOwn = true; return e; }
-function driveErr(e) {
-  const m = (e && e.message) || '';
-  return e && e.message && (e.ihOwn || /^[\x20-\x7e’]{1,90}$/.test(m)) ? m : t('Drive request failed.');
-}
-
-/* ---------- the two things the app actually does with Drive ---------- */
-async function driveBackupNow(opts) {
-  const silent = !!(opts && opts.silent);
-  try {
-    const token = await driveConnect({ silent: silent });
-    await driveUpload(token, backupPayload());
-    state.sync.lastSync = Date.now();
-    state.lastExportAt = Date.now(); // a Drive copy counts as a backup for the nudge
-    state.backupNudgedAt = 0;
-    saveState();
-    if (!silent) { toast(t('Backed up to Drive')); renderSettings(); }
-    return true;
-  } catch (e) {
-    if (!silent) { toast(driveErr(e)); renderSettings(); } // driveErr: already in the reader's language
-    return false;
-  }
-}
 /* ---------- settings card ---------- */
-function driveSettingsHtml() {
-  const cid = driveClientId();
-  const prof = getDriveProfile();
-  const last = state.sync.lastSync;
+function syncSettingsHtml() {
+  if (!cloudReady()) {
+    return `<div class="card"><h2>☁️ ${t('Cloud sync')}</h2><div class="muted">${t('Cloud sync is available on the hosted copy, when online.')}</div></div>`;
+  }
+  const label = appFont.cloud.label(), signed = appFont.cloud.signedIn(), last = state.sync.lastSync;
   return `
     <div class="card">
-      <h2>☁️ ${t('Cloud backup')} <span class="muted">${t('private Google Drive app folder')}</span></h2>
-      ${cid ? `
-        <div class="set-row">
-          ${prof && prof.picture ? `<img class="drive-pic" src="${esc(prof.picture)}" alt="" referrerpolicy="no-referrer">` : ''}
-          <div class="sl">${prof ? t('Signed in as {name}', { name: '<strong>' + esc(prof.name) + '</strong>' }) : t('Not connected')}
-            <br><span class="d">${last ? t('Last Drive backup {day}, {time}', { day: dateLabel(todayStr(new Date(last))), time: fmtTime(new Date(last)) }) : t('No Drive backup yet.')}</span></div>
-        </div>
-        <div class="set-row">
-          <div class="sl">${t('Back up when a session ends')}<br><span class="d">${t('Silent: it never opens a sign-in popup by itself')}</span></div>
-          <label class="switch"><input type="checkbox" id="set-drive-auto" ${state.sync.auto ? 'checked' : ''}><span class="sl-track"></span></label>
-        </div>
-        <div class="btn-row">
-          <button class="btn accent" id="drive-backup">⬆ ${t('Back up now')}</button>
-          <button class="btn" id="drive-restore">⬇ ${t('Restore from Drive')}</button>
-          ${prof ? `<button class="btn" id="drive-signout">${t('Sign out')}</button>` : ''}
-        </div>
-      ` : `
-        <div class="muted">${t('Drive backup isn’t enabled on this deployment. In the Google Cloud console create an {kind}, add this page’s origin ({origin}) to its authorized JavaScript origins, enable the Drive API, then paste the client ID here. It stays on this device.', { kind: '<strong>OAuth client ID → Web application</strong>', origin: '<code>' + esc(location.origin) + '</code>' })}</div>
-        <div class="field-label">${t('Google OAuth client ID')}</div>
-        <input class="text-input" id="drive-cid" placeholder="xxxxx.apps.googleusercontent.com" value="${esc(state.sync.driveClientId || '')}">
-      `}
-      <div class="muted" style="margin-top:8px">${t('Only this app can see the folder it writes to, and your browser talks to Drive directly. Nothing passes through any server of this app. Google’s sign-in script loads only when you connect, and the access token is kept in memory, never saved.')}</div>
+      <h2>☁️ ${t('Cloud sync')} <span class="muted">${esc(label)}</span></h2>
+      <div class="set-row">
+        <div class="sl">${signed ? esc(t('Signed in to {cloud}', { cloud: label })) : t('Not connected')}
+          <br><span class="d">${last ? esc(t('Last synced {day}, {time}', { day: dateLabel(todayStr(new Date(last))), time: fmtTime(new Date(last)) })) : t('Not synced yet.')}</span></div>
+      </div>
+      <div class="set-row">
+        <div class="sl">${t('Keep this device in sync')}<br><span class="d">${t('Your practice log, plans, favourites and settings, merged with your other devices. Nothing is ever overwritten by an older copy.')}</span></div>
+        <label class="switch"><input type="checkbox" id="set-sync-on" aria-label="${t('Keep this device in sync')}" ${state.sync.on ? 'checked' : ''}><span class="sl-track"></span></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn accent" id="sync-now">⇅ ${t('Sync now')}</button>
+        ${signed ? `<button class="btn" id="sync-signout">${t('Sign out')}</button>` : ''}
+      </div>
+      <div class="muted" style="margin-top:8px">${esc(t('Your data goes to a private app folder in your own {cloud}, which only these apps can see. Your browser talks to it directly; nothing passes through any server of this app. The sign-in pass stays in memory and is never saved.', { cloud: label }))}</div>
     </div>`;
 }
-function bindDriveSettings() {
-  const cidInput = $('drive-cid');
-  if (cidInput) {
-    cidInput.addEventListener('change', () => {
-      state.sync.driveClientId = cidInput.value.trim().slice(0, 200);
-      saveState();
-      renderSettings();
-    });
-    return;
-  }
-  $('drive-backup').addEventListener('click', () => driveBackupNow({}));
-  $('drive-restore').addEventListener('click', driveRestore);
-  $('set-drive-auto').addEventListener('change', (e) => { state.sync.auto = e.target.checked; saveState(); });
-  const out = $('drive-signout');
-  if (out) out.addEventListener('click', () => { driveDisconnect(); toast('Signed out of Drive'); renderSettings(); });
-}
-
-async function driveRestore() {
-  try {
-    const token = await driveConnect({});
-    const text = await driveDownload(token);
-    if (text === null) { toast('No backup in Drive yet'); return; }
-    let obj = null;
-    try { obj = JSON.parse(text); } catch (e) { toast('The Drive backup could not be read'); return; }
-    await applyBackup(obj, 'Restore from Drive');
+function bindSyncSettings() {
+  const on = $('set-sync-on');
+  if (!on) return;
+  on.addEventListener('change', async (e) => {
+    state.sync.on = e.target.checked;
+    saveState();
+    if (state.sync.on) await syncNow({});
     renderSettings();
-  } catch (e) { toast(driveErr(e)); }
+  });
+  $('sync-now').addEventListener('click', async () => {
+    if (!state.sync.on) { state.sync.on = true; saveState(); }
+    await syncNow({});
+    renderSettings();
+  });
+  const out = $('sync-signout');
+  if (out) out.addEventListener('click', () => { appFont.cloud.signOut(); toast(t('Signed out')); renderSettings(); });
 }
 
 'use strict';
@@ -1119,7 +1107,7 @@ async function driveRestore() {
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 6 · 2026-11-13';
+const APP_BUILD = 'build 7 · 2026-11-28';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -1145,20 +1133,25 @@ const fmtClock = (sec) => {
 /* Dates, times and numbers follow the reader's shared regional settings (font.js appFont.fmt):
    language, first day of the week and clock. The plain fallbacks only run in a copy that can't
    reach font.js. */
-function fmtDate(d, opts) { return window.appFont ? appFont.fmt.custom(d, opts) : d.toLocaleDateString(undefined, opts); }
-function fmtTime(d) { return window.appFont ? appFont.fmt.time(d) : d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+// names only (a month, a weekday): whole dates go through fmtDay / fmtTime below
+function fmtDate(d, opts) { return window.appFont ? appFont.fmt.custom(d, opts) : d.toLocaleDateString(undefined, opts); } // iso-ok: month or weekday names only, offline fallback
+// a whole date or time the reader sees: ISO by default (Sat 2026-11-21, 14:05), or the reader's regional style
+function fmtDay(d) { return window.appFont ? appFont.fmt.date(d, 'full') : todayStr(d); }
+function fmtTime(d) { return window.appFont ? appFont.fmt.time(d) : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+// a moment for a file or an export: ISO 8601 with the local offset
+function fmtIso(d) { return window.appFont ? appFont.fmt.iso(d) : d.toISOString(); }
 function fmtNum(n, max, min) { return window.appFont ? appFont.fmt.number(n, { max: max == null ? 1 : max, min: min || 0 }) : n.toLocaleString(undefined, { maximumFractionDigits: max == null ? 1 : max, minimumFractionDigits: min || 0 }); }
 function firstDay() { return window.appFont ? appFont.weekStart() : 1; } // 0 = Sunday … 6 = Saturday
 function weekdayNames(width) { // seven names, starting on the shared first day of the week
   if (window.appFont) return appFont.fmt.weekdays(width);
-  const f = new Intl.DateTimeFormat(undefined, { weekday: width || 'short' });
+  const f = new Intl.DateTimeFormat(undefined, { weekday: width || 'short' }); // iso-ok: weekday names only, offline fallback
   return Array.from({ length: 7 }, (_, i) => f.format(new Date(2026, 0, 4 + ((1 + i) % 7))));
 }
 function dateLabel(ds) {
   if (ds === todayStr()) return t('Today');
   const y = new Date(); y.setDate(y.getDate() - 1);
   if (ds === todayStr(y)) return t('Yesterday');
-  return fmtDate(new Date(ds + 'T12:00:00'), { weekday: 'short', month: 'short', day: 'numeric' });
+  return fmtDay(new Date(ds + 'T00:00:00'));
 }
 
 /* ---------- content index ---------- */
@@ -1228,9 +1221,11 @@ function defaultState() {
     hideCount: false,   // tap the timer ring to sit without watching the clock
     lastExportAt: 0,    // localStorage is the only copy until you export one
     backupNudgedAt: 0,
-    // Google Drive backup. driveClientId is a fork's own OAuth client id (kept on this device);
-    // no token is ever stored here — see src/drive.js.
-    sync: { driveClientId: '', lastSync: 0, auto: false },
+    // Cloud sync through font.js (src/sync.js): device settings only, never a token.
+    sync: { on: false, lastSync: 0, legacyDone: false },
+    tombs: [],          // deleted sessions and plans, kept 90 days so a stale device can't revive them
+    prefsAt: {},        // when each synced setting last changed
+    favAt: {},          // when each favourite was last toggled
 
     savedAt: 0,
   };
@@ -1244,15 +1239,21 @@ function loadState() {
     s.sound = { ...defaultState().sound, ...(s.sound || {}) };
     s.goal = { ...defaultState().goal, ...(s.goal || {}) };
     s.reminder = { ...defaultState().reminder, ...(s.reminder || {}) };
-    s.sync = { ...defaultState().sync, ...(s.sync || {}) };
+    const oldSync = s.sync || {};
+    s.sync = { ...defaultState().sync, ...oldSync };
+    if (oldSync.auto && oldSync.on === undefined) s.sync.on = true; // "back up when a session ends" becomes "keep in sync"
+    delete s.sync.auto; delete s.sync.driveClientId; // the cloud door owns sign-in now
+    if (!Array.isArray(s.tombs)) s.tombs = [];
     if (!Array.isArray(s.sessions)) s.sessions = [];
     if (!Array.isArray(s.plans)) s.plans = [];
     return s;
   } catch (e) { return defaultState(); }
 }
 function saveState() {
+  const changed = stampChanges(); // src/sync.js: stamp what changed, tombstone what was deleted
   state.savedAt = Date.now();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (changed) scheduleSync();
 }
 let active = null; // in-progress session
 try { active = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { active = null; }
@@ -1802,7 +1803,7 @@ async function endSession() {
   saveState();
   renderAll();
   bell(2);
-  if (state.sync.auto) driveBackupNow({ silent: true }); // never blocks the summary
+
   const s = streaks();
   let msg = t.n('Streak: {n} day.', 'Streak: {n} days.', s.current);
   if (last) {
@@ -1875,7 +1876,7 @@ function backupNudgeHtml() {
       ${t('It lives in this browser only. Clearing site data would erase it.')}</div>
     <div class="btn-row">
       <button class="btn accent" id="nudge-export">⬇ ${t('Export now')}</button>
-      ${driveClientId() ? `<button class="btn" id="nudge-drive">☁️ ${t('To Drive')}</button>` : ''}
+      ${cloudReady() ? `<button class="btn" id="nudge-drive">☁️ ${t('Sync to the cloud')}</button>` : ''}
       <button class="btn" id="nudge-later">${t('Later')}</button>
     </div>
   </div>`;
@@ -1885,7 +1886,7 @@ function bindBackupNudge() {
   if (!ex) return;
   ex.addEventListener('click', () => { exportJson(); renderPractice(); });
   const dr = $('nudge-drive');
-  if (dr) dr.addEventListener('click', async () => { if (await driveBackupNow({})) renderPractice(); });
+  if (dr) dr.addEventListener('click', async () => { state.sync.on = true; saveState(); if (await syncNow({})) renderPractice(); });
   $('nudge-later').addEventListener('click', () => { state.backupNudgedAt = Date.now(); saveState(); renderPractice(); });
 }
 function renderPractice() {
@@ -2951,7 +2952,7 @@ function renderSettings() {
       <input type="file" id="set-import-file" accept=".json,application/json" style="display:none">
       <div class="muted" style="margin-top:8px">${t('Everything lives in this browser’s storage. Export regularly: the JSON file is your backup.')}</div>
     </div>
-    ${driveSettingsHtml()}
+    ${syncSettingsHtml()}
     <div class="card">
       <h2>🤝 ${t('Practice coach')}</h2>
       <div class="muted">${t('Share your own log with an AI agent through a folder on this device, and read its note here. Nothing leaves the device unless you sync that folder yourself. Replies wait for your review by default.')}</div>
@@ -2996,7 +2997,7 @@ function renderSettings() {
   $('set-export').addEventListener('click', exportJson);
   $('set-import').addEventListener('click', () => $('set-import-file').click());
   $('set-import-file').addEventListener('change', importJson);
-  bindDriveSettings();
+  bindSyncSettings();
   mountCoach($('coach-slot'));
   $('set-copy').addEventListener('click', copySummary);
   $('set-reseed').addEventListener('click', () => { state.seededPlanIds = []; state.plans = state.plans.filter((pl) => !pl.seeded); seedPlans(); toast(t('Seed plans restored')); });
@@ -3018,7 +3019,7 @@ function csvText() {
   const rows = [['date', 'session_start', 'practice', 'variation', 'minutes', 'feel', 'plan', 'notes']];
   allSessions().slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).forEach((s) => s.entries.forEach((e) => {
     const ex = exFor(e.exId), v = getVar(e.exId, e.varId);
-    rows.push([s.date, s.startedAt ? new Date(s.startedAt).toISOString() : '', ex ? ex.title : e.exId, v ? v.title : '', e.min, s.feel || '', s.planName || '', s.notes || '']);
+    rows.push([s.date, s.startedAt ? fmtIso(new Date(s.startedAt)) : '', ex ? ex.title : e.exId, v ? v.title : '', e.min, s.feel || '', s.planName || '', s.notes || '']);
   }));
   return rows.map((r) => r.map(q).join(',')).join('\r\n');
 }
@@ -3066,11 +3067,11 @@ async function applyBackup(obj, title) {
   });
   if (!mode) return false;
   if (mode === 'overwrite') {
-    // the OAuth client id is device config, not user data — never lose it to a restore
-    const keepCid = (state.sync && state.sync.driveClientId) || '';
+    // sync settings belong to this device, not to the backup
+    const keepSync = state.sync;
     state = { ...defaultState(), ...imp };
-    state.sync = { ...defaultState().sync, ...(imp.sync || {}) };
-    if (!state.sync.driveClientId) state.sync.driveClientId = keepCid;
+    state.sync = keepSync;
+    forgetSyncBaseline(); // the next sync merges the cloud into this copy instead of overwriting it
   } else {
     const byId = (arr) => { const m = {}; (arr || []).forEach((x) => { m[x.id] = x; }); return m; };
     const mergeArr = (cur, inc) => {
@@ -3130,6 +3131,7 @@ async function clearAll() {
   appKeys().forEach((k) => localStorage.removeItem(k));
   T = null;
   state = defaultState();
+  forgetSyncBaseline(); // sync is off now; switching it back on re-reads the cloud instead of emptying it
   active = null;
   seedPlans();
   renderAll();
@@ -3353,7 +3355,7 @@ function boot() {
   renderStreakChip();
   resumeTimer(); // offer to pick up a timer the browser interrupted
   // reuse an existing Drive grant so auto-backup can fire; never pops a sign-in
-  if (state.sync.auto && driveClientId()) driveConnect({ silent: true }).catch(() => {});
+  if (state.sync.on) syncNow({ silent: true }); // never opens a sign-in window by itself
 
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* ask the browser not to evict years of history */ }
   if (location.protocol.startsWith('http') && 'serviceWorker' in navigator) {

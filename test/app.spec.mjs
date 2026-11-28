@@ -337,44 +337,85 @@ test('plan steps reorder both ways', async ({ page }) => {
   expect(await names()).toEqual([first, second]);
 });
 
-test('Drive backup: nothing reaches Google until you connect', async ({ page }) => {
+test('cloud sync: nothing reaches Google until you turn it on, and it is off by default', async ({ page }) => {
   const googleHits = [];
   page.on('request', (r) => { if (/google|gstatic/.test(new URL(r.url()).hostname || '')) googleHits.push(r.url()); });
   for (const tab of ['practice', 'library', 'plans', 'history', 'stats', 'settings']) {
     await page.click(`.tab[data-tab="${tab}"]`);
   }
-  await expect(page.locator('.card', { hasText: 'Cloud backup' })).toBeVisible();
+  await expect(page.locator('.card', { hasText: 'Cloud sync' })).toBeVisible();
+  await expect(page.locator('#set-sync-on')).not.toBeChecked();
   expect(googleHits, 'the app contacted Google before opting in').toEqual([]);
-  expect(await page.locator('script[src*="accounts.google.com"]').count()).toBe(0);
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('insight_hunter_v1') || '{}').sync || {});
+  expect(JSON.stringify(stored)).not.toMatch(/token/i);
 });
 
-test('Drive backup is gated to the authorized origin, with a client-ID escape hatch', async ({ page }) => {
-  // file:// is not an authorized origin, so the built-in client id must be refused here
-  await page.click('.tab[data-tab="settings"]');
-  const card = page.locator('.card', { hasText: 'Cloud backup' });
-  await expect(card).toContainText('isn’t enabled on this deployment');
-  await expect(page.locator('#drive-backup')).toHaveCount(0);
+/* A pretend cloud shared by several browser contexts ("devices"): the real appFont.cloud.syncDoc
+   runs, only the vendor calls underneath it (stat / read / write) are swapped for this object. */
+async function device(browser, cloud) {
+  const ctx = await browser.newContext();
+  const p = await ctx.newPage();
+  p.on('pageerror', (err) => { throw new Error('page error: ' + err.message); });
+  await p.exposeFunction('__cloudOp', (op, name, text) => {
+    if (op === 'stat') return cloud[name] ? { version: cloud[name].v, modified: '', size: cloud[name].t.length } : null;
+    if (op === 'read') return cloud[name] ? cloud[name].t : null;
+    cloud[name] = { t: text, v: (cloud[name] ? cloud[name].v : 0) + 1 };
+    return true;
+  });
+  await p.goto(APP);
+  await p.evaluate(() => {
+    const c = appFont.cloud;
+    c.signedIn = () => true; c.signIn = async () => {};
+    c.stat = (n) => window.__cloudOp('stat', n); c.read = (n) => window.__cloudOp('read', n); c.write = (n, t) => window.__cloudOp('write', n, t);
+  });
+  return p;
+}
+const sit = (p, day, min) => p.evaluate(([d, m]) => logOn('sitting-meditation', null, m, d), [day, min]);
+const sync = (p) => p.evaluate(async () => { state.sync.on = true; saveState(); return syncNow({ silent: true }); });
+const days = (p) => p.evaluate(() => state.sessions.map((s) => s.date).sort());
 
-  await page.fill('#drive-cid', 'my-own-id.apps.googleusercontent.com');
-  await page.locator('#drive-cid').blur();
-  await expect(page.locator('#drive-backup')).toBeVisible();     // a fork's own id enables it
-  await expect(page.locator('#drive-restore')).toBeVisible();
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('insight_hunter_v1')).sync);
-  expect(stored.driveClientId).toBe('my-own-id.apps.googleusercontent.com');
-  expect(stored.auto).toBe(false);                                // opt-in, off by default
-  expect(JSON.stringify(stored)).not.toContain('token');
+test('cloud sync: two devices merge record by record, and a deletion stays deleted', async ({ browser }) => {
+  const cloud = {};
+  const A = await device(browser, cloud), B = await device(browser, cloud);
+  await sit(A, '2026-01-01', 10);
+  expect(await sync(A)).toBe(true);
+  expect(await sync(B)).toBe(true);
+  expect(await days(B)).toEqual(['2026-01-01']);
+
+  // A adds a sit, deletes the first one, and changes the goal
+  await sit(A, '2026-01-02', 12);
+  await A.evaluate(() => { delSession(state.sessions.find((s) => s.date === '2026-01-01').id); state.goal.weeklyMin = 150; saveState(); });
+  expect(await sync(A)).toBe(true);
+
+  // B has not seen any of that: it adds its own sit and changes the volume, then syncs
+  await sit(B, '2026-01-03', 15);
+  await B.evaluate(() => { state.sound.volume = 0.8; saveState(); });
+  expect(await sync(B)).toBe(true);
+  expect(await days(B)).toEqual(['2026-01-02', '2026-01-03']); // both new sits survive; the deleted one stays gone
+  expect(await sync(A)).toBe(true);
+  expect(await days(A)).toEqual(['2026-01-02', '2026-01-03']);
+  for (const p of [A, B]) expect(await p.evaluate(() => [state.goal.weeklyMin, state.sound.volume])).toEqual([150, 0.8]);
 });
 
-test('a restore never wipes the deployment’s own OAuth client ID', async ({ page }) => {
-  await page.click('.tab[data-tab="settings"]');
-  await page.fill('#drive-cid', 'fork-id.apps.googleusercontent.com');
-  await page.locator('#drive-cid').blur();
-  // a backup made before the id was set, applied through the real Overwrite path
-  const done = page.evaluate(() => applyBackup({ app: 'InsightHunter', version: 1, state: { sessions: [], plans: [] } }, 'Restore from Drive'));
-  await page.click('#dlg-ov .btn.danger'); // Overwrite
-  expect(await done).toBe(true);
-  const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('insight_hunter_v1')).sync.driveClientId);
-  expect(kept).toBe('fork-id.apps.googleusercontent.com');
+test('cloud sync: erasing one device never empties the cloud, and the old backup file is folded in once', async ({ browser }) => {
+  const legacy = { app: 'InsightHunter', version: 1, state: { sessions: [{ id: 'old1', date: '2025-12-24', entries: [{ id: 'e1', exId: 'sitting-meditation', varId: null, min: 20 }] }], plans: [] } };
+  const cloud = { 'insight-hunter-backup.json': { t: JSON.stringify(legacy), v: 1 } };
+  const A = await device(browser, cloud);
+  await sit(A, '2026-02-01', 10);
+  expect(await sync(A)).toBe(true);
+  expect(await days(A)).toEqual(['2025-12-24', '2026-02-01']); // the old snapshot backup merged in
+  expect(cloud['insight-hunter-backup.json'].v).toBe(1);        // and left untouched
+
+  // Erase everything on this device (the real dialog path), then turn sync back on
+  await A.click('.tab[data-tab="settings"]');
+  await A.click('#set-clear');
+  await A.click('#dlg-ov .btn.danger');
+  await A.click('#dlg-ov .btn.danger');
+  expect(await days(A)).toEqual([]);
+  expect(await sync(A)).toBe(true);
+  expect(await days(A)).toEqual(['2025-12-24', '2026-02-01']); // pulled back down, not pushed up empty
+  const doc = JSON.parse(cloud['insight-hunter-sync.json'].t);
+  expect(doc.sessions.filter((s) => !s.deleted).length).toBe(2);
 });
 
 test('avatar is off by default, and animates the practice when enabled', async ({ page }) => {

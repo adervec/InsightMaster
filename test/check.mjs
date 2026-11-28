@@ -144,25 +144,17 @@ if (badPose.length) fail(`avatar clips use poses the app does not define: ${badP
 else ok(`avatar clips use only the ${appPoses.size} poses the app defines`);
 
 /* ---------------------------------------------------------------
-   4. Google Drive OAuth stays narrow
+   4. The cloud goes only through font.js (appFont.cloud), safely
    --------------------------------------------------------------- */
-const OAUTH_MUST_HAVE = [
-  '547617739897-br6dj2facmsc34qnkjb5u4dbfhju39pu.apps.googleusercontent.com', // public id, not a secret
-  "OAUTH_ORIGINS = ['https://adervec.github.io']",                            // origin gate
-  'https://www.googleapis.com/auth/drive.appdata',                            // private app folder only
-  'https://accounts.google.com/gsi/client',                                   // GIS, loaded on demand
-];
-const missingOauth = OAUTH_MUST_HAVE.filter((s) => !html.includes(s));
-if (missingOauth.length) fail(`Drive OAuth setup is incomplete: ${missingOauth.join(' | ')}`);
-else ok('Drive OAuth setup present (public client id, origin gate, appdata scope)');
-
-for (const scope of ['auth/drive.file', 'auth/drive.readonly', "auth/drive'", 'auth/drive "']) {
-  if (html.includes(scope)) fail(`Drive scope is wider than appdata: ${scope}`);
+const appCode = scripts[2] || '';
+for (const vendor of ['googleapis.com', 'accounts.google.com', 'apps.googleusercontent.com', 'dropboxapi', 'graph.microsoft']) {
+  if (appCode.includes(vendor)) fail(`the app talks to a cloud vendor itself (${vendor}); use appFont.cloud`);
 }
+if (!appCode.includes('appFont.cloud.syncDoc(')) fail('cloud sync must go through appFont.cloud.syncDoc (house standard 30)');
 for (const secret of ['client_secret', 'GOCSPX-', 'refresh_token']) {
   if (html.includes(secret)) fail(`OAuth secret material in the published app: ${secret}`);
 }
-ok('Drive scope is app-data only, and no OAuth secret ships');
+ok('cloud sync goes only through appFont.cloud.syncDoc; no vendor calls, no secrets');
 
 if (/setItem\([^)]*[Tt]oken/.test(html)) fail('an OAuth token is being persisted to storage');
 else ok('OAuth access token is never persisted');

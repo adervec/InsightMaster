@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "localStorage": [
     "insight_hunter_v1",
     "insight_hunter_pending_v1",
@@ -7,6 +7,7 @@
   ],
   "indexedDB": [],
   "drive": [
+    "insight-hunter-sync.json",
     "insight-hunter-backup.json"
   ],
   "caches": [],

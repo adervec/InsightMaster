@@ -70,7 +70,7 @@ for (const plan of starter.seedPlans) {
 
 /* ---------- assemble ---------- */
 const shell = read('src', 'shell.html');
-const app = ['avatar.js', 'drive.js', 'app.js'].map((f) => read('src', f)).join('\n');
+const app = ['avatar.js', 'sync.js', 'app.js'].map((f) => read('src', f)).join('\n');
 const content = `<script>window.IH_CONTENT = ${JSON.stringify(starter)};</script>
 <script src="content-pack.js" onerror="window.IH_PACK_MISSING=1"></script>`;
 

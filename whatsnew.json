@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-11-28",
+  "version": "Build 7",
+  "items": [
+   "Cloud backup is now cloud sync. Turn it on in Settings and your practice log, plans, favourites and settings stay in step across your phone and your computer.",
+   "Sync merges item by item, so an older device can never overwrite newer practice, and something you delete stays deleted.",
+   "Your earlier cloud backup is folded in the first time you sync, and left in place.",
+   "Signing in once covers every app on this site.",
+   "Full dates now read year first, like Sat 2026-11-28. Prefer your region's style? Choose it once in Settings."
+  ]
+ },
+ {
   "date": "2026-11-13",
   "version": "Build 6",
   "items": [
