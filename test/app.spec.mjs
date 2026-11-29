@@ -891,3 +891,13 @@ test('a practice that names a movement shows the shared gold figure, switches fi
   await card.locator('.exercise-header').click();
   await expect(fig.locator('svg')).toHaveCount(0);
 });
+
+test('a seat sheet shows the shared figure sitting in that seat', async ({ page }) => {
+  await page.route('**/GymTracker315/figure.js', (r) => r.fulfill({ contentType: 'text/javascript',
+    body: 'window.figure={motions:["seat"],mount(el,o){el.innerHTML="<svg data-m=\\""+o.motion+"-"+Object.keys(o.opts).join("")+"\\"></svg>";return{destroy(){el.innerHTML=""}}}}' }));
+  await page.reload();
+  await page.click('.tab[data-tab="library"]');
+  await page.click('#lib-mode [data-m="seats"]');
+  await page.click('.seat-card[onclick*="\'full-lotus\'"]');
+  await expect(page.locator('#seat-ov .ex-figure svg')).toHaveAttribute('data-m', 'seat-lotus');
+});

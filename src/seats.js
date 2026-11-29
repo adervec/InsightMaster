@@ -53,6 +53,7 @@ function openSeat(id) {
       <div class="sheet">
         <div class="sheet-head"><div class="t">${esc(s.title)}</div><button class="btn small" id="seat-close" aria-label="${esc(t('Close'))}">✕</button></div>
         <div class="sheet-body">
+          ${figureHtml(s.motion)}
           <div class="quick-cue" style="margin-top:0">${esc(s.suits || '')}</div>
           ${seatStatusText(s) ? `<div class="seat-status">${esc(seatStatusText(s))}</div>` : ''}
           ${used ? `<div class="muted">${esc(t.n('You have sat here {n} time', 'You have sat here {n} times', used))}</div>` : ''}
@@ -71,6 +72,7 @@ function openSeat(id) {
     </div>`);
   $('seat-close').addEventListener('click', closeOverlay);
   $('seat-ov').addEventListener('click', (e) => { if (e.target.id === 'seat-ov') closeOverlay(); });
+  mountFigures($('seat-ov'));
   $('seat-use').addEventListener('click', () => { state.lastSeat = id; saveState(); closeOverlay(); toast(t('{seat} is your seat for the next sit', { seat: s.title })); });
 }
 

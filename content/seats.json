@@ -3,6 +3,7 @@
  "seats": [
   {
    "id": "chair",
+   "motion": "seat:chair",
    "title": "Chair",
    "rung": 0,
    "suits": "Everyone. The best first seat, and a complete practice for life. Ideal for stiff hips or knees, back trouble, pregnancy, older bodies, the office and travel.",
@@ -83,6 +84,7 @@
   },
   {
    "id": "kneeling-bench",
+   "motion": "seat:seiza",
    "title": "Kneeling Bench",
    "rung": 1,
    "suits": "Anyone who wants to sit low with an upright spine but whose hips do not like crossing. A gentle step down from the chair, and often easier on the back than cross-legged seats.",
@@ -168,6 +170,7 @@
   },
   {
    "id": "seiza",
+   "motion": "seat:seiza",
    "title": "Seiza (Kneeling on a Cushion)",
    "rung": 2,
    "suits": "Kneeling without a bench, sitting on a cushion between or across the heels. Good for those comfortable on the bench who want a lower, simpler setup.",
@@ -254,6 +257,7 @@
   },
   {
    "id": "burmese",
+   "motion": "seat",
    "title": "Burmese",
    "rung": 3,
    "suits": "The gentlest cross-legged floor seat: both shins rest on the floor, one in front of the other, with no foot on top of a leg. A complete practice for life.",
@@ -343,6 +347,7 @@
   },
   {
    "id": "cross-legged",
+   "motion": "seat",
    "title": "Cross-Legged (Easy Pose)",
    "rung": 4,
    "suits": "Easy pose (sukhasana) on a cushion: each foot rests under the opposite knee. Familiar and comfortable once the hips allow the knees to drop below the hips.",
@@ -527,6 +532,7 @@
   },
   {
    "id": "half-lotus",
+   "motion": "seat:half",
    "title": "Half Lotus",
    "rung": 6,
    "suits": "Very open hips, after quarter lotus is easy on both sides. One foot rests on the opposite thigh.",
@@ -623,6 +629,7 @@
   },
   {
    "id": "full-lotus",
+   "motion": "seat:lotus",
    "title": "Full Lotus",
    "rung": 7,
    "suits": "Only for very open hips, after half lotus is easy on both sides. Many experienced meditators never sit in full lotus, and chair, bench or Burmese is a complete practice.",
@@ -783,6 +790,7 @@
   },
   {
    "id": "lying",
+   "motion": "rest",
    "title": "Lying Down",
    "rung": 0,
    "suits": "Body scans, rest and sleep practices, pain or illness, and anyone for whom sitting is not possible. It can make you sleepy, which is fine at bedtime.",

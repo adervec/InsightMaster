@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 14 · 2026-11-28';
+const APP_BUILD = 'build 15 · 2026-11-29';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -577,7 +577,8 @@ const loadFigure = () => figureLoad || (figureLoad = new Promise((ok, no) => {
   s.onload = () => (window.figure ? ok(window.figure) : no()); s.onerror = () => { figureLoad = null; no(); };
   document.head.appendChild(s);
 }));
-const figureHtml = (motion) => (typeof motion === 'string' && /^[a-z-]{1,40}$/.test(motion)
+// motion is a figure.motions id, optionally with one option: "seat:lotus" -> figure.spec('seat', 'none', { lotus: 1 })
+const figureHtml = (motion) => (typeof motion === 'string' && /^[a-z-]{1,40}(:[a-z]{1,20})?$/.test(motion)
   ? `<button type="button" class="ex-figure" data-motion="${motion}" aria-label="${esc(t('The movement, shown by a gold figure. Tap to switch figure.'))}"></button>` : '');
 const figureVisible = (el) => el.isConnected && !!el.closest('.exercise.open, .overlay');
 function sweepFigures() { liveFigs.forEach((f) => { if (!figureVisible(f.el)) { f.c.destroy(); liveFigs.delete(f); } }); }
@@ -587,9 +588,10 @@ function mountFigures(root) {
   root.querySelectorAll('.ex-figure').forEach((el) => {
     if (!figureVisible(el) || [...liveFigs].some((f) => f.el === el)) return;
     loadFigure().then((F) => {
-      if (!F.motions.includes(el.dataset.motion)) { el.remove(); return; }
+      const [motion, opt] = el.dataset.motion.split(':');
+      if (!F.motions.includes(motion)) { el.remove(); return; }
       if (!figureVisible(el) || [...liveFigs].some((f) => f.el === el)) return;
-      const go = () => { const f = { el, c: F.mount(el, { motion: el.dataset.motion, equip: 'none', view: 'three', figure: el.dataset.fig || 'f',
+      const go = () => { const f = { el, c: F.mount(el, { motion, opts: opt ? { [opt]: 1 } : {}, equip: 'none', view: 'three', figure: el.dataset.fig || 'f',
         autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches }) }; liveFigs.add(f); return f; };
       let cur = go();
       el.onclick = () => { cur.c.destroy(); liveFigs.delete(cur); el.dataset.fig = el.dataset.fig === 'm' ? 'f' : 'm'; cur = go(); };
