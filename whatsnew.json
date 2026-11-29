@@ -1,6 +1,13 @@
 [
  {
   "date": "2026-11-28",
+  "version": "Build 14",
+  "items": [
+   "Movement practices such as the Gentle Sun Salutation, Hip-Opening Sequence and Balance Practice now show the movement with an animated gold figure, the same one GymTracker uses. Tap the figure to switch between the female and male figure."
+  ]
+ },
+ {
+  "date": "2026-11-28",
   "version": "Build 13",
   "items": [
    "Import several content packs, each listed in Settings under Content packs with its own Remove button. Importing a file with the same name again updates that pack.",

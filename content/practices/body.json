@@ -609,6 +609,7 @@
   },
   {
    "id": "posture-reset",
+   "motion": "mobility",
    "title": "Posture Reset",
    "tag": "Body • Quick reset",
    "mega": "body",

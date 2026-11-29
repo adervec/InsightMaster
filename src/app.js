@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 13 · 2026-11-28';
+const APP_BUILD = 'build 14 · 2026-11-28';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -243,6 +243,7 @@ function showOverlay(html) {
 }
 function closeOverlay() {
   $('overlay-root').innerHTML = '';
+  sweepFigures();
   if (_restoreFocus && _restoreFocus.isConnected) { try { _restoreFocus.focus(); } catch (e) { /* gone */ } }
   _restoreFocus = null;
   const cb = _onClose; _onClose = null;
@@ -470,6 +471,7 @@ function renderLibModes() {
 }
 function renderLibrary() {
   const main = $('exercises');
+  setTimeout(sweepFigures, 0); // cards redrawn below take their figures with them
   if (libMode === 'seats' && SEATS.length) { renderSeats(main); return; }
   if (libMode === 'mantras' && (MANTRA_BANK.intentions || []).length) { renderMantras(main); return; }
   let filtered = exercises.filter((ex) => {
@@ -515,7 +517,7 @@ function renderLibrary() {
         </div>
       </div>
       <div class="exercise-body">
-        <div class="big-icon">${icons[ex.icon] || icons.standing}</div>
+        ${figureHtml(ex.motion) || `<div class="big-icon">${icons[ex.icon] || icons.standing}</div>`}
         ${ex.quickCue ? `<div class="quick-cue">💡 ${ex.quickCue}</div>` : ''}
         ${stageLineHtml(ex.id)}
         ${ex.source ? `<div class="ex-source">${esc(ex.source)}</div>` : ''}
@@ -564,7 +566,36 @@ function renderLibrary() {
     </div>
   `).join('');
 }
-function toggleEx(id) { setExpanded(document.querySelector(`.exercise[data-id="${id}"]`), '.exercise-header'); }
+function toggleEx(id) { const card = document.querySelector(`.exercise[data-id="${id}"]`); setExpanded(card, '.exercise-header'); mountFigures(card); }
+/* The shared gold figure (GymTracker's figure.js, loaded, never copied), shown for a practice that names a movement
+   in `motion`. Loaded on first use; each figure is stopped once its card closes or leaves the page. */
+const FIGURE_SRC = 'https://adervec.github.io/GymTracker315/figure.js';
+let figureLoad = null;
+const liveFigs = new Set();
+const loadFigure = () => figureLoad || (figureLoad = new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = FIGURE_SRC;
+  s.onload = () => (window.figure ? ok(window.figure) : no()); s.onerror = () => { figureLoad = null; no(); };
+  document.head.appendChild(s);
+}));
+const figureHtml = (motion) => (typeof motion === 'string' && /^[a-z-]{1,40}$/.test(motion)
+  ? `<button type="button" class="ex-figure" data-motion="${motion}" aria-label="${esc(t('The movement, shown by a gold figure. Tap to switch figure.'))}"></button>` : '');
+const figureVisible = (el) => el.isConnected && !!el.closest('.exercise.open, .overlay');
+function sweepFigures() { liveFigs.forEach((f) => { if (!figureVisible(f.el)) { f.c.destroy(); liveFigs.delete(f); } }); }
+function mountFigures(root) {
+  sweepFigures();
+  if (!root) return;
+  root.querySelectorAll('.ex-figure').forEach((el) => {
+    if (!figureVisible(el) || [...liveFigs].some((f) => f.el === el)) return;
+    loadFigure().then((F) => {
+      if (!F.motions.includes(el.dataset.motion)) { el.remove(); return; }
+      if (!figureVisible(el) || [...liveFigs].some((f) => f.el === el)) return;
+      const go = () => { const f = { el, c: F.mount(el, { motion: el.dataset.motion, equip: 'none', view: 'three', figure: el.dataset.fig || 'f',
+        autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches }) }; liveFigs.add(f); return f; };
+      let cur = go();
+      el.onclick = () => { cur.c.destroy(); liveFigs.delete(cur); el.dataset.fig = el.dataset.fig === 'm' ? 'f' : 'm'; cur = go(); };
+    }).catch(() => el.remove()); // offline and never loaded: the text carries the practice
+  });
+}
 /* open/close a disclosure card, keeping its header's aria-expanded honest */
 function setExpanded(card, headSel) {
   if (!card) return;
@@ -629,6 +660,7 @@ function openRecipe(exId) {
             </select>` : ''}
           ${exHistoryLine(exId)}
           ${stageLineHtml(exId)}
+          ${figureHtml(ex.motion)}
           ${ex.caution ? `<div class="ex-caution">⚠️ ${esc(ex.caution)}</div>` : ''}
           <div id="rc-body">${body(null)}</div>
           <div class="btn-row" style="margin-top:12px">
@@ -643,6 +675,7 @@ function openRecipe(exId) {
   const varSel = $('rc-var');
   if (varSel) varSel.addEventListener('change', () => { curVar = varSel.value; $('rc-body').innerHTML = body(curVar || null); });
   $('rc-close').addEventListener('click', closeOverlay);
+  mountFigures($('rc-ov'));
   $('rc-ov').addEventListener('click', (e) => { if (e.target.id === 'rc-ov') closeOverlay(); });
   $('rc-practice').addEventListener('click', () => { if (curVar) startTimerFor(exId, curVar); else openLogSheet(exId, 'timer'); });
   $('rc-log').addEventListener('click', () => openLogSheet(exId, 'log'));

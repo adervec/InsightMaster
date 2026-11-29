@@ -874,3 +874,20 @@ test('cowork: plan-builder plans use only library ids and sane minutes, and the 
   await page.evaluate((d) => PLAN_CHANNEL.undo(d), done.undo);
   expect(await page.evaluate(() => state.plans.length)).toBe(before);
 });
+
+test('a practice that names a movement shows the shared gold figure, switches figure on tap, and stops when closed', async ({ page }) => {
+  // a stand-in for figure.js (the real one is GymTracker's, served from the maker's origin)
+  await page.route('**/GymTracker315/figure.js', (r) => r.fulfill({ contentType: 'text/javascript',
+    body: 'window.figure={motions:["down-dog"],mount(el,o){el.innerHTML="<svg data-m=\\""+o.motion+"-"+o.figure+"\\"></svg>";return{destroy(){el.innerHTML=""}}}}' }));
+  await page.reload();
+  await page.click('.tab[data-tab="library"]');
+  await page.fill('#search', 'sun salutation');
+  const card = page.locator('.exercise', { hasText: 'Gentle Sun Salutation' });
+  await card.locator('.exercise-header').click();
+  const fig = card.locator('.ex-figure');
+  await expect(fig.locator('svg')).toHaveAttribute('data-m', 'down-dog-f');
+  await fig.click();
+  await expect(fig.locator('svg')).toHaveAttribute('data-m', 'down-dog-m');
+  await card.locator('.exercise-header').click();
+  await expect(fig.locator('svg')).toHaveCount(0);
+});

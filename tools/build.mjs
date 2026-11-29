@@ -151,6 +151,7 @@ for (const ex of starter.exercises) {
   if (ex.pacer && !pacerOk(ex.pacer)) bad(`${where}: pacer is [in, hold, out, hold] seconds`);
   (ex.variations || []).forEach((v) => { if (v.pacer && !pacerOk(v.pacer)) bad(`${where}/${v.id}: pacer is [in, hold, out, hold] seconds`); });
   for (const m of [ex.stepMode, ...(ex.variations || []).map((v) => v.stepMode)]) if (m && m !== 'cycle' && m !== 'scale') bad(`${where}: stepMode is "cycle" or "scale"`);
+  if (ex.motion !== undefined && !/^[a-z-]{1,40}$/.test(ex.motion)) bad(`${where}: motion names one of the shared figure's movements (figure.motions), e.g. "down-dog"`);
   (ex.needs || []).forEach((n) => { if (!NEEDS.includes(n)) bad(`${where}: unknown need "${n}" (use ${NEEDS.join(', ')})`); });
   (ex.seats || []).forEach((s) => { if (seatIds.size && !seatIds.has(s)) bad(`${where}: unknown seat "${s}"`); });
   (ex.stages || []).forEach((st, i) => {

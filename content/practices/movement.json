@@ -670,6 +670,7 @@
   },
   {
    "id": "mindful-stretching",
+   "motion": "floor-stretch",
    "title": "Mindful Stretching",
    "tag": "Mindful movement • Stretch",
    "mega": "movement",
@@ -832,6 +833,7 @@
   },
   {
    "id": "desk-yoga",
+   "motion": "mobility",
    "title": "Desk Yoga",
    "tag": "Mindful movement • Stretch",
    "mega": "movement",
@@ -993,6 +995,7 @@
   },
   {
    "id": "hip-opening-sequence",
+   "motion": "lunge-stretch",
    "title": "Hip-Opening Sequence",
    "tag": "Mindful movement • Stretch",
    "mega": "movement",
@@ -1170,6 +1173,7 @@
   },
   {
    "id": "tai-chi-warm-up",
+   "motion": "mobility",
    "title": "Tai Chi Warm-Up",
    "tag": "Mindful movement • Flowing",
    "mega": "movement",
@@ -1494,6 +1498,7 @@
   },
   {
    "id": "gentle-sun-salutation",
+   "motion": "down-dog",
    "title": "Gentle Sun Salutation",
    "tag": "Mindful movement • Flow",
    "mega": "movement",
@@ -1665,6 +1670,7 @@
   },
   {
    "id": "restorative-poses",
+   "motion": "rest",
    "title": "Restorative Poses",
    "tag": "Mindful movement • Rest",
    "mega": "movement",
@@ -1996,6 +2002,7 @@
   },
   {
    "id": "balance-practice",
+   "motion": "balance",
    "title": "Balance Practice",
    "tag": "Mindful movement • Balance",
    "mega": "movement",
