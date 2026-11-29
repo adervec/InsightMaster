@@ -289,6 +289,9 @@
   .picker-row .p-info { flex: 1; min-width: 0; }
   .picker-row .p-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
   .picker-row .p-sub { font-size: 10.5px; color: var(--dim); }
+  .picker-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .picker-filters select { flex: 1 1 140px; min-width: 0; max-width: 100%; }
+  .picker-count { font-size: 11.5px; color: var(--dim); white-space: nowrap; }
   .minute-stepper { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0; }
   .minute-stepper .val { font-size: 34px; font-weight: 700; color: var(--text); min-width: 90px; text-align: center; font-variant-numeric: tabular-nums; }
   .minute-stepper .btn { padding: 10px 14px; font-size: 16px; }
@@ -578,12 +581,21 @@ function mergeContent(base, pack) {
   });
   return out;
 }
+/* Packs load in order: a content-pack.js beside the app (window.IH_CONTENT), then every pack
+   imported in Settings (window.IH_PACKS, served by the worker). Each practice remembers its pack. */
+const IH_PACKS_LOADED = [];
 const IH_C = (() => {
   const w = typeof window !== 'undefined' ? window : {};
-  const base = w.IH_STARTER, pack = w.IH_CONTENT;
-  if (!pack || pack === base) return base || pack || {};
-  if (!base || pack.replace === true) return pack;
-  return mergeContent(base, pack);
+  let c = w.IH_STARTER || {};
+  const packs = [];
+  if (w.IH_CONTENT && w.IH_CONTENT !== w.IH_STARTER) packs.push({ id: 'file', name: 'content-pack.js', content: w.IH_CONTENT });
+  (Array.isArray(w.IH_PACKS) ? w.IH_PACKS : []).forEach((p) => { if (p && p.content && typeof p.id === 'string') packs.push(p); });
+  packs.forEach((p) => {
+    (p.content.exercises || []).forEach((ex) => { if (ex) ex.pack = p.id; });
+    c = p.content.replace === true || !Object.keys(c).length ? p.content : mergeContent(c, p.content);
+    IH_PACKS_LOADED.push({ id: p.id, name: String(p.name || p.id), practices: (p.content.exercises || []).length });
+  });
+  return c;
 })();
 /* Interface text is English, translated by font.js (window.t) into the reader's language. Offline,
    or in a downloaded copy that can't reach font.js, this fallback just fills in {placeholders}. */
@@ -2044,8 +2056,8 @@ function bindCoworkCard() {
    A pack is DATA. Every app on this site shares one origin, so an imported file is never run as
    code: it is read as JSON (the `window.IH_CONTENT = {…};` wrapper a pack build writes is cut
    away), cleaned (no markup in any text; icons only as plain SVG drawings), and stored in Cache
-   Storage. The service worker answers the page's request for content-pack.js with that stored
-   copy, rebuilt from the cleaned JSON, so the app loads it on every launch, offline too.
+   Storage. The service worker adds every stored pack to the page's request for content-pack.js,
+   so the app loads them on every launch, offline too. Each practice remembers its pack (ex.pack).
    ================================================================== */
 const PACK_CACHE = 'ih-pack-v1';
 const PACK_KEY = 'imported-pack.js';
@@ -2095,45 +2107,78 @@ function packFromText(text) {
   for (const [k, svg] of Object.entries(icons)) { const c = cleanSvg(svg); if (c && /^[\w-]{1,60}$/.test(k)) pack.icons[k] = c; }
   return pack;
 }
-function packMeta() { try { return JSON.parse(localStorage.getItem(PACK_META) || 'null'); } catch (e) { return null; } }
+// Several packs: each is stored as pack-<id>.js (window.IH_PACKS.push({id, name, content})), and the
+// worker serves them all, in import order, after any content-pack.js beside the app.
+const packKey = (id) => 'pack-' + id + '.js';
 const packImportReady = () => 'caches' in window && !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+const packLabel = (id) => (IH_PACKS_LOADED.find((p) => p.id === id) || {}).name || id;
 
-async function importPackFile(file) {
-  if (!file) return;
-  if (!packImportReady()) { toast(t('Importing a pack works in the installed or hosted app, after it has loaded once online.')); return; }
-  let pack;
-  try { pack = packFromText(await file.text()); } catch (e) { toast(e.message || t('That file does not look like a content pack.')); return; }
+function packScript(id, name, pack) {
   const LS = String.fromCharCode(0x2028), PS = String.fromCharCode(0x2029); // line and paragraph separators, written as escapes
-  const body = JSON.stringify(pack).split(LS).join('\\u2028').split(PS).join('\\u2029');
-  const js = '/* imported content pack, cleaned on import */\nwindow.IH_CONTENT = ' + body + ';\n';
-  try {
-    const c = await caches.open(PACK_CACHE);
-    await c.put(PACK_KEY, new Response(js, { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } }));
-    localStorage.setItem(PACK_META, JSON.stringify({ name: String(file.name || '').slice(0, 120), practices: pack.exercises.length, at: Date.now() }));
-  } catch (e) { toast(t('The pack could not be stored on this device.')); return; }
-  toast(t.n('Pack imported: {n} practice. Reloading…', 'Pack imported: {n} practices. Reloading…', pack.exercises.length));
+  const body = JSON.stringify({ id: id, name: name, content: pack }).split(LS).join('\\u2028').split(PS).join('\\u2029');
+  return '/* imported content pack, cleaned on import */\n(window.IH_PACKS = window.IH_PACKS || []).push(' + body + ');\n';
+}
+async function packCacheKeys() {
+  if (!('caches' in window)) return [];
+  const c = await caches.open(PACK_CACHE);
+  return (await c.keys()).map((k) => k.url);
+}
+
+async function importPackFiles(files) {
+  files = [...(files || [])];
+  if (!files.length) return;
+  if (!packImportReady()) { toast(t('Importing a pack works in the installed or hosted app, after it has loaded once online.')); return; }
+  const c = await caches.open(PACK_CACHE);
+  let added = 0;
+  for (const file of files) {
+    let pack;
+    try { pack = packFromText(await file.text()); } catch (e) { toast((file.name ? file.name + ': ' : '') + (e.message || t('That file does not look like a content pack.'))); continue; }
+    const name = String(file.name || 'content-pack.js').replace(/[<>]/g, '').slice(0, 120);
+    // the same file name again replaces that pack (a rebuilt pack), so packs never pile up twice
+    const same = IH_PACKS_LOADED.find((p) => p.id !== 'file' && p.name === name);
+    const id = same ? same.id : (window.appFont && appFont.randomId ? appFont.randomId() : String(Date.now())).replace(/[^\w-]/g, '').slice(0, 40);
+    try { await c.put(packKey(id), new Response(packScript(id, name, pack), { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } })); added++; } catch (e) { toast(t('The pack could not be stored on this device.')); }
+  }
+  if (!added) return;
+  toast(t.n('{n} pack imported. Reloading…', '{n} packs imported. Reloading…', added));
   setTimeout(() => location.reload(), 900);
 }
-async function removePack() {
-  const ok = await choiceDialog({ title: t('Remove the content pack?'), msg: t('Its practices leave the library on this device. Your own log keeps every session.'),
+async function removePack(id) {
+  const ok = await choiceDialog({ title: t('Remove {name}?', { name: packLabel(id) }), msg: t('Its practices leave the library on this device. Your own log keeps every session.'),
     buttons: [{ label: t('Remove'), value: true, kind: 'danger' }, { label: t('Cancel'), value: false }] });
   if (!ok) return;
-  try { await caches.delete(PACK_CACHE); } catch (e) { /* none */ }
-  localStorage.removeItem(PACK_META);
-  location.reload();
+  try { (await caches.open(PACK_CACHE)).delete(packKey(id)); } catch (e) { /* none */ }
+  setTimeout(() => location.reload(), 50);
 }
+// build 12 kept one pack as imported-pack.js: move it into the list once, then reload with it
+async function migrateOldPack() {
+  try {
+    if (!packImportReady()) return;
+    const c = await caches.open(PACK_CACHE);
+    const old = await c.match(PACK_KEY);
+    if (!old) return;
+    const pack = packFromText(await old.text());
+    let name = 'content-pack.js';
+    try { name = (JSON.parse(localStorage.getItem(PACK_META) || 'null') || {}).name || name; } catch (e) { /* keep the default */ }
+    await c.put(packKey('pack1'), new Response(packScript('pack1', name, pack), { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } }));
+    await c.delete(PACK_KEY);
+    localStorage.removeItem(PACK_META);
+    location.reload();
+  } catch (e) { /* leave it; the old copy stays until the next try */ }
+}
+
 function packCardHtml() {
-  const m = packMeta();
+  const packs = IH_PACKS_LOADED;
   return `
     <div class="card">
       <h2>📦 ${t('Content packs')}</h2>
-      <div class="muted">${t('Add a library of your own: import a content pack file, and its practices, schools, seats and courses join the library on this device.')}</div>
-      ${m ? `<div class="set-row"><div class="sl">${esc(t('Imported: {name}', { name: m.name || 'content-pack.js' }))}<br><span class="d">${esc(t.n('{n} practice', '{n} practices', m.practices || 0))} · ${esc(dateLabel(todayStr(new Date(m.at))))}</span></div></div>` : ''}
+      <div class="muted">${t('Add libraries of your own: import content pack files, and their practices, schools, seats and courses join the library on this device. Import a file with the same name again to update it.')}</div>
+      ${packs.map((p) => `<div class="set-row"><div class="sl">${esc(p.name)}<br><span class="d">${esc(t.n('{n} practice', '{n} practices', p.practices))}${p.id === 'file' ? ' · ' + esc(t('beside the app')) : ''}</span></div>
+        ${p.id === 'file' ? '' : `<button class="btn small danger" data-pack-remove="${esc(p.id)}">${t('Remove')}</button>`}</div>`).join('')}
       <div class="btn-row">
-        <button class="btn" id="set-pack-import">📥 ${m ? t('Replace pack') : t('Import a content pack')}</button>
-        ${m ? `<button class="btn danger" id="set-pack-remove">${t('Remove pack')}</button>` : ''}
+        <button class="btn" id="set-pack-import">📥 ${t('Import content packs')}</button>
       </div>
-      <input type="file" id="set-pack-file" accept=".js,.json,application/json,text/javascript" style="display:none">
+      <input type="file" id="set-pack-file" multiple accept=".js,.json,application/json,text/javascript" style="display:none">
       ${packImportReady() ? '' : `<div class="muted" style="margin-top:6px">${t('Importing a pack works in the installed or hosted app, after it has loaded once online.')}</div>`}
     </div>`;
 }
@@ -2141,17 +2186,17 @@ function bindPackCard() {
   const f = $('set-pack-file');
   if (!f) return;
   $('set-pack-import').addEventListener('click', () => f.click());
-  f.addEventListener('change', (e) => { const file = e.target.files[0]; e.target.value = ''; importPackFile(file); });
-  const rm = $('set-pack-remove');
-  if (rm) rm.addEventListener('click', removePack);
+  f.addEventListener('change', (e) => { const files = [...e.target.files]; e.target.value = ''; importPackFiles(files); });
+  document.querySelectorAll('[data-pack-remove]').forEach((b) => b.addEventListener('click', () => removePack(b.dataset.packRemove)));
 }
+if (typeof window !== 'undefined') setTimeout(migrateOldPack, 0);
 
 'use strict';
 /* InsightHunter — a GymTracker315-style tracker for meditation, yoga & mind-body practice.
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 12 · 2026-11-28';
+const APP_BUILD = 'build 13 · 2026-11-28';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -3055,21 +3100,36 @@ function renderPractice() {
 /* ==================================================================
    PICKER & LOG SHEET
    ================================================================== */
+const pickerFilter = { mega: 'all', pack: 'all' }; // kept while the app is open
+const PICKER_BUILTIN = 'builtin';
 function openPicker(onPick) {
   onPick = onPick || ((exId) => openLogSheet(exId, 'ask'));
-  let q = '', mega = 'all';
+  let q = '';
+  let { mega, pack } = pickerFilter;
   const recent = recentExIds(20);
+  const packOf = (ex) => ex.pack || PICKER_BUILTIN;
+  if (pack !== 'all' && !exercises.some((ex) => packOf(ex) === pack)) pack = 'all'; // a removed pack
+  // options with counts; the school list follows the chosen pack
+  const opts = () => {
+    const inPack = exercises.filter((ex) => pack === 'all' || packOf(ex) === pack);
+    const per = {}; inPack.forEach((ex) => { per[ex.mega] = (per[ex.mega] || 0) + 1; });
+    if (mega !== 'all' && !per[mega]) mega = 'all';
+    $('picker-mega').innerHTML = `<option value="all">${esc(t('All schools ({n})', { n: inPack.length }))}</option>` +
+      Object.keys(MEGA_LABELS).filter((m) => per[m]).map((m) => `<option value="${esc(m)}" ${m === mega ? 'selected' : ''}>${esc(MEGA_LABELS[m])} (${per[m]})</option>`).join('');
+  };
   const draw = () => {
-    const list = exercises.filter((ex) => (mega === 'all' || ex.mega === mega) && exerciseMatchesSearch(ex, q));
+    pickerFilter.mega = mega; pickerFilter.pack = pack;
+    const list = exercises.filter((ex) => (pack === 'all' || packOf(ex) === pack) && (mega === 'all' || ex.mega === mega) && exerciseMatchesSearch(ex, q));
     // what you actually practise floats to the top: favorites, then recents, then the rest
     const rank = (ex) => (state.favorites[ex.id] ? 0 : recent.indexOf(ex.id) >= 0 ? 1 : 2);
     list.sort((a, b) => rank(a) - rank(b));
     $('picker-list').innerHTML = list.map((ex) => `
       <div class="picker-row" data-ex="${ex.id}" tabindex="0" role="button">
         <div class="p-icon">${icons[ex.icon] || icons.standing}</div>
-        <div class="p-info"><div class="p-title">${state.favorites[ex.id] ? '★ ' : ''}${ex.title}</div><div class="p-sub">${ex.tag}</div></div>
+        <div class="p-info"><div class="p-title">${state.favorites[ex.id] ? '★ ' : ''}${ex.title}</div><div class="p-sub">${esc(MEGA_LABELS[ex.mega] || '')}${IH_PACKS_LOADED.length && ex.pack ? ' · 📦 ' + esc(packLabel(ex.pack)) : ''} · ${ex.tag}</div></div>
         ${esotericBadge(ex.id, ex.mega)}
       </div>`).join('') || `<div class="no-results">${HAS_CONTENT ? t('No matches.') : t('No content pack loaded. Type your own practice above.')}</div>`;
+    $('picker-count').textContent = t.n('{n} practice', '{n} practices', list.length);
     document.querySelectorAll('#picker-list .picker-row').forEach((r) => {
       r.addEventListener('click', () => { closeOverlay(); onPick(r.dataset.ex); });
     });
@@ -3090,9 +3150,15 @@ function openPicker(onPick) {
             <input class="picker-search" id="picker-q" placeholder="${HAS_CONTENT ? t('Search or type your own...') : t('Name your practice...')}" aria-label="${t('Search practices')}" autocomplete="off" style="flex:1">
             <button class="btn small" id="picker-custom" title="${t('Log what you typed as your own practice')}">➕ ${t('Own')}</button>
           </div>
-          ${HAS_CONTENT ? `<div class="mega-filter" id="picker-megas">
-            ${['all'].concat(Object.keys(MEGA_LABELS)).map((m) => `<div class="mega-pill ${m === 'all' ? 'active' : ''} ${m !== 'all' && isDarkColor(megaColor(m)) ? 'on-dark' : ''}" style="--mc:${m === 'all' ? '#888888' : megaColor(m)}" data-mega="${m}" tabindex="0" role="button">${esc(m === 'all' ? t('All') : MEGA_LABELS[m])}</div>`).join('')}
-          </div>` : ''}
+          ${HAS_CONTENT ? `<div class="picker-filters">
+            ${IH_PACKS_LOADED.length ? `<select class="mini" id="picker-pack" aria-label="${t('Filter by pack')}">
+              <option value="all">${esc(t('All packs ({n})', { n: exercises.length }))}</option>
+              <option value="${PICKER_BUILTIN}" ${pack === PICKER_BUILTIN ? 'selected' : ''}>${esc(t('Built-in library'))} (${exercises.filter((ex) => !ex.pack).length})</option>
+              ${IH_PACKS_LOADED.map((p) => `<option value="${esc(p.id)}" ${pack === p.id ? 'selected' : ''}>📦 ${esc(p.name)} (${exercises.filter((ex) => ex.pack === p.id).length})</option>`).join('')}
+            </select>` : ''}
+            <select class="mini" id="picker-mega" aria-label="${t('Filter by school')}"></select>
+            <span class="picker-count" id="picker-count"></span>
+          </div>` : '<span id="picker-count" hidden></span>'}
           <div id="picker-list"></div>
         </div>
       </div>
@@ -3106,14 +3172,11 @@ function openPicker(onPick) {
     if (first) { closeOverlay(); onPick(first.dataset.ex); } else pickCustom();
   });
   $('picker-custom').addEventListener('click', pickCustom);
-  document.querySelectorAll('#picker-megas .mega-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      document.querySelectorAll('#picker-megas .mega-pill').forEach((x) => x.classList.remove('active'));
-      pill.classList.add('active');
-      mega = pill.dataset.mega;
-      draw();
-    });
-  });
+  if ($('picker-mega')) {
+    opts();
+    $('picker-mega').addEventListener('change', (e) => { mega = e.target.value; draw(); });
+    if ($('picker-pack')) $('picker-pack').addEventListener('change', (e) => { pack = e.target.value; mega = 'all'; opts(); draw(); });
+  }
   draw();
   $('picker-q').focus();
 }

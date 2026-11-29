@@ -1,6 +1,6 @@
 /* InsightHunter service worker — offline-first app shell (same strategy as GymTracker315):
    network-first for the document, cache-first for static assets. */
-const BUILD = '12';
+const BUILD = '13';
 const CACHE = 'ih-cache-' + BUILD;
 const SHELL = ['./', './insight-hunter.html', './content-pack.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png'];
 
@@ -28,9 +28,16 @@ self.addEventListener('fetch', (e) => {
   try { url = new URL(req.url); } catch (_) { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/whatsnew.json')) return; // always fresh from the network, or what's-new never changes
-  if (url.pathname.endsWith('/content-pack.js')) { // a pack imported in Settings wins over the file beside the app
-    e.respondWith(caches.open('ih-pack-v1').then((c) => c.match('imported-pack.js'))
-      .then((hit) => hit || caches.match(req).then((h) => h || fetch(req))).catch(() => fetch(req)));
+  if (url.pathname.endsWith('/content-pack.js')) { // the file beside the app (if any), then every pack imported in Settings
+    e.respondWith((async () => {
+      const own = await caches.match(req).then((h) => h || fetch(req)).catch(() => null);
+      const c = await caches.open('ih-pack-v1');
+      const keys = (await c.keys()).filter((k) => /\/pack-[\w-]+\.js$/.test(k.url));
+      const parts = await Promise.all(keys.map((k) => c.match(k).then((r) => r.text())));
+      if (!parts.length) return own || Response.error();
+      const ownText = own && own.ok ? await own.text() : '';
+      return new Response(ownText + '\n' + parts.join('\n'), { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } });
+    })());
     return;
   }
   if (url.pathname.includes('/locales/')) { // translations: fresh when online, the last copy when offline

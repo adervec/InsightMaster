@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 12 · 2026-11-28';
+const APP_BUILD = 'build 13 · 2026-11-28';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -907,21 +907,36 @@ function renderPractice() {
 /* ==================================================================
    PICKER & LOG SHEET
    ================================================================== */
+const pickerFilter = { mega: 'all', pack: 'all' }; // kept while the app is open
+const PICKER_BUILTIN = 'builtin';
 function openPicker(onPick) {
   onPick = onPick || ((exId) => openLogSheet(exId, 'ask'));
-  let q = '', mega = 'all';
+  let q = '';
+  let { mega, pack } = pickerFilter;
   const recent = recentExIds(20);
+  const packOf = (ex) => ex.pack || PICKER_BUILTIN;
+  if (pack !== 'all' && !exercises.some((ex) => packOf(ex) === pack)) pack = 'all'; // a removed pack
+  // options with counts; the school list follows the chosen pack
+  const opts = () => {
+    const inPack = exercises.filter((ex) => pack === 'all' || packOf(ex) === pack);
+    const per = {}; inPack.forEach((ex) => { per[ex.mega] = (per[ex.mega] || 0) + 1; });
+    if (mega !== 'all' && !per[mega]) mega = 'all';
+    $('picker-mega').innerHTML = `<option value="all">${esc(t('All schools ({n})', { n: inPack.length }))}</option>` +
+      Object.keys(MEGA_LABELS).filter((m) => per[m]).map((m) => `<option value="${esc(m)}" ${m === mega ? 'selected' : ''}>${esc(MEGA_LABELS[m])} (${per[m]})</option>`).join('');
+  };
   const draw = () => {
-    const list = exercises.filter((ex) => (mega === 'all' || ex.mega === mega) && exerciseMatchesSearch(ex, q));
+    pickerFilter.mega = mega; pickerFilter.pack = pack;
+    const list = exercises.filter((ex) => (pack === 'all' || packOf(ex) === pack) && (mega === 'all' || ex.mega === mega) && exerciseMatchesSearch(ex, q));
     // what you actually practise floats to the top: favorites, then recents, then the rest
     const rank = (ex) => (state.favorites[ex.id] ? 0 : recent.indexOf(ex.id) >= 0 ? 1 : 2);
     list.sort((a, b) => rank(a) - rank(b));
     $('picker-list').innerHTML = list.map((ex) => `
       <div class="picker-row" data-ex="${ex.id}" tabindex="0" role="button">
         <div class="p-icon">${icons[ex.icon] || icons.standing}</div>
-        <div class="p-info"><div class="p-title">${state.favorites[ex.id] ? '★ ' : ''}${ex.title}</div><div class="p-sub">${ex.tag}</div></div>
+        <div class="p-info"><div class="p-title">${state.favorites[ex.id] ? '★ ' : ''}${ex.title}</div><div class="p-sub">${esc(MEGA_LABELS[ex.mega] || '')}${IH_PACKS_LOADED.length && ex.pack ? ' · 📦 ' + esc(packLabel(ex.pack)) : ''} · ${ex.tag}</div></div>
         ${esotericBadge(ex.id, ex.mega)}
       </div>`).join('') || `<div class="no-results">${HAS_CONTENT ? t('No matches.') : t('No content pack loaded. Type your own practice above.')}</div>`;
+    $('picker-count').textContent = t.n('{n} practice', '{n} practices', list.length);
     document.querySelectorAll('#picker-list .picker-row').forEach((r) => {
       r.addEventListener('click', () => { closeOverlay(); onPick(r.dataset.ex); });
     });
@@ -942,9 +957,15 @@ function openPicker(onPick) {
             <input class="picker-search" id="picker-q" placeholder="${HAS_CONTENT ? t('Search or type your own...') : t('Name your practice...')}" aria-label="${t('Search practices')}" autocomplete="off" style="flex:1">
             <button class="btn small" id="picker-custom" title="${t('Log what you typed as your own practice')}">➕ ${t('Own')}</button>
           </div>
-          ${HAS_CONTENT ? `<div class="mega-filter" id="picker-megas">
-            ${['all'].concat(Object.keys(MEGA_LABELS)).map((m) => `<div class="mega-pill ${m === 'all' ? 'active' : ''} ${m !== 'all' && isDarkColor(megaColor(m)) ? 'on-dark' : ''}" style="--mc:${m === 'all' ? '#888888' : megaColor(m)}" data-mega="${m}" tabindex="0" role="button">${esc(m === 'all' ? t('All') : MEGA_LABELS[m])}</div>`).join('')}
-          </div>` : ''}
+          ${HAS_CONTENT ? `<div class="picker-filters">
+            ${IH_PACKS_LOADED.length ? `<select class="mini" id="picker-pack" aria-label="${t('Filter by pack')}">
+              <option value="all">${esc(t('All packs ({n})', { n: exercises.length }))}</option>
+              <option value="${PICKER_BUILTIN}" ${pack === PICKER_BUILTIN ? 'selected' : ''}>${esc(t('Built-in library'))} (${exercises.filter((ex) => !ex.pack).length})</option>
+              ${IH_PACKS_LOADED.map((p) => `<option value="${esc(p.id)}" ${pack === p.id ? 'selected' : ''}>📦 ${esc(p.name)} (${exercises.filter((ex) => ex.pack === p.id).length})</option>`).join('')}
+            </select>` : ''}
+            <select class="mini" id="picker-mega" aria-label="${t('Filter by school')}"></select>
+            <span class="picker-count" id="picker-count"></span>
+          </div>` : '<span id="picker-count" hidden></span>'}
           <div id="picker-list"></div>
         </div>
       </div>
@@ -958,14 +979,11 @@ function openPicker(onPick) {
     if (first) { closeOverlay(); onPick(first.dataset.ex); } else pickCustom();
   });
   $('picker-custom').addEventListener('click', pickCustom);
-  document.querySelectorAll('#picker-megas .mega-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      document.querySelectorAll('#picker-megas .mega-pill').forEach((x) => x.classList.remove('active'));
-      pill.classList.add('active');
-      mega = pill.dataset.mega;
-      draw();
-    });
-  });
+  if ($('picker-mega')) {
+    opts();
+    $('picker-mega').addEventListener('change', (e) => { mega = e.target.value; draw(); });
+    if ($('picker-pack')) $('picker-pack').addEventListener('change', (e) => { pack = e.target.value; mega = 'all'; opts(); draw(); });
+  }
   draw();
   $('picker-q').focus();
 }

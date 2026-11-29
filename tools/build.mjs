@@ -42,12 +42,21 @@ function mergeContent(base, pack) {
   });
   return out;
 }
+/* Packs load in order: a content-pack.js beside the app (window.IH_CONTENT), then every pack
+   imported in Settings (window.IH_PACKS, served by the worker). Each practice remembers its pack. */
+const IH_PACKS_LOADED = [];
 const IH_C = (() => {
   const w = typeof window !== 'undefined' ? window : {};
-  const base = w.IH_STARTER, pack = w.IH_CONTENT;
-  if (!pack || pack === base) return base || pack || {};
-  if (!base || pack.replace === true) return pack;
-  return mergeContent(base, pack);
+  let c = w.IH_STARTER || {};
+  const packs = [];
+  if (w.IH_CONTENT && w.IH_CONTENT !== w.IH_STARTER) packs.push({ id: 'file', name: 'content-pack.js', content: w.IH_CONTENT });
+  (Array.isArray(w.IH_PACKS) ? w.IH_PACKS : []).forEach((p) => { if (p && p.content && typeof p.id === 'string') packs.push(p); });
+  packs.forEach((p) => {
+    (p.content.exercises || []).forEach((ex) => { if (ex) ex.pack = p.id; });
+    c = p.content.replace === true || !Object.keys(c).length ? p.content : mergeContent(c, p.content);
+    IH_PACKS_LOADED.push({ id: p.id, name: String(p.name || p.id), practices: (p.content.exercises || []).length });
+  });
+  return c;
 })();
 /* Interface text is English, translated by font.js (window.t) into the reader's language. Offline,
    or in a downloaded copy that can't reach font.js, this fallback just fills in {placeholders}. */

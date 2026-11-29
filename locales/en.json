@@ -17,14 +17,16 @@
  "Achy": "Achy",
  "Add": "Add",
  "Add Practice": "Add Practice",
- "Add a library of your own: import a content pack file, and its practices, schools, seats and courses join the library on this device.": "Add a library of your own: import a content pack file, and its practices, schools, seats and courses join the library on this device.",
  "Add at least one step": "Add at least one step",
+ "Add libraries of your own: import content pack files, and their practices, schools, seats and courses join the library on this device. Import a file with the same name again to update it.": "Add libraries of your own: import content pack files, and their practices, schools, seats and courses join the library on this device. Import a file with the same name again to update it.",
  "Add step": "Add step",
  "Add the plan “{name}” ({time})": "Add the plan “{name}” ({time})",
  "Advanced": "Advanced",
  "After the sit": "After the sit",
  "All": "All",
  "All data cleared. Drive backup untouched.": "All data cleared. Drive backup untouched.",
+ "All packs ({n})": "All packs ({n})",
+ "All schools ({n})": "All schools ({n})",
  "All {n} tiers complete": "All {n} tiers complete",
  "Another": "Another",
  "Any length": "Any length",
@@ -48,6 +50,7 @@
  "Breathe in": "Breathe in",
  "Breathe out": "Breathe out",
  "Brown noise": "Brown noise",
+ "Built-in library": "Built-in library",
  "Buzz with each bell. Works with the sound off, for a silent sit.": "Buzz with each bell. Works with the sound off, for a silent sit.",
  "CSV exported": "CSV exported",
  "Calendar reminder": "Calendar reminder",
@@ -118,6 +121,8 @@
  "Favorite": "Favorite",
  "Favorited": "Favorited",
  "Favs": "Favs",
+ "Filter by pack": "Filter by pack",
+ "Filter by school": "Filter by school",
  "Final step": "Final step",
  "Find your seat. The bell begins the sit.": "Find your seat. The bell begins the sit.",
  "Finish it": "Finish it",
@@ -148,10 +153,9 @@
  "I would like": "I would like",
  "If something aches": "If something aches",
  "Import JSON": "Import JSON",
- "Import a content pack": "Import a content pack",
  "Import backup": "Import backup",
+ "Import content packs": "Import content packs",
  "Important": "Important",
- "Imported: {name}": "Imported: {name}",
  "Importing a pack works in the installed or hosted app, after it has loaded once online.": "Importing a pack works in the installed or hosted app, after it has loaded once online.",
  "Ingredients: set up": "Ingredients: set up",
  "Inhale": "Inhale",
@@ -288,12 +292,10 @@
  "Reminder saved. Open it to add it to your calendar.": "Reminder saved. Open it to add it to your calendar.",
  "Reminder time": "Reminder time",
  "Remove": "Remove",
- "Remove pack": "Remove pack",
  "Remove step": "Remove step",
- "Remove the content pack?": "Remove the content pack?",
+ "Remove {name}?": "Remove {name}?",
  "Removed {name}": "Removed {name}",
  "Repeat of {day}": "Repeat of {day}",
- "Replace pack": "Replace pack",
  "Reset fast": "Reset fast",
  "Restless": "Restless",
  "Resume": "Resume",
@@ -420,6 +422,7 @@
  "Your system asks for reduced motion, so the figure holds a still pose.": "Your system asks for reduced motion, so the figure holds a still pose.",
  "avg feel": "avg feel",
  "avg session": "avg session",
+ "beside the app": "beside the app",
  "best streak": "best streak",
  "calmer after a sit": "calmer after a sit",
  "day streak": "day streak",
@@ -478,10 +481,6 @@
   "one": "Logged {n} practice · {time}",
   "other": "Logged {n} practices · {time}"
  },
- "Pack imported: {n} practice. Reloading…|Pack imported: {n} practices. Reloading…": {
-  "one": "Pack imported: {n} practice. Reloading…",
-  "other": "Pack imported: {n} practices. Reloading…"
- },
  "Streak: {n} day.|Streak: {n} days.": {
   "one": "Streak: {n} day.",
   "other": "Streak: {n} days."
@@ -521,6 +520,10 @@
  "{n} minute|{n} minutes": {
   "one": "{n} minute",
   "other": "{n} minutes"
+ },
+ "{n} pack imported. Reloading…|{n} packs imported. Reloading…": {
+  "one": "{n} pack imported. Reloading…",
+  "other": "{n} packs imported. Reloading…"
  },
  "{n} plan added|{n} plans added": {
   "one": "{n} plan added",

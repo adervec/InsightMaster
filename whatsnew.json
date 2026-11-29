@@ -1,6 +1,14 @@
 [
  {
   "date": "2026-11-28",
+  "version": "Build 13",
+  "items": [
+   "Import several content packs, each listed in Settings under Content packs with its own Remove button. Importing a file with the same name again updates that pack.",
+   "The practice picker has a Pack filter and a School filter, each showing how many practices it holds, and every row says which school and pack it comes from. Your choice stays while the app is open."
+  ]
+ },
+ {
+  "date": "2026-11-28",
   "version": "Build 12",
   "items": [
    "Import a content pack from Settings, under Content packs: its practices, schools, seats and courses join your library on this device, and you can remove it from the same place.",

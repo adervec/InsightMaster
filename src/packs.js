@@ -4,8 +4,8 @@
    A pack is DATA. Every app on this site shares one origin, so an imported file is never run as
    code: it is read as JSON (the `window.IH_CONTENT = {…};` wrapper a pack build writes is cut
    away), cleaned (no markup in any text; icons only as plain SVG drawings), and stored in Cache
-   Storage. The service worker answers the page's request for content-pack.js with that stored
-   copy, rebuilt from the cleaned JSON, so the app loads it on every launch, offline too.
+   Storage. The service worker adds every stored pack to the page's request for content-pack.js,
+   so the app loads them on every launch, offline too. Each practice remembers its pack (ex.pack).
    ================================================================== */
 const PACK_CACHE = 'ih-pack-v1';
 const PACK_KEY = 'imported-pack.js';
@@ -55,45 +55,78 @@ function packFromText(text) {
   for (const [k, svg] of Object.entries(icons)) { const c = cleanSvg(svg); if (c && /^[\w-]{1,60}$/.test(k)) pack.icons[k] = c; }
   return pack;
 }
-function packMeta() { try { return JSON.parse(localStorage.getItem(PACK_META) || 'null'); } catch (e) { return null; } }
+// Several packs: each is stored as pack-<id>.js (window.IH_PACKS.push({id, name, content})), and the
+// worker serves them all, in import order, after any content-pack.js beside the app.
+const packKey = (id) => 'pack-' + id + '.js';
 const packImportReady = () => 'caches' in window && !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+const packLabel = (id) => (IH_PACKS_LOADED.find((p) => p.id === id) || {}).name || id;
 
-async function importPackFile(file) {
-  if (!file) return;
-  if (!packImportReady()) { toast(t('Importing a pack works in the installed or hosted app, after it has loaded once online.')); return; }
-  let pack;
-  try { pack = packFromText(await file.text()); } catch (e) { toast(e.message || t('That file does not look like a content pack.')); return; }
+function packScript(id, name, pack) {
   const LS = String.fromCharCode(0x2028), PS = String.fromCharCode(0x2029); // line and paragraph separators, written as escapes
-  const body = JSON.stringify(pack).split(LS).join('\\u2028').split(PS).join('\\u2029');
-  const js = '/* imported content pack, cleaned on import */\nwindow.IH_CONTENT = ' + body + ';\n';
-  try {
-    const c = await caches.open(PACK_CACHE);
-    await c.put(PACK_KEY, new Response(js, { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } }));
-    localStorage.setItem(PACK_META, JSON.stringify({ name: String(file.name || '').slice(0, 120), practices: pack.exercises.length, at: Date.now() }));
-  } catch (e) { toast(t('The pack could not be stored on this device.')); return; }
-  toast(t.n('Pack imported: {n} practice. Reloading…', 'Pack imported: {n} practices. Reloading…', pack.exercises.length));
+  const body = JSON.stringify({ id: id, name: name, content: pack }).split(LS).join('\\u2028').split(PS).join('\\u2029');
+  return '/* imported content pack, cleaned on import */\n(window.IH_PACKS = window.IH_PACKS || []).push(' + body + ');\n';
+}
+async function packCacheKeys() {
+  if (!('caches' in window)) return [];
+  const c = await caches.open(PACK_CACHE);
+  return (await c.keys()).map((k) => k.url);
+}
+
+async function importPackFiles(files) {
+  files = [...(files || [])];
+  if (!files.length) return;
+  if (!packImportReady()) { toast(t('Importing a pack works in the installed or hosted app, after it has loaded once online.')); return; }
+  const c = await caches.open(PACK_CACHE);
+  let added = 0;
+  for (const file of files) {
+    let pack;
+    try { pack = packFromText(await file.text()); } catch (e) { toast((file.name ? file.name + ': ' : '') + (e.message || t('That file does not look like a content pack.'))); continue; }
+    const name = String(file.name || 'content-pack.js').replace(/[<>]/g, '').slice(0, 120);
+    // the same file name again replaces that pack (a rebuilt pack), so packs never pile up twice
+    const same = IH_PACKS_LOADED.find((p) => p.id !== 'file' && p.name === name);
+    const id = same ? same.id : (window.appFont && appFont.randomId ? appFont.randomId() : String(Date.now())).replace(/[^\w-]/g, '').slice(0, 40);
+    try { await c.put(packKey(id), new Response(packScript(id, name, pack), { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } })); added++; } catch (e) { toast(t('The pack could not be stored on this device.')); }
+  }
+  if (!added) return;
+  toast(t.n('{n} pack imported. Reloading…', '{n} packs imported. Reloading…', added));
   setTimeout(() => location.reload(), 900);
 }
-async function removePack() {
-  const ok = await choiceDialog({ title: t('Remove the content pack?'), msg: t('Its practices leave the library on this device. Your own log keeps every session.'),
+async function removePack(id) {
+  const ok = await choiceDialog({ title: t('Remove {name}?', { name: packLabel(id) }), msg: t('Its practices leave the library on this device. Your own log keeps every session.'),
     buttons: [{ label: t('Remove'), value: true, kind: 'danger' }, { label: t('Cancel'), value: false }] });
   if (!ok) return;
-  try { await caches.delete(PACK_CACHE); } catch (e) { /* none */ }
-  localStorage.removeItem(PACK_META);
-  location.reload();
+  try { (await caches.open(PACK_CACHE)).delete(packKey(id)); } catch (e) { /* none */ }
+  setTimeout(() => location.reload(), 50);
 }
+// build 12 kept one pack as imported-pack.js: move it into the list once, then reload with it
+async function migrateOldPack() {
+  try {
+    if (!packImportReady()) return;
+    const c = await caches.open(PACK_CACHE);
+    const old = await c.match(PACK_KEY);
+    if (!old) return;
+    const pack = packFromText(await old.text());
+    let name = 'content-pack.js';
+    try { name = (JSON.parse(localStorage.getItem(PACK_META) || 'null') || {}).name || name; } catch (e) { /* keep the default */ }
+    await c.put(packKey('pack1'), new Response(packScript('pack1', name, pack), { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } }));
+    await c.delete(PACK_KEY);
+    localStorage.removeItem(PACK_META);
+    location.reload();
+  } catch (e) { /* leave it; the old copy stays until the next try */ }
+}
+
 function packCardHtml() {
-  const m = packMeta();
+  const packs = IH_PACKS_LOADED;
   return `
     <div class="card">
       <h2>📦 ${t('Content packs')}</h2>
-      <div class="muted">${t('Add a library of your own: import a content pack file, and its practices, schools, seats and courses join the library on this device.')}</div>
-      ${m ? `<div class="set-row"><div class="sl">${esc(t('Imported: {name}', { name: m.name || 'content-pack.js' }))}<br><span class="d">${esc(t.n('{n} practice', '{n} practices', m.practices || 0))} · ${esc(dateLabel(todayStr(new Date(m.at))))}</span></div></div>` : ''}
+      <div class="muted">${t('Add libraries of your own: import content pack files, and their practices, schools, seats and courses join the library on this device. Import a file with the same name again to update it.')}</div>
+      ${packs.map((p) => `<div class="set-row"><div class="sl">${esc(p.name)}<br><span class="d">${esc(t.n('{n} practice', '{n} practices', p.practices))}${p.id === 'file' ? ' · ' + esc(t('beside the app')) : ''}</span></div>
+        ${p.id === 'file' ? '' : `<button class="btn small danger" data-pack-remove="${esc(p.id)}">${t('Remove')}</button>`}</div>`).join('')}
       <div class="btn-row">
-        <button class="btn" id="set-pack-import">📥 ${m ? t('Replace pack') : t('Import a content pack')}</button>
-        ${m ? `<button class="btn danger" id="set-pack-remove">${t('Remove pack')}</button>` : ''}
+        <button class="btn" id="set-pack-import">📥 ${t('Import content packs')}</button>
       </div>
-      <input type="file" id="set-pack-file" accept=".js,.json,application/json,text/javascript" style="display:none">
+      <input type="file" id="set-pack-file" multiple accept=".js,.json,application/json,text/javascript" style="display:none">
       ${packImportReady() ? '' : `<div class="muted" style="margin-top:6px">${t('Importing a pack works in the installed or hosted app, after it has loaded once online.')}</div>`}
     </div>`;
 }
@@ -101,7 +134,7 @@ function bindPackCard() {
   const f = $('set-pack-file');
   if (!f) return;
   $('set-pack-import').addEventListener('click', () => f.click());
-  f.addEventListener('change', (e) => { const file = e.target.files[0]; e.target.value = ''; importPackFile(file); });
-  const rm = $('set-pack-remove');
-  if (rm) rm.addEventListener('click', removePack);
+  f.addEventListener('change', (e) => { const files = [...e.target.files]; e.target.value = ''; importPackFiles(files); });
+  document.querySelectorAll('[data-pack-remove]').forEach((b) => b.addEventListener('click', () => removePack(b.dataset.packRemove)));
 }
+if (typeof window !== 'undefined') setTimeout(migrateOldPack, 0);
