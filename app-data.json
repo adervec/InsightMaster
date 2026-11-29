@@ -10,6 +10,8 @@
     "insight-hunter-sync.json",
     "insight-hunter-backup.json"
   ],
-  "caches": [],
+  "caches": [
+    "ih-pack-v1"
+  ],
   "export": "Settings > Data > Export JSON"
 }

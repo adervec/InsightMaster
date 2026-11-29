@@ -118,3 +118,34 @@ test('what’s new appears once after an update, with the newest entry, and what
   await page.reload();
   await expect(page.locator('#app-whatsnew')).toHaveCount(0);
 });
+
+test('a content pack can be imported in Settings: cleaned, kept across reloads, and removable', async ({ page }) => {
+  await page.goto(APP);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  if (!(await page.evaluate(() => !!navigator.serviceWorker.controller))) await page.reload(); // the worker controls the page from its second load
+  await page.evaluate(async () => { await caches.delete('ih-pack-v1'); localStorage.removeItem('ih_pack_meta'); });
+  const pack = 'window.IH_CONTENT = ' + JSON.stringify({
+    megaLabels: { packschool: 'Pack School' }, megaColors: { packschool: '#3366aa' },
+    icons: { good: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="currentColor"/></svg>', bad: '<svg onload="window.__pwned=1" viewBox="0 0 10 10"></svg>' },
+    exercises: [{ id: 'pack-test-practice', title: 'Imported <img src=x onerror="window.__pwned=1">Practice', tag: 'Pack • Test', mega: 'packschool', icon: 'bad',
+      quickCue: 'From a pack.', general: { setup: ['Sit'], movement: ['Breathe <b>in</b>', 'Breathe out'], mistakes: ['Rushing'] }, variations: [] }],
+  }) + ';';
+  await page.click('.tab[data-tab="settings"]');
+  await page.setInputFiles('#set-pack-file', { name: 'my-pack.js', mimeType: 'text/javascript', buffer: Buffer.from(pack) });
+  await page.waitForEvent('load'); // the app reloads with the pack in
+  await page.click('.tab[data-tab="library"]');
+  const card = page.locator('.exercise[data-id="pack-test-practice"]');
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('.ex-title')).toHaveText(/Imported img src=x onerror="window.__pwned=1"Practice/); // brackets gone: plain text, not markup
+  expect(await page.evaluate(() => [window.__pwned, icons.good ? 'kept' : 'dropped', icons.bad ? 'kept' : 'dropped'])).toEqual([undefined, 'kept', 'dropped']);
+  await page.reload();
+  await page.click('.tab[data-tab="library"]');
+  await expect(page.locator('.exercise[data-id="pack-test-practice"]')).toHaveCount(1); // still there after a reload
+  await page.click('.tab[data-tab="settings"]');
+  await expect(page.locator('.card', { hasText: 'Content packs' })).toContainText('my-pack.js');
+  await page.click('#set-pack-remove');
+  await page.click('#dlg-ov .btn.danger');
+  await page.waitForEvent('load');
+  await page.click('.tab[data-tab="library"]');
+  await expect(page.locator('.exercise[data-id="pack-test-practice"]')).toHaveCount(0);
+});

@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 11 · 2026-11-28';
+const APP_BUILD = 'build 12 · 2026-11-28';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -1944,6 +1944,7 @@ function renderSettings() {
       </div>
     </div>
     ${guideSettingsHtml()}
+    ${packCardHtml()}
     ${syncSettingsHtml()}
     ${coworkCardHtml()}
     <div class="card">
@@ -1956,7 +1957,7 @@ function renderSettings() {
             practices: t.n('{n} practice', '{n} practices', exercises.length),
             variations: t.n('{n} variation', '{n} variations', exercises.reduce((n, ex) => n + ((ex.variations || []).length), 0)),
             terms: t.n('{n} glossary term', '{n} glossary terms', glossary.length) })
-          : t('none loaded. The app runs on its own. Put a {file} beside it to add a practice library and glossary.', { file: '<code>content-pack.js</code>' })}<br><br>
+          : t('none loaded. The app runs on its own. Import one under Content packs, or put a {file} beside it.', { file: '<code>content-pack.js</code>' })}<br><br>
         ${HAS_CONTENT ? `<strong>${t('Educational only.')}</strong> ${t('This app is a personal practice log built by a software developer, not a doctor, physiotherapist, or meditation teacher. Its steps, cues, and dosages are educational and may not be right for you. Several traditions represented here are normally learned with an experienced teacher. Move gently, never force a stretch or a breath hold, and stop on pain, dizziness, or distress. Consult a qualified professional where appropriate. You use this app entirely at your own risk.')}<br><br>` : ''}
         <strong>${t('Privacy:')}</strong> ${t('no account, no servers, no analytics. Your data never leaves your device unless you export it.')}
       </div>
@@ -1985,6 +1986,7 @@ function renderSettings() {
   $('set-import').addEventListener('click', () => $('set-import-file').click());
   $('set-import-file').addEventListener('change', importJson);
   bindSyncSettings();
+  bindPackCard();
   bindGuideSettings();
   $('set-checkin').addEventListener('change', (e) => { state.checkin = e.target.checked; saveState(); });
   bindCoworkCard();
@@ -2110,7 +2112,7 @@ function copySummary() {
     ta.remove();
   }
 }
-const appKeys = () => [STORAGE_KEY, PENDING_KEY, TAB_KEY, TIMER_KEY, LIBVIEW_KEY, LIBSORT_KEY, LIBMODE_KEY, COACH_KEY, COWORK_STATE_KEY];
+const appKeys = () => [STORAGE_KEY, PENDING_KEY, TAB_KEY, TIMER_KEY, LIBVIEW_KEY, LIBSORT_KEY, LIBMODE_KEY, PACK_META, COACH_KEY, COWORK_STATE_KEY];
 async function clearAll() {
   const a = await choiceDialog({ title: t('Clear all data?'), msg: t('Sessions, plans, favorites and settings will be erased from this device. Your other apps on this site keep their data, and any Google Drive backup is not touched.'), buttons: [{ label: t('Continue'), value: true, kind: 'danger' }, { label: t('Cancel'), value: false }] });
   if (!a) return;
@@ -2118,6 +2120,7 @@ async function clearAll() {
   if (!b) return;
   // Only this app's own keys: every app shares this origin, so never wipe the whole store.
   appKeys().forEach((k) => localStorage.removeItem(k));
+  try { caches.delete(PACK_CACHE); } catch (e) { /* no Cache Storage here */ } // an imported pack is this app's data too
   T = null;
   state = defaultState();
   forgetSyncBaseline(); // sync is off now; switching it back on re-reads the cloud instead of emptying it

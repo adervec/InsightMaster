@@ -1,6 +1,14 @@
 [
  {
   "date": "2026-11-28",
+  "version": "Build 12",
+  "items": [
+   "Import a content pack from Settings, under Content packs: its practices, schools, seats and courses join your library on this device, and you can remove it from the same place.",
+   "An imported pack is only ever read as data and cleaned first, so a pack file can never run code in the app."
+  ]
+ },
+ {
+  "date": "2026-11-28",
   "version": "Build 11",
   "items": [
    "AI cowork, in Settings: hand work to your own AI through a private folder in your own cloud, answered by the AI runner on your computer. It works the same from your phone.",
