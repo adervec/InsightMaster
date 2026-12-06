@@ -419,25 +419,22 @@ test('cloud sync: erasing one device never empties the cloud, and the old backup
   expect(doc.sessions.filter((s) => !s.deleted).length).toBe(2);
 });
 
-test('avatar is off by default, and animates the practice when enabled', async ({ page }) => {
+test('the timer figure is off by default, and shows the gold figure when enabled', async ({ page }) => {
+  await page.route('**/GymTracker315/figure.js', (r) => r.fulfill({ contentType: 'text/javascript',
+    body: 'window.figure={motions:["seat","down-dog"],mount(el,o){el.innerHTML="<svg data-m=\\""+o.motion+"\\"></svg>";return{destroy(){el.innerHTML=""}}}}' }));
+  await page.reload();
   await page.click('.tab[data-tab="plans"]');
   await page.locator('.plan-card .btn.accent').first().click();
-  await expect(page.locator('.timer-wrap .av-svg')).toHaveCount(0); // opt-in
+  await expect(page.locator('.timer-wrap .ex-figure')).toHaveCount(0); // opt-in
   await page.click('#t-cancel');
 
   await page.click('.tab[data-tab="settings"]');
   await page.click('label.switch:has(#set-avatar)');
-  await expect(page.locator('#av-preview .av-svg')).toBeVisible();
+  await expect(page.locator('#av-preview .ex-figure svg')).toHaveAttribute('data-m', 'seat');
 
   await page.click('.tab[data-tab="plans"]');
   await page.locator('.plan-card .btn.accent').first().click();
-  const bone = page.locator('.timer-wrap .av-bone').first();
-  await expect(bone).toBeVisible();
-  const at = async () => (await bone.getAttribute('y2')) + ',' + (await bone.getAttribute('x2'));
-  const first = await at();
-  await page.waitForTimeout(1200);
-  expect(await at(), 'avatar did not move').not.toBe(first);
-  await expect(page.locator('.timer-wrap .av-caption')).toHaveText(/Inhale|Exhale/);
+  await expect(page.locator('.timer-wrap .ex-figure svg')).toHaveCount(1);
   await page.click('#t-cancel');
 });
 

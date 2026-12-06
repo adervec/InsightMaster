@@ -8,6 +8,7 @@
      cycle            the steps repeat at their exact seconds for the whole sit (a breath count)
    Nothing here needs the network: the voice is the browser's own, the sound is generated.
    ================================================================== */
+const REDUCED_MOTION = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function normalizeSteps() {
   const fix = (list) => {
@@ -67,7 +68,7 @@ function pacerTick(el) {
   const dot = $('t-pacer-dot'), word = $('t-pacer-word');
   if (!dot) return;
   word.textContent = t(PACER_WORDS[ph]);
-  dot.style.transitionDuration = (AV_REDUCED ? 0 : Math.max(0.2, p[ph] - x)) + 's';
+  dot.style.transitionDuration = (REDUCED_MOTION ? 0 : Math.max(0.2, p[ph] - x)) + 's';
   dot.classList.toggle('big', ph < 2); // grows on the in-breath, stays full on the hold, shrinks on the out-breath
   if (state.sound.haptics && navigator.vibrate && (ph === 0 || ph === 2)) { try { navigator.vibrate(ph === 0 ? 25 : [12, 50, 12]); } catch (e) { /* no motor */ } }
 }

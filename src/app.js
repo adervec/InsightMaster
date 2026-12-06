@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 15 · 2026-11-29';
+const APP_BUILD = 'build 16 · 2026-12-06';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -574,13 +574,20 @@ let figureLoad = null;
 const liveFigs = new Set();
 const loadFigure = () => figureLoad || (figureLoad = new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = FIGURE_SRC;
-  s.onload = () => (window.figure ? ok(window.figure) : no()); s.onerror = () => { figureLoad = null; no(); };
+  s.onload = () => { if (!window.figure) return no(); setInterval(sweepFigures, 2000); ok(window.figure); }; // ponytail: a 2 s sweep stops figures whose screen closed by any route s.onerror = () => { figureLoad = null; no(); };
   document.head.appendChild(s);
 }));
 // motion is a figure.motions id, optionally with one option: "seat:lotus" -> figure.spec('seat', 'none', { lotus: 1 })
 const figureHtml = (motion) => (typeof motion === 'string' && /^[a-z-]{1,40}(:[a-z]{1,20})?$/.test(motion)
   ? `<button type="button" class="ex-figure" data-motion="${motion}" aria-label="${esc(t('The movement, shown by a gold figure. Tap to switch figure.'))}"></button>` : '');
-const figureVisible = (el) => el.isConnected && !!el.closest('.exercise.open, .overlay');
+const figureVisible = (el) => el.isConnected && (!el.closest('.exercise') || !!el.closest('.exercise.open'));
+// the timer figure: the practice's own movement, or the figure breathing in the seat last chosen
+function timerMotion(step) {
+  const ex = step && EX_BY_ID[step.exId];
+  if (ex && ex.motion) return ex.motion;
+  const seat = SEATS.find((x) => x.id === state.lastSeat);
+  return (seat && seat.motion) || 'seat';
+}
 function sweepFigures() { liveFigs.forEach((f) => { if (!figureVisible(f.el)) { f.c.destroy(); liveFigs.delete(f); } }); }
 function mountFigures(root) {
   sweepFigures();
@@ -592,7 +599,7 @@ function mountFigures(root) {
       if (!F.motions.includes(motion)) { el.remove(); return; }
       if (!figureVisible(el) || [...liveFigs].some((f) => f.el === el)) return;
       const go = () => { const f = { el, c: F.mount(el, { motion, opts: opt ? { [opt]: 1 } : {}, equip: 'none', view: 'three', figure: el.dataset.fig || 'f',
-        autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches }) }; liveFigs.add(f); return f; };
+        autoplay: !REDUCED_MOTION }) }; liveFigs.add(f); return f; };
       let cur = go();
       el.onclick = () => { cur.c.destroy(); liveFigs.delete(cur); el.dataset.fig = el.dataset.fig === 'm' ? 'f' : 'm'; cur = go(); };
     }).catch(() => el.remove()); // offline and never loaded: the text carries the practice
@@ -1378,7 +1385,7 @@ function drawTimer() {
       ${timerMantra(step) ? `<div class="timer-mantra">“${esc(timerMantra(step))}”</div>` : ''}
       ${step.seat ? `<div class="timer-seat">🪑 ${esc(seatTitle(step.seat))}</div>` : ''}
       ${(v && v.sanskrit) || ex.sanskrit ? `<div class="timer-sanskrit">${esc((v && v.sanskrit) || ex.sanskrit)}</div>` : ''}
-      ${state.avatar ? `<div class="avatar-box" id="av-box" title="${t('Drag to turn')}"></div>` : ''}
+      ${state.avatar ? `<div class="avatar-box" id="av-box">${figureHtml(timerMotion(step))}</div>` : ''}
       ${T.meta && T.meta.pacer ? pacerHtml() : ''}
       <div class="timer-cue" id="t-cue" aria-live="polite"></div>
       <div class="timer-ring-box${state.hideCount ? ' blind' : ''}" id="t-ringbox" title="${t('Tap to hide or show the time')}">
@@ -1411,7 +1418,7 @@ function drawTimer() {
   const sk = $('t-skip');
   if (sk) sk.addEventListener('click', skipStep);
   paintCue();
-  if (state.avatar) AV.mount($('av-box'), { exId: step.exId, varId: step.varId });
+  if (state.avatar) mountFigures($('av-box'));
 }
 
 /* ==================================================================
@@ -1944,11 +1951,11 @@ function renderSettings() {
     <div class="card">
       <h2>🧍 ${t('Practice avatar')}</h2>
       <div class="set-row">
-        <div class="sl">${t('Show a 3D figure in the timer')}<br><span class="d">${t('A stick figure performs the practice while you time it. Drag it to turn.')}</span></div>
+        <div class="sl">${t('Show a 3D figure in the timer')}<br><span class="d">${t('The gold figure practises with you while you time it. Tap it to switch figure.')}</span></div>
         <label class="switch"><input type="checkbox" id="set-avatar" aria-label="${t('Show a 3D figure in the timer')}" ${state.avatar ? 'checked' : ''}><span class="sl-track"></span></label>
       </div>
-      <div class="avatar-box preview" id="av-preview" title="${t('Drag to turn')}"></div>
-      <div class="muted">${AV_REDUCED ? t('Your system asks for reduced motion, so the figure holds a still pose.') : t('Motions come from the content pack. Practices without one breathe in a neutral pose.')}</div>
+      <div class="avatar-box preview" id="av-preview">${figureHtml(timerMotion(null))}</div>
+      <div class="muted">${REDUCED_MOTION ? t('Your system asks for reduced motion, so the figure holds a still pose.') : t('A practice that names a movement shows it. Every other practice shows the figure breathing in the seat you last chose.')}</div>
     </div>
     <div class="card">
       <h2>🎯 ${t('Goal')}</h2>
@@ -2017,7 +2024,7 @@ function renderSettings() {
     </div>`;
   $('set-bell').addEventListener('change', (e) => { state.sound.bell = e.target.checked; saveState(); });
   $('set-avatar').addEventListener('change', (e) => { state.avatar = e.target.checked; saveState(); renderSettings(); });
-  if (state.avatar) AV.mount($('av-preview'), { clip: AV_CLIPS_BUILTIN.seated });
+  if (state.avatar) mountFigures($('av-preview'));
   else $('av-preview').style.display = 'none';
   $('set-vol').addEventListener('change', (e) => { state.sound.volume = +e.target.value; saveState(); });
   $('set-test').addEventListener('click', () => { const was = state.sound.bell; state.sound.bell = true; bell(1); state.sound.bell = was; });

@@ -305,16 +305,11 @@
   /* the toast ignores pointers so it never blocks the UI — its Undo button does not */
   .toast-undo { pointer-events: auto; margin-inline-start: 10px; background: var(--accent); border: none; color: var(--on-accent); font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; }
 
-  /* practice avatar */
-  .avatar-box { width: 100%; max-width: 260px; margin: 2px auto 0 auto; position: relative; }
-  .avatar-box.preview { max-width: 180px; margin-top: 8px; }
-  /* fixed height, cropped viewBox: every pose fills the same box (see avClipBounds) */
-  .av-svg { width: 100%; height: 148px; display: block; touch-action: none; cursor: grab; }
-  .avatar-box.preview .av-svg { height: 112px; }
-  .av-svg:active { cursor: grabbing; }
-  .av-bone { stroke: var(--accent); }
-  .av-head { fill: var(--text); }
-  .av-caption { text-align: center; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--dim); height: 14px; }
+  /* practice avatar: the shared gold figure in the timer and the settings preview */
+  .avatar-box { width: 100%; max-width: 260px; margin: 2px auto 0 auto; }
+  .avatar-box .ex-figure { height: 170px; margin-top: 0; }
+  .avatar-box.preview { max-width: 200px; margin-top: 8px; }
+  .avatar-box.preview .ex-figure { height: 130px; }
 
   /* timer overlay */
   .timer-wrap { position: fixed; inset: 0; background: var(--bg); z-index: 500; display: flex; flex-direction: column; align-items: center; padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px)) 16px; overflow-y: auto; }

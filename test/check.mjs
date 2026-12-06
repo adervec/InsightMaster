@@ -129,20 +129,6 @@ const missingIcons = [...new Set(exs.map((e) => e.icon))].filter((i) => !(d.icon
 if (missingIcons.length) fail(`practices reference icons the pack does not define: ${missingIcons.join(', ')}`);
 else ok('every practice icon is defined');
 
-// avatar choreography must resolve to clips, and clips to poses the app actually knows
-const poseBlock = /const AV_POSES = \{([\s\S]*?)\n\};/.exec(html);
-if (!poseBlock) fail('could not find the avatar pose vocabulary in the app');
-const appPoses = new Set([...(poseBlock ? poseBlock[1] : '').matchAll(/^ {2}(\w+): \{/gm)].map((m) => m[1]));
-const clipNames = new Set(Object.keys(d.avatarClips || {}).concat(['still', 'seated', 'rest']));
-const badClip = Object.entries(d.avatarByEx || {}).concat(Object.entries(d.avatarDefaultsByMega || {}))
-  .filter(([, c]) => !clipNames.has(c));
-if (badClip.length) fail(`avatar mapping points at unknown clips: ${badClip.map(([k, c]) => k + '->' + c).join(', ')}`);
-else ok('avatar mappings resolve');
-const badPose = [...new Set(Object.values(d.avatarClips || {}).flatMap((c) => (c.loop || []).map((k) => k.pose)))]
-  .filter((p) => !appPoses.has(p));
-if (badPose.length) fail(`avatar clips use poses the app does not define: ${badPose.join(', ')}`);
-else ok(`avatar clips use only the ${appPoses.size} poses the app defines`);
-
 /* ---------------------------------------------------------------
    4. The cloud goes only through font.js (appFont.cloud), safely
    --------------------------------------------------------------- */
