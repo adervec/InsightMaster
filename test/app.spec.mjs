@@ -650,6 +650,8 @@ test('a cycle practice repeats its steps at their exact seconds, and the pacer f
   await expect(page.locator('#t-cue')).toContainText('Step 3 of 4');
   await expect(page.locator('#t-pacer-word')).toHaveText('Breathe out');
   await expect(page.locator('#t-pacer-dot')).not.toHaveClass(/big/);
+  await expect(page.locator('#t-pacer-count')).toHaveText('3'); // 9 s in: three seconds of out-breath left
+  await expect(page.locator('#t-pacer-target')).not.toHaveClass(/big/);
   await jump(17); // the second round starts over
   await expect(page.locator('#t-cue')).toContainText('Step 1 of 4');
   await expect(page.locator('#t-pacer-word')).toHaveText('Breathe in');
@@ -897,4 +899,31 @@ test('a seat sheet shows the shared figure sitting in that seat', async ({ page 
   await page.click('#lib-mode [data-m="seats"]');
   await page.click('.seat-card[onclick*="\'full-lotus\'"]');
   await expect(page.locator('#seat-ov .ex-figure svg')).toHaveAttribute('data-m', 'seat-lotus');
+});
+
+/* ---------- study: read ticks and Listen (speech stubbed: each utterance ends at once) ---------- */
+test('Listen speaks the unread glossary terms and marks each one read when heard', async ({ page }) => {
+  await page.evaluate(() => {
+    window.__said = [];
+    window.speechSynthesis.speak = (u) => { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 5); };
+    window.speechSynthesis.cancel = () => {};
+  });
+  await page.click('#gloss-btn');
+  await page.locator('.gloss-entry .read-tick').first().click();
+  await expect(page.locator('.gloss-entry .read-tick').first()).toHaveClass(/on/);
+  await page.selectOption('#study-what', 'g');
+  const n = await page.evaluate(() => glossary.length);
+  await expect(page.locator('#study-listen')).toContainText(String(n - 1));
+  await page.click('#study-listen');
+  await expect(page.locator('#pod-bar')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Object.keys(state.studyRead).filter((k) => k.startsWith('g:')).length)).toBeGreaterThanOrEqual(4);
+  await expect(page.locator('#pod-bar .pod-n')).toContainText(String(n - 1));
+  await page.click('#pod-stop');
+  await expect(page.locator('#pod-bar')).toHaveCount(0);
+  expect(await page.evaluate(() => __said.join(' '))).not.toContain('<');
+});
+test('a practice sheet can be marked read', async ({ page }) => {
+  await page.evaluate(() => openRecipe(exercises[0].id));
+  await page.click('#rc-ov .read-tick');
+  expect(await page.evaluate(() => !!state.studyRead['p:' + exercises[0].id])).toBe(true);
 });

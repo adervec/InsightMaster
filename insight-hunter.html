@@ -180,6 +180,14 @@
   /* ============ glossary panel (guide CSS verbatim) ============ */
   .gloss-btn { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); inset-inline-end: 16px; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--on-accent); border: none; font-size: 22px; font-weight: 700; cursor: pointer; z-index: 200; box-shadow: 0 4px 14px rgba(170, 111, 255, 0.4); display: flex; align-items: center; justify-content: center; }
   .gloss-btn:active { transform: scale(0.95); }
+  /* study: read ticks, the Listen row, and the player bar (src/study.js) */
+  .study-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .read-tick { font: inherit; font-size: 11.5px; margin-top: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--dim2); cursor: pointer; }
+  .read-tick.on { color: var(--good); border-color: var(--good); }
+  .pod-bar { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 12px; inset-inline-end: 84px; max-width: 520px; display: flex; gap: 6px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--accent-line); box-shadow: 0 4px 14px rgba(0,0,0,0.35); z-index: 250; }
+  .pod-info { flex: 1; min-width: 0; }
+  .pod-n { font-size: 11px; color: var(--dim); }
+  .pod-t { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gloss-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
   .gloss-backdrop.open { opacity: 1; pointer-events: auto; }
   .gloss-panel { position: fixed; top: 0; inset-inline-end: 0; width: 92%; max-width: 420px; height: 100%; background: var(--bg); border-inline-start: 1px solid var(--line); z-index: 310; transform: translateX(100%); transition: transform 0.3s ease-out; display: flex; flex-direction: column; box-shadow: -8px 0 24px rgba(0,0,0,0.5); }
@@ -360,6 +368,18 @@
   .feel.on, .btn.on { outline: 2px solid var(--accent); }
   .ai-review { margin: 10px 0; padding: 9px 11px; border-radius: 9px; background: var(--surface2); border-inline-start: 3px solid var(--accent); font-size: 13px; color: var(--text); line-height: 1.5; }
   .pacer { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
+  .pacer-orb { position: relative; width: 116px; height: 116px; display: grid; place-items: center; }
+  .pacer-orb > * { grid-area: 1 / 1; }
+  .pacer-ring { width: 116px; height: 116px; transform: rotate(-90deg); }
+  .pacer-ring circle { fill: none; stroke-width: 3; }
+  .pr-track { stroke: var(--line); }
+  .pr-arc { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+  .pacer[data-ph="1"] .pr-arc, .pacer[data-ph="3"] .pr-arc { stroke: var(--dim2); }
+  .pacer-target { width: 88px; height: 88px; border-radius: 50%; border: 1.5px dashed var(--accent-line); transform: scale(0.55); transition: transform 0.6s ease-out; }
+  .pacer-target.big { transform: scale(1); }
+  .pacer-line { display: flex; gap: 8px; align-items: baseline; }
+  .pacer-count { font-size: 14px; font-weight: 700; color: var(--dim2); font-variant-numeric: tabular-nums; min-width: 1.2em; }
+  body:has(.pod-bar) main { padding-bottom: 96px; }
   .pacer-dot { width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle, var(--accent) 0%, var(--accent-soft) 70%); transform: scale(0.55); transition-property: transform; transition-timing-function: ease-in-out; }
   .pacer-dot.big { transform: scale(1); }
   .pacer-word { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: 0.4px; min-height: 1.3em; }
@@ -542,6 +562,7 @@
       <button id="gloss-clear" aria-label="Clear search" data-t-attr="aria-label">✕</button>
     </div>
     <div class="gloss-cat-filter" id="gloss-cat-filter"></div>
+    <div class="study-row" id="study-row"></div>
   </div>
   <div class="gloss-body" id="gloss-body"></div>
 </aside>
@@ -717,7 +738,8 @@ function togglePos(pid) {
 const SYNC_DOC = 'insight-hunter-sync.json';
 const LEGACY_BACKUP = 'insight-hunter-backup.json'; // the old whole-snapshot backup: read once and merged in, never written or deleted
 const SYNC_PREFS = ['sound', 'goal', 'reminder', 'avatar', 'hideCount', 'seededPlanIds', 'guide',
-  'progress', 'courses', 'mantras', 'mantra', 'lastSeat', 'checkin', 'planAsk']; // settings and progress that follow the reader across devices
+  'progress', 'courses', 'mantras', 'mantra', 'lastSeat', 'checkin', 'planAsk', 'studyRead']; // settings and progress that follow the reader across devices
+// ponytail: studyRead syncs as one record (newest device wins); per-entry records if lost read marks ever matter
 const TOMB_DAYS = 90;
 const cloudReady = () => !!(window.appFont && appFont.cloud && appFont.cloud.syncDoc);
 
@@ -972,7 +994,11 @@ function cueIndexAt(el, dur) {
 // i18n-keys: Breathe in | Hold | Breathe out
 const PACER_WORDS = ['Breathe in', 'Hold', 'Breathe out', 'Hold'];
 function pacerHtml() {
-  return `<div class="pacer" id="t-pacer" aria-live="off"><div class="pacer-dot" id="t-pacer-dot"></div><div class="pacer-word" id="t-pacer-word"></div></div>`;
+  // the orb, a faint ring at the size it is heading for, an arc that closes as the phase ends, and the seconds left
+  return `<div class="pacer" id="t-pacer" aria-live="off"><div class="pacer-orb">
+    <svg class="pacer-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="pr-track" cx="50" cy="50" r="46"/><circle class="pr-arc" id="t-pacer-arc" cx="50" cy="50" r="46" pathLength="100"/></svg>
+    <div class="pacer-target" id="t-pacer-target"></div><div class="pacer-dot" id="t-pacer-dot"></div>
+  </div><div class="pacer-line"><span class="pacer-word" id="t-pacer-word"></span><span class="pacer-count" id="t-pacer-count"></span></div></div>`;
 }
 function pacerTick(el) {
   const p = T && T.meta && T.meta.pacer;
@@ -980,11 +1006,20 @@ function pacerTick(el) {
   const cyc = p.reduce((a, b) => a + b, 0);
   let x = (el / 1000) % cyc, ph = 0;
   while (ph < 3 && x >= p[ph]) { x -= p[ph]; ph++; } // zero-length holds are skipped on their own
+  const arc = $('t-pacer-arc'), count = $('t-pacer-count');
+  if (arc) { // every tick: the arc closes and the count runs down, so the end of the breath never surprises
+    const fresh = ph !== T.pacerPh;
+    arc.style.transition = fresh || REDUCED_MOTION ? 'none' : 'stroke-dashoffset 0.3s linear';
+    arc.style.strokeDashoffset = String(100 - Math.min(100, (x / p[ph]) * 100));
+    count.textContent = String(Math.max(1, Math.ceil(p[ph] - x)));
+  }
   if (ph === T.pacerPh) return;
   T.pacerPh = ph;
   const dot = $('t-pacer-dot'), word = $('t-pacer-word');
   if (!dot) return;
   word.textContent = t(PACER_WORDS[ph]);
+  $('t-pacer-target').classList.toggle('big', ph < 2);
+  $('t-pacer').dataset.ph = ph;
   dot.style.transitionDuration = (REDUCED_MOTION ? 0 : Math.max(0.2, p[ph] - x)) + 's';
   dot.classList.toggle('big', ph < 2); // grows on the in-breath, stays full on the hold, shrinks on the out-breath
   if (state.sound.haptics && navigator.vibrate && (ph === 0 || ph === 2)) { try { navigator.vibrate(ph === 0 ? 25 : [12, 50, 12]); } catch (e) { /* no motor */ } }
@@ -1052,7 +1087,7 @@ function ambientStop() {
 }
 
 /* ---------- the hooks the timer calls ---------- */
-function guideStart() { T.pacerPh = -1; ambientStart(); }
+function guideStart() { if (POD) studyStop(); T.pacerPh = -1; ambientStart(); }
 function guidePause() { quietVoice(); ambientStop(); if (T) T.pacerPh = -1; }
 function guideResume() { ambientStart(); }
 function guideStop() { quietVoice(); ambientStop(); }
@@ -1918,12 +1953,146 @@ function bindPackCard() {
 }
 if (typeof window !== 'undefined') setTimeout(migrateOldPack, 0);
 
+/* ==================================================================
+   STUDY: read / unread, and "Listen" — the unread glossary terms and practice
+   write-ups spoken one after another like a podcast (GymTracker's study podcast).
+   An entry counts as read once it was heard to the end, or ticked by hand.
+   state.studyRead = { 'g:<term>' | 'p:<exId>': { at, src: 'manual' | 'listen' } }
+   ================================================================== */
+// i18n-keys: Glossary and practices | Glossary only | Practices only | In order | Shuffled
+
+const studyKey = (kind, id) => (kind === 'g' ? 'g:' : 'p:') + id;
+const isStudyRead = (k) => !!(state.studyRead || {})[k];
+function setStudyRead(k, on, src) {
+  state.studyRead = { ...(state.studyRead || {}) };
+  if (on) state.studyRead[k] = { at: appFont && appFont.fmt ? appFont.fmt.iso(new Date()) : new Date().toISOString(), src: src || 'manual' }; // iso-ok: fallback before font.js
+  else delete state.studyRead[k];
+  saveState();
+}
+const plain = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const spoken = (s) => plain(s).replace(/(\d)\s*[-–—]\s*(\d)/g, '$1 to $2').replace(/%/g, ' percent').replace(/&/g, ' and ')
+  .replace(/~/g, 'about ').replace(/→/g, ' then ').replace(/\be\.g\.,?/gi, 'for example').replace(/\bi\.e\.,?/gi, 'that is').replace(/[“”"]/g, '');
+const sentence = (s) => { s = spoken(s); return s && !/[.!?]$/.test(s) ? s + '.' : s; };
+
+function practiceNarration(ex) {
+  const g = ex.general || {};
+  const part = (lead, list) => (list && list.length ? lead + ' ' + list.map(sentence).join(' ') + ' ' : '');
+  return `${spoken(ex.title)}. ${sentence(ex.quickCue)} ${part('To set up:', g.setup)}${part('The method:', g.movement)}${part('Watch out for this:', g.mistakes)}${ex.caution ? 'A caution: ' + sentence(ex.caution) : ''}`;
+}
+const glossNarration = (g) => `${spoken(g.term)}${g.aka ? ', also called ' + spoken(g.aka) + ',' : ''}. ${sentence(g.def)}`;
+
+// the unread queue: glossary terms (by category, then A to Z), then practices (by school, library order)
+function studyQueue(what, order) {
+  let items = [];
+  if (what !== 'p') {
+    const cats = glossaryCategories.map((c) => c.id);
+    items = items.concat(glossary.filter((g) => !isStudyRead(studyKey('g', g.term)))
+      .sort((a, b) => (cats.indexOf(a.cat) - cats.indexOf(b.cat)) || a.term.localeCompare(b.term))
+      .map((g) => ({ key: studyKey('g', g.term), label: g.term, text: glossNarration(g) })));
+  }
+  if (what !== 'g') {
+    const megas = Object.keys(MEGA_LABELS);
+    items = items.concat(exercises.filter((ex) => !isStudyRead(studyKey('p', ex.id)))
+      .map((ex, i) => ({ ex, i })).sort((a, b) => (megas.indexOf(a.ex.mega) - megas.indexOf(b.ex.mega)) || a.i - b.i)
+      .map(({ ex }) => ({ key: studyKey('p', ex.id), label: ex.title, text: practiceNarration(ex) })));
+  }
+  if (order === 'shuffle') for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; } // ponytail: shuffle order, not a secret
+  return items;
+}
+const studyUnread = (what) => studyQueue(what || 'all', 'order').length;
+
+/* ---------- the player ---------- */
+let POD = null; // { items, idx, chunks, ci, paused, gen }
+const podOk = () => 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+// long text is spoken in sentence groups: some engines stop a single utterance after about 15 seconds
+const chunks = (s) => (s.match(/[^.!?]+[.!?]*\s*/g) || [s]).reduce((out, snt) => {
+  if (out.length && (out[out.length - 1] + snt).length < 220) out[out.length - 1] += snt; else out.push(snt);
+  return out;
+}, []).map((x) => x.trim()).filter(Boolean);
+
+function studyListen() {
+  if (!podOk()) { toast(t('Speech is not available in this browser')); return; }
+  const p = state.studyPod || {};
+  let items = studyQueue(p.what || 'all', p.order || 'order');
+  if (!items.length) { toast(t('Nothing unread. You are all caught up.')); return; }
+  const at = p.resumeKey ? items.findIndex((it) => it.key === p.resumeKey) : -1;
+  if (at > 0) items = items.slice(at).concat(items.slice(0, at)); // pick up where you left off
+  POD = { items, idx: 0, ci: 0, paused: false, gen: 0 };
+  closeGloss();
+  podSay(0);
+}
+function podSay(idx, fromChunk) {
+  if (!POD) return;
+  if (idx >= POD.items.length) { studyStop(); toast(t('That is everything unread. Well done.')); return; }
+  const gen = ++POD.gen, it = POD.items[idx];
+  POD.idx = idx; POD.ci = fromChunk || 0; POD.chunks = chunks(it.text); POD.paused = false;
+  state.studyPod = { ...(state.studyPod || {}), resumeKey: it.key }; saveState();
+  speechSynthesis.cancel();
+  const next = () => {
+    if (!POD || POD.gen !== gen) return;
+    if (POD.ci >= POD.chunks.length) { setStudyRead(it.key, true, 'listen'); renderPodBar(); setTimeout(() => POD && POD.gen === gen && podSay(idx + 1), 700); return; }
+    const u = new SpeechSynthesisUtterance(POD.chunks[POD.ci]);
+    u.lang = 'en'; u.rate = 0.95; // the library's text is English
+    u.volume = Math.min(1, ((state.sound && state.sound.volume) || 0.5) * 1.6);
+    u.onend = () => { if (POD && POD.gen === gen && !POD.paused) { POD.ci++; next(); } };
+    u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled' && POD && POD.gen === gen) { POD.ci++; next(); } };
+    speechSynthesis.speak(u);
+  };
+  renderPodBar();
+  next();
+}
+function podPause() {
+  if (!POD) return;
+  POD.paused = !POD.paused;
+  if (POD.paused) { POD.gen++; speechSynthesis.cancel(); } // cancel, not pause: paused speech is lost on some phones
+  else podSay(POD.idx, POD.ci); // resumes at the sentence group it stopped in
+  renderPodBar();
+}
+function studyStop() { if (POD) POD.gen++; POD = null; try { speechSynthesis.cancel(); } catch (e) { /* none */ } renderPodBar(); }
+
+function renderPodBar() {
+  let bar = $('pod-bar');
+  if (!POD) { if (bar) bar.remove(); return; }
+  if (!bar) { bar = document.createElement('div'); bar.id = 'pod-bar'; bar.className = 'pod-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', t('Listening')); document.body.appendChild(bar); }
+  const it = POD.items[POD.idx];
+  bar.innerHTML = `<div class="pod-info"><div class="pod-n">🎧 ${esc(t('{n} of {total}', { n: POD.idx + 1, total: POD.items.length }))}</div><div class="pod-t">${esc(it.label)}</div></div>
+    <button class="btn small" id="pod-play" aria-label="${esc(POD.paused ? t('Play') : t('Pause'))}">${POD.paused ? '▶' : '⏸'}</button>
+    <button class="btn small" id="pod-next" aria-label="${esc(t('Next'))}">⏭</button>
+    <button class="btn small" id="pod-stop" aria-label="${esc(t('Stop'))}">✕</button>`;
+  $('pod-play').onclick = podPause;
+  $('pod-next').onclick = () => podSay(POD.idx + 1);
+  $('pod-stop').onclick = studyStop;
+}
+
+// the study row at the top of the glossary panel
+function renderStudyRow() {
+  const el = $('study-row');
+  if (!el) return;
+  const p = state.studyPod || {}, what = p.what || 'all', order = p.order || 'order';
+  el.innerHTML = `<button class="btn accent small" id="study-listen">🎧 ${esc(t.n('Listen to {n} unread', 'Listen to {n} unread', studyUnread(what)))}</button>
+    <select class="mini" id="study-what" aria-label="${esc(t('What to listen to'))}">${[['all', 'Glossary and practices'], ['g', 'Glossary only'], ['p', 'Practices only']]
+      .map(([v, l]) => `<option value="${v}" ${v === what ? 'selected' : ''}>${esc(t(l))}</option>`).join('')}</select>
+    <select class="mini" id="study-order" aria-label="${esc(t('Order'))}">${[['order', 'In order'], ['shuffle', 'Shuffled']]
+      .map(([v, l]) => `<option value="${v}" ${v === order ? 'selected' : ''}>${esc(t(l))}</option>`).join('')}</select>`;
+  $('study-listen').onclick = studyListen;
+  const set = (k) => (e) => { state.studyPod = { ...(state.studyPod || {}), [k]: e.target.value, resumeKey: '' }; saveState(); renderStudyRow(); };
+  $('study-what').onchange = set('what');
+  $('study-order').onchange = set('order');
+}
+// the read tick shown on a glossary term and in a practice's sheet
+const readTickHtml = (k) => `<button type="button" class="read-tick ${isStudyRead(k) ? 'on' : ''}" data-read="${esc(k)}" aria-pressed="${isStudyRead(k)}">${isStudyRead(k) ? '✓ ' + esc(t('Read')) : esc(t('Mark read'))}</button>`;
+function bindReadTicks(root) {
+  root.querySelectorAll('.read-tick').forEach((b) => {
+    b.onclick = (e) => { e.stopPropagation(); const k = b.dataset.read; setStudyRead(k, !isStudyRead(k)); b.outerHTML = readTickHtml(k); bindReadTicks(root); renderStudyRow(); };
+  });
+}
+
 'use strict';
 /* InsightHunter — a GymTracker315-style tracker for meditation, yoga & mind-body practice.
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 16 · 2026-12-06';
+const APP_BUILD = 'build 17 · 2026-12-11';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -2040,7 +2209,9 @@ function defaultState() {
     mantra: '',         // the current anchor for a word-anchor sit
     lastSeat: '',       // the seat you last chose (src/seats.js)
     checkin: true,      // ask how you feel before and after, and the short after-sit questions
-    planAsk: '',        // what the AI plan builder is asked for (src/cowork.js)
+    planAsk: '',
+    studyRead: {},      // glossary terms and practices read or heard (src/study.js)
+    studyPod: {},       // Listen choices and where it stopped        // what the AI plan builder is asked for (src/cowork.js)
     guide: { voice: false, ambient: 'off' }, // spoken steps and background sound (src/guide.js)
     avatar: false,      // opt-in 3D figure in the timer
     hideCount: false,   // tap the timer ring to sit without watching the clock
@@ -2494,7 +2665,8 @@ let figureLoad = null;
 const liveFigs = new Set();
 const loadFigure = () => figureLoad || (figureLoad = new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = FIGURE_SRC;
-  s.onload = () => { if (!window.figure) return no(); setInterval(sweepFigures, 2000); ok(window.figure); }; // ponytail: a 2 s sweep stops figures whose screen closed by any route s.onerror = () => { figureLoad = null; no(); };
+  s.onload = () => { if (!window.figure) return no(); setInterval(sweepFigures, 2000); ok(window.figure); }; // ponytail: a 2 s sweep stops figures whose screen closed by any route
+  s.onerror = () => { figureLoad = null; no(); };
   document.head.appendChild(s);
 }));
 // motion is a figure.motions id, optionally with one option: "seat:lotus" -> figure.spec('seat', 'none', { lotus: 1 })
@@ -2588,6 +2760,7 @@ function openRecipe(exId) {
               ${vars.map((v) => `<option value="${v.id}">${esc(v.title)}</option>`).join('')}
             </select>` : ''}
           ${exHistoryLine(exId)}
+          ${readTickHtml(studyKey('p', exId))}
           ${stageLineHtml(exId)}
           ${figureHtml(ex.motion)}
           ${ex.caution ? `<div class="ex-caution">⚠️ ${esc(ex.caution)}</div>` : ''}
@@ -2605,6 +2778,7 @@ function openRecipe(exId) {
   if (varSel) varSel.addEventListener('change', () => { curVar = varSel.value; $('rc-body').innerHTML = body(curVar || null); });
   $('rc-close').addEventListener('click', closeOverlay);
   mountFigures($('rc-ov'));
+  bindReadTicks($('rc-ov'));
   $('rc-ov').addEventListener('click', (e) => { if (e.target.id === 'rc-ov') closeOverlay(); });
   $('rc-practice').addEventListener('click', () => { if (curVar) startTimerFor(exId, curVar); else openLogSheet(exId, 'timer'); });
   $('rc-log').addEventListener('click', () => openLogSheet(exId, 'log'));
@@ -4159,10 +4333,13 @@ function renderGlossary() {
             <span class="gloss-cat-badge ${g.cat}">${catLabels[g.cat] || g.cat}</span>
           </div>
           <div class="gloss-def">${g.def}</div>
+          ${readTickHtml(studyKey('g', g.term))}
         </div>`).join('')}
     `).join('');
+  bindReadTicks(body);
 }
 function openGloss() {
+  renderStudyRow();
   $('gloss-panel').classList.add('open');
   $('gloss-backdrop').classList.add('open');
   document.body.style.overflow = 'hidden';

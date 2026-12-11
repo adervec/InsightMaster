@@ -189,7 +189,7 @@ starter.exercises = starter.exercises.map((ex, i) => [ex, i])
 
 /* ---------- assemble ---------- */
 const shell = read('src', 'shell.html');
-const app = ['sync.js', 'guide.js', 'seats.js', 'mantra.js', 'progress.js', 'cowork.js', 'packs.js', 'app.js'].map((f) => read('src', f)).join('\n');
+const app = ['sync.js', 'guide.js', 'seats.js', 'mantra.js', 'progress.js', 'cowork.js', 'packs.js', 'study.js', 'app.js'].map((f) => read('src', f)).join('\n');
 const content = `<script>window.IH_STARTER = window.IH_CONTENT = ${JSON.stringify(starter)};</script>
 <script src="content-pack.js" onerror="window.IH_PACK_MISSING=1"></script>`;
 

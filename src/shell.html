@@ -180,6 +180,14 @@
   /* ============ glossary panel (guide CSS verbatim) ============ */
   .gloss-btn { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); inset-inline-end: 16px; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--on-accent); border: none; font-size: 22px; font-weight: 700; cursor: pointer; z-index: 200; box-shadow: 0 4px 14px rgba(170, 111, 255, 0.4); display: flex; align-items: center; justify-content: center; }
   .gloss-btn:active { transform: scale(0.95); }
+  /* study: read ticks, the Listen row, and the player bar (src/study.js) */
+  .study-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .read-tick { font: inherit; font-size: 11.5px; margin-top: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--dim2); cursor: pointer; }
+  .read-tick.on { color: var(--good); border-color: var(--good); }
+  .pod-bar { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 12px; inset-inline-end: 84px; max-width: 520px; display: flex; gap: 6px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--accent-line); box-shadow: 0 4px 14px rgba(0,0,0,0.35); z-index: 250; }
+  .pod-info { flex: 1; min-width: 0; }
+  .pod-n { font-size: 11px; color: var(--dim); }
+  .pod-t { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gloss-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
   .gloss-backdrop.open { opacity: 1; pointer-events: auto; }
   .gloss-panel { position: fixed; top: 0; inset-inline-end: 0; width: 92%; max-width: 420px; height: 100%; background: var(--bg); border-inline-start: 1px solid var(--line); z-index: 310; transform: translateX(100%); transition: transform 0.3s ease-out; display: flex; flex-direction: column; box-shadow: -8px 0 24px rgba(0,0,0,0.5); }
@@ -360,6 +368,18 @@
   .feel.on, .btn.on { outline: 2px solid var(--accent); }
   .ai-review { margin: 10px 0; padding: 9px 11px; border-radius: 9px; background: var(--surface2); border-inline-start: 3px solid var(--accent); font-size: 13px; color: var(--text); line-height: 1.5; }
   .pacer { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
+  .pacer-orb { position: relative; width: 116px; height: 116px; display: grid; place-items: center; }
+  .pacer-orb > * { grid-area: 1 / 1; }
+  .pacer-ring { width: 116px; height: 116px; transform: rotate(-90deg); }
+  .pacer-ring circle { fill: none; stroke-width: 3; }
+  .pr-track { stroke: var(--line); }
+  .pr-arc { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+  .pacer[data-ph="1"] .pr-arc, .pacer[data-ph="3"] .pr-arc { stroke: var(--dim2); }
+  .pacer-target { width: 88px; height: 88px; border-radius: 50%; border: 1.5px dashed var(--accent-line); transform: scale(0.55); transition: transform 0.6s ease-out; }
+  .pacer-target.big { transform: scale(1); }
+  .pacer-line { display: flex; gap: 8px; align-items: baseline; }
+  .pacer-count { font-size: 14px; font-weight: 700; color: var(--dim2); font-variant-numeric: tabular-nums; min-width: 1.2em; }
+  body:has(.pod-bar) main { padding-bottom: 96px; }
   .pacer-dot { width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle, var(--accent) 0%, var(--accent-soft) 70%); transform: scale(0.55); transition-property: transform; transition-timing-function: ease-in-out; }
   .pacer-dot.big { transform: scale(1); }
   .pacer-word { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: 0.4px; min-height: 1.3em; }
@@ -542,6 +562,7 @@
       <button id="gloss-clear" aria-label="Clear search" data-t-attr="aria-label">✕</button>
     </div>
     <div class="gloss-cat-filter" id="gloss-cat-filter"></div>
+    <div class="study-row" id="study-row"></div>
   </div>
   <div class="gloss-body" id="gloss-body"></div>
 </aside>

@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-11",
+  "version": "Build 17",
+  "items": [
+   "Listen: open the glossary (📖) and tap 🎧 Listen to hear your unread glossary terms and practices read aloud one after another, in order or shuffled. Each one is marked read once you have heard it to the end, and it picks up where you stopped.",
+   "Mark read: every glossary term and practice sheet has a Mark read button.",
+   "The breathing orb now has a ring that closes as each breath ends, a faint ring showing the size it is heading for, and the seconds left beside the word."
+  ]
+ },
+ {
   "date": "2026-12-06",
   "version": "Build 16",
   "items": [

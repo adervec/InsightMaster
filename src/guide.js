@@ -55,7 +55,11 @@ function cueIndexAt(el, dur) {
 // i18n-keys: Breathe in | Hold | Breathe out
 const PACER_WORDS = ['Breathe in', 'Hold', 'Breathe out', 'Hold'];
 function pacerHtml() {
-  return `<div class="pacer" id="t-pacer" aria-live="off"><div class="pacer-dot" id="t-pacer-dot"></div><div class="pacer-word" id="t-pacer-word"></div></div>`;
+  // the orb, a faint ring at the size it is heading for, an arc that closes as the phase ends, and the seconds left
+  return `<div class="pacer" id="t-pacer" aria-live="off"><div class="pacer-orb">
+    <svg class="pacer-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="pr-track" cx="50" cy="50" r="46"/><circle class="pr-arc" id="t-pacer-arc" cx="50" cy="50" r="46" pathLength="100"/></svg>
+    <div class="pacer-target" id="t-pacer-target"></div><div class="pacer-dot" id="t-pacer-dot"></div>
+  </div><div class="pacer-line"><span class="pacer-word" id="t-pacer-word"></span><span class="pacer-count" id="t-pacer-count"></span></div></div>`;
 }
 function pacerTick(el) {
   const p = T && T.meta && T.meta.pacer;
@@ -63,11 +67,20 @@ function pacerTick(el) {
   const cyc = p.reduce((a, b) => a + b, 0);
   let x = (el / 1000) % cyc, ph = 0;
   while (ph < 3 && x >= p[ph]) { x -= p[ph]; ph++; } // zero-length holds are skipped on their own
+  const arc = $('t-pacer-arc'), count = $('t-pacer-count');
+  if (arc) { // every tick: the arc closes and the count runs down, so the end of the breath never surprises
+    const fresh = ph !== T.pacerPh;
+    arc.style.transition = fresh || REDUCED_MOTION ? 'none' : 'stroke-dashoffset 0.3s linear';
+    arc.style.strokeDashoffset = String(100 - Math.min(100, (x / p[ph]) * 100));
+    count.textContent = String(Math.max(1, Math.ceil(p[ph] - x)));
+  }
   if (ph === T.pacerPh) return;
   T.pacerPh = ph;
   const dot = $('t-pacer-dot'), word = $('t-pacer-word');
   if (!dot) return;
   word.textContent = t(PACER_WORDS[ph]);
+  $('t-pacer-target').classList.toggle('big', ph < 2);
+  $('t-pacer').dataset.ph = ph;
   dot.style.transitionDuration = (REDUCED_MOTION ? 0 : Math.max(0.2, p[ph] - x)) + 's';
   dot.classList.toggle('big', ph < 2); // grows on the in-breath, stays full on the hold, shrinks on the out-breath
   if (state.sound.haptics && navigator.vibrate && (ph === 0 || ph === 2)) { try { navigator.vibrate(ph === 0 ? 25 : [12, 50, 12]); } catch (e) { /* no motor */ } }
@@ -135,7 +148,7 @@ function ambientStop() {
 }
 
 /* ---------- the hooks the timer calls ---------- */
-function guideStart() { T.pacerPh = -1; ambientStart(); }
+function guideStart() { if (POD) studyStop(); T.pacerPh = -1; ambientStart(); }
 function guidePause() { quietVoice(); ambientStop(); if (T) T.pacerPh = -1; }
 function guideResume() { ambientStart(); }
 function guideStop() { quietVoice(); ambientStop(); }

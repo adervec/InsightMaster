@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 16 · 2026-12-06';
+const APP_BUILD = 'build 17 · 2026-12-11';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -120,7 +120,9 @@ function defaultState() {
     mantra: '',         // the current anchor for a word-anchor sit
     lastSeat: '',       // the seat you last chose (src/seats.js)
     checkin: true,      // ask how you feel before and after, and the short after-sit questions
-    planAsk: '',        // what the AI plan builder is asked for (src/cowork.js)
+    planAsk: '',
+    studyRead: {},      // glossary terms and practices read or heard (src/study.js)
+    studyPod: {},       // Listen choices and where it stopped        // what the AI plan builder is asked for (src/cowork.js)
     guide: { voice: false, ambient: 'off' }, // spoken steps and background sound (src/guide.js)
     avatar: false,      // opt-in 3D figure in the timer
     hideCount: false,   // tap the timer ring to sit without watching the clock
@@ -574,7 +576,8 @@ let figureLoad = null;
 const liveFigs = new Set();
 const loadFigure = () => figureLoad || (figureLoad = new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = FIGURE_SRC;
-  s.onload = () => { if (!window.figure) return no(); setInterval(sweepFigures, 2000); ok(window.figure); }; // ponytail: a 2 s sweep stops figures whose screen closed by any route s.onerror = () => { figureLoad = null; no(); };
+  s.onload = () => { if (!window.figure) return no(); setInterval(sweepFigures, 2000); ok(window.figure); }; // ponytail: a 2 s sweep stops figures whose screen closed by any route
+  s.onerror = () => { figureLoad = null; no(); };
   document.head.appendChild(s);
 }));
 // motion is a figure.motions id, optionally with one option: "seat:lotus" -> figure.spec('seat', 'none', { lotus: 1 })
@@ -668,6 +671,7 @@ function openRecipe(exId) {
               ${vars.map((v) => `<option value="${v.id}">${esc(v.title)}</option>`).join('')}
             </select>` : ''}
           ${exHistoryLine(exId)}
+          ${readTickHtml(studyKey('p', exId))}
           ${stageLineHtml(exId)}
           ${figureHtml(ex.motion)}
           ${ex.caution ? `<div class="ex-caution">⚠️ ${esc(ex.caution)}</div>` : ''}
@@ -685,6 +689,7 @@ function openRecipe(exId) {
   if (varSel) varSel.addEventListener('change', () => { curVar = varSel.value; $('rc-body').innerHTML = body(curVar || null); });
   $('rc-close').addEventListener('click', closeOverlay);
   mountFigures($('rc-ov'));
+  bindReadTicks($('rc-ov'));
   $('rc-ov').addEventListener('click', (e) => { if (e.target.id === 'rc-ov') closeOverlay(); });
   $('rc-practice').addEventListener('click', () => { if (curVar) startTimerFor(exId, curVar); else openLogSheet(exId, 'timer'); });
   $('rc-log').addEventListener('click', () => openLogSheet(exId, 'log'));
@@ -2239,10 +2244,13 @@ function renderGlossary() {
             <span class="gloss-cat-badge ${g.cat}">${catLabels[g.cat] || g.cat}</span>
           </div>
           <div class="gloss-def">${g.def}</div>
+          ${readTickHtml(studyKey('g', g.term))}
         </div>`).join('')}
     `).join('');
+  bindReadTicks(body);
 }
 function openGloss() {
+  renderStudyRow();
   $('gloss-panel').classList.add('open');
   $('gloss-backdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
