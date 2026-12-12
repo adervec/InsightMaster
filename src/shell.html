@@ -367,22 +367,41 @@
   .course-row .ci { flex: 1; min-width: 0; }
   .feel.on, .btn.on { outline: 2px solid var(--accent); }
   .ai-review { margin: 10px 0; padding: 9px 11px; border-radius: 9px; background: var(--surface2); border-inline-start: 3px solid var(--accent); font-size: 13px; color: var(--text); line-height: 1.5; }
-  .pacer { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
-  .pacer-orb { position: relative; width: 116px; height: 116px; display: grid; place-items: center; }
-  .pacer-orb > * { grid-area: 1 / 1; }
-  .pacer-ring { width: 116px; height: 116px; transform: rotate(-90deg); }
-  .pacer-ring circle { fill: none; stroke-width: 3; }
-  .pr-track { stroke: var(--line); }
-  .pr-arc { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; }
-  .pacer[data-ph="1"] .pr-arc, .pacer[data-ph="3"] .pr-arc { stroke: var(--dim2); }
-  .pacer-target { width: 88px; height: 88px; border-radius: 50%; border: 1.5px dashed var(--accent-line); transform: scale(0.55); transition: transform 0.6s ease-out; }
-  .pacer-target.big { transform: scale(1); }
-  .pacer-line { display: flex; gap: 8px; align-items: baseline; }
-  .pacer-count { font-size: 14px; font-weight: 700; color: var(--dim2); font-variant-numeric: tabular-nums; min-width: 1.2em; }
   body:has(.pod-bar) main { padding-bottom: 96px; }
-  .pacer-dot { width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle, var(--accent) 0%, var(--accent-soft) 70%); transform: scale(0.55); transition-property: transform; transition-timing-function: ease-in-out; }
-  .pacer-dot.big { transform: scale(1); }
-  .pacer-word { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: 0.4px; min-height: 1.3em; }
+  .pacer { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; --in: var(--accent); --out: color-mix(in srgb, var(--accent) 55%, var(--good)); --hold: var(--dim); }
+  .pacer-orb { position: relative; width: 140px; height: 140px; display: grid; place-items: center; }
+  .pacer-orb > * { grid-area: 1 / 1; }
+  .pacer-ring { width: 140px; height: 140px; overflow: visible; }
+  .pr-seg { fill: none; stroke-width: 4; stroke-linecap: round; opacity: 0.35; transition: opacity 0.4s, stroke-width 0.4s; }
+  .pr-seg.ph0 { stroke: var(--in); } .pr-seg.ph2 { stroke: var(--out); }
+  .pr-seg.ph1, .pr-seg.ph3 { stroke: var(--hold); stroke-width: 2.5; }
+  .pr-seg.ph1.cur, .pr-seg.ph3.cur { stroke-width: 4; }
+  .pr-seg.cur { opacity: 1; stroke-width: 6; }
+  .pr-cursor { transform-origin: 60px 60px; transform-box: view-box; }
+  .pr-cur { fill: var(--text); }
+  .pr-cur-glow { fill: var(--accent); opacity: 0.35; animation: curglow 1.6s ease-in-out infinite; transform-origin: 60px 6px; transform-box: view-box; }
+  @keyframes curglow { 50% { opacity: 0.12; transform: scale(1.5); } }
+  .pacer-target { width: 96px; height: 96px; border-radius: 50%; border: 1.5px dashed var(--accent-line); transform: scale(0.5); transition: transform 0.6s ease-out; }
+  .pacer-target.big { transform: scale(1); }
+  .pacer-dot { width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, color-mix(in srgb, var(--accent) 60%, #fff) 0%, var(--accent) 38%, var(--accent-soft) 74%);
+    transform: scale(0.5); transition-property: transform, box-shadow; transition-timing-function: ease-in-out; box-shadow: 0 0 10px 0 color-mix(in srgb, var(--accent) 30%, transparent); }
+  .pacer-dot.big { transform: scale(1); box-shadow: 0 0 34px 8px color-mix(in srgb, var(--accent) 38%, transparent); }
+  .pacer[data-ph="1"] .pacer-dot, .pacer[data-ph="3"] .pacer-dot { animation: holdglow 2.4s ease-in-out infinite; }
+  @keyframes holdglow { 50% { filter: brightness(1.18) saturate(1.15); } }
+  .pacer[data-ph="2"] .pacer-dot { background: radial-gradient(circle at 42% 38%, color-mix(in srgb, var(--out) 55%, #fff) 0%, var(--out) 38%, var(--accent-soft) 74%); }
+  .pacer-ripple { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--in); pointer-events: none; animation: pripple 1.8s ease-out forwards; }
+  .pacer-ripple.out { border-color: var(--out); animation-name: pripple-out; }
+  @keyframes pripple { from { transform: scale(0.5); opacity: 0.9; } to { transform: scale(1.45); opacity: 0; } }
+  @keyframes pripple-out { from { transform: scale(1.05); opacity: 0.9; } to { transform: scale(0.35); opacity: 0; } }
+  .pacer-line { display: flex; gap: 8px; align-items: baseline; }
+  .pacer-word { font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: 0.4px; min-height: 1.3em; }
+  .pacer[data-ph="2"] .pacer-word { color: var(--out); }
+  .pacer[data-ph="1"] .pacer-word, .pacer[data-ph="3"] .pacer-word { color: var(--dim2); }
+  .pacer-word.turn { animation: wordturn 0.5s ease-out; }
+  @keyframes wordturn { from { opacity: 0; transform: translateY(6px); letter-spacing: 2px; } }
+  .pacer-count { font-size: 15px; font-weight: 700; color: var(--dim2); font-variant-numeric: tabular-nums; min-width: 1.2em; display: inline-block; }
+  .pacer-count.soon { color: var(--text); animation: soon 0.6s ease-out; }
+  @keyframes soon { 0% { transform: scale(1.7); color: var(--accent); } }
   .timer-ring-box.blind .t-time { visibility: hidden; }
   .timer-ring-box .t-time { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
   .timer-ring-box .t-time .t-sub { font-size: 11px; color: var(--dim); font-weight: 400; letter-spacing: 0.5px; text-transform: uppercase; }
@@ -493,6 +512,79 @@
   .drive-pic { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; background: var(--surface2); }
   .about-block { font-size: 12.5px; color: var(--dim2); line-height: 1.6; }
   .about-block strong { color: var(--text); }
+
+  /* ---------- motion (build 18). font.js stills all of it for readers who ask for reduced motion ---------- */
+  /* timer ring: eased between ticks, a glowing head, ripples on bells, a pulse in the last seconds */
+  #t-ring { transition: stroke-dashoffset 0.3s linear, stroke 0.6s; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent)); }
+  .t-head { transform-origin: 110px 110px; transform-box: view-box; transition: transform 0.3s linear; }
+  .t-head-dot { fill: var(--text); } .t-head-glow { fill: var(--accent); opacity: 0.35; }
+  .timer-ring-box.ending #t-ring { stroke: var(--good); animation: ending 1s ease-in-out infinite; }
+  .timer-ring-box.ending .t-head-glow { fill: var(--good); }
+  @keyframes ending { 50% { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--good) 70%, transparent)); } }
+  .ring-ripple { position: absolute; inset: 4%; border-radius: 50%; border: 3px solid var(--accent); pointer-events: none; animation: rripple 1.6s ease-out forwards; }
+  @keyframes rripple { from { transform: scale(0.92); opacity: 0.8; } to { transform: scale(1.22); opacity: 0; } }
+  .timer-wrap.paused .t-time span:first-child { animation: blink 1.6s ease-in-out infinite; }
+  .timer-wrap.paused #t-ring, .timer-wrap.paused .t-head { opacity: 0.45; transition: opacity 0.4s; }
+  @keyframes blink { 50% { opacity: 0.35; } }
+  #t-count.pop { animation: pop 0.45s cubic-bezier(.3,1.6,.5,1); display: inline-block; }
+  .timer-cue.enter { animation: rise 0.45s ease-out; }
+  .timer-steps ol li.cur { animation: rise 0.4s ease-out; }
+  .timer-wrap { animation: fadein 0.35s ease-out; }
+  .avatar-box { animation: rise 0.6s ease-out; }
+  /* celebration bloom */
+  .bloom { position: fixed; inset: 0; z-index: 700; pointer-events: none; display: grid; place-items: center; }
+  .bloom > * { grid-area: 1 / 1; }
+  .bl-ring { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent); animation: bloom 1.4s ease-out forwards; opacity: 0; }
+  .bl-ring.r2 { animation-delay: 0.15s; border-color: var(--good); } .bl-ring.r3 { animation-delay: 0.3s; border-width: 2px; }
+  .bloom.big .bl-ring { animation-duration: 1.9s; }
+  @keyframes bloom { 0% { transform: scale(0.2); opacity: 0.95; } 100% { transform: scale(4.2); opacity: 0; } }
+  .bloom i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); opacity: 0;
+    animation: mote 1.6s cubic-bezier(.15,.7,.3,1) var(--w) forwards; }
+  .bloom i:nth-child(3n) { background: var(--good); box-shadow: 0 0 10px var(--good); } .bloom i:nth-child(4n) { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+  @keyframes mote { 0% { transform: rotate(var(--a)) translateY(0) scale(var(--s)); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(0.2); opacity: 0; } }
+  /* sheets, panels, toasts */
+  .overlay { animation: fadein 0.22s ease-out; }
+  .overlay .sheet { animation: sheetup 0.32s cubic-bezier(.2,.9,.3,1.05); }
+  .overlay.center .sheet { animation: sheetzoom 0.26s cubic-bezier(.2,.9,.3,1.15); }
+  @keyframes fadein { from { opacity: 0; } }
+  @keyframes sheetup { from { transform: translateY(40%); opacity: 0.4; } }
+  @keyframes sheetzoom { from { transform: scale(0.92); opacity: 0; } }
+  .panel.active { animation: rise 0.3s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .toast { transform: translate(-50%, 14px); transition: opacity 0.25s, transform 0.3s cubic-bezier(.2,.9,.3,1.2); }
+  .toast.show { transform: translate(-50%, 0); }
+  /* library: cards arrive in a short wave and open with a slide */
+  #exercises.wave .exercise { animation: rise 0.3s ease-out backwards; }
+  #exercises.wave .exercise:nth-child(2) { animation-delay: 0.03s; } #exercises.wave .exercise:nth-child(3) { animation-delay: 0.06s; }
+  #exercises.wave .exercise:nth-child(4) { animation-delay: 0.09s; } #exercises.wave .exercise:nth-child(5) { animation-delay: 0.12s; }
+  #exercises.wave .exercise:nth-child(6) { animation-delay: 0.15s; } #exercises.wave .exercise:nth-child(n+7) { animation-delay: 0.18s; }
+  .exercise { transition: border-color 0.2s, box-shadow 0.25s; }
+  .exercise.open { border-color: var(--accent-line); box-shadow: 0 6px 22px -10px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .exercise.open > .exercise-body, .variation.open > .variation-body { animation: rise 0.28s ease-out; }
+  .gloss-entry { animation: rise 0.25s ease-out backwards; }
+  /* buttons and choices give under the finger */
+  .btn, .tab, .mega-pill, .seg-btn, .gloss-cat-pill, .feel, .read-tick { transition: transform 0.12s ease-out, background 0.2s, border-color 0.2s, color 0.2s; }
+  .btn:active, .tab:active, .mega-pill:active, .seg-btn:active, .gloss-cat-pill:active, .feel:active, .read-tick:active { transform: scale(0.95); }
+  .feel.on, .btn.on { animation: pop 0.4s cubic-bezier(.3,1.6,.5,1); }
+  .read-tick.pop { animation: pop 0.45s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  #streak-chip.bump { animation: bump 0.9s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.35) rotate(-4deg); box-shadow: 0 0 18px var(--warn); } 100% { transform: scale(1); } }
+  /* progress bars fill in */
+  .mile-bar .f, .hbar-fill { animation: fill 0.8s cubic-bezier(.2,.8,.3,1) backwards; transform-origin: left center; }
+  [dir=rtl] .mile-bar .f, [dir=rtl] .hbar-fill { transform-origin: right center; }
+  @keyframes fill { from { transform: scaleX(0); } }
+  /* mantra */
+  .mantra-now.swap { animation: swap 0.5s ease-out; }
+  @keyframes swap { from { opacity: 0; filter: blur(6px); transform: scale(0.96); } }
+  /* the Listen player */
+  .pod-bar { animation: sheetup 0.35s cubic-bezier(.2,.9,.3,1.05); }
+  .pod-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 18px; width: 20px; flex-shrink: 0; }
+  .pod-eq i { flex: 1; height: 30%; background: var(--accent); border-radius: 1px; }
+  .pod-eq.on i { animation: eq 0.9s ease-in-out infinite; }
+  .pod-eq.on i:nth-child(2) { animation-delay: -0.3s; } .pod-eq.on i:nth-child(3) { animation-delay: -0.6s; } .pod-eq.on i:nth-child(4) { animation-delay: -0.15s; }
+  @keyframes eq { 50% { height: 100%; } }
+  .ex-figure { animation: fadein 0.5s ease-out; }
 </style>
 </head>
 <body>

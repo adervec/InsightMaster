@@ -55,9 +55,19 @@ function cueIndexAt(el, dur) {
 // i18n-keys: Breathe in | Hold | Breathe out
 const PACER_WORDS = ['Breathe in', 'Hold', 'Breathe out', 'Hold'];
 function pacerHtml() {
-  // the orb, a faint ring at the size it is heading for, an arc that closes as the phase ends, and the seconds left
-  return `<div class="pacer" id="t-pacer" aria-live="off"><div class="pacer-orb">
-    <svg class="pacer-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="pr-track" cx="50" cy="50" r="46"/><circle class="pr-arc" id="t-pacer-arc" cx="50" cy="50" r="46" pathLength="100"/></svg>
+  /* The whole breath cycle as a ring: one arc per phase (in, hold, out, hold), sized by its seconds, with a
+     bright dot travelling round it, so the turn of the breath is always in sight before it comes. Inside:
+     the orb, a faint outline of the size it is heading for, a ripple at every turn, and the seconds left. */
+  const p = (T && T.meta && T.meta.pacer) || [4, 0, 4, 0];
+  const cyc = p.reduce((a, b) => a + b, 0) || 1, gap = 1.2;
+  let at = 0;
+  const segs = p.map((sec, k) => {
+    const start = (at / cyc) * 100, len = (sec / cyc) * 100; at += sec;
+    return sec > 0 ? `<circle class="pr-seg ph${k}" data-ph="${k}" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="${Math.max(0.5, len - gap)} ${100 - Math.max(0.5, len - gap)}" stroke-dashoffset="${-(start + gap / 2)}"/>` : '';
+  }).join('');
+  return `<div class="pacer" id="t-pacer" aria-live="off" data-ph="0"><div class="pacer-orb" id="t-pacer-orb">
+    <svg class="pacer-ring" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-90 60 60)">${segs}</g>
+      <g class="pr-cursor" id="t-pacer-cur"><circle class="pr-cur-glow" cx="60" cy="6" r="7"/><circle class="pr-cur" cx="60" cy="6" r="3.6"/></g></svg>
     <div class="pacer-target" id="t-pacer-target"></div><div class="pacer-dot" id="t-pacer-dot"></div>
   </div><div class="pacer-line"><span class="pacer-word" id="t-pacer-word"></span><span class="pacer-count" id="t-pacer-count"></span></div></div>`;
 }
@@ -67,20 +77,26 @@ function pacerTick(el) {
   const cyc = p.reduce((a, b) => a + b, 0);
   let x = (el / 1000) % cyc, ph = 0;
   while (ph < 3 && x >= p[ph]) { x -= p[ph]; ph++; } // zero-length holds are skipped on their own
-  const arc = $('t-pacer-arc'), count = $('t-pacer-count');
-  if (arc) { // every tick: the arc closes and the count runs down, so the end of the breath never surprises
-    const fresh = ph !== T.pacerPh;
-    arc.style.transition = fresh || REDUCED_MOTION ? 'none' : 'stroke-dashoffset 0.3s linear';
-    arc.style.strokeDashoffset = String(100 - Math.min(100, (x / p[ph]) * 100));
-    count.textContent = String(Math.max(1, Math.ceil(p[ph] - x)));
+  const cur = $('t-pacer-cur'), count = $('t-pacer-count');
+  if (!cur) return;
+  // the dot's angle never wraps back to 0, so its eased step always runs forwards
+  cur.style.transition = REDUCED_MOTION || T.pacerPh === -1 ? 'none' : 'transform 0.3s linear';
+  cur.style.transform = `rotate(${(el / 1000 / cyc) * 360}deg)`;
+  const left = Math.max(1, Math.ceil(p[ph] - x));
+  if (count.textContent !== String(left)) {
+    count.textContent = String(left);
+    if (left <= 3 && p[ph] > 3) fx(count, 'soon'); // the last three seconds of a long phase tick louder
   }
   if (ph === T.pacerPh) return;
+  const first = T.pacerPh === -1;
   T.pacerPh = ph;
   const dot = $('t-pacer-dot'), word = $('t-pacer-word');
-  if (!dot) return;
   word.textContent = t(PACER_WORDS[ph]);
-  $('t-pacer-target').classList.toggle('big', ph < 2);
+  if (!first) fx(word, 'turn');
   $('t-pacer').dataset.ph = ph;
+  document.querySelectorAll('#t-pacer .pr-seg').forEach((sg) => sg.classList.toggle('cur', +sg.dataset.ph === ph));
+  $('t-pacer-target').classList.toggle('big', ph < 2);
+  if (!first && (ph === 0 || ph === 2)) ripple($('t-pacer-orb'), ph === 0 ? 'pacer-ripple in' : 'pacer-ripple out');
   dot.style.transitionDuration = (REDUCED_MOTION ? 0 : Math.max(0.2, p[ph] - x)) + 's';
   dot.classList.toggle('big', ph < 2); // grows on the in-breath, stays full on the hold, shrinks on the out-breath
   if (state.sound.haptics && navigator.vibrate && (ph === 0 || ph === 2)) { try { navigator.vibrate(ph === 0 ? 25 : [12, 50, 12]); } catch (e) { /* no motor */ } }

@@ -41,6 +41,7 @@ function moveUp(exId) {
   state.progress[exId] = { stage: s.idx + 1, since: todayStr() };
   saveState();
   const next = stagesOf(exId)[s.idx + 1];
+  celebrate(!next);
   toast(next ? t('Moved up to stage {n}: {name}', { n: s.idx + 2, name: next.name }) : t('Every stage of {name} done', { name: (exFor(exId) || {}).title || exId }));
   renderAll();
 }

@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 17 · 2026-12-11';
+const APP_BUILD = 'build 18 · 2026-12-11';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -201,6 +201,32 @@ function bell(times, soft) {
   } catch (e) { /* audio unavailable — stay silent */ }
 }
 
+/* ---------- motion: small helpers (font.js stills every CSS animation under reduced motion) ---------- */
+function fx(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); } // replay a one-shot animation
+function ripple(host, cls) {
+  if (!host || REDUCED_MOTION) return;
+  const r = document.createElement('div'); r.className = cls; r.setAttribute('aria-hidden', 'true');
+  host.appendChild(r);
+  setTimeout(() => r.remove(), 2600);
+}
+// a bloom of rings and drifting motes over the whole screen, for a finished sit, a session or a new stage
+function celebrate(big) {
+  if (REDUCED_MOTION) return;
+  const b = document.createElement('div'); b.className = 'bloom' + (big ? ' big' : ''); b.setAttribute('aria-hidden', 'true');
+  b.innerHTML = '<span class="bl-ring"></span><span class="bl-ring r2"></span><span class="bl-ring r3"></span>';
+  const n = big ? 26 : 16;
+  for (let i = 0; i < n; i++) { // ponytail: Math.random only places sparks
+    const m = document.createElement('i');
+    m.style.setProperty('--a', ((i / n) * 360 + Math.random() * 14).toFixed(0) + 'deg');
+    m.style.setProperty('--d', (90 + Math.random() * (big ? 170 : 110)).toFixed(0) + 'px');
+    m.style.setProperty('--s', (0.6 + Math.random() * 0.9).toFixed(2));
+    m.style.setProperty('--w', (Math.random() * 0.35).toFixed(2) + 's');
+    b.appendChild(m);
+  }
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 2400);
+}
+
 /* ---------- toast & dialogs ---------- */
 let _toastT = null;
 function toast(msg, undo, label) {
@@ -343,6 +369,8 @@ function renderStreakChip() {
   const el = $('streak-chip');
   el.textContent = '🔥 ' + t.n('{n} day', '{n} days', s.current);
   el.className = s.current ? '' : 'zero';
+  if (renderStreakChip.last != null && s.current > renderStreakChip.last) fx(el, 'bump');
+  renderStreakChip.last = s.current;
   updateBadge();
 }
 
@@ -484,6 +512,9 @@ function renderLibrary() {
     return matchesMega && matchesSub && matchesNeed && matchesLen && exerciseMatchesSearch(ex, currentSearch);
   });
   if (LIB_SORTS[libSort]) filtered = filtered.slice().sort(LIB_SORTS[libSort]);
+  const waveKey = [libMode, currentMega, currentSub, currentNeed, currentLen, currentSearch, libSort].join('|');
+  main.classList.toggle('wave', waveKey !== renderLibrary.waveKey); // cards arrive in a wave only when the list itself changed
+  renderLibrary.waveKey = waveKey;
   const totalVars = filtered.reduce((s, ex) => s + (ex.variations ? ex.variations.length : 0), 0);
   $('results-count').textContent = t.n('{n} practice', '{n} practices', filtered.length) + ' · ' + t.n('{n} variation', '{n} variations', totalVars);
   $('view-toggle').textContent = libView === 'grid' ? '☰ ' + t('List view') : '▦ ' + t('Recipe grid');
@@ -793,6 +824,7 @@ async function endSession() {
   saveState();
   renderAll();
   bell(2);
+  celebrate(true);
 
   const s = streaks();
   let msg = t.n('Streak: {n} day.', 'Streak: {n} days.', s.current);
@@ -1174,7 +1206,7 @@ function runPrep() {
     const left = Math.ceil((end - Date.now()) / 1000);
     if (left <= 0) return endPrep();
     const count = $('t-count'), cue = $('t-cue');
-    if (count) count.textContent = String(left);
+    if (count && count.textContent !== String(left)) { count.textContent = String(left); fx(count, 'pop'); }
     if (cue) { cue.style.display = ''; cue.innerHTML = `<span class="n">${esc(t('Settling in'))}</span>${esc(t('Find your seat. The bell begins the sit.'))}`; }
   };
   clearInterval(_timerT);
@@ -1195,6 +1227,7 @@ function runTimer() {
   T.meta = stepMeta(T.queue[T.idx]);
   T.cueIdx = -1;
   drawTimer();
+  ripple($('t-ringbox'), 'ring-ripple');
   guideStart();
   grabWakeLock();
   saveTimer();
@@ -1213,6 +1246,7 @@ function paintCue() {
   if (!list.length || i < 0) { box.style.display = 'none'; return; }
   box.style.display = '';
   box.innerHTML = `<span class="n">${esc(t('Step {i} of {n}', { i: i + 1, n: list.length }))}</span>${esc(list[i])}`;
+  fx(box, 'enter');
   document.querySelectorAll('#t-steps li').forEach((li, k) => {
     li.classList.toggle('cur', k === i);
     li.classList.toggle('done', k < i);
@@ -1226,7 +1260,7 @@ function timerTick() {
     if (c) c.textContent = fmtClock(el / 1000);
     document.title = fmtClock(el / 1000) + ' · ' + APP_TITLE;
     const ivo = state.sound.intervalMin;
-    if (ivo > 0) { const em = Math.floor(el / 60000); if (em > T.lastBellMin && em % ivo === 0) { T.lastBellMin = em; bell(1); } }
+    if (ivo > 0) { const em = Math.floor(el / 60000); if (em > T.lastBellMin && em % ivo === 0) { T.lastBellMin = em; bell(1); ripple($('t-ringbox'), 'ring-ripple'); } }
     const oi = cueIndexAt(el, null);
     if (oi >= 0 && oi !== T.cueIdx) { const adv = T.cueIdx >= 0; T.cueIdx = oi; paintCue(); guideStep(oi); if (adv && state.sound.stepCue) bell(1, true); }
     pacerTick(el);
@@ -1237,9 +1271,11 @@ function timerTick() {
   if (el) el.textContent = fmtClock(left / 1000);
   document.title = fmtClock(left / 1000) + ' · ' + APP_TITLE; // the tab reads as a clock on desktop
   const ring = $('t-ring');
-  if (ring) {
+  if (ring) { // eased between ticks, with a glowing head at the end of the arc and a pulse over the last ten seconds
     const frac = Math.max(0, left / T.durMs);
-    ring.setAttribute('stroke-dashoffset', String(628 * (1 - frac)));
+    ring.style.strokeDashoffset = String(628 * (1 - frac));
+    $('t-head').style.transform = `rotate(${frac * 360}deg)`;
+    $('t-ringbox').classList.toggle('ending', left < 10500 && T.durMs > 30000);
   }
   const n = (T.steps || []).length;
   if (n) {
@@ -1256,7 +1292,7 @@ function timerTick() {
   const iv = state.sound.intervalMin;
   if (iv > 0) {
     const elapsedMin = Math.floor((T.durMs - left) / 60000);
-    if (elapsedMin > T.lastBellMin && elapsedMin % iv === 0 && left > 1500) { T.lastBellMin = elapsedMin; bell(1); }
+    if (elapsedMin > T.lastBellMin && elapsedMin % iv === 0 && left > 1500) { T.lastBellMin = elapsedMin; bell(1); ripple($('t-ringbox'), 'ring-ripple'); }
   }
   if (left <= 0) stepDone(true);
 }
@@ -1327,6 +1363,7 @@ function finishTimer() {
   saveTimer();
   closeOverlay();
   if (logged.length) {
+    celebrate(false);
     if (!active) { startSession(); }
     if (planId && !active.planId) { active.planId = planId; active.planName = planName; }
     if (moodBefore && active.moodBefore == null) active.moodBefore = moodBefore;
@@ -1364,6 +1401,7 @@ function pauseResume() {
     grabWakeLock();
     guideResume();
     $('t-pause').textContent = '⏸ ' + t('Pause');
+    $('timer-ov').classList.remove('paused');
   } else {
     T.remainMs = Math.max(0, T.endTs - Date.now());
     T.elapsedMs = Date.now() - T.stepStart;
@@ -1371,6 +1409,7 @@ function pauseResume() {
     releaseWakeLock();
     guidePause();
     $('t-pause').textContent = '▶ ' + t('Resume');
+    $('timer-ov').classList.add('paused');
   }
   saveTimer();
 }
@@ -1383,7 +1422,7 @@ function drawTimer() {
   const setup = (v && v.setup) || (ex.general && ex.general.setup) || [];
   const next = T.queue[T.idx + 1];
   showOverlay(`
-    <div class="timer-wrap" id="timer-ov">
+    <div class="timer-wrap${T.paused ? ' paused' : ''}" id="timer-ov">
       ${T.planName || T.queue.length > 1 ? `<div class="timer-step-label">${esc(T.planName || t('Plan'))}${T.queue.length > 1
         ? ' · ' + t('Step {i}/{n}', { i: T.idx + 1, n: T.queue.length }) + ' · ' + (next ? esc(t('Next: {name}', { name: displayName(next.exId, next.varId) })) : t('Final step')) : ''}</div>` : ''}
       <div class="timer-name">${esc(v ? v.title : ex.title)}</div>
@@ -1396,7 +1435,8 @@ function drawTimer() {
       <div class="timer-ring-box${state.hideCount ? ' blind' : ''}" id="t-ringbox" title="${t('Tap to hide or show the time')}">
         <svg viewBox="0 0 220 220">
           <circle cx="110" cy="110" r="100" fill="none" stroke="var(--surface2)" stroke-width="10"/>
-          <circle id="t-ring" cx="110" cy="110" r="100" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="628" stroke-dashoffset="0"/>
+          <circle id="t-ring" cx="110" cy="110" r="100" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="628" style="stroke-dashoffset:0"/>
+          <g id="t-head" class="t-head"><circle cx="210" cy="110" r="11" class="t-head-glow"/><circle cx="210" cy="110" r="6.5" class="t-head-dot"/></g>
         </svg>
         <div class="t-time"><span id="t-count">${fmtClock(step.min * 60)}</span><span class="t-sub">${step.min ? t('{n} min', { n: step.min }) : t('open sit')}</span></div>
       </div>

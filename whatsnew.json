@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-11",
+  "version": "Build 18",
+  "items": [
+   "The breathing guide is now a ring of the whole breath: one arc each for in, hold, out and hold, sized by their seconds, with a bright dot travelling round it, so you can see the turn coming. The orb glows as it fills, shimmers on a hold, sends out a ripple at each turn, and the last three seconds of a long phase are counted louder.",
+   "The timer ring moves smoothly with a glowing head, ripples at each bell, and turns green and pulses in the last ten seconds. Paused, it dims and the time blinks.",
+   "Finishing a sit, a session or a stage sets off a bloom of rings and sparks, and your streak badge jumps when it grows.",
+   "Everything else moves too: sheets slide up, tabs and cards ease in, progress bars fill, buttons give under your finger, a new mantra fades in, and the Listen player shows a little level meter. Turn on reduced motion on your device to still all of it."
+  ]
+ },
+ {
+  "date": "2026-12-11",
   "version": "Build 17",
   "items": [
    "Listen: open the glossary (📖) and tap 🎧 Listen to hear your unread glossary terms and practices read aloud one after another, in order or shuffled. Each one is marked read once you have heard it to the end, and it picks up where you stopped.",

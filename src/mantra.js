@@ -62,6 +62,7 @@ function renderMantras(main) {
     const pool = mantraPool(mIntent, mStyle).filter((x) => x !== mNow);
     mNow = mantraPick(pool.length ? pool : mantraPool(mIntent, mStyle));
     $('m-now').textContent = mNow;
+    fx($('m-now'), 'swap');
   });
   const current = () => ($('m-own').value || '').trim().slice(0, 80) || mNow;
   $('m-save').addEventListener('click', () => {

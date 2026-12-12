@@ -100,10 +100,11 @@ function renderPodBar() {
   if (!POD) { if (bar) bar.remove(); return; }
   if (!bar) { bar = document.createElement('div'); bar.id = 'pod-bar'; bar.className = 'pod-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', t('Listening')); document.body.appendChild(bar); }
   const it = POD.items[POD.idx];
-  bar.innerHTML = `<div class="pod-info"><div class="pod-n">🎧 ${esc(t('{n} of {total}', { n: POD.idx + 1, total: POD.items.length }))}</div><div class="pod-t">${esc(it.label)}</div></div>
+  bar.innerHTML = `<span class="pod-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="pod-info"><div class="pod-n">🎧 ${esc(t('{n} of {total}', { n: POD.idx + 1, total: POD.items.length }))}</div><div class="pod-t">${esc(it.label)}</div></div>
     <button class="btn small" id="pod-play" aria-label="${esc(POD.paused ? t('Play') : t('Pause'))}">${POD.paused ? '▶' : '⏸'}</button>
     <button class="btn small" id="pod-next" aria-label="${esc(t('Next'))}">⏭</button>
     <button class="btn small" id="pod-stop" aria-label="${esc(t('Stop'))}">✕</button>`;
+  bar.querySelector('.pod-eq').classList.toggle('on', !POD.paused);
   $('pod-play').onclick = podPause;
   $('pod-next').onclick = () => podSay(POD.idx + 1);
   $('pod-stop').onclick = studyStop;
@@ -128,6 +129,7 @@ function renderStudyRow() {
 const readTickHtml = (k) => `<button type="button" class="read-tick ${isStudyRead(k) ? 'on' : ''}" data-read="${esc(k)}" aria-pressed="${isStudyRead(k)}">${isStudyRead(k) ? '✓ ' + esc(t('Read')) : esc(t('Mark read'))}</button>`;
 function bindReadTicks(root) {
   root.querySelectorAll('.read-tick').forEach((b) => {
-    b.onclick = (e) => { e.stopPropagation(); const k = b.dataset.read; setStudyRead(k, !isStudyRead(k)); b.outerHTML = readTickHtml(k); bindReadTicks(root); renderStudyRow(); };
+    b.onclick = (e) => { e.stopPropagation(); const k = b.dataset.read; setStudyRead(k, !isStudyRead(k)); b.outerHTML = readTickHtml(k); bindReadTicks(root); renderStudyRow();
+      fx(root.querySelector(`.read-tick[data-read="${CSS.escape(k)}"]`), 'pop'); };
   });
 }
