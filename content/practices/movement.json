@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "mindful-eating",
+   "motion": "eat:kind=meal|seat:chair",
    "title": "Mindful Eating",
    "tag": "Mindful movement • Senses",
    "mega": "movement",
@@ -171,6 +172,7 @@
   },
   {
    "id": "tea-meditation",
+   "motion": "eat:kind=tea|seat:chair",
    "title": "Tea Meditation",
    "tag": "Mindful movement • Senses",
    "mega": "movement",
@@ -335,6 +337,7 @@
   },
   {
    "id": "walking-meditation",
+   "motion": "run:walk",
    "title": "Walking Meditation",
    "tag": "Mindful movement • Walking",
    "mega": "movement",
@@ -503,6 +506,7 @@
   },
   {
    "id": "morning-light-walk",
+   "motion": "run:walk",
    "title": "Morning Light Walk",
    "tag": "Mindful movement • Walking",
    "mega": "movement",
@@ -1332,6 +1336,7 @@
   },
   {
    "id": "chair-yoga",
+   "motion": "mobility",
    "title": "Chair Yoga",
    "tag": "Mindful movement • Stretch",
    "mega": "movement",
@@ -1838,6 +1843,7 @@
   },
   {
    "id": "forest-bathing",
+   "motion": "run:walk",
    "title": "Forest Bathing",
    "tag": "Mindful movement • Outdoors",
    "mega": "movement",

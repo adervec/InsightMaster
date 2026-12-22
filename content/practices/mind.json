@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "single-tasking",
+   "motion": "seat",
    "title": "Single-Tasking",
    "tag": "Mind and focus • Daily life",
    "mega": "mind",
@@ -160,6 +161,7 @@
   },
   {
    "id": "focus-primer",
+   "motion": "seat",
    "title": "Focus Primer",
    "tag": "Mind and focus • Warm-up",
    "mega": "mind",
@@ -339,6 +341,7 @@
   },
   {
    "id": "point-gaze",
+   "motion": "gaze:kind=point|seat",
    "title": "Soft Gaze on a Point",
    "tag": "Mind and focus • Concentration",
    "mega": "mind",
@@ -497,6 +500,7 @@
   },
   {
    "id": "panoramic-vision",
+   "motion": "gaze:kind=far|seat",
    "title": "Panoramic Vision",
    "tag": "Mind and focus • Visual relaxation",
    "mega": "mind",
@@ -669,6 +673,7 @@
   },
   {
    "id": "safe-place",
+   "motion": "seat",
    "title": "Safe Place Imagery",
    "tag": "Mind and focus • Imagery",
    "mega": "mind",
@@ -834,6 +839,7 @@
   },
   {
    "id": "mountain-meditation",
+   "motion": "seat",
    "title": "Mountain Meditation",
    "tag": "Mind and focus • Imagery",
    "mega": "mind",
@@ -975,6 +981,7 @@
   },
   {
    "id": "lake-meditation",
+   "motion": "seat",
    "title": "Lake Meditation",
    "tag": "Mind and focus • Imagery",
    "mega": "mind",
@@ -1137,6 +1144,7 @@
   },
   {
    "id": "noting",
+   "motion": "seat",
    "title": "Gentle Noting",
    "tag": "Mind and focus • Noting",
    "mega": "mind",
@@ -1295,6 +1303,7 @@
   },
   {
    "id": "leaves-on-a-stream",
+   "motion": "seat",
    "title": "Leaves on a Stream",
    "tag": "Mind and focus • Defusion",
    "mega": "mind",
@@ -1453,6 +1462,7 @@
   },
   {
    "id": "name-it-to-tame-it",
+   "motion": "seat",
    "title": "Name It to Tame It",
    "tag": "Mind and focus • Emotions",
    "mega": "mind",
@@ -1616,6 +1626,7 @@
   },
   {
    "id": "beginners-mind",
+   "motion": "seat",
    "title": "Beginner's Mind",
    "tag": "Mind and focus • Curiosity",
    "mega": "mind",
@@ -1771,6 +1782,7 @@
   },
   {
    "id": "counting-backwards",
+   "motion": "seat",
    "title": "Counting Backwards",
    "tag": "Mind and focus • Concentration",
    "mega": "mind",
@@ -1947,6 +1959,7 @@
   },
   {
    "id": "urge-surfing",
+   "motion": "seat",
    "title": "Urge Surfing",
    "tag": "Mind and focus • Urges",
    "mega": "mind",

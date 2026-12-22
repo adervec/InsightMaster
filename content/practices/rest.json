@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "three-good-things",
+   "motion": "write:kind=journal|seat:chair",
    "title": "Three Good Things",
    "tag": "Sleep and reflection • Reflection",
    "mega": "rest",
@@ -97,6 +98,7 @@
   },
   {
    "id": "intention-setting",
+   "motion": "seat",
    "title": "Morning Intention",
    "tag": "Sleep and reflection • Reflection",
    "mega": "rest",
@@ -174,6 +176,7 @@
   },
   {
    "id": "evening-review",
+   "motion": "write:kind=journal|seat:chair",
    "title": "Evening Review",
    "tag": "Sleep and reflection • Reflection",
    "mega": "rest",
@@ -267,6 +270,7 @@
   },
   {
    "id": "body-scan-sleep",
+   "motion": "rest",
    "title": "Body Scan for Sleep",
    "tag": "Sleep and reflection • Wind-down",
    "mega": "rest",
@@ -366,6 +370,7 @@
   },
   {
    "id": "cognitive-shuffle",
+   "motion": "rest",
    "title": "Cognitive Shuffle",
    "tag": "Sleep and reflection • Wind-down",
    "mega": "rest",
@@ -440,6 +445,7 @@
   },
   {
    "id": "worry-postponement",
+   "motion": "write:kind=journal|seat:chair",
    "title": "Worry Time",
    "tag": "Sleep and reflection • Reflection",
    "mega": "rest",
@@ -517,6 +523,7 @@
   },
   {
    "id": "values-check-in",
+   "motion": "seat",
    "title": "Values Check-In",
    "tag": "Sleep and reflection • Reflection",
    "mega": "rest",
@@ -594,6 +601,7 @@
   },
   {
    "id": "screen-free-wind-down",
+   "motion": "seat",
    "title": "Screen-Free Wind-Down",
    "tag": "Sleep and reflection • Wind-down",
    "mega": "rest",
@@ -814,6 +822,7 @@
   },
   {
    "id": "ultradian-rest",
+   "motion": "rest",
    "title": "Ultradian Rest",
    "tag": "Sleep and reflection • Rest break",
    "mega": "rest",
@@ -912,6 +921,7 @@
   },
   {
    "id": "morning-pages",
+   "motion": "write:kind=journal|seat:chair",
    "title": "Morning Pages",
    "tag": "Sleep and reflection • Reflection",
    "mega": "rest",
@@ -1119,6 +1129,7 @@
   },
   {
    "id": "military-sleep-method",
+   "motion": "rest",
    "title": "Military Sleep Method",
    "tag": "Sleep and reflection • Wind-down",
    "mega": "rest",
@@ -1336,6 +1347,7 @@
   },
   {
    "id": "sleep-breath-count",
+   "motion": "rest",
    "title": "Sleep Breath Count",
    "tag": "Sleep and reflection • Wind-down",
    "mega": "rest",
@@ -1515,6 +1527,7 @@
   },
   {
    "id": "brain-dump",
+   "motion": "write:kind=journal|seat:chair",
    "title": "Bedtime Brain Dump",
    "tag": "Sleep and reflection • Reflection",
    "mega": "rest",
@@ -1716,6 +1729,7 @@
   },
   {
    "id": "best-possible-self",
+   "motion": "write:kind=journal|seat:chair",
    "title": "Best Possible Self",
    "tag": "Sleep and reflection • Reflection",
    "mega": "rest",

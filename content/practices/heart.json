@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "gratitude",
+   "motion": "seat",
    "title": "Gratitude Practice",
    "tag": "Heart • Reflection",
    "mega": "heart",
@@ -163,6 +164,7 @@
   },
   {
    "id": "gratitude-story",
+   "motion": "seat",
    "title": "Gratitude Story",
    "tag": "Heart • Reflection",
    "mega": "heart",
@@ -321,6 +323,7 @@
   },
   {
    "id": "self-compassion-break",
+   "motion": "seat",
    "title": "Self-Compassion Break",
    "tag": "Heart • Kindness",
    "mega": "heart",
@@ -480,6 +483,7 @@
   },
   {
    "id": "loving-kindness",
+   "motion": "seat",
    "title": "Loving-Kindness",
    "tag": "Heart • Kindness",
    "mega": "heart",
@@ -668,6 +672,7 @@
   },
   {
    "id": "kind-wishes-difficult",
+   "motion": "seat",
    "title": "Kind Wishes for a Difficult Person",
    "tag": "Heart • Kindness",
    "mega": "heart",
@@ -822,6 +827,7 @@
   },
   {
    "id": "forgiveness-reflection",
+   "motion": "seat",
    "title": "Forgiveness Reflection",
    "tag": "Heart • Reflection",
    "mega": "heart",
@@ -982,6 +988,7 @@
   },
   {
    "id": "rain",
+   "motion": "seat",
    "title": "RAIN",
    "tag": "Heart • Difficult emotions",
    "mega": "heart",
@@ -1136,6 +1143,7 @@
   },
   {
    "id": "appreciative-joy",
+   "motion": "seat",
    "title": "Appreciative Joy",
    "tag": "Heart • Kind wishes",
    "mega": "heart",
@@ -1300,6 +1308,7 @@
   },
   {
    "id": "gratitude-letter",
+   "motion": "write:kind=journal|seat:chair",
    "title": "Gratitude Letter",
    "tag": "Heart • Writing",
    "mega": "heart",
@@ -1458,6 +1467,7 @@
   },
   {
    "id": "compassionate-letter",
+   "motion": "write:kind=journal|seat:chair",
    "title": "Compassionate Letter",
    "tag": "Heart • Writing",
    "mega": "heart",
@@ -1616,6 +1626,7 @@
   },
   {
    "id": "equanimity-phrases",
+   "motion": "seat",
    "title": "Equanimity Phrases",
    "tag": "Heart • Phrases",
    "mega": "heart",

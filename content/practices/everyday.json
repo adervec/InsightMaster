@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "mindful-dishwashing",
+   "motion": "chore:kind=dishes|taichi:form=post",
    "title": "Mindful Dishwashing",
    "tag": "Everyday and creative • Daily task",
    "mega": "everyday",
@@ -169,6 +170,7 @@
   },
   {
    "id": "mindful-cooking",
+   "motion": "chore:kind=cook|taichi:form=post",
    "title": "Mindful Cooking",
    "tag": "Everyday and creative • Daily task",
    "mega": "everyday",
@@ -337,6 +339,7 @@
   },
   {
    "id": "mindful-commute",
+   "motion": "run:walk",
    "title": "Mindful Commute",
    "tag": "Everyday and creative • On the move",
    "mega": "everyday",
@@ -506,6 +509,7 @@
   },
   {
    "id": "mindful-reading",
+   "motion": "read|seat:chair",
    "title": "Mindful Reading",
    "tag": "Everyday and creative • Attention",
    "mega": "everyday",
@@ -670,6 +674,7 @@
   },
   {
    "id": "mindful-music-listening",
+   "motion": "listen|seat",
    "title": "Mindful Music Listening",
    "tag": "Everyday and creative • Listening",
    "mega": "everyday",
@@ -833,6 +838,7 @@
   },
   {
    "id": "mindful-colouring",
+   "motion": "write:kind=draw|seat:chair",
    "title": "Mindful Colouring",
    "tag": "Everyday and creative • Creative",
    "mega": "everyday",
@@ -993,6 +999,7 @@
   },
   {
    "id": "mindful-doodling",
+   "motion": "write:kind=draw|seat:chair",
    "title": "Mindful Doodling",
    "tag": "Everyday and creative • Creative",
    "mega": "everyday",
@@ -1152,6 +1159,7 @@
   },
   {
    "id": "mindful-photography",
+   "motion": "run:walk",
    "title": "Mindful Photography",
    "tag": "Everyday and creative • Creative",
    "mega": "everyday",

@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "jaw-hand-release",
+   "motion": "face|seat",
    "title": "Jaw and Hand Release",
    "tag": "Body • Quick release",
    "mega": "body",
@@ -96,6 +97,7 @@
   },
   {
    "id": "progressive-muscle-relaxation",
+   "motion": "rest",
    "title": "Progressive Muscle Relaxation",
    "tag": "Body • Tense and release",
    "mega": "body",
@@ -201,6 +203,7 @@
   },
   {
    "id": "body-scan",
+   "motion": "rest",
    "title": "Body Scan",
    "tag": "Body • Guided",
    "mega": "body",
@@ -308,6 +311,7 @@
   },
   {
    "id": "heartbeat-awareness",
+   "motion": "mudra:kind=heart|seat",
    "title": "Heartbeat Awareness",
    "tag": "Body • Awareness",
    "mega": "body",
@@ -406,6 +410,7 @@
   },
   {
    "id": "guided-rest",
+   "motion": "rest",
    "title": "Guided Deep Rest",
    "tag": "Body • Guided",
    "mega": "body",
@@ -511,6 +516,7 @@
   },
   {
    "id": "legs-up-the-wall",
+   "motion": "rest",
    "title": "Legs Up the Wall",
    "tag": "Body • Restful pose",
    "mega": "body",
@@ -702,6 +708,7 @@
   },
   {
    "id": "self-massage",
+   "motion": "smash",
    "title": "Gentle Self-Massage",
    "tag": "Body • Quick release",
    "mega": "body",
@@ -793,6 +800,7 @@
   },
   {
    "id": "eye-palming",
+   "motion": "mudra:kind=palming|seat",
    "title": "Eye Palming",
    "tag": "Body • Quick release",
    "mega": "body",
@@ -867,6 +875,7 @@
   },
   {
    "id": "eye-break-20-20-20",
+   "motion": "gaze:kind=far|seat",
    "title": "20-20-20 Eye Break",
    "tag": "Body • Quick release",
    "mega": "body",
@@ -954,6 +963,7 @@
   },
   {
    "id": "autogenic-relaxation",
+   "motion": "rest",
    "title": "Autogenic Relaxation",
    "tag": "Body • Guided",
    "mega": "body",
@@ -1051,6 +1061,7 @@
   },
   {
    "id": "shake-and-settle",
+   "motion": "dance:kind=shake|mobility",
    "title": "Shake and Settle",
    "tag": "Body • Movement and stillness",
    "mega": "body",

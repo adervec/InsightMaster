@@ -3,7 +3,7 @@
    Single file, offline-first, localStorage. Content library baked in from the
    Flexibility & Mind-Body Reference guide. */
 
-const APP_BUILD = 'build 18 · 2026-12-11';
+const APP_BUILD = 'build 19 · 2026-12-22';
 const APP_TITLE = document.title;
 window.appUpdateNotice = false; // font.js reads this when an update lands; the app's own Reload toast covers it
 const STORAGE_KEY = 'insight_hunter_v1';
@@ -611,14 +611,28 @@ const loadFigure = () => figureLoad || (figureLoad = new Promise((ok, no) => {
   s.onerror = () => { figureLoad = null; no(); };
   document.head.appendChild(s);
 }));
-// motion is a figure.motions id, optionally with one option: "seat:lotus" -> figure.spec('seat', 'none', { lotus: 1 })
-const figureHtml = (motion) => (typeof motion === 'string' && /^[a-z-]{1,40}(:[a-z]{1,20})?$/.test(motion)
+/* motion: "name[:opt[=value][,opt…]]", up to three joined by "|" (tools/motions.mjs). The first one figure.js can do is
+   shown, so a movement asked of GymTracker but not made yet falls back to its stand-in and appears once it ships.
+   "taichi:form=cloud" -> figure.spec('taichi', 'none', { form: 'cloud' }); "seat:lotus" -> { lotus: 1 } */
+const MOTION_ALT = /^[a-z-]{1,40}(:[a-zA-Z]{1,20}(=[a-z0-9-]{1,20})?(,[a-zA-Z]{1,20}(=[a-z0-9-]{1,20})?){0,3})?$/;
+const motionOk = (m) => typeof m === 'string' && m.length <= 160 && m.split('|').length <= 3 && m.split('|').every((a) => MOTION_ALT.test(a));
+function pickMotion(F, motion) {
+  for (const alt of motion.split('|')) {
+    const [name, opt] = alt.split(':');
+    if (!F.motions.includes(name)) continue;
+    const opts = {};
+    (opt || '').split(',').filter(Boolean).forEach((kv) => { const [k, v] = kv.split('='); opts[k] = v === undefined ? 1 : v; });
+    return { name, opts };
+  }
+  return null;
+}
+const figureHtml = (motion) => (motionOk(motion)
   ? `<button type="button" class="ex-figure" data-motion="${motion}" aria-label="${esc(t('The movement, shown by a gold figure. Tap to switch figure.'))}"></button>` : '');
 const figureVisible = (el) => el.isConnected && (!el.closest('.exercise') || !!el.closest('.exercise.open'));
 // the timer figure: the practice's own movement, or the figure breathing in the seat last chosen
 function timerMotion(step) {
   const ex = step && EX_BY_ID[step.exId];
-  if (ex && ex.motion) return ex.motion;
+  if (ex && motionOk(ex.motion) && !/^seat(:[a-z]+)?$/.test(ex.motion)) return ex.motion; // a plain seated practice sits in the seat you chose
   const seat = SEATS.find((x) => x.id === state.lastSeat);
   return (seat && seat.motion) || 'seat';
 }
@@ -629,10 +643,10 @@ function mountFigures(root) {
   root.querySelectorAll('.ex-figure').forEach((el) => {
     if (!figureVisible(el) || [...liveFigs].some((f) => f.el === el)) return;
     loadFigure().then((F) => {
-      const [motion, opt] = el.dataset.motion.split(':');
-      if (!F.motions.includes(motion)) { el.remove(); return; }
+      const pick = pickMotion(F, el.dataset.motion);
+      if (!pick) { el.remove(); return; }
       if (!figureVisible(el) || [...liveFigs].some((f) => f.el === el)) return;
-      const go = () => { const f = { el, c: F.mount(el, { motion, opts: opt ? { [opt]: 1 } : {}, equip: 'none', view: 'three', figure: el.dataset.fig || 'f',
+      const go = () => { const f = { el, c: F.mount(el, { motion: pick.name, opts: pick.opts, equip: 'none', view: 'three', figure: el.dataset.fig || 'f',
         autoplay: !REDUCED_MOTION }) }; liveFigs.add(f); return f; };
       let cur = go();
       el.onclick = () => { cur.c.destroy(); liveFigs.delete(cur); el.dataset.fig = el.dataset.fig === 'm' ? 'f' : 'm'; cur = go(); };

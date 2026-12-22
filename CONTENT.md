@@ -90,6 +90,13 @@ Fields:
     length in proportion to their `s` (steps without `s` share equally).
   - `stepMode: "cycle"`: the steps repeat for the whole sit at their exact seconds (a breath count).
 - `pacer`: `[in, hold, out, hold]` seconds. The timer shows a breathing circle at that pace.
+- `motion` (required): what the shared gold figure (GymTracker's `figure.js`) does for this practice, as
+  `name[:opt[=value][,opt…]]`, with up to three choices joined by `|`. The app shows the first one the figure
+  can do, so ask for a movement GymTracker has not made yet and give today's stand-in after it:
+  `"mudra:kind=heart|seat"`, `"taichi:form=cloud"`, `"walk:kind=kinhin|run:walk"`. A plain `seat` sits in the
+  reader's own chosen seat in the timer. `node tools/motions.mjs <content> --write` fills in any that are
+  missing (a content folder's own `motion-rules.json` can steer it), and the build refuses a practice without one.
+  The movements asked of GymTracker are listed in `tools/motions.mjs` (`WANTED`).
 - `stages`: progression within the practice, easiest first. Each has a `name`, a `goal`
   (`sessions`: how many qualifying sits; `minutes`: the shortest sit that counts) and an optional
   `check`: a yes-or-no question asked after the sit; only a "yes" counts toward the goal.

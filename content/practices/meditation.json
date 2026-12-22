@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "sitting-meditation",
+   "motion": "seat",
    "title": "Sitting Meditation",
    "tag": "Meditation • Foundation",
    "mega": "meditation",
@@ -176,6 +177,7 @@
   },
   {
    "id": "word-anchor",
+   "motion": "seat",
    "title": "Word Anchor",
    "tag": "Settle and sit • Anchor",
    "mega": "meditation",
@@ -271,6 +273,7 @@
   },
   {
    "id": "sound-meditation",
+   "motion": "seat",
    "title": "Sound Meditation",
    "tag": "Settle and sit • Anchor",
    "mega": "meditation",
@@ -365,6 +368,7 @@
   },
   {
    "id": "open-awareness",
+   "motion": "seat",
    "title": "Open Awareness",
    "tag": "Settle and sit • Open",
    "mega": "meditation",
@@ -443,6 +447,7 @@
   },
   {
    "id": "choiceless-awareness",
+   "motion": "seat",
    "title": "Choiceless Awareness",
    "tag": "Settle and sit • Open",
    "mega": "meditation",
@@ -517,6 +522,7 @@
   },
   {
    "id": "body-anchor",
+   "motion": "seat",
    "title": "Body Anchor",
    "tag": "Settle and sit • Anchor",
    "mega": "meditation",
@@ -730,6 +736,7 @@
   },
   {
    "id": "counting-meditation",
+   "motion": "seat",
    "title": "Counting Meditation",
    "tag": "Settle and sit • Anchor",
    "mega": "meditation",
@@ -976,6 +983,7 @@
   },
   {
    "id": "thirteen-minute-sit",
+   "motion": "seat",
    "title": "Thirteen-Minute Daily Sit",
    "tag": "Settle and sit • Daily habit",
    "mega": "meditation",

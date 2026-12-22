@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "belly-breathing",
+   "motion": "seat",
    "title": "Belly Breathing",
    "tag": "Calming breath • Foundation",
    "mega": "breathwork",
@@ -89,6 +90,7 @@
   },
   {
    "id": "nasal-breathing-reset",
+   "motion": "seat",
    "title": "Nasal Breathing Reset",
    "tag": "Calming breath • Quick reset",
    "mega": "breathwork",
@@ -177,6 +179,7 @@
   },
   {
    "id": "extended-exhale",
+   "motion": "seat",
    "title": "Extended Exhale",
    "tag": "Calming breath • Paced",
    "mega": "breathwork",
@@ -261,6 +264,7 @@
   },
   {
    "id": "physiological-sigh",
+   "motion": "seat",
    "title": "Physiological Sigh",
    "tag": "Calming breath • Quick reset",
    "mega": "breathwork",
@@ -336,6 +340,7 @@
   },
   {
    "id": "cyclic-sighing",
+   "motion": "seat",
    "title": "Cyclic Sighing",
    "tag": "Calming breath • Paced",
    "mega": "breathwork",
@@ -426,6 +431,7 @@
   },
   {
    "id": "box-breathing",
+   "motion": "seat",
    "title": "Box Breathing",
    "tag": "Calming breath • Paced",
    "mega": "breathwork",
@@ -519,6 +525,7 @@
   },
   {
    "id": "coherent-breathing",
+   "motion": "seat",
    "title": "Coherent Breathing",
    "tag": "Calming breath • Paced",
    "mega": "breathwork",
@@ -603,6 +610,7 @@
   },
   {
    "id": "resonance-breathing",
+   "motion": "seat",
    "title": "Resonance Breathing",
    "tag": "Calming breath • Paced",
    "mega": "breathwork",
@@ -718,6 +726,7 @@
   },
   {
    "id": "four-seven-eight",
+   "motion": "seat",
    "title": "4-7-8 Breathing",
    "tag": "Calming breath • Paced",
    "mega": "breathwork",
@@ -805,6 +814,7 @@
   },
   {
    "id": "humming-breath",
+   "motion": "chant:kind=hum|seat",
    "title": "Humming Breath",
    "tag": "Calming breath • Sound",
    "mega": "breathwork",
@@ -889,6 +899,7 @@
   },
   {
    "id": "alternate-nostril-gentle",
+   "motion": "mudra:kind=vishnu|seat",
    "title": "Alternate Nostril Breathing",
    "tag": "Calming breath • Paced",
    "mega": "breathwork",
@@ -983,6 +994,7 @@
   },
   {
    "id": "pursed-lip-breathing",
+   "motion": "seat",
    "title": "Pursed-Lip Breathing",
    "tag": "Calming breath • Foundation",
    "mega": "breathwork",
@@ -1068,6 +1080,7 @@
   },
   {
    "id": "five-finger-breathing",
+   "motion": "mudra:kind=trace|seat",
    "title": "Five-Finger Breathing",
    "tag": "Calming breath • Foundation",
    "mega": "breathwork",
@@ -1161,6 +1174,7 @@
   },
   {
    "id": "triangle-breathing",
+   "motion": "seat",
    "title": "Triangle Breathing",
    "tag": "Calming breath • Paced",
    "mega": "breathwork",
@@ -1234,6 +1248,7 @@
   },
   {
    "id": "ocean-breath",
+   "motion": "seat",
    "title": "Ocean Breath",
    "tag": "Calming breath • Sound",
    "mega": "breathwork",
@@ -1322,6 +1337,7 @@
   },
   {
    "id": "cooling-breath",
+   "motion": "chant:kind=sitali|seat",
    "title": "Cooling Breath",
    "tag": "Calming breath • Cooling",
    "mega": "breathwork",

@@ -3,6 +3,7 @@
  "exercises": [
   {
    "id": "one-minute-reset",
+   "motion": "seat",
    "title": "One-Minute Reset",
    "tag": "In the moment • Quick reset",
    "mega": "moment",
@@ -132,6 +133,7 @@
   },
   {
    "id": "grounding-54321",
+   "motion": "seat",
    "title": "5-4-3-2-1 Grounding",
    "tag": "In the moment • Grounding",
    "mega": "moment",
@@ -287,6 +289,7 @@
   },
   {
    "id": "stop-practice",
+   "motion": "seat",
    "title": "STOP",
    "tag": "In the moment • Pause",
    "mega": "moment",
@@ -409,6 +412,7 @@
   },
   {
    "id": "butterfly-hug",
+   "motion": "mudra:kind=hug|seat",
    "title": "Butterfly Hug",
    "tag": "In the moment • Self-soothing",
    "mega": "moment",
@@ -542,6 +546,7 @@
   },
   {
    "id": "three-minute-breathing-space",
+   "motion": "seat",
    "title": "Three-Minute Breathing Space",
    "tag": "In the moment • Breathing space",
    "mega": "moment",
@@ -698,6 +703,7 @@
   },
   {
    "id": "before-a-meeting",
+   "motion": "seat",
    "title": "Before a Meeting",
    "tag": "In the moment • Preparation",
    "mega": "moment",
@@ -854,6 +860,7 @@
   },
   {
    "id": "mindful-listening",
+   "motion": "seat",
    "title": "Mindful Listening",
    "tag": "In the moment • Listening",
    "mega": "moment",
@@ -1009,6 +1016,7 @@
   },
   {
    "id": "five-senses-pause",
+   "motion": "seat",
    "title": "Five Senses Pause",
    "tag": "In the moment • Grounding",
    "mega": "moment",
@@ -1160,6 +1168,7 @@
   },
   {
    "id": "hand-on-heart",
+   "motion": "mudra:kind=heart|seat",
    "title": "Hand on Heart",
    "tag": "In the moment • Self-soothing",
    "mega": "moment",
@@ -1319,6 +1328,7 @@
   },
   {
    "id": "mindful-hand-washing",
+   "motion": "chore:kind=wash|taichi:form=post",
    "title": "Mindful Hand-Washing",
    "tag": "In the moment • Daily life",
    "mega": "moment",
@@ -1454,6 +1464,7 @@
   },
   {
    "id": "waiting-moment",
+   "motion": "seat",
    "title": "Waiting Moment",
    "tag": "In the moment • Daily life",
    "mega": "moment",

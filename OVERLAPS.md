@@ -4,7 +4,7 @@ Places where this app and another app, or the hub, hold the same data, do the sa
 feed each other (house standard 27). Written down, not acted on: building one is the maker's call,
 after a plan. The hub's register is `../CoworkSyncHub/OVERLAPS.md`.
 
-Reviewed: 2026-12-11
+Reviewed: 2026-12-22
 
 - [idea] InsightMaster + GymTracker: recovery metrics from the wearable and meditation sits are both "recovery" -> the hub's VIT and PSI could read both; no app change (from the hub register)
 - [idea] ChessRetabled + HandwritingHelper + learning-pit + InsightMaster + hub: each keeps its own day streak, while the hub moved to weeks on target -> decide whether app streaks stay, or read the hub's weekly targets (from the hub register)
@@ -17,3 +17,4 @@ Reviewed: 2026-12-11
 - [dropped] InsightMaster + hub: the hub's character sheet has no FTH stat, and every sit counts as "focus" (all PSI) -> InsightMaster's planned schools (calm, focus, heart, body, contemplative) could send a kind per school, and the hub could add FTH for contemplative and heart practice; needs a new ledger kind and stat in portal.py. Dropped 2026-11-28: the maker does not want an FTH stat; sits stay as Focus (PSI)
 - [done] (build 14, 2026-11-28: figure.js is live at adervec.github.io/GymTracker315/figure.js and InsightMaster loads it for practices that name a `motion`; build 15, 2026-11-29: seats sit too; build 16, 2026-12-06: the timer figure is gold too and src/avatar.js is gone) InsightMaster + GymTracker: GymTracker's gold male and female figures (posing rig with two-bone IK and joint angles, 100 movement types, Reel camera, GIF export) are coming to InsightMaster, whose own src/avatar.js stick figure has 10 poses -> extract the rig and surfaces into one shared figure script on adervec.github.io (beside font.js), GymTracker and InsightMaster both load it, and each app supplies only its own movement data; InsightMaster then retires src/avatar.js
 - [idea] InsightMaster + GymTracker: both now have a study podcast (unread items spoken in a row, marked read when heard; GymTracker's feat 274/275, InsightMaster's src/study.js) -> one shared listener in font.js (queue, chunked speech, resume, read marks), each app passing its own items.
+- [planned] InsightMaster + GymTracker: every practice now names a figure motion, with fallbacks; 15 new movements asked of GymTracker on 2026-12-22 (mudra, chant, breathe, gaze, listen, prostrate, dance, drum, walk, write, read, eat, table, chore, trace; tools/motions.mjs WANTED) -> they appear in InsightMaster by themselves once figure.js ships them.

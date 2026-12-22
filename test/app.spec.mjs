@@ -901,6 +901,20 @@ test('a seat sheet shows the shared figure sitting in that seat', async ({ page 
   await expect(page.locator('#seat-ov .ex-figure svg')).toHaveAttribute('data-m', 'seat-lotus');
 });
 
+test('every practice has a figure: a movement not made yet falls back to its stand-in, and option values pass through', async ({ page }) => {
+  expect(await page.evaluate(() => exercises.every((ex) => motionOk(ex.motion)))).toBe(true);
+  const stub = (motions) => 'window.figure={motions:' + JSON.stringify(motions) + ',mount(el,o){el.innerHTML="<svg data-m=\\""+o.motion+"-"+JSON.stringify(o.opts).replace(/\\W/g,"")+"\\"></svg>";return{destroy(){el.innerHTML=""}}}}';
+  await page.route('**/GymTracker315/figure.js', (r) => r.fulfill({ contentType: 'text/javascript', body: stub(['seat', 'taichi']) }));
+  await page.reload();
+  // hand on heart asks for "mudra:kind=heart|seat": no mudra yet, so the seated stand-in shows
+  await page.evaluate(() => openRecipe('hand-on-heart'));
+  await expect(page.locator('#rc-ov .ex-figure svg')).toHaveAttribute('data-m', 'seat-');
+  expect(await page.evaluate(() => pickMotion({ motions: ['mudra', 'seat'] }, 'mudra:kind=heart|seat'))).toEqual({ name: 'mudra', opts: { kind: 'heart' } });
+  expect(await page.evaluate(() => pickMotion({ motions: ['taichi'] }, 'taichi:form=cloud,slow'))).toEqual({ name: 'taichi', opts: { form: 'cloud', slow: 1 } });
+  expect(await page.evaluate(() => pickMotion({ motions: [] }, 'mudra|seat'))).toBe(null);
+  expect(await page.evaluate(() => [motionOk('seat"><b'), motionOk('a|b|c|d'), motionOk('seat:lotus')])).toEqual([false, false, true]);
+});
+
 /* ---------- study: read ticks and Listen (speech stubbed: each utterance ends at once) ---------- */
 test('Listen speaks the unread glossary terms and marks each one read when heard', async ({ page }) => {
   await page.evaluate(() => {

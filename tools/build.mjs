@@ -7,6 +7,7 @@
 // deployed copy never 404s looking for one.
 //
 // Run: node tools/build.mjs
+import { validMotion } from './motions.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -151,7 +152,7 @@ for (const ex of starter.exercises) {
   if (ex.pacer && !pacerOk(ex.pacer)) bad(`${where}: pacer is [in, hold, out, hold] seconds`);
   (ex.variations || []).forEach((v) => { if (v.pacer && !pacerOk(v.pacer)) bad(`${where}/${v.id}: pacer is [in, hold, out, hold] seconds`); });
   for (const m of [ex.stepMode, ...(ex.variations || []).map((v) => v.stepMode)]) if (m && m !== 'cycle' && m !== 'scale') bad(`${where}: stepMode is "cycle" or "scale"`);
-  if (ex.motion !== undefined && !/^[a-z-]{1,40}(:[a-z]{1,20})?$/.test(ex.motion)) bad(`${where}: motion names one of the shared figure's movements (figure.motions), e.g. "down-dog"`);
+  if (!validMotion(ex.motion)) bad(`${where}: every practice needs a motion for the shared figure, e.g. "down-dog" or "mudra:kind=jnana|seat" (tools/motions.mjs fills them in)`);
   (ex.needs || []).forEach((n) => { if (!NEEDS.includes(n)) bad(`${where}: unknown need "${n}" (use ${NEEDS.join(', ')})`); });
   (ex.seats || []).forEach((s) => { if (seatIds.size && !seatIds.has(s)) bad(`${where}: unknown seat "${s}"`); });
   (ex.stages || []).forEach((st, i) => {
@@ -164,7 +165,7 @@ for (const [school, list] of Object.entries(starter.ladders || {})) {
 }
 for (const s of starter.seats || []) {
   if (!s.id || !s.title || !Array.isArray(s.enter) || !s.enter.length || !Array.isArray(s.exit) || !s.exit.length) bad(`seat "${s.id}" needs a title, enter and exit steps`);
-  if (s.motion !== undefined && !/^[a-z-]{1,40}(:[a-z]{1,20})?$/.test(s.motion)) bad(`seat "${s.id}": motion names a shared figure movement, e.g. "seat:lotus"`);
+  if (s.motion !== undefined && !validMotion(s.motion)) bad(`seat "${s.id}": motion names a shared figure movement, e.g. "seat:lotus"`);
   if (s.requires && !seatIds.has(s.requires.seat)) bad(`seat "${s.id}" requires unknown seat "${s.requires.seat}"`);
   (s.prep || []).forEach((p) => { if (p.exId && !exIds.has(p.exId)) bad(`seat "${s.id}" preps with unknown practice "${p.exId}"`); });
 }
